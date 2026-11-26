@@ -1,0 +1,1010 @@
+/* Caiet de matematică: hârtie caldă, pătrățele, pix albastru, un singur accent roșu. */
+
+@import '@fontsource/literata/400.css';
+@import '@fontsource/literata/400-italic.css';
+@import '@fontsource/literata/600.css';
+@import '@fontsource/caveat/500.css';
+@import '@fontsource/caveat/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+
+:root {
+  --paper: #f6f0e2;
+  --paper-sheet: #fbf7ed;
+  --grid: rgba(88, 128, 176, 0.17);
+  --grid-fig: rgba(88, 128, 176, 0.3);
+  --ink: #1c3d8c;
+  --ink-2: #34549f;
+  --ink-wash: rgba(28, 61, 140, 0.06);
+  --text: #26221c;
+  --muted: #6c6556;
+  --red: #c23a2b;
+  --red-wash: rgba(194, 58, 43, 0.12);
+  --pencil: #8e887b;
+  --margin-line: rgba(205, 92, 80, 0.55);
+
+  --serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --hand: 'Caveat', 'Segoe Print', cursive;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --sq: 22px;
+  --gutter: 16px;
+  --margin-x: 30px;
+  --col: 41rem;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--sq) var(--sq);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 var(--serif);
+  overflow-x: hidden;
+}
+
+/* Linia roșie de margine, ca în caiet */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--margin-x) - 9px);
+  width: 1.5px;
+  background: var(--margin-line);
+  pointer-events: none;
+  z-index: 0;
+}
+
+a {
+  color: var(--ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--red);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--red);
+  outline-offset: 2px;
+}
+#app:focus,
+#app:focus-visible {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 66rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 4rem var(--margin-x);
+}
+
+/* ——— Antet ——— */
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0 0.6rem;
+  border-bottom: 1.5px solid var(--ink);
+  margin-bottom: 1.75rem;
+}
+.brand {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  text-decoration: none;
+  line-height: 1.2;
+}
+.brand small {
+  display: block;
+  font: 500 1.05rem/1 var(--hand);
+  color: var(--ink-2);
+  letter-spacing: 0;
+}
+.top nav {
+  display: flex;
+  gap: 0.25rem;
+}
+.top nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.top nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+}
+h1 {
+  font-size: clamp(1.7rem, 5.5vw, 2.3rem);
+  margin: 0.2rem 0 0.4rem;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-size: 1.28rem;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 0.8rem;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.mono,
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+/* scris de mână: doar pentru adnotări */
+.hand,
+.note,
+.hint-hand {
+  font-family: var(--hand);
+  color: var(--ink-2);
+}
+
+/* ——— Lecție ——— */
+.crumbs {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0;
+}
+.crumbs a {
+  color: var(--muted);
+}
+.scope {
+  display: inline-block;
+  font: 700 1.25rem/1 var(--hand);
+  color: var(--red);
+  transform: rotate(-2deg);
+  margin: 0 0 0.5rem;
+}
+.lesson-head {
+  margin-bottom: 2rem;
+  max-width: var(--col);
+}
+
+.sec {
+  position: relative;
+  margin: 0 0 2.75rem;
+  max-width: var(--col);
+}
+.sec > h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.sec-n {
+  font: 700 1.65rem/1 var(--hand);
+  color: var(--red);
+  min-width: 1.4rem;
+}
+
+.statement {
+  font-size: 1.12rem;
+}
+.statement p:last-child {
+  margin-bottom: 0;
+}
+
+.formula {
+  display: inline-block;
+  margin: 1rem 0 0.25rem;
+  padding: 0.55rem 1rem 0.6rem;
+  border: 1.75px solid var(--red);
+  border-radius: 2px 6px 3px 5px;
+  font: 600 1.15rem/1.5 var(--mono);
+  color: var(--ink);
+  background: var(--paper-sheet);
+  transform: rotate(-0.4deg);
+}
+.formula small {
+  display: block;
+  font: 400 0.85rem/1.4 var(--serif);
+  color: var(--muted);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.15;
+  margin: 0 0.15em;
+}
+.frac > span:first-child {
+  border-bottom: 1.5px solid currentColor;
+  padding: 0 0.2em;
+}
+
+/* Note pe margine: pe telefon stau în text, pe ecran lat ies în margine */
+.note {
+  display: block;
+  margin: 0.9rem 0 0 0.6rem;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  transform: rotate(-1deg);
+  max-width: 22rem;
+}
+.note::before {
+  content: '';
+  display: inline-block;
+  width: 1.1rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  border-left: 1.5px solid var(--ink-2);
+  border-bottom: 1.5px solid var(--ink-2);
+  border-bottom-left-radius: 6px;
+  vertical-align: 0.15em;
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --margin-x: 64px;
+  }
+  .sec > .note {
+    position: absolute;
+    top: 2.6rem;
+    left: calc(100% + 2.5rem);
+    width: 14rem;
+    margin: 0;
+    transform: rotate(-2deg);
+  }
+  .sec > .note::before {
+    display: none;
+  }
+}
+
+/* ——— Figuri ——— */
+.figure {
+  margin: 0.75rem 0 0;
+}
+.fig-wrap,
+.proof-stage,
+.example-fig,
+.q-figure {
+  max-width: 34rem;
+}
+.board {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--paper-sheet);
+  border: 1px solid rgba(28, 61, 140, 0.28);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.board.sketch {
+  max-width: 26rem;
+}
+.grid-line {
+  fill: none;
+  stroke: var(--grid-fig);
+  stroke-width: 1;
+}
+.trap {
+  fill: var(--ink-wash);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.ink-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.em-line {
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.aux {
+  stroke: var(--pencil);
+  stroke-width: 1.4;
+  fill: none;
+}
+.dashed {
+  stroke-dasharray: 5 4;
+}
+.mark,
+.arc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.arc.em,
+.mark.em {
+  stroke: var(--red);
+}
+.pt {
+  fill: var(--ink);
+}
+.pt.em {
+  fill: var(--red);
+}
+.lbl {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  fill: var(--text);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--paper-sheet);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+.vlbl {
+  font-weight: 600;
+  font-size: 16px;
+}
+.lbl.small {
+  font-size: 12.5px;
+}
+.lbl.val {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 12.5px;
+  fill: var(--ink);
+}
+.lbl.start {
+  text-anchor: start;
+}
+.lbl.em,
+text.em {
+  fill: var(--red);
+}
+.lbl.hand-lbl {
+  font-family: var(--hand);
+  font-style: normal;
+  font-size: 19px;
+  fill: var(--red);
+}
+
+/* Scene animate */
+.scene line.em,
+.scene path.em:not(.fill-piece),
+.scene polyline.em {
+  stroke: var(--red);
+}
+.fill-piece {
+  fill: var(--ink-wash);
+  stroke: none;
+}
+.fill-piece.em,
+.fill-piece.red {
+  fill: var(--red-wash);
+}
+.fill-piece.blue {
+  fill: rgba(28, 61, 140, 0.13);
+}
+.piece-outline {
+  fill: var(--red-wash);
+  stroke: var(--red);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.dim {
+  opacity: 0.3;
+}
+
+/* Puncte tragabile */
+.handle {
+  cursor: grab;
+  touch-action: none;
+}
+.handle.fixed {
+  cursor: default;
+}
+.handle .hit {
+  fill: transparent;
+}
+.handle .hdot {
+  fill: var(--paper-sheet);
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  transition: r 0.12s ease-out;
+}
+.handle:hover .hdot,
+.handle.is-dragging .hdot {
+  fill: var(--ink);
+  r: 6.5px;
+}
+.handle.is-dragging {
+  cursor: grabbing;
+}
+.handle:focus-visible {
+  outline: none;
+}
+.handle:focus-visible .hdot {
+  stroke: var(--red);
+  stroke-width: 3;
+}
+.handle.fixed .hdot {
+  display: none;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+}
+.readout {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: 1rem;
+  row-gap: 0.1rem;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+}
+.readout dt {
+  color: var(--muted);
+}
+.readout dd {
+  margin: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.readout .em {
+  color: var(--red);
+  font-weight: 600;
+}
+.check {
+  margin: 0.6rem 0 0;
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--red);
+  font-size: 1rem;
+}
+.hint-hand {
+  margin: 0.3rem 0 0;
+  font-size: 1.15rem;
+}
+
+.kind-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.6rem;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.4);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-sheet);
+}
+
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+.slider-row input[type='range'] {
+  flex: 1 1 12rem;
+  min-height: 44px;
+  accent-color: var(--red);
+}
+
+/* ——— Butoane ——— */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px 2px 4px 2px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1rem/1.2 var(--serif);
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) {
+  background: var(--ink-wash);
+}
+.btn-main {
+  background: var(--ink);
+  color: var(--paper-sheet);
+}
+.btn-main:hover:not(:disabled) {
+  background: var(--ink-2);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn-quiet {
+  border-color: transparent;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
+}
+.linkish {
+  min-height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.97rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.linkish:hover {
+  color: var(--red);
+}
+
+/* ——— Demonstrație ——— */
+.proof-intro {
+  color: var(--muted);
+}
+.proof-text {
+  min-height: 5.5em;
+  margin-top: 0.8rem;
+  font-size: 1.05rem;
+}
+.proof-text p {
+  margin: 0;
+}
+.proof-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 34rem;
+  margin-top: 0.4rem;
+}
+.proof-count {
+  font: 500 1.15rem/1 var(--hand);
+  color: var(--muted);
+  white-space: nowrap;
+  text-align: center;
+}
+.proof-controls .btn {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .proof-controls {
+    grid-template-columns: auto 1fr;
+  }
+  .proof-count {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: left;
+  }
+  .proof-controls .btn-main {
+    justify-self: end;
+  }
+}
+.proof-extra {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.2rem;
+}
+.sep {
+  color: var(--muted);
+}
+
+/* ——— Exemplu rezolvat ——— */
+.problem {
+  padding: 0.1rem 0 0.1rem 0.8rem;
+  border-left: 2px solid var(--ink);
+}
+.example-fig {
+  margin: 0.8rem 0;
+}
+.sol-label {
+  font: 700 1.35rem/1 var(--hand);
+  color: var(--red);
+  margin: 1rem 0 0.4rem;
+}
+.solution {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.solution li {
+  margin-bottom: 0.45rem;
+}
+.solution li::marker {
+  font-family: var(--hand);
+  color: var(--muted);
+  font-size: 1.15em;
+}
+.calc {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+.answer-line {
+  margin-top: 0.9rem;
+  font-weight: 600;
+}
+.answer-line .mono {
+  padding: 0.05rem 0.35rem;
+  border: 1.5px solid var(--red);
+}
+
+/* ——— Greșeli frecvente ——— */
+.pitfalls {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pitfalls li {
+  margin-bottom: 1.4rem;
+}
+.pit-wrong {
+  margin: 0;
+  font-family: var(--mono);
+  color: var(--red);
+}
+.pit-wrong s {
+  text-decoration-thickness: 2px;
+}
+.pit-right {
+  margin: 0.15rem 0 0.25rem;
+  font-family: var(--mono);
+  color: var(--ink);
+  font-weight: 600;
+}
+.pit-why {
+  margin: 0;
+}
+
+/* ——— Întrebări ——— */
+.q {
+  margin: 0;
+}
+.q-prompt {
+  margin-bottom: 0.6rem;
+}
+.q-figure {
+  margin: 0.4rem 0 0.8rem;
+}
+.q-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.q-input {
+  width: 7.5rem;
+  min-height: 44px;
+  padding: 0.2rem 0.3rem;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1.15rem var(--mono);
+}
+.q-input:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+}
+.q-unit {
+  font-family: var(--mono);
+  color: var(--muted);
+  margin-right: 0.4rem;
+}
+.q-feedback {
+  min-height: 1.6em;
+  margin-top: 0.5rem;
+}
+.q-feedback.ok {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  color: var(--ink);
+}
+.q-feedback.bad {
+  padding-left: 0.7rem;
+  border-left: 2px solid var(--red);
+  color: var(--red);
+}
+.tick {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 20px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tick path {
+  stroke-dasharray: 1;
+}
+.q-solution {
+  margin-top: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--paper-sheet);
+  border: 1px dashed rgba(28, 61, 140, 0.35);
+}
+.q-solution p:last-child {
+  margin-bottom: 0;
+}
+.q-options {
+  display: grid;
+  gap: 0.4rem;
+}
+.q-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid rgba(28, 61, 140, 0.35);
+  border-radius: 2px;
+  background: var(--paper-sheet);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.q-opt:hover:not([aria-disabled='true']) {
+  border-color: var(--ink);
+}
+.q-opt[aria-disabled='true'] {
+  cursor: default;
+}
+.q-opt.is-wrong {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+}
+.q-opt.is-right {
+  border: 2px solid var(--ink);
+}
+
+.quiz-status {
+  font: 500 1.2rem/1 var(--hand);
+  color: var(--muted);
+}
+.quiz-list {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+.quiz-item {
+  margin-bottom: 2rem;
+  padding-left: 0.2rem;
+}
+.quiz-item::marker {
+  font: 700 1.25rem var(--hand);
+  color: var(--red);
+}
+.quiz-summary {
+  padding-top: 0.8rem;
+  border-top: 1.5px solid var(--ink);
+}
+
+/* ——— Exerciții ——— */
+.exercise {
+  margin-bottom: 2.2rem;
+}
+.ex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ex-n {
+  font: 700 1.4rem/1 var(--hand);
+  color: var(--red);
+}
+.hints {
+  margin: 0.6rem 0 0.3rem;
+  padding-left: 1.3rem;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+}
+.hints li {
+  margin-bottom: 0.35rem;
+}
+.hints .mono {
+  font-size: 0.75em;
+}
+
+/* ——— Navigare între lecții ——— */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--col);
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--ink);
+}
+.pager a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pager-next {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ——— Cuprins ——— */
+.home {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 860px) {
+  .home {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 4rem;
+  }
+}
+.home h1 {
+  margin-top: 0;
+}
+.toc {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+.toc li {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.5rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(28, 61, 140, 0.18);
+}
+.toc .n {
+  font: 700 1.4rem/1 var(--hand);
+  color: var(--red);
+}
+.toc .t {
+  min-width: 0;
+}
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.toc a:hover {
+  text-decoration: underline;
+}
+.toc .d {
+  display: block;
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.35;
+}
+.toc .soon {
+  color: var(--muted);
+}
+.toc .p {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.toc .p.done {
+  color: var(--ink);
+}
+.side-note {
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--ink-2);
+  transform: rotate(-1.5deg);
+}
+.side-note p {
+  margin-bottom: 0.9rem;
+}
+.side-note .red {
+  color: var(--red);
+}
+.progress-line {
+  height: 6px;
+  max-width: 14rem;
+  margin: 0.3rem 0 0;
+  background: repeating-linear-gradient(90deg, rgba(28, 61, 140, 0.18) 0 2px, transparent 2px 5px);
+}
+.progress-line > span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+
+.chapter-head {
+  max-width: var(--col);
+  margin-bottom: 1.5rem;
+}
+.chapter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.8rem 0 0;
+}
+.chapter-actions .btn {
+  text-decoration: none;
+}
+
+.footer {
+  margin-top: 3rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(28, 61, 140, 0.25);
+  font-size: 0.85rem;
+  color: var(--muted);
+  max-width: var(--col);
+}
+.footer button {
+  font-size: 0.85rem;
+  min-height: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

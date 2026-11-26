@@ -1,0 +1,73 @@
+// Screenshot-uri pe trei lățimi + verificări care prind desene „rupte” pe ecran mic.
+// Rulează cu: npm run shots   (imaginile ajung în tests/e2e/shots/)
+import { test, expect, type Page } from '@playwright/test';
+
+const ROUTES = (process.env.ROUTES ?? '#/,#/trapez,#/trapez/ce-este-trapezul,#/trapez/linia-mijlocie,#/trapez/test,#/atelier')
+  .split(',')
+  .filter(Boolean);
+
+const WIDTHS = [
+  { name: 'telefon', width: 360, height: 740 },
+  { name: 'tableta', width: 768, height: 1024 },
+  { name: 'desktop', width: 1280, height: 900 },
+];
+
+async function settle(page: Page) {
+  // Derulăm până jos ca să pornească toate figurile care se desenează la apariție.
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.body.scrollHeight; y += 500) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForTimeout(1500);
+}
+
+for (const w of WIDTHS) {
+  for (const route of ROUTES) {
+    const slug = route.replace(/[#/]+/g, '-').replace(/^-|-$/g, '') || 'cuprins';
+    test(`${w.name} ${route}`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+      await page.setViewportSize({ width: w.width, height: w.height });
+      await page.goto('/' + route);
+      await settle(page);
+
+      // 1. Nimic nu iese din ecran pe orizontală.
+      const overflow = await page.evaluate(() => {
+        const vw = document.documentElement.clientWidth;
+        const bad: string[] = [];
+        document.querySelectorAll('body *').forEach((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width > 0 && r.right > vw + 1 && getComputedStyle(el).position !== 'fixed') {
+            bad.push(`${el.tagName.toLowerCase()}.${(el as HTMLElement).className || ''} → ${Math.round(r.right)}px`);
+          }
+        });
+        return { scroll: document.documentElement.scrollWidth - vw, bad: bad.slice(0, 8) };
+      });
+      expect(overflow.bad, `elemente ieșite din ecran: ${overflow.bad.join(', ')}`).toEqual([]);
+      expect(overflow.scroll).toBeLessThanOrEqual(0);
+
+      // 2. Butoanele și punctele tragabile au minim 44px pe ecranele tactile.
+      if (w.width < 800) {
+        const small = await page.evaluate(() => {
+          const out: string[] = [];
+          document.querySelectorAll('button, a.btn, .handle .hit, input').forEach((el) => {
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 && r.height === 0) return;
+            if (el.closest('[hidden]')) return;
+            if ((el as HTMLInputElement).type === 'range') return;
+            if (r.height < 43.5 || (el.matches('.handle .hit') && r.width < 43.5)) out.push(`${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''} ${Math.round(r.width)}×${Math.round(r.height)}`);
+          });
+          return out.slice(0, 8);
+        });
+        expect(small, `ținte tactile prea mici: ${small.join(', ')}`).toEqual([]);
+      }
+
+      expect(errors).toEqual([]);
+      await page.screenshot({ path: `tests/e2e/shots/${w.name}-${slug}.png`, fullPage: true });
+    });
+  }
+}

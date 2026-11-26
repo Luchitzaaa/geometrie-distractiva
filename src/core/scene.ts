@@ -1,0 +1,83 @@
+// O scenă = un desen ale cărui piese apar, se evidențiază sau se mișcă pe rând.
+// Demonstrațiile animate și exemplele rezolvate sunt construite din scene.
+import { board, type Board, type LayerName } from './board';
+import { drawOn, fadeIn, animate } from './motion';
+
+export class Scene {
+  readonly b: Board;
+  private els = new Map<string, SVGElement>();
+
+  constructor(w: number, h: number, label = 'desen') {
+    this.b = board(w, h, { label, cls: 'scene' });
+  }
+
+  get svg(): SVGSVGElement {
+    return this.b.svg;
+  }
+
+  /** Adaugă o piesă. Implicit e ascunsă până la pasul în care apare. */
+  add<T extends SVGElement>(id: string, el: T, layer: LayerName = 'main', visible = false): T {
+    el.dataset.piece = id;
+    if (!visible) el.style.visibility = 'hidden';
+    this.b.layer(layer).appendChild(el);
+    this.els.set(id, el);
+    return el;
+  }
+
+  get(id: string): SVGElement {
+    const el = this.els.get(id);
+    if (!el) throw new Error(`Piesa „${id}” nu există în scenă`);
+    return el;
+  }
+
+  /** Arată piesele. Cu animație: liniile se trasează, restul apare treptat. */
+  async show(ids: string[], animated: boolean, stagger = 140): Promise<void> {
+    const jobs: Promise<void>[] = [];
+    ids.forEach((id, i) => {
+      const el = this.get(id);
+      el.style.visibility = 'visible';
+      if (!animated) return;
+      jobs.push(reveal(el, i * stagger));
+    });
+    await Promise.all(jobs);
+  }
+
+  hide(ids: string[]): void {
+    for (const id of ids) this.get(id).style.visibility = 'hidden';
+  }
+
+  /** Evidențiază cu roșu (accentul unic al aplicației). */
+  emph(ids: string[], on = true): void {
+    for (const id of ids) this.get(id).classList.toggle('em', on);
+  }
+
+  dim(ids: string[], on = true): void {
+    for (const id of ids) this.get(id).classList.toggle('dim', on);
+  }
+
+  /** Mișcă o piesă cu transformări CSS (rotire, simetrie, translație). */
+  async move(id: string, keyframes: Keyframe[], animated: boolean, duration = 900): Promise<void> {
+    const el = this.get(id);
+    if (!animated) {
+      const last = keyframes[keyframes.length - 1];
+      if (last.transform) el.style.transform = String(last.transform);
+      if (last.opacity !== undefined) el.style.opacity = String(last.opacity);
+      return;
+    }
+    await animate(el, keyframes, { duration });
+  }
+}
+
+function reveal(el: SVGElement, delay: number): Promise<void> {
+  const geom = el as unknown as SVGGeometryElement;
+  const stroked = typeof geom.getTotalLength === 'function' && !el.classList.contains('fill-piece') && el.tagName !== 'text';
+  if (stroked) return drawOn(geom, 650, delay);
+  if (el.tagName === 'g') {
+    // grup: trasăm fiecare linie din el
+    const parts = Array.from(el.querySelectorAll<SVGGeometryElement>('path, line, polyline, polygon, circle'));
+    return Promise.all(
+      parts.map((p, i) => (p.classList.contains('fill-piece') ? fadeIn(p, 300, delay) : drawOn(p, 500, delay + i * 60))),
+    ).then(() => undefined);
+  }
+  return fadeIn(el, 350, delay);
+}

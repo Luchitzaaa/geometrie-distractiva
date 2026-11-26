@@ -1,0 +1,247 @@
+// Trapezul interactiv: colțurile se trag, iar tot ce depinde de ele se recalculează pe loc.
+import { board } from '../../core/board';
+import { s, setS, line, setLine, polygon, ptsAttr, text, moveText, draggable, unitsPerPx, labelOutside } from '../../core/svg';
+import { h } from '../../core/dom';
+import { drawOn, whenVisible } from '../../core/motion';
+import { mid, type Pt } from '../../core/geometry';
+import { type Kind, type TrapState, type Measures, type V, defaultState, dragVertex, measure } from './model';
+
+export const FIG_W = 400;
+export const FIG_H = 280;
+
+export interface Overlay {
+  /** Creează elementele (o singură dată). */
+  create(layers: OverlayLayers): void;
+  /** Le actualizează la fiecare mișcare. */
+  update(m: Measures): void;
+}
+
+export interface OverlayLayers {
+  fill: SVGGElement;
+  aux: SVGGElement;
+  main: SVGGElement;
+  marks: SVGGElement;
+  labels: SVGGElement;
+}
+
+export interface ReadoutRow {
+  label: string;
+  value: string;
+  em?: boolean;
+}
+
+export interface TrapFigureOpts {
+  kind: Kind;
+  state?: TrapState;
+  overlays?: Overlay[];
+  readout?: (m: Measures) => ReadoutRow[];
+  /** Propoziția de sub desen care leagă ce vezi de formulă. */
+  check?: (m: Measures) => string;
+  /** Ce vârfuri se pot trage (implicit toate). */
+  movable?: V[];
+  label?: string;
+  /** Butoane pentru tipul de trapez (oarecare / isoscel / dreptunghic). */
+  kindSwitch?: Kind[];
+}
+
+export interface TrapFigure {
+  el: HTMLElement;
+  svg: SVGSVGElement;
+  get(): Measures;
+  set(state: TrapState): void;
+  /** Redesenează (de ex. după ce o lecție și-a schimbat propriile setări). */
+  refresh(): void;
+}
+
+const KIND_LABEL: Record<Kind, string> = { oarecare: 'oarecare', isoscel: 'isoscel', dreptunghic: 'dreptunghic' };
+
+export function trapFigure(opts: TrapFigureOpts): TrapFigure {
+  let state: TrapState = opts.state ? { ...opts.state } : defaultState(opts.kind);
+  const bd = board(FIG_W, FIG_H, { label: opts.label ?? 'trapez pe care îl poți modifica', cls: 'trap-fig' });
+  const L = {
+    fill: bd.layer('fill'),
+    aux: bd.layer('aux'),
+    main: bd.layer('main'),
+    marks: bd.layer('marks'),
+    labels: bd.layer('labels'),
+  };
+  const bounds = { minX: 20, maxX: FIG_W - 20, minY: 30, maxY: FIG_H - 30 };
+
+  const shape = polygon([], 'trap');
+  L.main.appendChild(shape);
+  for (const o of opts.overlays ?? []) o.create(L);
+
+  const names: V[] = ['A', 'B', 'C', 'D'];
+  const labels = new Map<V, SVGTextElement>();
+  const handles = new Map<V, { g: SVGGElement; hit: SVGCircleElement; dot: SVGCircleElement }>();
+  const movable = new Set(opts.movable ?? names);
+  for (const n of names) {
+    const t = text({ x: 0, y: 0 }, n, 'lbl vlbl');
+    labels.set(n, t);
+    L.labels.appendChild(t);
+    const g = s('g', { class: movable.has(n) ? 'handle' : 'handle fixed', tabindex: movable.has(n) ? 0 : null, role: 'slider', 'aria-label': `vârful ${n}` });
+    const hit = s('circle', { r: 22, class: 'hit' });
+    const dot = s('circle', { r: 5, class: 'hdot' });
+    g.append(hit, dot);
+    bd.layer('handles').appendChild(g);
+    handles.set(n, { g, hit, dot });
+  }
+
+  const readout = h('dl', { class: 'readout' });
+  const check = h('p', { class: 'check', 'aria-live': 'polite' });
+
+  const render = () => {
+    const m = measure(state);
+    const v = m.v;
+    shape.setAttribute('points', ptsAttr([v.A, v.B, v.C, v.D]));
+    const center = mid(mid(v.A, v.C), mid(v.B, v.D));
+    for (const n of names) {
+      const p = v[n];
+      moveText(labels.get(n)!, labelOutside(p, center, 18));
+      const hd = handles.get(n)!;
+      setS(hd.hit, { cx: p.x, cy: p.y });
+      setS(hd.dot, { cx: p.x, cy: p.y });
+    }
+    for (const o of opts.overlays ?? []) o.update(m);
+    if (opts.readout) {
+      const rows = opts.readout(m);
+      readout.replaceChildren(
+        ...rows.flatMap((r) => [
+          h('dt', { class: r.em ? 'em' : '' }, r.label),
+          h('dd', { class: r.em ? 'em' : '' }, r.value),
+        ]),
+      );
+    }
+    if (opts.check) check.innerHTML = opts.check(m);
+    return m;
+  };
+
+  // Ținta de atingere: minim 44px pe ecran, oricât de mic e desenul.
+  const sizeHits = () => {
+    const r = Math.max(14, 22 * unitsPerPx(bd.svg));
+    handles.forEach((hd) => setS(hd.hit, { r }));
+  };
+
+  for (const n of names) {
+    if (!movable.has(n)) continue;
+    const hd = handles.get(n)!;
+    draggable(bd.svg, hd.g, {
+      onStart: sizeHits,
+      onMove: (p: Pt) => {
+        state = dragVertex(state, n, p, bounds);
+        render();
+      },
+    });
+    // Tastatura: săgețile mută vârful cu câte un pătrățel.
+    hd.g.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      const d = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[k];
+      if (!d) return;
+      e.preventDefault();
+      const v = measure(state).v[n];
+      state = dragVertex(state, n, { x: v.x + d[0], y: v.y + d[1] }, bounds);
+      render();
+    });
+  }
+
+  const el = h('figure', { class: 'figure' });
+  if (opts.kindSwitch?.length) {
+    const sw = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'tipul trapezului' });
+    for (const k of opts.kindSwitch) {
+      const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(k === state.kind) }, KIND_LABEL[k]);
+      b.addEventListener('click', () => {
+        state = defaultState(k);
+        sw.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        render();
+      });
+      sw.appendChild(b);
+    }
+    el.appendChild(sw);
+  }
+  el.append(h('div', { class: 'fig-wrap' }, bd.svg), h('figcaption', {}, readout, check));
+  el.appendChild(h('p', { class: 'hint-hand' }, 'trage de punctele albastre'));
+
+  render();
+  // La prima apariție, trapezul se desenează singur.
+  whenVisible(el, () => {
+    drawOn(shape, 900);
+    sizeHits();
+  });
+  window.addEventListener('resize', sizeHits, { passive: true });
+
+  return {
+    el,
+    svg: bd.svg,
+    get: () => measure(state),
+    set: (st) => {
+      state = { ...st };
+      render();
+    },
+    refresh: () => {
+      render();
+    },
+  };
+}
+
+// ——— Piese de desen refolosite de lecții ———
+
+/** Segment între două puncte calculate din măsurători. */
+export function segOverlay(get: (m: Measures) => [Pt, Pt], cls: string, layer: keyof OverlayLayers = 'main'): Overlay {
+  let el: SVGLineElement;
+  return {
+    create: (L) => {
+      el = line({ x: 0, y: 0 }, { x: 0, y: 0 }, cls);
+      L[layer].appendChild(el);
+    },
+    update: (m) => {
+      const [a, b] = get(m);
+      setLine(el, a, b);
+    },
+  };
+}
+
+/** Punct mic cu etichetă. */
+export function pointOverlay(get: (m: Measures) => Pt, name: string, offset: Pt = { x: 0, y: -10 }, cls = 'pt'): Overlay {
+  let c: SVGCircleElement;
+  let t: SVGTextElement;
+  return {
+    create: (L) => {
+      c = s('circle', { r: 3.5, class: cls });
+      t = text({ x: 0, y: 0 }, name, 'lbl small');
+      L.marks.appendChild(c);
+      L.labels.appendChild(t);
+    },
+    update: (m) => {
+      const p = get(m);
+      setS(c, { cx: p.x, cy: p.y });
+      moveText(t, { x: p.x + offset.x, y: p.y + offset.y });
+    },
+  };
+}
+
+/** Text care urmărește un punct (de exemplu o lungime scrisă lângă segment). */
+export function textOverlay(get: (m: Measures) => { p: Pt; t: string }, cls = 'lbl val'): Overlay {
+  let t: SVGTextElement;
+  return {
+    create: (L) => {
+      t = text({ x: 0, y: 0 }, '', cls);
+      L.labels.appendChild(t);
+    },
+    update: (m) => {
+      const r = get(m);
+      moveText(t, r.p, r.t);
+    },
+  };
+}
+
+/** Drum SVG arbitrar (arce de unghi, semne de unghi drept, liniuțe). */
+export function pathOverlay(get: (m: Measures) => string, cls: string, layer: keyof OverlayLayers = 'marks'): Overlay {
+  let p: SVGPathElement;
+  return {
+    create: (L) => {
+      p = s('path', { class: cls });
+      L[layer].appendChild(p);
+    },
+    update: (m) => p.setAttribute('d', get(m)),
+  };
+}
