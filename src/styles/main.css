@@ -1618,3 +1618,12 @@ figcaption {
     font-size: 0.95rem;
   }
 }
+@media (max-width: 420px) {
+  .top nav {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+  .brand {
+    font-size: 0.95rem;
+  }
+}
