@@ -3,10 +3,10 @@ import { describe, it, expect } from 'vitest';
 import { makeRng } from '../../core/rng';
 import { isRound } from '../../core/format';
 import { checkNumeric } from '../../core/quiz';
-import { polygonArea, rotate, pt, dist } from '../../core/geometry';
+import { polygonArea, rotate, pt, dist, angleDeg } from '../../core/geometry';
 import { trapez } from './index';
 import { cutPieces } from './lessons/aria';
-import { ISO_FULL } from './kit';
+import { ISO_FULL, LEGS_H, shapeFromAngles } from './kit';
 import { linieMijlocie, aria } from './formulas';
 import type { Question } from '../../core/types';
 
@@ -103,6 +103,49 @@ describe('animația ariei: bucățile tăiate formează dreptunghiul Lm × h', (
           expect(p.y).toBeGreaterThanOrEqual(yt - 1e-6);
           expect(p.y).toBeLessThanOrEqual(yb + 1e-6);
         }
+      }
+    }
+  });
+});
+
+describe('problemele care dau laturile oblice descriu trapeze care există', () => {
+  // numerele din enunț, în ordine
+  const nums = (html: string) => [...html.replace(/<[^>]+>/g, ' ').matchAll(/\d+(?:,\d+)?/g)].map((m) => Number(m[0].replace(',', '.')));
+  /** Există un trapez cu bazele B > b, laturile oblice l1, l2 și înălțimea h? */
+  const exists = (B: number, b: number, l1: number, l2: number, h: number) => {
+    if (l1 < h || l2 < h) return false;
+    const p1 = Math.sqrt(l1 * l1 - h * h);
+    const p2 = Math.sqrt(l2 * l2 - h * h);
+    return [p1 + p2, Math.abs(p1 - p2)].some((v) => Math.abs(v - (B - b)) < 1e-6);
+  };
+  const gens = trapez.lessons.flatMap((l) => [...(l.quiz ?? []), ...(l.exercises ?? [])]);
+  for (const id of ['perimetru', 'perimetru-cu-h']) {
+    it(id, () => {
+      const g = gens.find((x) => x.id === id)!;
+      for (const s of SEEDS) {
+        const [B, b, l1, l2, h] = nums(g.make(makeRng(s)).prompt);
+        expect(exists(B, b, l1, l2, h), `seed ${s}: B=${B}, b=${b}, laturi ${l1}, ${l2}, h=${h}`).toBe(true);
+      }
+    });
+  }
+  it('LEGS_H: fiecare latură oblică e ipotenuza dintre h și proiecția ei', () => {
+    for (const t of LEGS_H) {
+      expect(t.l1 * t.l1).toBe(t.p1 * t.p1 + t.h * t.h);
+      expect(t.l2 * t.l2).toBe(t.p2 * t.p2 + t.h * t.h);
+    }
+  });
+});
+
+describe('schițele cu unghiuri au unghiurile desenate exact cât scrie pe ele', () => {
+  it('shapeFromAngles', () => {
+    for (let A = 15; A <= 150; A += 5) {
+      for (let Bang = 15; Bang <= 165 - A; Bang += 5) {
+        const { b, offset } = shapeFromAngles(A, Bang, 12, 4);
+        if (b <= 1) continue; // prea îngust ca să fie desenat; nu se folosește
+        const v = { A: pt(0, 4), B: pt(12, 4), C: pt(offset + b, 0), D: pt(offset, 0) };
+        expect(angleDeg(v.D, v.A, v.B)).toBeCloseTo(A, 6);
+        expect(angleDeg(v.A, v.B, v.C)).toBeCloseTo(Bang, 6);
+        expect(b).toBeLessThan(12);
       }
     }
   });

@@ -34,14 +34,14 @@ export function sketch(o: SketchOpts): SVGSVGElement {
   const minX = Math.min(raw.A.x, raw.D.x);
   const maxX = Math.max(raw.B.x, raw.C.x);
   const padX = 34;
-  const padY = 34;
-  // Scara se alege ca figura să încapă; proporțiile rămân reale.
-  let k = Math.min((W - 2 * padX) / (maxX - minX), (H - 2 * padY) / o.h);
-  // Trapezele foarte turtite sau foarte înalte se citesc greu: limităm raportul afișat.
-  const hDraw = Math.min(Math.max(o.h * k, 56), H - 2 * padY);
-  k = Math.min(k, (W - 2 * padX) / (maxX - minX));
+  // cu înălțimea desenată, sub bază e nevoie de loc pentru E/F și pentru lungimea bazei
+  const withFeet = !!o.height && o.height !== 'none';
+  const padY = withFeet ? 44 : 34;
+  // Aceeași scară pe orizontală și pe verticală: unghiurile desenate sunt cele reale.
+  const k = Math.min((W - 2 * padX) / (maxX - minX), (H - 2 * padY) / o.h);
+  const hDraw = o.h * k;
   const ox = (W - (maxX - minX) * k) / 2 - minX * k;
-  const oy = (H - hDraw) / 2;
+  const oy = (H - hDraw) / 2 - (withFeet ? 8 : 0);
   const P = (p: Pt): Pt => pt(ox + p.x * k, oy + (p.y / o.h) * hDraw);
   const v = { A: P(raw.A), B: P(raw.B), C: P(raw.C), D: P(raw.D) };
   const center = mid(mid(v.A, v.C), mid(v.B, v.D));
@@ -52,8 +52,12 @@ export function sketch(o: SketchOpts): SVGSVGElement {
   L('main').appendChild(shape);
   toDraw.push(shape);
 
+  // la o bază mică scurtă, C și D se scriu în lateral, ca deasupra să încapă lungimea ei
+  const shortTop = Math.hypot(v.C.x - v.D.x, v.C.y - v.D.y) < 80;
   for (const n of ['A', 'B', 'C', 'D'] as const) {
-    L('labels').appendChild(text(labelOutside(v[n], center, 15), n, 'lbl vlbl'));
+    const p =
+      shortTop && n === 'D' ? pt(v.D.x - 14, v.D.y - 2) : shortTop && n === 'C' ? pt(v.C.x + 14, v.C.y - 2) : labelOutside(v[n], center, 15);
+    L('labels').appendChild(text(p, n, 'lbl vlbl'));
   }
 
   const lab = (key: SideKey, a: Pt, b: Pt, d = 13) => {
@@ -62,8 +66,9 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     const isUnknown = o.unknown === key;
     L('labels').appendChild(text(labelBeside(a, b, center, d), t, isUnknown ? 'lbl val em' : 'lbl val'));
   };
-  lab('AB', v.A, v.B);
-  lab('CD', v.D, v.C);
+  // dacă e desenată înălțimea, sub bază stau literele E/F; lungimea bazei coboară sub ele
+  lab('AB', v.A, v.B, withFeet ? 32 : 13);
+  lab('CD', v.D, v.C, shortTop ? 15 : 13);
   // pe partea de jos a laturii, ca să nu se suprapună cu mijlocul M / N
   lab('AD', v.A, lerp(v.A, v.D, 0.5), 15);
   lab('BC', v.B, lerp(v.B, v.C, 0.5), 15);
@@ -80,7 +85,8 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     toDraw.push(hl);
     L('marks').appendChild(s('path', { d: rightAnglePath(f, top, v.B.x > f.x ? v.B : v.A, 8), class: 'mark' }));
     if (i === 0 && o.labels?.h) {
-      L('labels').appendChild(text(pt(f.x + 6, (top.y + f.y) / 2 + 4), o.labels.h, `lbl val start ${o.unknown === 'h' ? 'em' : ''}`));
+      // eticheta înălțimii stă în partea de jos, ca să nu cadă pe linia mijlocie
+      L('labels').appendChild(text(pt(f.x + 6, top.y + (f.y - top.y) * 0.74), o.labels.h, `lbl val start ${o.unknown === 'h' ? 'em' : ''}`));
     }
     if (i === 0) L('labels').appendChild(text(pt(f.x, f.y + 16), hMode === 'C' ? 'F' : 'E', 'lbl small'));
     if (i === 1) L('labels').appendChild(text(pt(f.x, f.y + 16), 'F', 'lbl small'));
@@ -106,7 +112,7 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     toDraw.push(ml);
     L('labels').appendChild(text(labelOutside(M, center, 14), 'M', 'lbl small'));
     L('labels').appendChild(text(labelOutside(N, center, 14), 'N', 'lbl small'));
-    if (o.labels?.Lm) L('labels').appendChild(text(pt((M.x + N.x) / 2, M.y - 7), o.labels.Lm, `lbl val ${o.unknown === 'Lm' ? 'em' : ''}`));
+    if (o.labels?.Lm) L('labels').appendChild(text(pt((M.x + N.x) / 2, M.y - 13), o.labels.Lm, `lbl val ${o.unknown === 'Lm' ? 'em' : ''}`));
   }
   if (o.diagonals || o.Ls) {
     for (const [a, b, key] of [[v.A, v.C, 'AC'], [v.B, v.D, 'BD']] as const) {

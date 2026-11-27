@@ -2,7 +2,6 @@
 import { h, rich } from './dom';
 import { renderProof } from './stepper';
 import { renderQuiz, renderExercise } from './quiz-ui';
-import { whenVisible } from './motion';
 import { href } from './router';
 import * as progress from './progress';
 import type { Chapter, LessonDef, SectionKey } from './types';
@@ -64,8 +63,8 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   if (lesson.proof) {
     const host = h('div', {});
     section('proof', TITLES.proof, [host]);
-    // O pornim abia când ajunge pe ecran, ca prima animație să fie văzută.
-    whenVisible(host, () => host.appendChild(renderProof(lesson.proof!, { onFinish: () => progress.markProof(chapter.id, lesson.id) })), 0.15);
+    // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
+    host.appendChild(renderProof(lesson.proof, { lazy: true, onFinish: () => progress.markProof(chapter.id, lesson.id) }));
   }
 
   // 4. Exemplu rezolvat
@@ -80,7 +79,8 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
       steps,
       rich('p', ex.answer, 'answer-line'),
     ]);
-    if (ex.figure) whenVisible(fig, () => fig.appendChild(ex.figure!()));
+    // schița se trasează singură când intră în ecran (vezi sketch)
+    if (ex.figure) fig.appendChild(ex.figure());
   }
 
   // Secțiuni speciale ale lecției

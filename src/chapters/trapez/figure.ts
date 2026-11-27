@@ -79,7 +79,7 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
     const t = text({ x: 0, y: 0 }, n, 'lbl vlbl');
     labels.set(n, t);
     L.labels.appendChild(t);
-    const g = s('g', { class: movable.has(n) ? 'handle' : 'handle fixed', tabindex: movable.has(n) ? 0 : null, role: 'slider', 'aria-label': `vârful ${n}` });
+    const g = s('g', { class: movable.has(n) ? 'handle' : 'handle fixed', tabindex: movable.has(n) ? 0 : null, role: movable.has(n) ? 'button' : null, 'aria-roledescription': movable.has(n) ? 'punct de tras' : null, 'aria-label': `vârful ${n}, se mută cu săgețile` });
     const hit = s('circle', { r: 22, class: 'hit' });
     const dot = s('circle', { r: 5, class: 'hdot' });
     g.append(hit, dot);

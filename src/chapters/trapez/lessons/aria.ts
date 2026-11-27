@@ -4,7 +4,7 @@ import { rightAnglePath, polygon } from '../../../core/svg';
 import { h } from '../../../core/dom';
 import { mid, pt, lerp, dist, type Pt } from '../../../core/geometry';
 import { cmv, num } from '../../../core/format';
-import { TrapScene, shapeVerts, bases, n, frac, calc, pivot } from '../kit';
+import { TrapScene, shapeVerts, bases, n, frac, calc, pivot, trapWithLegs } from '../kit';
 import { sketch } from '../sketch';
 import { aria, ariaDinLm, linieMijlocie, perimetru, inaltimeDinArie, bazaDinLm } from '../formulas';
 import type { Verts, Measures } from '../model';
@@ -169,10 +169,8 @@ const exercises: ExerciseGen[] = [
   {
     id: 'perimetru-cu-h',
     make(rng) {
-      const { B, b } = bases(rng, { maxB: 16 });
-      const hh = rng.int(3, 8);
-      const l1 = hh + rng.int(0, 4);
-      const l2 = hh + rng.int(1, 5);
+      // laturile oblice vin din înălțime și proiecții, ca trapezul să existe
+      const { B, b, h: hh, l1, l2 } = trapWithLegs(rng);
       const P = perimetru(B, l2, b, l1);
       return {
         type: 'numeric',
@@ -235,10 +233,7 @@ export const ariaQuiz: QuestionGen[] = [
   {
     id: 'perimetru',
     make(rng) {
-      const { B, b } = bases(rng, { maxB: 15 });
-      const hh = rng.int(3, 7);
-      const l1 = hh + rng.int(1, 3);
-      const l2 = hh + rng.int(1, 4);
+      const { B, b, h: hh, l1, l2 } = trapWithLegs(rng);
       return {
         type: 'numeric',
         prompt: `<p>Un trapez are bazele de ${n(B)} cm și ${n(b)} cm, laturile neparalele de ${n(l1)} cm și ${n(l2)} cm, iar înălțimea de ${n(hh)} cm. Cât e perimetrul?</p>`,

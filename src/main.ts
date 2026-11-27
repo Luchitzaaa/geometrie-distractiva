@@ -5,6 +5,7 @@ import { renderLesson } from './core/lesson-page';
 import { resetAll } from './core/progress';
 import { findChapter } from './chapters/registry';
 import { homePage, chapterPage, testPage, notFoundPage } from './pages/pages';
+import { atelierPage } from './atelier/atelier';
 
 const app = document.getElementById('app')!;
 
@@ -13,15 +14,8 @@ function page(r: Route): { el: HTMLElement; title: string; nav: string } {
     case 'home':
       return { el: homePage(), title: 'Caiet de geometrie', nav: 'home' };
     case 'atelier':
-      // Atelierul se încarcă separat, ca lecțiile să pornească repede pe telefon.
-      {
-        const host = h('div', { class: 'atelier-host' }, h('p', { class: 'muted' }, 'Se pregătește atelierul…'));
-        import('./atelier/atelier').then((m) => {
-          clear(host);
-          host.appendChild(m.atelierPage());
-        });
-        return { el: host, title: 'Atelier · Caiet de geometrie', nav: 'atelier' };
-      }
+      // Atelierul are doar ~7 KB comprimat: îl încărcăm direct, ca pagina să nu sară când apare.
+      return { el: atelierPage(), title: 'Atelier · Caiet de geometrie', nav: 'atelier' };
     case 'chapter': {
       const c = findChapter(r.chapter);
       if (!c?.ready) break;

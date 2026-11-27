@@ -2,7 +2,7 @@ import type { LessonDef, QuestionGen, ExerciseGen } from '../../../core/types';
 import { trapFigure, angleOverlay } from '../figure';
 import { add, sub, scale, unit, pt } from '../../../core/geometry';
 import { deg, num } from '../../../core/format';
-import { TrapScene, shapeVerts, calc } from '../kit';
+import { TrapScene, shapeVerts, calc, shapeFromAngles } from '../kit';
 import { sketch } from '../sketch';
 import { unghiSuplementar } from '../formulas';
 
@@ -64,7 +64,7 @@ const ex = (() => {
   const B = 48;
   return {
     problem: `<p>În trapezul <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>), ∢<i>A</i> = ${A}° și ∢<i>B</i> = ${B}°. Află ∢<i>C</i> și ∢<i>D</i>.</p>`,
-    figure: () => sketch({ kind: 'oarecare', B: 10, b: 4, h: 4, offset: 4 / Math.tan((A * Math.PI) / 180), angles: { A: `${A}°`, B: `${B}°`, C: '?', D: '?' } }),
+    figure: () => sketch({ kind: 'oarecare', B: 12, h: 4, ...shapeFromAngles(A, B), angles: { A: `${A}°`, B: `${B}°`, C: '?', D: '?' } }),
     steps: [
       `∢<i>A</i> și ∢<i>D</i> sunt alăturate laturii <i>AD</i>: ${calc(`∢D = 180° − ${A}° = ${unghiSuplementar(A)}°`)}`,
       `∢<i>B</i> și ∢<i>C</i> sunt alăturate laturii <i>BC</i>: ${calc(`∢C = 180° − ${B}° = ${unghiSuplementar(B)}°`)}`,
@@ -180,7 +180,8 @@ export const unghiQuiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Trapezul <i>ABCD</i> are <i>AB</i> ∥ <i>CD</i> și ∢<i>B</i> = ${B}°. Cât e ∢<i>C</i>?</p>`,
-        figure: () => sketch({ kind: 'oarecare', B: 10, b: 4, h: 4, offset: 2, angles: { B: `${B}°`, C: '?' } }),
+        // ∢A e ales doar pentru desen (∢A + ∢B < 180°, ca AB să rămână baza mare); ∢B e desenat exact cât scrie
+        figure: () => sketch({ kind: 'oarecare', B: 12, h: 4, ...shapeFromAngles(Math.min(70, 165 - B), B), angles: { B: `${B}°`, C: '?' } }),
         answer: 180 - B,
         unit: '°',
         mistakes: [

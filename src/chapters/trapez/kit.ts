@@ -167,6 +167,41 @@ export const ISO_FULL: { B: number; b: number; h: number; l: number; d: number }
   return out.filter((t) => t.B <= 40 && t.b >= 2);
 })();
 
+/**
+ * Trapez oarecare cu laturile oblice întregi și înălțimea întreagă, care chiar există:
+ * fiecare latură oblică e ipotenuza unui triunghi dreptunghic cu cateta h și o proiecție p pe baza mare.
+ * Proiecțiile cad în interiorul bazei mari, deci B − b = p1 + p2.
+ */
+export const LEGS_H: { h: number; p1: number; l1: number; p2: number; l2: number }[] = (() => {
+  const out: { h: number; p1: number; l1: number; p2: number; l2: number }[] = [];
+  for (let h = 2; h <= 12; h++) {
+    const ps: [number, number][] = [[0, h]];
+    for (let p = 1; p <= 16; p++) {
+      const l = Math.sqrt(p * p + h * h);
+      if (Number.isInteger(l)) ps.push([p, l]);
+    }
+    for (const [p1, l1] of ps) for (const [p2, l2] of ps) if (p1 + p2 > 0 && p1 + p2 <= 20) out.push({ h, p1, l1, p2, l2 });
+  }
+  return out;
+})();
+
+export function trapWithLegs(rng: Rng): { B: number; b: number; h: number; l1: number; l2: number } {
+  const t = rng.pick(LEGS_H);
+  const b = rng.int(2, 10);
+  return { B: b + t.p1 + t.p2, b, h: t.h, l1: t.l1, l2: t.l2 };
+}
+
+/**
+ * Forma unui trapez desenat cu unghiurile ∢A și ∢B reale (în grade), baza mare B și înălțimea h.
+ * Întoarce baza mică și deplasarea lui D, pentru `sketch`.
+ */
+export function shapeFromAngles(angA: number, angB: number, B = 12, h = 4): { b: number; offset: number } {
+  const cot = (deg: number) => 1 / Math.tan((deg * Math.PI) / 180);
+  const offset = h * cot(angA);
+  const cx = B - h * cot(angB);
+  return { b: Math.max(1, cx - offset), offset };
+}
+
 /** Scrie un număr așa cum îl scriem în text. */
 export const n = (v: number): string => num(v);
 

@@ -1,8 +1,12 @@
 // Demonstrația animată, pas cu pas. Fiecare pas se poate relua; „Alt trapez” refă totul pe altă figură.
 import { h, rich, clear } from './dom';
+import { whenVisible } from './motion';
 import type { ProofDef } from './types';
 
-export function renderProof(def: ProofDef, opts: { onFinish?: () => void; otherLabel?: string } = {}): HTMLElement {
+export function renderProof(
+  def: ProofDef,
+  opts: { onFinish?: () => void; otherLabel?: string; lazy?: boolean } = {},
+): HTMLElement {
   const root = h('div', { class: 'proof' });
   const stage = h('div', { class: 'proof-stage' });
   const textBox = h('div', { class: 'proof-text', 'aria-live': 'polite' });
@@ -51,6 +55,10 @@ export function renderProof(def: ProofDef, opts: { onFinish?: () => void; otherL
     h('div', { class: 'proof-controls' }, prev, counter, next),
     h('div', { class: 'proof-extra' }, other, h('span', { class: 'sep' }, '·'), restart),
   );
-  go(0, true);
+  if (opts.lazy) {
+    // primul pas apare static, iar animația lui pornește când demonstrația intră în ecran
+    go(0, false);
+    whenVisible(root, () => go(index, true), 0.3);
+  } else go(0, true);
   return root;
 }

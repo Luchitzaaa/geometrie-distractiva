@@ -221,6 +221,11 @@ code {
   margin: 0 0 2.75rem;
   max-width: var(--col);
 }
+/* Secțiunile de mai jos de primul ecran se desenează abia când ajungi la ele (telefoanele vechi pornesc mai repede). */
+.lesson .sec:nth-of-type(n + 3) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
 .sec > h2 {
   display: flex;
   align-items: baseline;
@@ -394,17 +399,18 @@ code {
   stroke-width: 3px;
   stroke-linejoin: round;
 }
+/* Desenele se micșorează pe telefon (cam la 0,8), așa că textul din ele pornește mai mare: rămâne peste 11 px pe ecran. */
 .vlbl {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 17px;
 }
 .lbl.small {
-  font-size: 12.5px;
+  font-size: 14px;
 }
 .lbl.val {
   font-family: var(--mono);
   font-style: normal;
-  font-size: 12.5px;
+  font-size: 14px;
   fill: var(--ink);
 }
 .lbl.start {
@@ -1080,6 +1086,8 @@ figcaption {
 .atelier-board {
   display: block;
   width: 100%;
+  /* aceeași înălțime pe care o calculează și scriptul, ca pagina să nu sară la încărcare */
+  height: clamp(360px, 58vh, 600px);
   background: var(--paper-sheet);
   border: 1px solid rgba(28, 61, 140, 0.35);
   touch-action: none;
