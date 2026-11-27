@@ -1,7 +1,7 @@
 {
-  "name": "Caiet de geometrie",
-  "short_name": "Geometrie",
-  "description": "Geometrie pentru gimnaziu: lecții cu desene pe care le tragi cu degetul, probleme cu numere noi și un caiet de greșeli.",
+  "name": "Matematică distractivă",
+  "short_name": "Matematică",
+  "description": "Matematică pentru gimnaziu, geometrie și algebră: lecții cu desene pe care le tragi cu degetul, probleme cu numere noi și un caiet de greșeli.",
   "lang": "ro",
   "start_url": "./",
   "scope": "./",

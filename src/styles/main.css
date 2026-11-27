@@ -1619,8 +1619,16 @@ figcaption {
   }
 }
 @media (max-width: 420px) {
+  /* pe telefon meniul (patru linkuri) trece pe un rând al lui, sub titlu */
+  .top {
+    flex-wrap: wrap;
+    row-gap: 0.15rem;
+  }
   .top nav {
+    width: calc(100% + 0.7rem);
+    margin: 0 -0.35rem;
     flex-wrap: nowrap;
+    justify-content: space-between;
     gap: 0;
   }
   .brand {
@@ -1862,4 +1870,221 @@ input[type='file'] {
 }
 .example-box .hand-note {
   margin-top: 0;
+}
+
+/* ——— „Apasă ca să afli” ——— */
+/* Termenii apăsabili: subliniere punctată de creion, nu iconițe. Sunt butoane reale. */
+.gl {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 1px;
+  margin: 0;
+  cursor: pointer;
+  text-decoration: underline dotted var(--pencil);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.22em;
+  border-radius: 2px;
+  /* ținta tactilă crește în jos și în sus fără să miște rândul */
+  position: relative;
+}
+.gl::after {
+  content: '';
+  position: absolute;
+  inset: -12px -4px;
+}
+.gl:hover {
+  text-decoration-color: var(--ink);
+}
+.gl:focus-visible,
+.xp:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.gl.xp-active {
+  background: var(--ink-wash);
+  text-decoration-color: var(--ink);
+}
+.gl.sym {
+  font-family: var(--mono);
+  font-style: italic;
+}
+/* Același simbol se aprinde în formulă și în desen */
+.sym-hi {
+  color: var(--red);
+  text-decoration-color: var(--red);
+  animation: sym-pulse 0.6s ease-out 3;
+}
+svg .sym-hi {
+  stroke: var(--red) !important;
+  fill: var(--red);
+}
+svg line.sym-hi,
+svg polyline.sym-hi,
+svg path.sym-hi {
+  fill: none;
+  stroke-width: 4;
+}
+@keyframes sym-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+svg .xp {
+  cursor: pointer;
+}
+
+/* Panoul: pe telefon foaie de jos, pe ecran lat notă pe margine */
+.xp-panel {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 0.8rem var(--gutter) 1.2rem;
+  background: var(--paper-sheet);
+  border-top: 2px solid var(--ink);
+  box-shadow: 0 -6px 18px rgba(38, 34, 28, 0.12);
+  animation: sheet-up 0.2s ease-out;
+}
+.xp-panel.as-note {
+  position: absolute;
+  right: auto;
+  bottom: auto;
+  width: min(19rem, calc(100vw - 32px));
+  max-height: none;
+  border: 0;
+  border-left: 2px solid var(--red);
+  box-shadow: none;
+  background: var(--paper-sheet);
+  padding: 0.5rem 0.8rem 0.7rem;
+  transform: rotate(-0.4deg);
+  animation: note-in 0.18s ease-out;
+}
+.xp-panel.closing {
+  animation: sheet-down 0.14s ease-in forwards;
+}
+.xp-panel.as-note.closing {
+  animation: note-out 0.14s ease-in forwards;
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px) rotate(-0.4deg);
+  }
+}
+@keyframes note-out {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xp-panel,
+  .xp-panel.as-note,
+  .sym-hi {
+    animation: none;
+  }
+}
+.xp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.xp-title {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 1.5rem;
+  color: var(--ink);
+  outline: none;
+}
+.xp-close {
+  min-height: 44px;
+  min-width: 44px;
+}
+.xp-live {
+  margin: 0.2rem 0 0.4rem;
+  font-family: var(--mono);
+  color: var(--red);
+}
+.xp-short p,
+.xp-body p {
+  margin: 0.3rem 0;
+}
+.xp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-top: 0.3rem;
+}
+.xp-tabs button {
+  min-height: 44px;
+}
+.xp-tabs button[aria-expanded='true'] {
+  color: var(--red);
+}
+.xp-layer {
+  margin: 0.4rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  color: var(--muted);
+}
+.xp-see {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Dicționarul */
+.dict-search {
+  width: 100%;
+  max-width: 26rem;
+  min-height: 44px;
+  margin: 0.5rem 0;
+  padding: 0 0.6rem;
+  font: inherit;
+  background: var(--paper-sheet);
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+}
+.dict {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+}
+.dict li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--grid-fig);
+}
+.dict-term {
+  font-weight: 600;
+  min-height: 44px;
+}
+.dict-short {
+  margin: 0.1rem 0 0;
+}
+.dict-where {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.toc-head {
+  margin: 1.4rem 0 0.2rem;
+  font-family: var(--hand);
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--ink);
 }

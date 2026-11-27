@@ -1,5 +1,6 @@
 // Lista capitolelor. Un capitol nou = un folder în chapters/ + o linie aici. Nimic altceva nu se rescrie.
 import type { Chapter, QuestionGen } from '../core/types';
+import { addGlossary } from '../core/glossary';
 import { trapez } from './trapez';
 import { triunghi } from './triunghi';
 import { paralelogram } from './paralelogram';
@@ -16,6 +17,9 @@ export const chapters: Chapter[] = [
   trapez,
   cerc,
 ];
+
+// Termenii tuturor capitolelor intră în glosarul comun.
+for (const c of chapters) if (c.glossary) addGlossary(c.glossary);
 
 export const findChapter = (id: string): Chapter | undefined => chapters.find((c) => c.id === id);
 

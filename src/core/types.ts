@@ -184,6 +184,10 @@ export interface Chapter {
   ready: boolean;
   blurb: string;
   lessons: LessonDef[];
+  /** Materia: geometrie (implicit) sau algebră. Cuprinsul le arată separat. */
+  subject?: 'geometrie' | 'algebra';
+  /** Termenii capitolului pentru „apasă ca să afli” și pentru Dicționar. */
+  glossary?: import('./glossary').GlossEntry[];
   /** Notele de pe marginea paginii capitolului. Cele cu `red` sunt scrise cu roșu. */
   notes?: { text: string; red?: boolean }[];
   /** Întrebările pentru testul de la finalul capitolului. */

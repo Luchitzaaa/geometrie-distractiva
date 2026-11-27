@@ -10,6 +10,7 @@ export type Route =
   | { name: 'progres' }
   | { name: 'atelier' }
   | { name: 'greseli' }
+  | { name: 'dictionar' }
   | { name: 'notfound' };
 
 /** Un seed din link: număr întreg pozitiv, altfel nimic. */
@@ -26,6 +27,7 @@ export function parseHash(hash: string): Route {
   if (parts.length === 0) return { name: 'home' };
   if (parts[0] === 'atelier') return { name: 'atelier' };
   if (parts[0] === 'greseli') return { name: 'greseli' };
+  if (parts[0] === 'dictionar') return { name: 'dictionar' };
   if (parts[0] === 'progres') return { name: 'progres' };
   if (parts[0] === 'fisa') {
     const n = Number(q.get('n'));
@@ -46,6 +48,7 @@ export const href = {
   progres: () => '#/progres',
   atelier: () => '#/atelier',
   greseli: () => '#/greseli',
+  dictionar: () => '#/dictionar',
 };
 
 /** Linkul complet (cu adresa site-ului), ca profesorul să-l poată trimite elevilor. */

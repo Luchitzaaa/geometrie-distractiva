@@ -9,9 +9,14 @@ import { atelierPage, openAtelierDialog } from './atelier/atelier';
 import { fisaPage } from './pages/fisa';
 import { progresPage } from './pages/progres';
 import { registerDrawPad } from './core/drawpad';
+import { dictionarPage } from './pages/dictionar';
+import { installExplain } from './core/explain';
 
 // problemele fără desen deschid atelierul peste lecție
 registerDrawPad(openAtelierDialog);
+// „apasă ca să afli”: termenii din texte și elementele din desene
+installExplain();
+const APP = 'Matematică distractivă';
 import { reducedMotion } from './core/motion';
 
 const app = document.getElementById('app')!;
@@ -19,20 +24,22 @@ const app = document.getElementById('app')!;
 function page(r: Route): { el: HTMLElement; title: string; nav: string } {
   switch (r.name) {
     case 'home':
-      return { el: homePage(), title: 'Caiet de geometrie', nav: 'home' };
+      return { el: homePage(), title: APP, nav: 'home' };
+    case 'dictionar':
+      return { el: dictionarPage(), title: `Dicționar · ${APP}`, nav: 'dictionar' };
     case 'atelier':
       // Atelierul are doar ~7 KB comprimat: îl încărcăm direct, ca pagina să nu sară când apare.
-      return { el: atelierPage(), title: 'Atelier · Caiet de geometrie', nav: 'atelier' };
+      return { el: atelierPage(), title: `Atelier · ${APP}`, nav: 'atelier' };
     case 'fisa':
-      return { el: fisaPage(r), title: 'Fișă de lucru · Caiet de geometrie', nav: '' };
+      return { el: fisaPage(r), title: `Fișă de lucru · ${APP}`, nav: '' };
     case 'progres':
-      return { el: progresPage(), title: 'Progresul · Caiet de geometrie', nav: '' };
+      return { el: progresPage(), title: `Progresul · ${APP}`, nav: '' };
     case 'greseli':
-      return { el: mistakesPage(), title: 'Caietul de greșeli · Caiet de geometrie', nav: 'greseli' };
+      return { el: mistakesPage(), title: `Caietul de greșeli · ${APP}`, nav: 'greseli' };
     case 'chapter': {
       const c = findChapter(r.chapter);
       if (!c?.ready) break;
-      return { el: chapterPage(c), title: `${c.title} · Caiet de geometrie`, nav: '' };
+      return { el: chapterPage(c), title: `${c.title} · ${APP}`, nav: '' };
     }
     case 'lesson': {
       const c = findChapter(r.chapter);
@@ -46,7 +53,7 @@ function page(r: Route): { el: HTMLElement; title: string; nav: string } {
       return { el: testPage(c, r.seed), title: `Test · ${c.title}`, nav: '' };
     }
   }
-  return { el: notFoundPage(), title: 'Nu există · Caiet de geometrie', nav: '' };
+  return { el: notFoundPage(), title: `Nu există · ${APP}`, nav: '' };
 }
 
 function footer(): HTMLElement {

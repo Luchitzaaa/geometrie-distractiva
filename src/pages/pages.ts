@@ -36,9 +36,51 @@ function marginNote(state: string): HTMLElement {
   return h('span', { class: 'p' });
 }
 
+/** Cuprinsul unei materii: capitolele ei, numerotate de la 1. */
+function subjectToc(list: typeof chapters): HTMLElement {
+  const ol = h('ol', { class: 'toc' });
+  fillToc(ol, list);
+  return ol;
+}
+
 export function homePage(): HTMLElement {
-  const list = h('ol', { class: 'toc' });
-  chapters.forEach((c, i) => {
+  const geo = chapters.filter((c) => (c.subject ?? 'geometrie') === 'geometrie');
+  const alg = chapters.filter((c) => c.subject === 'algebra');
+  const due = mistakes.due().length;
+  return h(
+    'div',
+    { class: 'home' },
+    h(
+      'section',
+      {},
+      h('h1', {}, 'Matematică distractivă'),
+      h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
+      h('h2', { class: 'toc-head' }, 'Geometrie'),
+      subjectToc(geo),
+      h('h2', { class: 'toc-head' }, 'Algebră'),
+      alg.length ? subjectToc(alg) : h('p', { class: 'hand-note' }, 'Clasa a VII-a: numerele reale, ecuațiile și sistemele, organizarea datelor. În lucru.'),
+      h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoar-o.'),
+      h(
+        'p',
+        {},
+        h('a', { href: href.greseli() }, 'Caietul de greșeli'),
+        due ? `: ai ${due === 1 ? 'o problemă' : `${due} probleme`} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
+      ),
+      h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul'), ': toți termenii din lecții, explicați pe înțeles.'),
+    ),
+    h(
+      'aside',
+      { class: 'side-note' },
+      h('p', {}, 'Capitolele sunt în ordinea din programă. Poți începe cu oricare.'),
+      h('p', {}, 'Cuvintele subliniate cu punctișoare se pot apăsa: îți explică ce înseamnă.'),
+      h('p', {}, 'Progresul se salvează doar pe telefonul tău. Nu ai nevoie de cont.'),
+      h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
+    ),
+  );
+}
+
+function fillToc(list: HTMLElement, items: typeof chapters): void {
+  items.forEach((c, i) => {
     let note: HTMLElement;
     if (!c.ready) note = h('span', { class: 'p' }, 'în curând');
     else {
@@ -63,32 +105,6 @@ export function homePage(): HTMLElement {
       ),
     );
   });
-  const due = mistakes.due().length;
-  return h(
-    'div',
-    { class: 'home' },
-    h(
-      'section',
-      {},
-      h('h1', {}, 'Geometrie distractivă'),
-      h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
-      list,
-      h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoar-o.'),
-      h(
-        'p',
-        {},
-        h('a', { href: href.greseli() }, 'Caietul de greșeli'),
-        due ? `: ai ${due === 1 ? 'o problemă' : `${due} probleme`} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
-      ),
-    ),
-    h(
-      'aside',
-      { class: 'side-note' },
-      h('p', {}, 'Capitolele sunt în ordinea din programă. Poți începe cu oricare.'),
-      h('p', {}, 'Progresul se salvează doar pe telefonul tău. Nu ai nevoie de cont.'),
-      h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
-    ),
-  );
 }
 
 export function chapterPage(c: Chapter): HTMLElement {

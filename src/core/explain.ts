@@ -1,0 +1,175 @@
+// Panoul „apasă ca să afli”: pe telefon o foaie care urcă de jos, pe ecran lat o notă pe marginea caietului.
+// Se închide cu Esc, cu apăsare în afara lui sau cu butonul „închide”. Focusul revine pe ce ai apăsat.
+import { h, rich } from './dom';
+import { reducedMotion } from './motion';
+import { glossEntry, type Explanation } from './glossary';
+import { href } from './router';
+import { findChapter } from '../chapters/registry';
+
+const WIDE = '(min-width: 900px)';
+let panel: HTMLElement | null = null;
+let opener: Element | null = null;
+
+const isOpen = () => !!panel && !panel.hidden;
+
+function build(): HTMLElement {
+  const el = h('aside', { class: 'xp-panel', role: 'dialog', 'aria-modal': 'false', hidden: true, 'aria-labelledby': 'xp-title' });
+  document.body.appendChild(el);
+  return el;
+}
+
+/** Închide panoul și întoarce focusul pe elementul de pe care s-a deschis. */
+export function closeExplain(): void {
+  if (!panel || panel.hidden) return;
+  const p = panel;
+  const done = () => {
+    p.hidden = true;
+    p.classList.remove('closing');
+  };
+  if (reducedMotion()) done();
+  else {
+    p.classList.add('closing');
+    setTimeout(done, 140);
+  }
+  document.querySelectorAll('.xp-active').forEach((x) => x.classList.remove('xp-active'));
+  if (opener instanceof HTMLElement || opener instanceof SVGElement) (opener as HTMLElement).focus({ preventScroll: true });
+  opener = null;
+}
+
+/** Deschide explicația lângă elementul apăsat. */
+export function openExplain(exp: Explanation, anchor: Element): void {
+  panel ??= build();
+  document.querySelectorAll('.xp-active').forEach((x) => x.classList.remove('xp-active'));
+  anchor.classList.add('xp-active');
+  opener = anchor;
+  const layers: [string, string | undefined][] = [
+    ['Pe larg', exp.long],
+    ['De ce e adevărat', exp.why],
+    ['Nu am înțeles', exp.alt],
+  ];
+  const extra = h('div', { class: 'xp-extra' });
+  const tabs = h('div', { class: 'xp-tabs', role: 'group', 'aria-label': 'mai multe explicații' });
+  for (const [label, html] of layers) {
+    if (!html) continue;
+    const b = h('button', { type: 'button', class: 'linkish', 'aria-expanded': 'false' }, label);
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') === 'true';
+      tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+      extra.replaceChildren();
+      if (!open) {
+        b.setAttribute('aria-expanded', 'true');
+        extra.append(h('p', { class: 'xp-layer' }, label), rich('div', html, 'xp-body'));
+      }
+    });
+    tabs.appendChild(b);
+  }
+  const links = (exp.see ?? [])
+    .map((s) => {
+      const c = findChapter(s.chapter);
+      const l = c?.lessons.find((x) => x.id === s.lesson);
+      return c && l ? h('a', { href: href.lesson(c.id, l.id) }, l.title) : null;
+    })
+    .filter((x): x is HTMLAnchorElement => !!x);
+  const close = h('button', { type: 'button', class: 'linkish xp-close' }, 'închide');
+  close.addEventListener('click', closeExplain);
+  panel.replaceChildren(
+    h('div', { class: 'xp-head' }, h('p', { class: 'xp-title', id: 'xp-title', tabindex: -1 }, exp.title), close),
+    exp.live ? rich('p', exp.live, 'xp-live') : '',
+    rich('div', exp.short, 'xp-short'),
+    tabs.childElementCount ? tabs : '',
+    extra,
+    links.length ? h('p', { class: 'xp-see' }, 'Apare în: ', ...links.flatMap((a, i) => (i ? [', ', a] : [a]))) : '',
+    h('p', { class: 'xp-see' }, h('a', { href: href.dictionar() }, 'toți termenii, în Dicționar')),
+  );
+  panel.hidden = false;
+  panel.classList.toggle('as-note', matchMedia(WIDE).matches);
+  place(anchor);
+  (panel.querySelector('.xp-title') as HTMLElement).focus({ preventScroll: true });
+}
+
+/** Pe ecran lat, nota stă pe margine, la înălțimea elementului apăsat. Pe telefon, foaia e jos. */
+function place(anchor: Element): void {
+  if (!panel) return;
+  if (!panel.classList.contains('as-note')) {
+    panel.style.top = '';
+    panel.style.left = '';
+    return;
+  }
+  const r = anchor.getBoundingClientRect();
+  const main = (anchor.closest('.lesson, main') ?? document.body).getBoundingClientRect();
+  const w = panel.offsetWidth || 300;
+  const left = Math.min(main.right - w, document.documentElement.clientWidth - w - 16);
+  panel.style.left = `${Math.max(16, left + window.scrollX)}px`;
+  panel.style.top = `${r.top + window.scrollY - 8}px`;
+}
+
+/** Aprinde pe rând, în aceeași lecție, toate elementele cu același simbol (din formulă și din desen). */
+export function highlightSym(symName: string, from: Element): void {
+  const scope = from.closest('.lesson') ?? document;
+  const els = scope.querySelectorAll(`[data-sym="${CSS.escape(symName)}"]`);
+  els.forEach((el) => {
+    el.classList.remove('sym-hi');
+    // forțăm reluarea animației
+    void (el as HTMLElement).getBoundingClientRect();
+    el.classList.add('sym-hi');
+  });
+  setTimeout(() => els.forEach((el) => el.classList.remove('sym-hi')), 1800);
+}
+
+/**
+ * Face un element (de exemplu un punct sau un segment din desen) apăsabil, cu explicația calculată
+ * în clipa apăsării, ca valorile să fie cele de acum.
+ */
+export function explainable(el: Element, label: string, get: () => Explanation, symName?: string): void {
+  el.setAttribute('role', 'button');
+  el.setAttribute('tabindex', '0');
+  el.setAttribute('aria-label', label);
+  el.classList.add('xp');
+  if (symName) el.setAttribute('data-sym', symName);
+  const fire = () => {
+    if (symName) highlightSym(symName, el);
+    openExplain(get(), el);
+  };
+  el.addEventListener('click', fire);
+  el.addEventListener('keydown', (e) => {
+    const k = (e as KeyboardEvent).key;
+    if (k === 'Enter' || k === ' ') {
+      e.preventDefault();
+      fire();
+    }
+  });
+}
+
+let installed = false;
+
+/** Ascultătorii globali: termenii din texte (data-g, data-sym), Esc, apăsarea în afara panoului. */
+export function installExplain(): void {
+  if (installed) return;
+  installed = true;
+  document.addEventListener('click', (e) => {
+    const t = (e.target as Element).closest?.('[data-g], [data-sym]');
+    if (!t || t.classList.contains('xp')) return;
+    const symName = t.getAttribute('data-sym');
+    if (symName) highlightSym(symName, t);
+    const id = t.getAttribute('data-g');
+    if (!id) return;
+    const entry = glossEntry(id);
+    if (entry) openExplain(entry, t);
+  });
+  document.addEventListener('pointerdown', (e) => {
+    if (!isOpen() || !panel) return;
+    const t = e.target as Element;
+    if (panel.contains(t) || t.closest?.('[data-g], [data-sym], .xp')) return;
+    closeExplain();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen()) closeExplain();
+  });
+  window.addEventListener('hashchange', closeExplain);
+  window.addEventListener('resize', () => {
+    if (isOpen() && panel && opener) {
+      panel.classList.toggle('as-note', matchMedia(WIDE).matches);
+      place(opener);
+    }
+  });
+}
