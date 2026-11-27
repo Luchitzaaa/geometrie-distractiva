@@ -29,6 +29,9 @@ const KEYS: Key[] = [
   { label: 'a/b', ins: '/', aria: 'fracție' },
   { label: '←', act: 'left', aria: 'cursorul la stânga' },
   { label: '→', act: 'right', aria: 'cursorul la dreapta' },
+  { label: '±', ins: '±', aria: 'plus sau minus' },
+  { label: '|x|', ins: '|', aria: 'modul' },
+  { label: ';', ins: ';', aria: 'punct și virgulă, între soluții' },
 ];
 
 export function mathInput(id: string): { el: HTMLElement; input: HTMLInputElement; row: HTMLElement } {

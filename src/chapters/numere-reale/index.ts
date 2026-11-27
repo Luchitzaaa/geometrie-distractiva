@@ -3,6 +3,10 @@ import { attachPractice, reasons } from '../common';
 import { withLife } from '../life';
 import { mm } from '../../math/mathml';
 import { scoatereLesson } from './lessons/scoatere';
+import { patrateLesson } from './lessons/patrate';
+import { irationaleLesson, comparareLesson } from './lessons/irationale';
+import { modulLesson, operatiiLesson } from './lessons/modul-operatii';
+import { rationalizareLesson, mediiLesson, ecuatiaLesson } from './lessons/rat-medii-ecuatie';
 import { pickRoot, root } from './generators';
 import { REALE_GLOSSARY } from './glossary';
 
@@ -63,7 +67,11 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'scoaterea-factorilor': { findError: [feRadical], exam: [enRadical] },
 };
 
-const lessons = withLife('numere-reale', attachPractice([scoatereLesson], PRACTICE));
+// ordinea din programă
+const lessons = withLife(
+  'numere-reale',
+  attachPractice([patrateLesson, irationaleLesson, comparareLesson, modulLesson, scoatereLesson, operatiiLesson, rationalizareLesson, mediiLesson, ecuatiaLesson], PRACTICE),
+);
 
 export const numereReale: Chapter = {
   id: 'numere-reale',
@@ -71,9 +79,10 @@ export const numereReale: Chapter = {
   title: 'Mulțimea numerelor reale',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Radicali: scoaterea și introducerea factorilor. Celelalte lecții vin pe rând.',
+  blurb: 'Radicali, numere iraționale, modul, operații, raționalizare, medii și ecuația x² = a.',
   lessons,
   glossary: REALE_GLOSSARY,
-  notes: [{ text: 'Deocamdată e gata lecția model, despre factorii de sub radical.' }, { text: 'Răspunsurile se scriu cu tastatura matematică de sub câmp.', red: true }],
-  test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
+  notes: [{ text: 'Lecțiile sunt în ordinea din programă.' }, { text: 'Răspunsurile cu radicali se scriu cu tastatura matematică de sub câmp. La două soluții folosești ±.', red: true }],
+  // două întrebări din fiecare lecție, plus problemele „găsește greșeala”
+  test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

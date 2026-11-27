@@ -2223,3 +2223,13 @@ math {
 .hit-piece {
   cursor: pointer;
 }
+
+/* rândurile de calcul din demonstrații: font serif, ca semnul √ să arate corect */
+.lbl.hand-lbl.math-row {
+  font: 500 20px var(--serif);
+  fill: var(--ink);
+}
+.lbl.hand-lbl.em.math-row {
+  fill: var(--red);
+  font-weight: 600;
+}

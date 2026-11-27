@@ -40,6 +40,14 @@ const LIFE: Record<string, Record<string, string>> = {
     'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2.</p>`,
   },
   'numere-reale': {
+    'radical-din-patrat-perfect': '<p>Pui gresie într-o cameră pătrată și ai numărat 144 de plăci. Pe o latură sunt √144 = 12 plăci.</p>',
+    'numere-irationale': '<p>Un calculator îți arată √2 = 1,414213562, dar și el rotunjește. Când măsori în metri, o aproximare cu două zecimale înseamnă o precizie de un centimetru.</p>',
+    'compararea-numerelor': '<p>Care e mai lung: diagonala unei foi pătrate cu latura 3, adică √18, sau un băț de 4? Compari 18 cu 16, fără să măsori.</p>',
+    'modulul': '<p>Diferența de temperatură dintre −3 grade și 5 grade este |−3 − 5| = 8 grade. Nu contează în ce ordine scazi.</p>',
+    'operatii-numere-reale': '<p>Lecția e mai ales o unealtă: o folosești când aduni lungimi ieșite din teorema lui Pitagora, de exemplu două diagonale de pătrate.</p>',
+    'rationalizarea': '<p>Aici nu există o situație de zi cu zi: e o regulă de scriere. Te ajută să compari și să aduni fracții cu radicali, pentru că numitorii devin numere naturale.</p>',
+    'mediile': '<p>Mediile ponderate apar la note, când o lucrare contează mai mult decât alta.</p>',
+    'ecuatia-x-patrat': '<p>Vrei un strat pătrat de 20 de metri pătrați. Latura rezolvă x² = 20, iar în practică păstrezi doar soluția pozitivă, pentru că o lungime nu e negativă.</p>',
     'scoaterea-factorilor': '<p>Latura unei grădini pătrate de 50 m² este √50 m. Scrisă ca 5√2 m, vezi dintr-o privire că e de 5 ori latura unei grădini de 2 m².</p>',
   },
   cerc: {

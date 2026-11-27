@@ -14,6 +14,8 @@ function render(n: Node): string {
       return `<msqrt>${render(n.arg)}</msqrt>`;
     case 'paren':
       return row(mo('(') + render(n.arg) + mo(')'));
+    case 'abs':
+      return row(mo('|') + render(n.arg) + mo('|'));
     case 'neg':
       return row(mo('−') + render(n.arg));
     case 'pow':
@@ -38,7 +40,7 @@ function render(n: Node): string {
  */
 export function mm(src: string, opts: { block?: boolean } = {}): string {
   // „:” rămâne scris ca în caiet, nu devine linie de fracție
-  const parts = src.split(/(=|≠|≈|<|>|≤|≥|:)/);
+  const parts = src.split(/(=|≠|≈|<|>|≤|≥|:|±|;|∈|⊂)/);
   const body = parts
     .map((p, i) => {
       if (i % 2) return mo(p === '<' ? '&lt;' : p === '>' ? '&gt;' : p);

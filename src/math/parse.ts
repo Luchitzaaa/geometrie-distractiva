@@ -6,6 +6,7 @@ export type Node =
   | { t: 'num'; text: string; value: X.Frac }
   | { t: 'var'; name: string }
   | { t: 'sqrt'; arg: Node }
+  | { t: 'abs'; arg: Node }
   | { t: 'paren'; arg: Node }
   | { t: 'neg'; arg: Node }
   | { t: 'pow'; base: Node; exp: number }
@@ -24,7 +25,7 @@ function lex(src: string, vars: boolean): Tok[] {
       const m = s.slice(i).match(/^\d+(?:[.,]\d+)?/)![0];
       out.push({ k: 'num', v: m });
       i += m.length;
-    } else if ('+-*/()^√'.includes(c)) {
+    } else if ('+-*/()^√|'.includes(c)) {
       out.push({ k: 'op', v: c });
       i++;
     } else if (c === '²' || c === '³') {
@@ -113,6 +114,13 @@ export function parse(src: string, opts: { vars?: boolean } = {}): Node {
       // „√12”, „√a”: radicalul ia numărul (cu puterea lui) care urmează
       return { t: 'sqrt', arg: power() };
     }
+    if (tk.v === '|') {
+      i++;
+      const arg = expr();
+      if (!isOp('|')) throw fail();
+      i++;
+      return { t: 'abs', arg };
+    }
     if (tk.v === '(') {
       i++;
       const arg = expr();
@@ -138,6 +146,11 @@ export function evaluate(n: Node): X.Surd {
       return X.sqrt(evaluate(n.arg));
     case 'paren':
       return evaluate(n.arg);
+    case 'abs': {
+      const v = evaluate(n.arg);
+      // semnul unui număr nenul cu radicali se vede sigur și din valoarea aproximativă
+      return X.toNumber(v) < 0 ? X.neg(v) : v;
+    }
     case 'neg':
       return X.neg(evaluate(n.arg));
     case 'pow':
@@ -158,3 +171,15 @@ export function readAnswer(raw: string): { node: Node; value: X.Surd } {
 }
 
 export const valueOf = (src: string): X.Surd => evaluate(parse(src));
+
+/** Soluțiile scrise de elev sau cerute: „±3”, „3; -3”, „x = ±√5”. */
+export function readSet(raw: string): { node: Node; value: X.Surd }[] {
+  const name = /^[a-z]\s*=\s*/i;
+  const src = raw.trim().replace(name, '');
+  return src.split(';').flatMap((part) => {
+    const p = part.trim().replace(name, '');
+    if (!p.startsWith('±')) return [readAnswer(p)];
+    const one = readAnswer(p.slice(1));
+    return [one, { node: one.node, value: X.neg(one.value) }];
+  });
+}

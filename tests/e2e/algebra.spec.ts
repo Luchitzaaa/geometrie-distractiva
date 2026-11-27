@@ -71,7 +71,8 @@ test('radicali: vizualele răspund, demonstrația are „de ce?”, termenii se 
   await page.waitForTimeout(400);
   await expect(page.locator('#proof .why-btn')).toHaveCount(1);
   await page.goto('/#/numere-reale/test');
-  await expect(page.locator('.quiz-item')).toHaveCount(8);
+  await expect(page.locator('.quiz-item')).toHaveCount(10);
   await page.goto('/#/');
   await expect(page.getByRole('link', { name: 'Mulțimea numerelor reale' })).toBeVisible();
 });
+

@@ -1,6 +1,6 @@
 // Verificarea unui răspuns exact: întâi egalitatea ca număr, apoi (dacă întrebarea o cere) forma în care e scris.
 import type { ExprQuestion } from '../core/types';
-import { readAnswer, valueOf, type Node } from './parse';
+import { readAnswer, readSet, valueOf, type Node } from './parse';
 import { equals, splitSquare, MathError } from './exact';
 
 export type ExprVerdict =
@@ -73,8 +73,32 @@ export function formIssue(node: Node, form: ExprQuestion['form']): string | null
   return null;
 }
 
+const GENERIC = 'Nu e egal cu rezultatul. Refă calculul pas cu pas; poți cere un indiciu.';
+
+/** Mai multe soluții (de exemplu x² = 9): contează mulțimea, nu ordinea în care sunt scrise. */
+function checkSet(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>, raw: string): ExprVerdict {
+  const same = (a: { value: ReturnType<typeof valueOf> }[], b: { value: ReturnType<typeof valueOf> }[]) =>
+    a.every((x) => b.some((y) => equals(x.value, y.value))) && b.every((y) => a.some((x) => equals(x.value, y.value)));
+  let got;
+  try {
+    got = readSet(raw);
+  } catch (e) {
+    return { status: 'invalid', msg: e instanceof MathError ? e.message : 'Nu pot citi ce ai scris.' };
+  }
+  const want = readSet(q.answer);
+  if (same(got, want)) {
+    const issue = got.map((x) => formIssue(x.node, q.form ?? 'any')).find(Boolean);
+    return issue ? { status: 'form', msg: `Soluțiile sunt corecte, dar nu sunt gata. ${issue}` } : { status: 'correct' };
+  }
+  const known = q.mistakes.find((m) => same(got, readSet(m.expr)));
+  if (known) return { status: 'wrong', msg: known.msg };
+  if (got.every((x) => want.some((y) => equals(x.value, y.value)))) return { status: 'wrong', msg: 'Ai găsit o soluție, dar mai e una: și numărul opus, ridicat la pătrat, dă același rezultat.' };
+  return { status: 'wrong', msg: GENERIC };
+}
+
 export function checkExpr(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>, raw: string): ExprVerdict {
   if (!raw.trim()) return { status: 'empty', msg: 'Scrie un răspuns, apoi apasă „Verifică”.' };
+  if (q.answer.startsWith('±')) return checkSet(q, raw);
   let read;
   try {
     read = readAnswer(raw);
@@ -89,6 +113,6 @@ export function checkExpr(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>,
   const known = q.mistakes.find((m) => equals(read.value, valueOf(m.expr)));
   return {
     status: 'wrong',
-    msg: known?.msg ?? 'Nu e egal cu rezultatul. Verifică ridicând la pătrat: pătratul răspunsului tău trebuie să dea numărul de sub radical.',
+    msg: known?.msg ?? GENERIC,
   };
 }
