@@ -1875,6 +1875,7 @@ input[type='file'] {
 /* ——— „Apasă ca să afli” ——— */
 /* Termenii apăsabili: subliniere punctată de creion, nu iconițe. Sunt butoane reale. */
 .gl {
+  display: inline;
   font: inherit;
   color: inherit;
   background: none;
@@ -2070,6 +2071,8 @@ svg .xp {
   border-bottom: 1px solid var(--grid-fig);
 }
 .dict-term {
+  display: inline-flex;
+  align-items: center;
   font-weight: 600;
   min-height: 44px;
 }
@@ -2087,4 +2090,85 @@ svg .xp {
   font-size: 1.7rem;
   font-weight: 600;
   color: var(--ink);
+}
+
+/* ——— Etapa 2: ținte apăsabile pe desen, „de ce?”, scena reală, legături ——— */
+.hitline {
+  stroke: transparent;
+  stroke-width: 18;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  fill: none;
+}
+.hitdot {
+  fill: transparent;
+  pointer-events: all;
+}
+.hitline:focus-visible,
+.hitdot:focus-visible {
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  outline: none;
+}
+.hitline.xp-active,
+.hitdot.xp-active {
+  stroke: var(--red);
+  stroke-opacity: 0.35;
+}
+svg .hitline.sym-hi {
+  stroke-width: 6;
+  stroke-opacity: 0.8;
+}
+.why-btn {
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.life-scene-title {
+  margin: 1rem 0 0.2rem;
+  font-family: var(--hand);
+  font-size: 1.45rem;
+  color: var(--ink);
+}
+.shelf {
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.shelf.em-line {
+  stroke: var(--red);
+}
+.scene-slider {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+.scene-slider input {
+  flex: 1;
+  min-width: 0;
+}
+.scene-slider .hand {
+  flex: 0 0 auto;
+  width: 5.6rem;
+  line-height: 1.1;
+}
+.scene-slider output {
+  flex: 0 0 3.4rem;
+  text-align: right;
+}
+.links-head {
+  margin: 0.6rem 0 0.2rem;
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+.links {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.links li {
+  margin: 0.25rem 0;
 }

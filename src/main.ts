@@ -10,12 +10,13 @@ import { fisaPage } from './pages/fisa';
 import { progresPage } from './pages/progres';
 import { registerDrawPad } from './core/drawpad';
 import { dictionarPage } from './pages/dictionar';
-import { installExplain } from './core/explain';
+import { installExplain, setLessonTitles } from './core/explain';
 
 // problemele fără desen deschid atelierul peste lecție
 registerDrawPad(openAtelierDialog);
 // „apasă ca să afli”: termenii din texte și elementele din desene
 installExplain();
+setLessonTitles((c, l) => findChapter(c)?.lessons.find((x) => x.id === l)?.title);
 const APP = 'Matematică distractivă';
 import { reducedMotion } from './core/motion';
 

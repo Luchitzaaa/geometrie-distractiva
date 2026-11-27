@@ -4,9 +4,17 @@ import { h, rich } from './dom';
 import { reducedMotion } from './motion';
 import { glossEntry, type Explanation } from './glossary';
 import { href } from './router';
-import { findChapter } from '../chapters/registry';
 
 const WIDE = '(min-width: 900px)';
+
+/**
+ * Cum aflăm titlul unei lecții pentru „Apare în”. Îl dă main.ts, ca nucleul să nu importe lista capitolelor
+ * (lecțiile importă nucleul, iar invers ar ieși un import circular).
+ */
+let lessonTitle: (chapter: string, lesson: string) => string | undefined = () => undefined;
+export function setLessonTitles(fn: (chapter: string, lesson: string) => string | undefined): void {
+  lessonTitle = fn;
+}
 let panel: HTMLElement | null = null;
 let opener: Element | null = null;
 
@@ -65,9 +73,8 @@ export function openExplain(exp: Explanation, anchor: Element): void {
   }
   const links = (exp.see ?? [])
     .map((s) => {
-      const c = findChapter(s.chapter);
-      const l = c?.lessons.find((x) => x.id === s.lesson);
-      return c && l ? h('a', { href: href.lesson(c.id, l.id) }, l.title) : null;
+      const t = lessonTitle(s.chapter, s.lesson);
+      return t ? h('a', { href: href.lesson(s.chapter, s.lesson) }, t) : null;
     })
     .filter((x): x is HTMLAnchorElement => !!x);
   const close = h('button', { type: 'button', class: 'linkish xp-close' }, 'închide');
@@ -93,6 +100,10 @@ function place(anchor: Element): void {
   if (!panel.classList.contains('as-note')) {
     panel.style.top = '';
     panel.style.left = '';
+    // pe telefon foaia stă jos: dacă ar acoperi ce ai apăsat, derulăm pagina puțin, ca să se vadă amândouă
+    const r = anchor.getBoundingClientRect();
+    const sheetTop = window.innerHeight - Math.min(panel.offsetHeight || window.innerHeight * 0.4, window.innerHeight * 0.7);
+    if (r.bottom > sheetTop - 12) window.scrollBy({ top: r.bottom - sheetTop + 24, behavior: reducedMotion() ? 'auto' : 'smooth' });
     return;
   }
   const r = anchor.getBoundingClientRect();

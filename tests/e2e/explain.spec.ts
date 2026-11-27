@@ -20,6 +20,37 @@ test('Dicționar: căutare fără diacritice, explicație cu straturi, Esc înto
   await expect(term).toBeFocused();
 });
 
+test('lecția model: desenul spune valoarea de acum, „de ce?” la demonstrație, legăturile duc la lecții', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/#/trapez/linia-mijlocie');
+  await page.locator('#explore svg').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  const measured = (await page.locator('#explore .readout dd.em').first().innerText()).trim();
+  await page.locator('#explore .hitline[aria-label="linia mijlocie MN"]').click({ force: true });
+  const panel = page.locator('.xp-panel');
+  await expect(panel.locator('.xp-live')).toContainText(measured);
+  await page.keyboard.press('Escape');
+  // apăsarea pe B din formulă aprinde baza mare pe desen
+  await page.locator('.formula [data-sym="B"]').click();
+  await expect(page.locator('#explore [data-sym="B"].sym-hi')).toHaveCount(1);
+  await page.keyboard.press('Escape');
+  // fiecare pas al demonstrației are „de ce?”
+  await page.locator('#proof').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  for (let i = 0; i < 6; i++) {
+    await expect(page.locator('#proof .why-btn')).toHaveCount(1);
+    await page.locator('#proof .why-btn').click();
+    await expect(panel.locator('.xp-title')).toHaveText('De ce am făcut asta?');
+    await page.keyboard.press('Escape');
+    if (i < 5) await page.locator('#proof .btn-main').click();
+  }
+  for (let y = 0; y < 20000; y += 700) await page.evaluate((yy) => window.scrollTo(0, yy), y);
+  await expect(page.locator('#links a')).toHaveCount(4);
+  await page.locator('#links a').first().click();
+  await expect(page.locator('h1')).toHaveText('Ce este un trapez');
+});
+
 test('telefon: foaia de jos stă în ecran și se închide la apăsare în afară; simbolul se aprinde și în desen', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.emulateMedia({ reducedMotion: 'reduce' });

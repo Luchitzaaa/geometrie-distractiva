@@ -3,6 +3,7 @@ import { h, rich, clear } from './dom';
 import { whenVisible } from './motion';
 import { introFigure, prepareIntro } from './choreo';
 import type { ProofDef } from './types';
+import { openExplain } from './explain';
 
 export function renderProof(
   def: ProofDef,
@@ -38,7 +39,15 @@ export function renderProof(
     for (let k = 0; k < index; k++) await steps[k].apply(scene, false);
     if (my !== token) return;
     clear(textBox);
-    textBox.appendChild(rich('p', steps[index].text));
+    const para = rich('p', steps[index].text);
+    const why = steps[index].why;
+    if (why) {
+      // „de ce am făcut asta?”: regula din spatele pasului, la cerere
+      const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `de ce am făcut pasul ${index + 1}?` }, 'de ce?');
+      b.addEventListener('click', () => openExplain({ title: 'De ce am făcut asta?', short: why }, b));
+      para.append(' ', b);
+    }
+    textBox.appendChild(para);
     counter.textContent = `pasul ${index + 1} din ${total}`;
     prev.disabled = index === 0;
     next.disabled = index === total - 1;

@@ -126,6 +126,9 @@ for (const w of WIDTHS) {
             if (r.width === 0 && r.height === 0) return;
             if (el.closest('[hidden]')) return;
             if ((el as HTMLInputElement).type === 'range') return;
+            // termenii apăsabili din mijlocul unei propoziții: excepția „inline” din WCAG 2.5.8
+            // (ținta lor e oricum mărită cu ::after, fără să strice rândul)
+            if (el.matches('.gl:not(.dict-term)') && el.closest('p, li, .formula, .statement, dd')) return;
             if (r.height < 43.5 || (el.matches('.handle .hit') && r.width < 43.5)) out.push(`${el.tagName.toLowerCase()}.${el.getAttribute('class') ?? ''} ${Math.round(r.width)}×${Math.round(r.height)}`);
           });
           return out.slice(0, 8);

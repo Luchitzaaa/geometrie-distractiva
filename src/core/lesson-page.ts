@@ -9,7 +9,9 @@ import { makeRng, freshSeed } from './rng';
 import { num } from './format';
 import * as progress from './progress';
 import { mistakes } from './mistakes';
-import type { Chapter, LessonDef, SectionKey, QuestionGen } from './types';
+import type { Chapter, LessonDef, SectionKey, QuestionGen, LessonLink } from './types';
+import { openExplain } from './explain';
+import { findChapter } from '../chapters/registry';
 
 const TITLES: Record<SectionKey, string> = {
   statement: 'Ce spune regula',
@@ -19,7 +21,16 @@ const TITLES: Record<SectionKey, string> = {
   pitfalls: 'Greșeli frecvente',
   exercises: 'Exerciții',
   quiz: 'Verifică-te',
+  life: 'Unde apare asta',
+  links: 'Legături cu alte lecții',
 };
+
+/** Butonul mic „de ce?” lângă un pas de rezolvare: deschide regula folosită. */
+export function whyButton(why: string, step: number): HTMLButtonElement {
+  const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `de ce am făcut pasul ${step}?` }, 'de ce?');
+  b.addEventListener('click', () => openExplain({ title: 'De ce am făcut asta?', short: why }, b));
+  return b;
+}
 
 export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   progress.markSeen(chapter.id, lesson.id);
@@ -75,7 +86,8 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 1. Enunț
   const statementBody: Node[] = [rich('div', lesson.statement, 'statement')];
   if (lesson.formula) statementBody.push(rich('div', lesson.formula, 'formula'));
-  if (lesson.life) statementBody.push(h('div', { class: 'life' }, h('p', { class: 'life-title' }, 'Unde o vezi în jur'), rich('div', lesson.life, 'life-body')));
+  // fără scenă reală, comparația scurtă stă lângă regulă; cu scenă, are secțiunea ei („Unde apare asta”)
+  if (lesson.life && !lesson.lifeScene) statementBody.push(h('div', { class: 'life' }, h('p', { class: 'life-title' }, 'Unde o vezi în jur'), rich('div', lesson.life, 'life-body')));
   section('statement', lesson.kind === 'intro' ? 'Pe scurt' : TITLES.statement, statementBody);
 
   // 2. Desen interactiv
@@ -125,7 +137,16 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
         // schița se trasează singură când intră în ecran (vezi sketch)
         h('div', { class: 'example-fig' }, ex.figure ? withReplay(ex.figure()) : null),
         h('p', { class: 'sol-label' }, 'Rezolvare'),
-        h('ol', { class: 'solution' }, ...ex.steps.map((s) => rich('li', s))),
+        h(
+          'ol',
+          { class: 'solution' },
+          ...ex.steps.map((s, i) => {
+            const li = rich('li', s);
+            const why = ex.why?.[i];
+            if (why) li.append(' ', whyButton(why, i + 1));
+            return li;
+          }),
+        ),
         rich('p', ex.answer, 'answer-line'),
       ];
       box.append(...original());
@@ -231,6 +252,40 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
         onWrong: (g, what) => mistakes.record(chapter.id, lesson.id, g.id, what),
       }),
     ]);
+  }
+
+  // 8. Unde apare asta: scena reală, interactivă
+  if (lesson.lifeScene) {
+    const sc = lesson.lifeScene;
+    section('life', TITLES.life, () => {
+      const host = h('div', { class: 'life-scene' });
+      sc.mount(host);
+      const out: Node[] = [];
+      if (lesson.life) out.push(rich('div', lesson.life, 'life-body'));
+      out.push(h('h3', { class: 'life-scene-title' }, sc.title), rich('p', sc.intro), host);
+      return out;
+    });
+  }
+
+  // 9. Legături cu alte lecții
+  if (lesson.links && (lesson.links.needs?.length || lesson.links.next?.length)) {
+    const list = (title: string, items: LessonLink[] = []) =>
+      items.length
+        ? [
+            h('p', { class: 'links-head' }, title),
+            h(
+              'ul',
+              { class: 'links' },
+              ...items.map((k) => {
+                const c = findChapter(k.chapter);
+                const l = c?.lessons.find((x) => x.id === k.lesson);
+                if (!c || !l) return h('li', {}, k.why);
+                return h('li', {}, h('a', { href: href.lesson(c.id, l.id) }, c.id === chapter.id ? l.title : `${c.title}: ${l.title}`), rich('span', ` ${k.why}`));
+              }),
+            ),
+          ]
+        : [];
+    section('links', TITLES.links, [...list('Folosește:', lesson.links.needs), ...list('Îți trebuie mai departe la:', lesson.links.next)]);
   }
 
   // Navigare între lecții

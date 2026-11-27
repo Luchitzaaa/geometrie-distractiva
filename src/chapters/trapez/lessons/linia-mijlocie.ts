@@ -10,8 +10,12 @@ import type { Playback } from '../../../core/choreo';
 import { TrapScene, shapeVerts, bases, n, frac, calc } from '../kit';
 import { sketch } from '../sketch';
 import { linieMijlocie, segmentDiagonale, bazaDinLm, perimetru } from '../formulas';
+import { g, sym } from '../../../core/glossary';
+import { hitSeg, hitPoint } from '../explain-figure';
+import { etajera } from '../scenes/etajera';
 
-const LM = `Lm = ${frac('B + b', '2')}`;
+// Literele din formulă sunt apăsabile: B, b și Lm se aprind și pe desen.
+const LM = `${sym('Lm', 'Lm', 'linia-mijlocie-trapez')} = ${frac(`${sym('B', 'B', 'baza-mare')} + ${sym('b', 'b', 'baza-mica')}`, '2')}`;
 
 // ——— Desenul interactiv: linia mijlocie + un segment care se plimbă între baze ———
 
@@ -48,6 +52,44 @@ function exploreMount(host: HTMLElement): void {
       pointOverlay((m) => m.M, 'M', pt(-14, -4)),
       pointOverlay((m) => m.N, 'N', pt(14, -4)),
       textOverlay((m) => ({ p: pt((m.M.x + m.N.x) / 2, m.M.y - 10), t: cmv(m.Lm) }), 'lbl val em mn-part'),
+      // ținte de apăsat: fiecare spune ce e și cât are acum
+      hitSeg((m) => [m.v.A, m.v.B], 'baza mare AB', (m) => ({
+        title: 'baza mare, AB',
+        live: `Acum: B = ${cmv(m.B)}`,
+        short: 'Cea mai lungă dintre laturile paralele. În formula liniei mijlocii e B.',
+        see: [{ chapter: 'trapez', lesson: 'ce-este-trapezul' }],
+      }), 'B'),
+      hitSeg((m) => [m.v.D, m.v.C], 'baza mică CD', (m) => ({
+        title: 'baza mică, CD',
+        live: `Acum: b = ${cmv(m.b)}`,
+        short: 'Cea mai scurtă dintre laturile paralele. În formula liniei mijlocii e b.',
+      }), 'b'),
+      hitSeg((m) => [m.M, m.N], 'linia mijlocie MN', (m) => ({
+        title: 'linia mijlocie, MN',
+        live: `Acum: MN = ${cmv(m.Lm)} = (${num(m.B)} + ${num(m.b)}) : 2`,
+        short: 'Unește mijloacele laturilor neparalele. E paralelă cu bazele și are cât media lor.',
+        why: 'Pașii sunt mai jos, la „De ce e adevărat”: se prelungește DN până la baza mare și se folosește linia mijlocie dintr-un triunghi.',
+      }), 'Lm'),
+      hitSeg((m) => [m.v.A, m.v.D], 'latura neparalelă AD', (m) => ({
+        title: 'latura neparalelă, AD',
+        live: `Acum: AD = ${cmv(m.AD)}, deci AM = MD = ${cmv(m.AD / 2)}`,
+        short: 'Una dintre laturile care nu sunt baze. Pe ea stă M, chiar la mijloc. Lungimea ei nu intră în formula liniei mijlocii.',
+      })),
+      hitSeg((m) => [m.v.B, m.v.C], 'latura neparalelă BC', (m) => ({
+        title: 'latura neparalelă, BC',
+        live: `Acum: BC = ${cmv(m.BC)}, deci BN = NC = ${cmv(m.BC / 2)}`,
+        short: 'Cealaltă latură care nu e bază. Pe ea stă N, chiar la mijloc.',
+      })),
+      hitPoint((m) => m.M, 'punctul M', (m) => ({
+        title: 'punctul M',
+        live: `Acum: AM = MD = ${cmv(m.AD / 2)}`,
+        short: 'Mijlocul laturii AD: o împarte în două bucăți egale. Liniuța simplă de pe desen arată bucățile egale.',
+      })),
+      hitPoint((m) => m.N, 'punctul N', (m) => ({
+        title: 'punctul N',
+        live: `Acum: BN = NC = ${cmv(m.BC / 2)}`,
+        short: 'Mijlocul laturii BC. Liniuța dublă de pe desen arată cele două bucăți egale.',
+      })),
     ],
     // după ce s-a desenat trapezul, segmentul se plimbă singur între baze
     afterIntro: () => slide(),
@@ -56,6 +98,7 @@ function exploreMount(host: HTMLElement): void {
       { label: 'b = CD', value: cmv(m.b) },
       { label: 'MN măsurat', value: cmv(m.Lm), em: true },
     ],
+    label: 'trapez pe care îl poți modifica; apasă pe o latură, pe linia mijlocie sau pe M și N ca să afli ce sunt',
     check: (m) =>
       `Cu formula: (${num(m.B)} + ${num(m.b)}) : 2 = <b>${num(linieMijlocie(m.B, m.b))} cm</b>, cât ai măsurat și pe desen.`,
   });
@@ -165,29 +208,34 @@ const proof: LessonDef['proof'] = {
       scene: sc,
       steps: [
         {
-          text: 'Pornim de la trapezul <i>ABCD</i>, cu <i>AB</i> ∥ <i>CD</i>. <i>M</i> e mijlocul lui <i>AD</i>, iar <i>N</i> e mijlocul lui <i>BC</i>.',
+          text: `Pornim de la trapezul <i>ABCD</i>, cu <i>AB</i> ∥ <i>CD</i>. <i>M</i> e ${g('mijloc', 'mijlocul')} lui <i>AD</i>, iar <i>N</i> e mijlocul lui <i>BC</i>.`,
+          why: 'Scriem întâi ce știm (ipoteza): trapez, baze paralele, M și N mijloace. Tot ce urmează trebuie să se sprijine doar pe aceste fapte.',
           apply: (s, a) => s.show(['tM', 'tM2', 'tN', 'tN2', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl'], a),
         },
         {
-          text: 'Ducem dreapta <i>DN</i> și o prelungim dincolo de <i>N</i>, până taie prelungirea bazei <i>AB</i> într-un punct <i>E</i>.',
+          text: `Ducem dreapta <i>DN</i> și o ${g('prelungire', 'prelungim')} dincolo de <i>N</i>, până taie prelungirea bazei <i>AB</i> într-un punct <i>E</i>.`,
+          why: 'Vrem să ajungem la un triunghi, pentru că despre linia mijlocie a triunghiului știm deja tot. Punctul E închide triunghiul ADE, în care MN va fi linie mijlocie.',
           apply: async (s, a) => {
             await s.show(['DE'], a);
             await s.show(['BE', 'E-dot', 'E-lbl'], a);
           },
         },
         {
-          text: 'Comparăm triunghiurile <i>DCN</i> și <i>EBN</i>. <i>CN</i> = <i>NB</i>, fiindcă <i>N</i> e mijloc. Unghiurile din <i>N</i> sunt opuse la vârf. ∢<i>DCN</i> = ∢<i>EBN</i>, fiindcă sunt alterne interne (<i>CD</i> ∥ <i>BE</i>). Deci triunghiurile sunt congruente (cazul ULU).',
+          text: `Comparăm triunghiurile <i>DCN</i> și <i>EBN</i>. <i>CN</i> = <i>NB</i>, fiindcă <i>N</i> e mijloc. Unghiurile din <i>N</i> sunt ${g('unghiuri-opuse-la-varf', 'opuse la vârf')}. ∢<i>DCN</i> = ∢<i>EBN</i>, fiindcă sunt ${g('unghiuri-alterne-interne', 'alterne interne')} (<i>CD</i> ∥ <i>BE</i>). Deci triunghiurile sunt ${g('triunghiuri-congruente', 'congruente')} (${g('cazul-ulu', 'cazul ULU')}).`,
+          why: 'Avem o latură egală (CN = NB) și unghiurile de la capetele ei egale. Exact asta cere cazul ULU, deci triunghiurile se suprapun perfect și toate celelalte elemente ies egale.',
           apply: (s, a) => s.show(['triDCN', 'triEBN', 'aN1', 'aN2', 'aC', 'aB'], a),
         },
         {
           text: 'Din congruență rezultă <i>BE</i> = <i>CD</i> = <i>b</i> și <i>DN</i> = <i>NE</i>. Deci <i>N</i> e și mijlocul segmentului <i>DE</i>.',
+          why: 'În triunghiuri congruente, laturile care se suprapun sunt egale. BE se suprapune peste CD, iar NE peste ND. Așa aflăm lungimea lui BE fără s-o măsurăm.',
           apply: async (s, a) => {
             s.emph(['BE']);
             await s.show(['lblBE', 'tDN', 'tNE'], a);
           },
         },
         {
-          text: 'Acum ne uităm la triunghiul mare <i>ADE</i>. <i>M</i> e mijlocul lui <i>AD</i>, <i>N</i> e mijlocul lui <i>DE</i>, deci <i>MN</i> e linie mijlocie în triunghi: e paralelă cu <i>AE</i> și are jumătate din lungimea lui.',
+          text: `Acum ne uităm la triunghiul mare <i>ADE</i>. <i>M</i> e mijlocul lui <i>AD</i>, <i>N</i> e mijlocul lui <i>DE</i>, deci <i>MN</i> e ${g('linia-mijlocie-triunghi', 'linie mijlocie în triunghi')}: e paralelă cu <i>AE</i> și are jumătate din lungimea lui.`,
+          why: 'Folosim o teoremă deja demonstrată, cea despre linia mijlocie a triunghiului. M și N sunt mijloacele a două laturi ale triunghiului ADE, deci se aplică.',
           apply: async (s, a) => {
             s.hide(['triDCN', 'triEBN', 'aN1', 'aN2', 'aC', 'aB']);
             await s.show(['triADE'], a);
@@ -196,6 +244,7 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Dar <i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>. Așa că <b><i>MN</i> = (<i>B</i> + <i>b</i>) : 2</b>, iar <i>MN</i> ∥ <i>AB</i> ∥ <i>CD</i>.',
+          why: 'AE e format din AB și BE puse cap la cap, pe aceeași dreaptă. Știm AB = B și, de la pasul 4, BE = b. Punem asta în MN = AE : 2.',
           apply: (s, a) => s.show(['lblAE', 'lblMN'], a),
         },
       ],
@@ -222,7 +271,14 @@ const ex = (() => {
       `Punem ce știm: ${calc(`${n(Lm)} = (${n(B)} + CD) : 2`)}`,
       `Dacă jumătate din sumă e ${n(Lm)}, suma întreagă e dublul: ${calc(`${n(B)} + CD = ${n(2 * Lm)}`)}`,
       `Deci ${calc(`CD = ${n(2 * Lm)} − ${n(B)} = ${n(b)} cm`)}`,
-      `Perimetrul e suma tuturor laturilor: ${calc(`P = ${n(B)} + ${n(BC)} + ${n(b)} + ${n(AD)} = ${n(P)} cm`)}`,
+      `${g('perimetru', 'Perimetrul')} e suma tuturor laturilor: ${calc(`P = ${n(B)} + ${n(BC)} + ${n(b)} + ${n(AD)} = ${n(P)} cm`)}`,
+    ],
+    why: [
+      'Necunoscuta CD apare în formula liniei mijlocii, alături de date pe care le avem. Formula leagă ce știm de ce căutăm.',
+      'Înlocuim fiecare literă cu valoarea ei. Rămâne o singură necunoscută, CD.',
+      'Dacă un număr împărțit la 2 dă 10, numărul e 2 · 10 = 20. Desfacem împărțirea înmulțind cu 2.',
+      'Din suma AB + CD = 20 scădem partea cunoscută, AB = 14. Ce rămâne e CD.',
+      'Perimetrul cere toate cele patru laturi. Abia acum le știm pe toate, inclusiv CD.',
     ],
     answer: `Răspuns: <span class="mono">CD = ${n(b)} cm</span>, <span class="mono">P = ${n(P)} cm</span>.`,
   };
@@ -391,10 +447,11 @@ export const liniaMijlocie: LessonDef = {
   kind: 'full',
   scope: 'orice trapez',
   statement: `
-    <p>Ia mijlocul fiecărei laturi neparalele: <i>M</i> pe <i>AD</i> și <i>N</i> pe <i>BC</i>.
-    Segmentul <i>MN</i> se numește <b>linia mijlocie</b> a trapezului.</p>
-    <p>La orice trapez sunt adevărate două lucruri: <i>MN</i> e <b>paralelă cu bazele</b>, iar lungimea ei e <b>jumătate din suma bazelor</b>.</p>`,
-  formula: `${LM}<small>adică media bazelor</small>`,
+    <p>Ia ${g('mijloc', 'mijlocul')} fiecărei ${g('latura-neparalela', 'laturi neparalele')}: <i>M</i> pe <i>AD</i> și <i>N</i> pe <i>BC</i>.
+    Segmentul <i>MN</i> se numește ${g('linia-mijlocie-trapez', '<b>linia mijlocie</b>')} a ${g('trapez', 'trapezului')}.</p>
+    <p>La orice trapez sunt adevărate două lucruri: <i>MN</i> e <b>${g('paralele', 'paralelă')} cu bazele</b>, iar lungimea ei e <b>jumătate din suma bazelor</b>.</p>
+    <p>Apasă pe literele din formulă: se aprind și pe desen.</p>`,
+  formula: `${LM}<small>adică ${g('media', 'media bazelor')}</small>`,
   margin: {
     statement: 'Lm stă exact la jumătatea drumului dintre b și B. De exemplu, cu b = 4 și B = 10 iese Lm = 7.',
     explore: 'Lipit de baza mică, segmentul are b. Lipit de baza mare, are B.',
@@ -402,8 +459,19 @@ export const liniaMijlocie: LessonDef = {
     pitfalls: 'Verificare rapidă: Lm trebuie să iasă între b și B.',
   },
   explore: {
-    intro: 'Trage de colțuri. Linia roșie e linia mijlocie. Sub desen vezi lungimea ei măsurată și calculul cu formula.',
+    intro: 'Trage de colțuri. Linia roșie e linia mijlocie. Apasă pe o latură, pe linia mijlocie sau pe <i>M</i> și <i>N</i>: afli ce sunt și cât au acum.',
     mount: exploreMount,
+  },
+  lifeScene: etajera,
+  links: {
+    needs: [
+      { chapter: 'trapez', lesson: 'ce-este-trapezul', why: ': ce sunt bazele și laturile neparalele.' },
+      { chapter: 'paralelogram', lesson: 'linia-mijlocie-in-triunghi', why: ': demonstrația se sprijină pe linia mijlocie a unui triunghi.' },
+    ],
+    next: [
+      { chapter: 'trapez', lesson: 'aria-si-perimetrul', why: ': aria trapezului e linia mijlocie înmulțită cu înălțimea.' },
+      { chapter: 'trapez', lesson: 'segmentul-dintre-diagonale', why: ': segmentul dintre mijloacele diagonalelor stă chiar pe linia mijlocie.' },
+    ],
   },
   proof,
   example: ex,
@@ -416,12 +484,12 @@ export const liniaMijlocie: LessonDef = {
     {
       wrong: 'linia mijlocie = înălțimea, pentru că e „la mijloc”',
       right: 'Lm e paralelă cu bazele, iar h e perpendiculară pe ele',
-      why: 'Sunt segmente diferite, cu direcții diferite. Când o problemă îți dă și h, de multe ori e doar o dată în plus.',
+      why: `Sunt segmente diferite, cu direcții diferite. Când o problemă îți dă și ${g('inaltime-trapez', 'înălțimea')}, de multe ori e doar o dată în plus.`,
     },
     {
       wrong: 'MN unește mijloacele bazelor',
       right: 'MN unește mijloacele laturilor neparalele',
-      why: 'Bazele sunt laturile paralele. Linia mijlocie le „ocolește”: pleacă de pe o latură neparalelă și ajunge pe cealaltă.',
+      why: `Bazele sunt laturile paralele. Linia mijlocie le „ocolește”: pleacă de pe o ${g('latura-neparalela', 'latură neparalelă')} și ajunge pe cealaltă.`,
     },
   ],
   exercises,

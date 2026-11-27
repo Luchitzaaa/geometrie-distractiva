@@ -116,6 +116,8 @@ export interface Pitfall {
 
 export interface ProofStep {
   text: string;
+  /** „De ce am făcut asta?”: regula folosită și de ce e voie. Se deschide la apăsare. */
+  why?: string;
   /** Aplică pasul pe scenă; `animated` e fals când refacem pașii anteriori instant. */
   apply(scene: Scene, animated: boolean): Promise<void> | void;
 }
@@ -132,7 +134,23 @@ export interface ExampleDef {
   problem: string;
   figure?: () => SVGSVGElement;
   steps: string[];
+  /** Pentru fiecare pas (pe aceeași poziție): „de ce am făcut asta?”. */
+  why?: (string | undefined)[];
   answer: string;
+}
+
+/** O legătură spre altă lecție, cu motivul ei. */
+export interface LessonLink {
+  chapter: string;
+  lesson: string;
+  why: string;
+}
+
+/** „Unde apare asta”: scena reală, interactivă, a lecției. */
+export interface LifeScene {
+  title: string;
+  intro: string;
+  mount(host: HTMLElement): void;
 }
 
 export interface ExploreDef {
@@ -142,7 +160,7 @@ export interface ExploreDef {
   mount(host: HTMLElement): void;
 }
 
-export type SectionKey = 'statement' | 'explore' | 'proof' | 'example' | 'pitfalls' | 'exercises' | 'quiz';
+export type SectionKey = 'statement' | 'explore' | 'proof' | 'example' | 'pitfalls' | 'exercises' | 'quiz' | 'life' | 'links';
 
 export interface LessonDef {
   id: string;
@@ -156,6 +174,10 @@ export interface LessonDef {
   formula?: string;
   /** Unde se vede regula în viața de zi cu zi (o comparație scurtă, pe înțelesul elevului). */
   life?: string;
+  /** Scena reală interactivă (de exemplu trapezul devine o etajeră în metri). */
+  lifeScene?: LifeScene;
+  /** „Legături cu alte lecții”: ce lecții folosește aceasta și unde îți va trebui. */
+  links?: { needs?: LessonLink[]; next?: LessonLink[] };
   /** Note scrise de mână pe marginea caietului, puse lângă secțiunea potrivită. */
   margin?: Partial<Record<SectionKey, string>>;
   explore?: ExploreDef;

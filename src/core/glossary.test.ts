@@ -67,6 +67,23 @@ describe('textele lecțiilor', () => {
   }
 });
 
+describe('„de ce am făcut asta?” și legăturile', () => {
+  for (const c of chapters) {
+    for (const l of c.lessons) {
+      it(`${c.id}/${l.id}`, () => {
+        // pașii demonstrațiilor au nevoie de DOM; îi verifică testul din browser (explain.spec.ts)
+        const whys = (l.example?.why ?? []).filter((x): x is string => !!x);
+        for (const w of whys) expect(wordCount(w), `${l.id}: „${w.slice(0, 40)}…” are ${wordCount(w)} cuvinte`).toBeLessThanOrEqual(SHORT_MAX_WORDS);
+        for (const k of [...(l.links?.needs ?? []), ...(l.links?.next ?? [])]) {
+          const ch = findChapter(k.chapter);
+          expect(ch?.lessons.some((x) => x.id === k.lesson), `${l.id} → ${k.chapter}/${k.lesson}`).toBe(true);
+          expect(k.chapter === c.id && k.lesson === l.id, `${l.id} trimite la el însuși`).toBe(false);
+        }
+      });
+    }
+  }
+});
+
 describe('ajutoarele pentru texte și Dicționarul', () => {
   it('g() și sym() fac butoane cu atributele potrivite', () => {
     expect(g('baza-mare', 'baza mare')).toBe('<button type="button" class="gl" data-g="baza-mare">baza mare</button>');
