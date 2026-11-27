@@ -308,7 +308,7 @@ export const ariaLesson: LessonDef = {
   statement: `
     <p>Aria trapezului e <b>suma bazelor înmulțită cu înălțimea, totul împărțit la 2</b>.</p>
     <p>Cum (<i>B</i> + <i>b</i>) : 2 e chiar linia mijlocie, aria se poate scrie mai scurt: <b>linia mijlocie ori înălțimea</b>.</p>`,
-  formula: `aria = ${frac('(B + b) · h', '2')} = Lm · h`,
+  formula: `aria = ${frac('(B + b) · h', '2')} <span class="nw">= Lm · h</span>`,
   margin: {
     statement: 'Cele două formule dau același rezultat. Folosește-o pe cea pentru care ai datele.',
     explore: 'Schimbă tipul trapezului: formula merge la toate.',

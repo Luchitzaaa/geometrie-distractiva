@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
-    "shots": "playwright test --trace off"
+    "shots": "playwright test --trace off",
+    "share": "vite build --mode single && node scripts/single-html.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
