@@ -24,6 +24,9 @@ html = html.replace(/<script type="module"[^>]*src="\.\/([^"]+)"[^>]*><\/script>
 const icon = readFileSync(join(dir, 'favicon.svg'), 'utf8');
 html = html.replace(/href="\.\/favicon\.svg"/, `href="data:image/svg+xml,${encodeURIComponent(icon)}"`);
 
+// manifestul și iconița de instalare țin de varianta publicată (PWA); fișierul unic nu se instalează
+html = html.replace(/<link rel="manifest"[^>]*>\s*/, '').replace(/<link rel="apple-touch-icon"[^>]*>\s*/, '');
+
 // nu trebuie să mai rămână trimiteri spre fișiere separate
 const leftovers = html.match(/(src|href)="\.\/[^"]+"/g);
 if (leftovers) throw new Error(`Au rămas fișiere externe: ${leftovers.join(', ')}`);
