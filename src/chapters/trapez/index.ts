@@ -4,8 +4,12 @@ import { liniaMijlocie } from './lessons/linia-mijlocie';
 import { segmentDiag } from './lessons/segment-diagonale';
 import { ariaLesson } from './lessons/aria';
 import { unghiuriLesson } from './lessons/unghiuri';
+import { isoUnghiuri } from './lessons/isoscel-unghiuri';
+import { isoDiagonale } from './lessons/isoscel-diagonale';
+import { isoProiectie } from './lessons/isoscel-proiectie';
+import { dreptunghic } from './lessons/dreptunghic';
 
-const lessons = [intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson];
+const lessons = [intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic];
 
 export const trapez: Chapter = {
   id: 'trapez',

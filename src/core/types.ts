@@ -79,6 +79,8 @@ export interface ExampleDef {
 }
 
 export interface ExploreDef {
+  /** Titlul secțiunii; implicit „Încearcă pe orice trapez”. */
+  title?: string;
   intro: string;
   mount(host: HTMLElement): void;
 }

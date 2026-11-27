@@ -19,7 +19,7 @@ export function checkNumeric(q: Pick<NumericQuestion, 'answer' | 'tolerance' | '
   if (m) return { status: 'wrong', msg: m.msg, known: true };
   return {
     status: 'wrong',
-    msg: `Nu iese ${num(v)}. Refă calculul pas cu pas sau cere un indiciu.`,
+    msg: `Nu iese ${num(v)}. Refă calculul pas cu pas.`,
     known: false,
   };
 }

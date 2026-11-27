@@ -50,7 +50,7 @@ export function homePage(): HTMLElement {
       'section',
       {},
       h('h1', {}, 'Geometrie, pe înțeles'),
-      h('p', {}, 'Reguli scurte, desene pe care le poți trage cu degetul și probleme cu alte numere la fiecare încercare.'),
+      h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
       list,
       h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoar-o.'),
     ),
@@ -58,8 +58,8 @@ export function homePage(): HTMLElement {
       'aside',
       { class: 'side-note' },
       h('p', {}, 'Începe cu trapezul. Celelalte capitole apar pe rând.'),
-      h('p', {}, 'Progresul rămâne doar pe telefonul tău. Nu ai cont, nu trimitem nimic.'),
-      h('p', { class: 'red' }, 'Fă desenul întâi. Abia apoi calculul.'),
+      h('p', {}, 'Progresul se salvează doar pe telefonul tău. Nu ai nevoie de cont.'),
+      h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
     ),
   );
 }
@@ -98,8 +98,8 @@ export function chapterPage(c: Chapter): HTMLElement {
     h(
       'aside',
       { class: 'side-note' },
-      h('p', {}, 'Lecțiile 1–4 merg la orice trapez.'),
-      h('p', { class: 'red' }, 'Proprietățile isoscelului NU merg la orice trapez!'),
+      h('p', {}, 'Lecțiile 1-4 merg la orice trapez.'),
+      h('p', { class: 'red' }, 'Lecțiile 5-7 merg doar la trapezul isoscel. Verifică asta în enunț.'),
       h('p', {}, 'Lecția 0 e doar vocabularul. Dacă îl știi, sari peste ea.'),
     ),
   );

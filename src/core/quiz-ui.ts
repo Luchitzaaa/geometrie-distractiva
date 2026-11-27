@@ -193,7 +193,7 @@ export function renderQuiz(gens: QuestionGen[], opts: { onScore?: (score: number
 function verdictLine(score: number): string {
   if (score === 1) return 'Le știi. Poți trece mai departe.';
   if (score >= 0.75) return 'Bine. Uită-te încă o dată la ce ai greșit.';
-  if (score >= 0.5) return 'Pe jumătate. Recitește partea cu greșeli frecvente.';
+  if (score >= 0.5) return 'Ai jumătate. Recitește greșelile frecvente.';
   return 'Încă nu. Reia exemplul rezolvat, apoi încearcă din nou.';
 }
 

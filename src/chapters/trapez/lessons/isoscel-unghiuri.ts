@@ -1,0 +1,279 @@
+import type { LessonDef, QuestionGen, ExerciseGen } from '../../../core/types';
+import { trapFigure, angleOverlay, pathOverlay } from '../figure';
+import { ticksPath } from '../../../core/svg';
+import { pt } from '../../../core/geometry';
+import { deg, cmv } from '../../../core/format';
+import { TrapScene, shapeVerts, calc, pivot } from '../kit';
+import { sketch } from '../sketch';
+import type { Measures } from '../model';
+
+const r0 = (v: number) => Math.round(v);
+const isIso = (m: Measures) => Math.abs(m.AD - m.BC) < 1e-9;
+
+/** Definiția, folosită la începutul tuturor lecțiilor despre isoscel. */
+export const ISO_DEF =
+  '<p>Un trapez e <b>isoscel</b> când laturile neparalele sunt egale: <i>AD</i> = <i>BC</i>. Asta e definiția, iar proprietățile de mai jos decurg din ea.</p>';
+
+const proof: LessonDef['proof'] = {
+  intro: 'Ne trebuie congruența triunghiurilor dreptunghice (cazul ipotenuză-catetă, IC) și regula din lecția 4.',
+  build(variant) {
+    const v = shapeVerts('isoscel', variant, 230);
+    const T = new TrapScene(v, 'unghiurile de la baze ale trapezului isoscel');
+    const E = pt(v.D.x, v.A.y);
+    const F = pt(v.C.x, v.B.y);
+    const axis = (v.A.x + v.B.x) / 2;
+    T.ticks('tAD', v.A, v.D, 1).ticks('tBC', v.B, v.C, 1);
+    T.seg('DE', v.D, E, 'aux dashed', 'aux').seg('CF', v.C, F, 'aux dashed', 'aux');
+    T.right('rE', E, v.D, v.A).right('rF', F, v.C, v.B);
+    T.label('lE', pt(E.x, E.y + 15), 'E', 'lbl small').label('lF', pt(F.x, F.y + 15), 'F', 'lbl small');
+    T.fill('ADE', [v.A, v.D, E], 'fill-piece blue');
+    T.fill('BCF', [v.B, v.C, F], 'fill-piece blue');
+    T.fill('flip', [v.A, v.D, E], 'piece-outline');
+    T.arc('aA', v.A, v.D, v.B, 20, 'arc em').arc('aB', v.B, v.A, v.C, 20, 'arc em');
+    T.arc('aC', v.C, v.B, v.D, 18, 'arc', 2).arc('aD', v.D, v.C, v.A, 18, 'arc', 2);
+    return {
+      scene: T.sc,
+      steps: [
+        {
+          text: 'Trapezul <i>ABCD</i> e isoscel: <i>AD</i> = <i>BC</i> (liniuțele arată laturile egale).',
+          apply: (s, a) => s.show(['tAD', 'tBC'], a),
+        },
+        {
+          text: 'Ducem înălțimile <i>DE</i> și <i>CF</i>, perpendiculare pe baza mare.',
+          apply: (s, a) => s.show(['DE', 'CF', 'rE', 'rF', 'lE', 'lF'], a),
+        },
+        {
+          text: 'Triunghiurile <i>ADE</i> și <i>BCF</i> sunt dreptunghice. Au ipotenuzele egale (<i>AD</i> = <i>BC</i>) și câte o catetă egală (<i>DE</i> = <i>CF</i> = <i>h</i>). Deci sunt congruente (cazul IC).',
+          apply: (s, a) => s.show(['ADE', 'BCF'], a),
+        },
+        {
+          text: 'Ca să vezi asta: răsturnăm triunghiul <i>ADE</i> peste axa trapezului. Cade exact peste <i>BCF</i>.',
+          apply: async (s, a) => {
+            await s.show(['flip'], a);
+            pivot(s.get('flip'), pt(axis, v.A.y));
+            await s.move('flip', [{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }], a, 1300);
+          },
+        },
+        {
+          text: 'Din congruență, unghiurile de lângă baza mare sunt egale: <b>∢<i>A</i> = ∢<i>B</i></b>.',
+          apply: (s, a) => {
+            s.hide(['flip']);
+            return s.show(['aA', 'aB'], a);
+          },
+        },
+        {
+          text: 'Iar din lecția 4: ∢<i>D</i> = 180° − ∢<i>A</i> și ∢<i>C</i> = 180° − ∢<i>B</i>. Cum ∢<i>A</i> = ∢<i>B</i>, rezultă și <b>∢<i>C</i> = ∢<i>D</i></b>.',
+          apply: (s, a) => s.show(['aC', 'aD'], a),
+        },
+      ],
+    };
+  },
+};
+
+const ex = (() => {
+  const A = 70;
+  return {
+    problem: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>A</i> = ${A}°. Află celelalte trei unghiuri.</p>`,
+    figure: () => sketch({ kind: 'isoscel', B: 10, b: 10 - 2 * (3 / Math.tan((A * Math.PI) / 180)), h: 3, equalLegs: true, angles: { A: `${A}°`, B: '?', C: '?', D: '?' } }),
+    steps: [
+      `Trapezul e isoscel, deci unghiurile de la baza mare sunt egale: ${calc(`∢B = ∢A = ${A}°`)}`,
+      `∢<i>D</i> e alăturat cu ∢<i>A</i> pe latura <i>AD</i>: ${calc(`∢D = 180° − ${A}° = ${180 - A}°`)}`,
+      `Unghiurile de la baza mică sunt și ele egale: ${calc(`∢C = ∢D = ${180 - A}°`)}`,
+      `Verificare: ${calc(`${A} + ${A} + ${180 - A} + ${180 - A} = 360`)}`,
+    ],
+    answer: `Răspuns: <span class="mono">∢B = ${A}°</span>, <span class="mono">∢C = ∢D = ${180 - A}°</span>.`,
+  };
+})();
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'iso-c-din-a',
+    make(rng) {
+      const A = rng.int(35, 85);
+      return {
+        type: 'numeric',
+        prompt: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>A</i> = ${A}°. Cât e ∢<i>C</i>?</p>`,
+        answer: 180 - A,
+        unit: '°',
+        mistakes: [
+          { value: A, msg: '∢C e la baza mică, nu la aceeași bază cu ∢A. Egal cu ∢A e ∢B.' },
+          { value: 360 - A, msg: '360° e suma tuturor unghiurilor. Folosește perechea suplementară.' },
+          { value: 90 - A, msg: 'Suma e 180°, nu 90°.' },
+        ],
+        hints: ['Unde stă ∢C? La baza mare sau la baza mică?', 'La isoscel, ∢C = ∢D. Iar ∢D se află din ∢A.', `∢D = 180° − ${A}°, deci și ∢C la fel.`],
+        explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'iso-b-din-d',
+    make(rng) {
+      const D = rng.int(95, 145);
+      return {
+        type: 'numeric',
+        prompt: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>D</i> = ${D}°. Cât e ∢<i>B</i>?</p>`,
+        answer: 180 - D,
+        unit: '°',
+        mistakes: [
+          { value: D, msg: '∢B e la baza mare, ∢D la baza mică. Nu sunt egale.' },
+          { value: 360 - D, msg: 'Folosește perechea suplementară (180°), nu suma tuturor (360°).' },
+        ],
+        hints: ['Ce unghi e egal cu ∢D în trapezul isoscel?', '∢C = ∢D, iar ∢B + ∢C = 180°.', `∢B = 180° − ${D}°.`],
+        explain: `<p>${calc(`∢C = ∢D = ${D}°`)}${calc(`∢B = 180° − ${D}° = ${180 - D}°`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'iso-diferenta',
+    make(rng) {
+      const d = 2 * rng.int(5, 40);
+      const A = (180 - d) / 2;
+      return {
+        type: 'numeric',
+        prompt: `<p>Într-un trapez isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>), ∢<i>C</i> e cu ${d}° mai mare decât ∢<i>A</i>. Cât e ∢<i>B</i>?</p>`,
+        answer: A,
+        unit: '°',
+        mistakes: [
+          { value: A + d, msg: `${A + d}° e ∢C (și ∢D). ∢B e egal cu ∢A, cel mic.` },
+          { value: 180 - d, msg: `Ai scăzut diferența din 180°. Rezultatul, ${180 - d}°, înseamnă de două ori ∢A, deci mai împarte la 2.` },
+          { value: 90 - d, msg: 'Pornește de la ∢A + ∢D = 180°, cu ∢D = ∢C = ∢A + diferența.' },
+        ],
+        hints: [
+          '∢D = ∢C, deci și ∢D e cu aceeași diferență mai mare decât ∢A.',
+          `∢A + ∢D = 180°, adică ∢A + ∢A + ${d}° = 180°.`,
+          `2 · ∢A = ${180 - d}°. Iar ∢B = ∢A.`,
+        ],
+        explain: `<p>${calc(`2 · ∢A + ${d}° = 180° ⇒ ∢A = ${A}°`)}${calc(`∢B = ∢A = ${A}°`)}</p>`,
+      };
+    },
+  },
+];
+
+export const isoUnghiQuiz: QuestionGen[] = [
+  {
+    id: 'iso-unghi-c',
+    make(rng) {
+      const A = rng.int(40, 80);
+      return {
+        type: 'numeric',
+        prompt: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>A</i> = ${A}°. Cât e ∢<i>C</i>?</p>`,
+        figure: () => sketch({ kind: 'isoscel', B: 10, b: 10 - 2 * (3 / Math.tan((A * Math.PI) / 180)), h: 3, equalLegs: true, angles: { A: `${A}°`, C: '?' } }),
+        answer: 180 - A,
+        unit: '°',
+        mistakes: [
+          { value: A, msg: '∢C nu e la aceeași bază cu ∢A. Egale cu ∢A e doar ∢B.' },
+          { value: 360 - A, msg: '∢A și ∢D au împreună 180°, iar ∢C e egal cu ∢D.' },
+        ],
+        explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'iso-oarecare',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>Un trapez <b>oarecare</b> <i>ABCD</i> are ∢<i>A</i> = 70°. Ce poți spune despre ∢<i>B</i>?</p>',
+      options: [
+        { text: 'nu se poate afla doar din atât', correct: true },
+        { text: '∢B = 70°', why: 'Ar fi adevărat doar dacă trapezul ar fi isoscel. Aici nu știm asta.' },
+        { text: '∢B = 110°', why: '110° e ∢D, perechea lui ∢A de pe latura AD. Despre ∢B nu știm nimic.' },
+        { text: '∢B = 20°', why: 'Nu există nicio regulă care să lege așa ∢A și ∢B.' },
+      ],
+      explain: 'Fără să știi că trapezul e isoscel, ∢A și ∢B pot fi oricât.',
+    }),
+  },
+  {
+    id: 'iso-unghi-a-din-d',
+    make(rng) {
+      const D = rng.int(95, 150);
+      return {
+        type: 'numeric',
+        prompt: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>D</i> = ${D}°. Cât e ∢<i>A</i>?</p>`,
+        answer: 180 - D,
+        unit: '°',
+        mistakes: [{ value: D, msg: '∢A și ∢D sunt pe aceeași latură neparalelă, deci suplementare.' }],
+        explain: `<p>${calc(`∢A = 180° − ${D}° = ${180 - D}°`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'iso-care-egale',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>În trapezul isoscel <i>ABCD</i> cu <i>AB</i> ∥ <i>CD</i>, care unghiuri sunt egale?</p>',
+      options: [
+        { text: '∢A = ∢B și ∢C = ∢D', correct: true },
+        { text: '∢A = ∢C și ∢B = ∢D', why: 'Ăsta ar fi paralelogramul: unghiurile opuse egale. La trapezul isoscel, unghiurile egale sunt cele de lângă aceeași bază.' },
+        { text: '∢A = ∢D și ∢B = ∢C', why: '∢A și ∢D sunt suplementare (180°). Ar fi egale doar dacă ar avea 90° fiecare.' },
+        { text: 'toate patru', why: 'Atunci ar avea toate 90°, iar figura ar fi dreptunghi, nu trapez.' },
+      ],
+      explain: 'Egalitatea merge „de-a lungul” fiecărei baze.',
+    }),
+  },
+];
+
+export const isoUnghiuri: LessonDef = {
+  id: 'isoscel-unghiurile',
+  title: 'Trapezul isoscel: unghiurile de la baze',
+  short: '∢A = ∢B, ∢C = ∢D',
+  kind: 'full',
+  scope: 'doar la trapezul isoscel',
+  statement: `${ISO_DEF}
+    <p>Într-un trapez isoscel, <b>unghiurile de lângă aceeași bază sunt egale</b>: cele două de lângă baza mare între ele, cele două de lângă baza mică între ele.</p>`,
+  formula: '∢A = ∢B<br>∢C = ∢D<small>numai dacă AD = BC</small>',
+  margin: {
+    statement: 'La trapezul oarecare NU e adevărat. Verifică în desen.',
+    explore: 'Apasă „oarecare” și trage de C: unghiurile de jos nu mai sunt egale.',
+    pitfalls: 'Egalitatea e de-a lungul bazei: A cu B, C cu D.',
+  },
+  explore: {
+    title: 'Compară cu un trapez oarecare',
+    intro: 'Compară cele două tipuri. La isoscel trage de colțuri: unghiurile roșii rămân egale între ele, la fel cele albastre.',
+    mount(host) {
+      const fig = trapFigure({
+        kind: 'isoscel',
+        kindSwitch: ['isoscel', 'oarecare'],
+        overlays: [
+          pathOverlay((m) => (isIso(m) ? `${ticksPath(m.v.A, m.v.D, 1)} ${ticksPath(m.v.B, m.v.C, 1)}` : ''), 'mark'),
+          angleOverlay((m) => [m.v.A, m.v.D, m.v.B], (m) => deg(r0(m.angA)), 'arc em'),
+          angleOverlay((m) => [m.v.B, m.v.A, m.v.C], (m) => deg(r0(m.angB)), 'arc em'),
+          angleOverlay((m) => [m.v.C, m.v.B, m.v.D], (m) => deg(r0(m.angC)), 'arc', 18, 2),
+          angleOverlay((m) => [m.v.D, m.v.C, m.v.A], (m) => deg(r0(m.angD)), 'arc', 18, 2),
+        ],
+        readout: (m) => [
+          { label: 'AD / BC', value: `${cmv(m.AD)} / ${cmv(m.BC)}` },
+          { label: '∢A / ∢B', value: `${r0(m.angA)}° / ${r0(m.angB)}°`, em: true },
+          { label: '∢D / ∢C', value: `${r0(m.angD)}° / ${r0(m.angC)}°` },
+        ],
+        check: (m) =>
+          isIso(m)
+            ? 'Laturile neparalele sunt egale, deci ∢<i>A</i> = ∢<i>B</i> și ∢<i>C</i> = ∢<i>D</i>.'
+            : Math.abs(m.angA - m.angB) < 0.5
+              ? 'Ai tras colțurile până când a ieșit simetric, deci acum e chiar isoscel.'
+              : '<i>AD</i> ≠ <i>BC</i>, deci trapezul nu e isoscel. Vezi că nici ∢<i>A</i> ≠ ∢<i>B</i>.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  example: ex,
+  pitfalls: [
+    {
+      wrong: 'orice trapez are ∢A = ∢B',
+      right: 'doar trapezul isoscel are ∢A = ∢B',
+      why: 'E capcana numărul unu din capitol. Înainte să folosești proprietatea, verifică în enunț că scrie „isoscel” sau că AD = BC.',
+    },
+    {
+      wrong: '∢A = ∢C',
+      right: '∢A = ∢B',
+      why: '∢A și ∢C sunt opuse. Egalitatea e între unghiurile de lângă aceeași bază.',
+    },
+    {
+      wrong: '∢A = ∢D',
+      right: '∢A + ∢D = 180°',
+      why: 'Pe latura neparalelă unghiurile sunt suplementare, la orice trapez, inclusiv la isoscel.',
+    },
+  ],
+  exercises,
+  quiz: isoUnghiQuiz,
+};

@@ -310,9 +310,9 @@ export const ariaLesson: LessonDef = {
     <p>Cum (<i>B</i> + <i>b</i>) : 2 e chiar linia mijlocie, aria se poate scrie mai scurt: <b>linia mijlocie ori înălțimea</b>.</p>`,
   formula: `aria = ${frac('(B + b) · h', '2')} = Lm · h`,
   margin: {
-    statement: 'Două formule, același rezultat. Alege-o pe cea pentru care ai datele.',
+    statement: 'Cele două formule dau același rezultat. Folosește-o pe cea pentru care ai datele.',
     explore: 'Schimbă tipul trapezului: formula merge la toate.',
-    proof: 'Din trapez se face un dreptunghi, cu aceeași arie.',
+    proof: 'Dacă o latură e perpendiculară pe baze, din partea aceea nu mai tai nimic.',
     pitfalls: 'Aria iese în cm², perimetrul în cm. Nu le amesteca.',
   },
   explore: {

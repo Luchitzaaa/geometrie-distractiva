@@ -54,7 +54,7 @@ function exploreMount(host: HTMLElement): void {
       { label: 'MN măsurat', value: cmv(m.Lm), em: true },
     ],
     check: (m) =>
-      `Cu formula: (${num(m.B)} + ${num(m.b)}) : 2 = <b>${num(linieMijlocie(m.B, m.b))} cm</b>. Exact cât am măsurat.`,
+      `Cu formula: (${num(m.B)} + ${num(m.b)}) : 2 = <b>${num(linieMijlocie(m.B, m.b))} cm</b>, cât ai măsurat și pe desen.`,
   });
 
   const range = h('input', {
@@ -165,7 +165,7 @@ const proof: LessonDef['proof'] = {
           },
         },
         {
-          text: 'Dar <i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>. Așa că <b><i>MN</i> = (<i>B</i> + <i>b</i>) : 2</b>, iar <i>MN</i> ∥ <i>AB</i> ∥ <i>CD</i>. Am demonstrat ambele părți ale regulii.',
+          text: 'Dar <i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>. Așa că <b><i>MN</i> = (<i>B</i> + <i>b</i>) : 2</b>, iar <i>MN</i> ∥ <i>AB</i> ∥ <i>CD</i>.',
           apply: (s, a) => s.show(['lblAE', 'lblMN'], a),
         },
       ],
@@ -345,7 +345,7 @@ export const lmQuiz: QuestionGen[] = [
       prompt: '<p>Linia mijlocie a unui trapez este mereu paralelă cu:</p>',
       options: [
         { text: 'bazele', correct: true },
-        { text: 'laturile neparalele', why: 'Ea unește tocmai mijloacele laturilor neparalele, deci le taie.' },
+        { text: 'laturile neparalele', why: 'Pleacă de pe o latură neparalelă și ajunge pe cealaltă, deci le taie pe amândouă.' },
         { text: 'înălțimea', why: 'Înălțimea e perpendiculară pe baze, iar linia mijlocie e paralelă cu bazele. Deci linia mijlocie e perpendiculară pe înălțime.' },
         { text: 'diagonala AC', why: 'Linia mijlocie taie diagonalele chiar în mijlocul lor.' },
       ],
@@ -367,8 +367,8 @@ export const liniaMijlocie: LessonDef = {
   formula: `${LM}<small>adică media bazelor</small>`,
   margin: {
     statement: 'Lm stă exact la jumătatea drumului dintre b și B. De exemplu, cu b = 4 și B = 10 iese Lm = 7.',
-    explore: 'Mută cursorul. Segmentul punctat crește uniform, iar la jumătate e exact media bazelor.',
-    proof: 'Trucul cu punctul E e clasic. Îl revezi și la alte figuri.',
+    explore: 'Lipit de baza mică, segmentul are b. Lipit de baza mare, are B.',
+    proof: 'Ține minte trucul cu punctul E: prelungești un segment până întâlnește o bază.',
     pitfalls: 'Verificare rapidă: Lm trebuie să iasă între b și B.',
   },
   explore: {

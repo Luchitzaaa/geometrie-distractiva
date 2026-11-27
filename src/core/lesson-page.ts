@@ -55,7 +55,8 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 2. Desen interactiv
   if (lesson.explore) {
     const host = h('div', { class: 'explore' });
-    section('explore', lesson.kind === 'intro' ? 'Trage de colțuri' : TITLES.explore, [rich('p', lesson.explore.intro), host]);
+    const title = lesson.explore.title ?? (lesson.kind === 'intro' ? 'Trage de colțuri' : TITLES.explore);
+    section('explore', title, [rich('p', lesson.explore.intro), host]);
     lesson.explore.mount(host);
   }
 

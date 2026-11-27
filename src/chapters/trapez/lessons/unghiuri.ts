@@ -153,7 +153,7 @@ export const unghiQuiz: QuestionGen[] = [
         mistakes: [
           { value: A, msg: 'Nu sunt egale: ∢A + ∢D = 180°.' },
           { value: 90 - A, msg: 'Aici suma e 180°, nu 90°.' },
-          { value: 360 - A, msg: '360° e suma tuturor unghiurilor. Perechea A–D face 180°.' },
+          { value: 360 - A, msg: '360° e suma tuturor celor patru unghiuri. ∢A și ∢D au împreună doar 180°.' },
         ],
         explain: `<p>${calc(`180° − ${A}° = ${180 - A}°`)}</p>`,
       };
@@ -185,7 +185,7 @@ export const unghiQuiz: QuestionGen[] = [
         unit: '°',
         mistakes: [
           { value: B, msg: '∢B și ∢C sunt alăturate laturii BC, deci suplementare, nu egale.' },
-          { value: 360 - B, msg: 'Perechea B–C face 180°, nu 360°.' },
+          { value: 360 - B, msg: '∢B și ∢C au împreună 180°. 360° e suma tuturor unghiurilor.' },
         ],
         explain: `<p>${calc(`∢C = 180° − ${B}° = ${180 - B}°`)}</p>`,
       };
@@ -199,7 +199,7 @@ export const unghiQuiz: QuestionGen[] = [
       answer: 360,
       unit: '°',
       mistakes: [
-        { value: 180, msg: '180° e suma unghiurilor unui triunghi, sau a unei singure perechi A–D. Trapezul are două astfel de perechi.' },
+        { value: 180, msg: '180° e suma unghiurilor unui triunghi. La trapez, 180° fac doar ∢A și ∢D, iar ∢B și ∢C mai adaugă încă 180°.' },
         { value: 720, msg: 'Prea mult: (∢A + ∢D) + (∢B + ∢C) = 180° + 180°.' },
       ],
       explain: `<p>${calc('(∢A + ∢D) + (∢B + ∢C) = 180° + 180° = 360°')}</p>`,

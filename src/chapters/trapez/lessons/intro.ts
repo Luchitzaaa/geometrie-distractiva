@@ -21,7 +21,7 @@ export const intro: LessonDef = {
     explore: 'La trapezul dreptunghic, latura AD chiar este înălțimea. Vezi lecția 8.',
   },
   explore: {
-    intro: 'Alege tipul de trapez și trage de colțuri. Bazele rămân paralele orice ai face, și tocmai asta îl face să fie trapez.',
+    intro: 'Alege tipul de trapez și trage de colțuri. Orice ai face, bazele rămân paralele, așa că figura rămâne trapez.',
     mount(host) {
       const fig = trapFigure({
         kind: 'oarecare',

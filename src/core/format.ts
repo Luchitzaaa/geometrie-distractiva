@@ -4,7 +4,7 @@ export const UNIT_PER_CM = 40; // în desene: 1 cm = 40 unități SVG, deci 1 p�
 export const SQUARE = UNIT_PER_CM / 2;
 
 export function num(v: number, maxDecimals = 2): string {
-  if (!Number.isFinite(v)) return '—';
+  if (!Number.isFinite(v)) return '?';
   const f = 10 ** maxDecimals;
   let r = Math.round(v * f) / f;
   if (Object.is(r, -0)) r = 0;
