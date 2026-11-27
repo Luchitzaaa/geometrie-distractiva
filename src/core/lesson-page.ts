@@ -35,14 +35,35 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   );
 
   let n = 0;
-  const section = (key: SectionKey | null, title: string, body: Node[]): HTMLElement => {
+  /**
+   * O secțiune a lecției. Dacă `body` e o funcție, conținutul se construiește abia când secțiunea
+   * ajunge aproape de ecran: la deschiderea lecției, telefonul lucrează doar pentru ce se vede.
+   */
+  const section = (key: SectionKey | null, title: string, body: Node[] | (() => Node[])): HTMLElement => {
     n++;
+    const lazy = typeof body === 'function';
+    const holder = lazy ? h('div', { class: 'lazy-body' }) : null;
     const sec = h(
       'section',
       { class: `sec sec-${key ?? 'extra'}`, id: key ?? `extra-${n}` },
       h('h2', {}, h('span', { class: 'sec-n' }, `${n}.`), ' ', title),
-      ...body,
+      ...(lazy ? [holder!] : body),
     );
+    if (lazy) {
+      const build = () => holder!.replaceWith(...(body as () => Node[])());
+      if (typeof IntersectionObserver === 'undefined') build();
+      else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            io.disconnect();
+            build();
+          },
+          { rootMargin: '700px 0px' },
+        );
+        io.observe(sec);
+      }
+    }
     const note = key ? lesson.margin?.[key] : undefined;
     if (note) sec.appendChild(rich('aside', note, 'note'));
     art.appendChild(sec);
@@ -59,14 +80,18 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     const host = h('div', { class: 'explore' });
     const title = lesson.explore.title ?? (lesson.kind === 'intro' ? 'Trage de colțuri' : TITLES.explore);
     section('explore', title, [rich('p', lesson.explore.intro), host]);
-    lesson.explore.mount(host);
+    // desenul se construiește după primul cadru: textul de sus apare pe ecran fără să-l aștepte
+    const mount = lesson.explore.mount;
+    requestAnimationFrame(() => mount(host));
   }
 
   // 3. Demonstrație
   if (lesson.proof) {
+    const proofDef = lesson.proof;
+    section('proof', TITLES.proof, () => {
     const host = h('div', {});
     // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
-    const animated = renderProof(lesson.proof, { lazy: true, onFinish: () => progress.markProof(chapter.id, lesson.id) });
+    const animated = renderProof(proofDef, { lazy: true, onFinish: () => progress.markProof(chapter.id, lesson.id) });
     if (lesson.schoolProofs?.length) {
       // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet.
       const written = h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof));
@@ -82,30 +107,30 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
       }
       host.append(tabs, animated, written);
     } else host.appendChild(animated);
-    section('proof', TITLES.proof, [host]);
+    return [host];
+    });
   }
 
   // 4. Exemplu rezolvat
   if (lesson.example) {
     const ex = lesson.example;
-    const fig = h('div', { class: 'example-fig' });
-    const steps = h('ol', { class: 'solution' }, ...ex.steps.map((s) => rich('li', s)));
-    section('example', TITLES.example, [
+    section('example', TITLES.example, () => [
       rich('div', ex.problem, 'problem'),
-      fig,
+      // schița se trasează singură când intră în ecran (vezi sketch)
+      h('div', { class: 'example-fig' }, ex.figure ? withReplay(ex.figure()) : null),
       h('p', { class: 'sol-label' }, 'Rezolvare'),
-      steps,
+      h('ol', { class: 'solution' }, ...ex.steps.map((s) => rich('li', s))),
       rich('p', ex.answer, 'answer-line'),
     ]);
-    // schița se trasează singură când intră în ecran (vezi sketch)
-    if (ex.figure) fig.appendChild(withReplay(ex.figure()));
   }
 
   // Secțiuni speciale ale lecției
   for (const extra of lesson.extra ?? []) {
-    const host = h('div', {});
-    section(null, extra.title, [host]);
-    extra.mount(host);
+    section(null, extra.title, () => {
+      const host = h('div', {});
+      extra.mount(host);
+      return [host];
+    });
   }
 
   // 5. Greșeli frecvente
@@ -129,46 +154,52 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
 
   // 6. Exerciții cu indicii
   if (lesson.exercises?.length) {
-    const box = h('div', { class: 'exercises' });
-    lesson.exercises.forEach((g, i) =>
-      box.appendChild(
-        renderExercise(g, i + 1, () => progress.markExercise(chapter.id, lesson.id, g.id), (what) => mistakes.record(chapter.id, lesson.id, g.id, what)),
-      ),
-    );
-    section('exercises', TITLES.exercises, [
-      h('p', { class: 'muted' }, 'Indiciile apar câte unul. Încearcă întâi fără ele.'),
-      box,
-    ]);
+    const gens = lesson.exercises;
+    section('exercises', TITLES.exercises, () => {
+      const box = h('div', { class: 'exercises' });
+      gens.forEach((g, i) =>
+        box.appendChild(
+          renderExercise(g, i + 1, () => progress.markExercise(chapter.id, lesson.id, g.id), (what) => mistakes.record(chapter.id, lesson.id, g.id, what)),
+        ),
+      );
+      return [h('p', { class: 'muted' }, 'Indiciile apar câte unul. Încearcă întâi fără ele.'), box];
+    });
   }
 
   // Antrenament în plus
   const pr = lesson.practice;
   const practiceList = (gens: QuestionGen[] | undefined, title: string, note: string) => {
     if (!gens?.length) return;
-    const box = h('div', { class: 'practice' });
-    gens.forEach((g, i) =>
-      box.appendChild(
-        practiceItem(g, i + 1, (first, what) => {
-          progress.recordPractice(chapter.id, lesson.id, g.id, first);
-          if (!first) mistakes.record(chapter.id, lesson.id, g.id, what ?? 'Greșit din prima.');
-        }),
-      ),
-    );
-    section(null, title, [h('p', { class: 'muted' }, note), box]);
+    section(null, title, () => {
+      const box = h('div', { class: 'practice' });
+      gens.forEach((g, i) =>
+        box.appendChild(
+          practiceItem(g, i + 1, (first, what) => {
+            progress.recordPractice(chapter.id, lesson.id, g.id, first);
+            if (!first) mistakes.record(chapter.id, lesson.id, g.id, what ?? 'Greșit din prima.');
+          }),
+        ),
+      );
+      return [h('p', { class: 'muted' }, note), box];
+    });
   };
   practiceList(pr?.findError, 'Găsește greșeala', 'Fiecare rezolvare are un singur pas greșit. Atinge-l, apoi spune de ce e greșit.');
   practiceList(pr?.multi, 'Probleme în mai mulți pași', 'Rezolvă punctele pe rând: fiecare folosește ce ai aflat înainte.');
   practiceList(pr?.draw, 'Fără desen dat', 'Desenul îl faci tu, în atelier. Abia apoi calculezi.');
   if (pr?.exam?.length) {
-    const box = h('div', { class: 'practice' });
-    pr.exam.forEach((g, i) => box.appendChild(renderExam(g, i + 1, (got, total) => progress.recordExam(chapter.id, lesson.id, g.id, got / total))));
-    section(null, 'Ca la Evaluarea Națională', [box]);
+    const exams = pr.exam;
+    section(null, 'Ca la Evaluarea Națională', () => {
+      const box = h('div', { class: 'practice' });
+      exams.forEach((g, i) => box.appendChild(renderExam(g, i + 1, (got, total) => progress.recordExam(chapter.id, lesson.id, g.id, got / total))));
+      return [box];
+    });
   }
 
   // 7. Mini-quiz
   if (lesson.quiz?.length) {
-    section('quiz', TITLES.quiz, [
-      renderQuiz(lesson.quiz, {
+    const quiz = lesson.quiz;
+    section('quiz', TITLES.quiz, () => [
+      renderQuiz(quiz, {
         onScore: (sc) => progress.recordQuiz(chapter.id, lesson.id, sc),
         onWrong: (g, what) => mistakes.record(chapter.id, lesson.id, g.id, what),
       }),

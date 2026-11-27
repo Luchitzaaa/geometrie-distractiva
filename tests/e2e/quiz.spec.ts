@@ -1,11 +1,13 @@
 // Un elev greșește în mod tipic, primește explicația potrivită, apoi răspunde corect. Progresul se salvează.
 import { test, expect } from '@playwright/test';
+import { scrollThrough } from './helpers';
 
 test('quiz: greșeala „B + b fără :2” e recunoscută, iar progresul se salvează', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/trapez/linia-mijlocie');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await scrollThrough(page);
 
   const q = page.locator('#quiz .quiz-item').first();
   await q.scrollIntoViewIfNeeded();

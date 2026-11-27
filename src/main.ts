@@ -6,6 +6,8 @@ import { resetAll } from './core/progress';
 import { findChapter } from './chapters/registry';
 import { homePage, chapterPage, testPage, notFoundPage, mistakesPage } from './pages/pages';
 import { atelierPage, openAtelierDialog } from './atelier/atelier';
+import { fisaPage } from './pages/fisa';
+import { progresPage } from './pages/progres';
 import { registerDrawPad } from './core/drawpad';
 
 // problemele fără desen deschid atelierul peste lecție
@@ -21,6 +23,10 @@ function page(r: Route): { el: HTMLElement; title: string; nav: string } {
     case 'atelier':
       // Atelierul are doar ~7 KB comprimat: îl încărcăm direct, ca pagina să nu sară când apare.
       return { el: atelierPage(), title: 'Atelier · Caiet de geometrie', nav: 'atelier' };
+    case 'fisa':
+      return { el: fisaPage(r), title: 'Fișă de lucru · Caiet de geometrie', nav: '' };
+    case 'progres':
+      return { el: progresPage(), title: 'Progresul · Caiet de geometrie', nav: '' };
     case 'greseli':
       return { el: mistakesPage(), title: 'Caietul de greșeli · Caiet de geometrie', nav: 'greseli' };
     case 'chapter': {
@@ -37,7 +43,7 @@ function page(r: Route): { el: HTMLElement; title: string; nav: string } {
     case 'test': {
       const c = findChapter(r.chapter);
       if (!c?.ready) break;
-      return { el: testPage(c), title: `Test · ${c.title}`, nav: '' };
+      return { el: testPage(c, r.seed), title: `Test · ${c.title}`, nav: '' };
     }
   }
   return { el: notFoundPage(), title: 'Nu există · Caiet de geometrie', nav: '' };
@@ -51,7 +57,16 @@ function footer(): HTMLElement {
       location.reload();
     }
   });
-  return h('footer', { class: 'footer' }, 'Progresul se păstrează doar în acest browser. ', btn);
+  return h(
+    'footer',
+    { class: 'footer' },
+    'Progresul se păstrează doar în acest browser. ',
+    h('a', { href: '#/progres' }, 'salvează-l ca fișier'),
+    ' · ',
+    h('a', { href: '#/fisa' }, 'fișe de lucru pentru profesori'),
+    ' · ',
+    btn,
+  );
 }
 
 // Trecerea între pagini: cea veche se estompează (90 ms), cea nouă apare ușor ridicată (150 ms).
@@ -81,3 +96,11 @@ onRoute(async (r) => {
   swap();
   app.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out' });
 });
+
+// Aplicație instalabilă, care merge și offline (doar în build-ul publicat, nu în dezvoltare
+// și nu în fișierul unic de trimis, care oricum are totul în el).
+if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+  });
+}

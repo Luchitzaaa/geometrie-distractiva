@@ -1,7 +1,7 @@
 // Paginile care nu sunt lecții: cuprinsul, pagina capitolului, testul capitolului, caietul de greșeli.
 // Progresul apare ca note de margine scrise de mână (bife, cercuri), nu ca bare.
 import { h, clear } from '../core/dom';
-import { href } from '../core/router';
+import { href, absolute } from '../core/router';
 import { renderQuiz, renderQuestion } from '../core/quiz-ui';
 import { makeRng, freshSeed } from '../core/rng';
 import * as progress from '../core/progress';
@@ -70,7 +70,7 @@ export function homePage(): HTMLElement {
     h(
       'section',
       {},
-      h('h1', {}, 'Geometrie, pe înțeles'),
+      h('h1', {}, 'Geometrie distractivă'),
       h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
       list,
       h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoar-o.'),
@@ -133,8 +133,11 @@ export function chapterPage(c: Chapter): HTMLElement {
   );
 }
 
-export function testPage(c: Chapter): HTMLElement {
+export function testPage(c: Chapter, seed?: number): HTMLElement {
   const gens = c.test ?? [];
+  // un test cu seed: același pentru toată grupa (profesorul trimite linkul)
+  const shared = seed ?? freshSeed();
+  const copy = shareLinkButton(href.test(c.id, shared), 'Copiază linkul testului (aceleași întrebări pentru toți)');
   return h(
     'div',
     {},
@@ -144,12 +147,15 @@ export function testPage(c: Chapter): HTMLElement {
       h('p', { class: 'crumbs' }, h('a', { href: href.chapter(c.id) }, c.title), ' · test'),
       h('h1', {}, 'Testul capitolului'),
       h('p', {}, '10 întrebări din toate lecțiile, cu alte numere la fiecare încercare. Contează răspunsul dat din prima.'),
+      seed ? h('p', { class: 'hand-note' }, `Test primit prin link (nr. ${seed}): toată grupa are aceleași întrebări.`) : null,
+      h('p', {}, copy),
     ),
     h(
       'div',
       { class: 'sec' },
       renderQuiz(gens, {
         count: 10,
+        seed: shared,
         onScore: (s) => progress.recordTest(c.id, s),
         onWrong: (g, what) => {
           const lesson = lessonOfGen(c.id, g.id);
@@ -273,6 +279,24 @@ export function mistakesPage(): HTMLElement {
 
   draw();
   return root;
+}
+
+/** Buton care copiază un link complet; dacă clipboardul nu merge, arată linkul ca să fie copiat de mână. */
+export function shareLinkButton(hashHref: string, label: string): HTMLElement {
+  const box = h('span', { class: 'share-link' });
+  const b = h('button', { type: 'button', class: 'linkish' }, label);
+  const out = h('span', { class: 'share-out', 'aria-live': 'polite' });
+  b.addEventListener('click', async () => {
+    const url = absolute(hashHref);
+    try {
+      await navigator.clipboard.writeText(url);
+      out.textContent = ' copiat.';
+    } catch {
+      out.textContent = ' ' + url;
+    }
+  });
+  box.append(b, out);
+  return box;
 }
 
 export function notFoundPage(): HTMLElement {

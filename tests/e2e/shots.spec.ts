@@ -17,6 +17,8 @@ const ALL = [
   '#/trapez/test',
   '#/atelier',
   '#/greseli',
+  '#/fisa?c=trapez&n=6&seed=4821&en=1',
+  '#/progres',
 ].join(',');
 
 const ROUTES = (process.env.ROUTES ?? ALL)
@@ -43,7 +45,7 @@ async function settle(page: Page) {
 
 for (const w of WIDTHS) {
   for (const route of ROUTES) {
-    const slug = route.replace(/[#/]+/g, '-').replace(/^-|-$/g, '') || 'cuprins';
+    const slug = route.replace(/[#/?&=]+/g, '-').replace(/^-|-$/g, '') || 'cuprins';
     test(`${w.name} ${route}`, async ({ page }) => {
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -83,7 +85,9 @@ for (const w of WIDTHS) {
         const small = await page.evaluate(() => {
           const out: string[] = [];
           document.querySelectorAll('button, a.btn, .handle .hit, input').forEach((el) => {
-            const r = el.getBoundingClientRect();
+            // o căsuță din interiorul unei etichete se apasă pe toată eticheta
+            const target = el.matches('input[type=checkbox], input[type=radio]') && el.closest('label') ? el.closest('label')! : el;
+            const r = target.getBoundingClientRect();
             if (r.width === 0 && r.height === 0) return;
             if (el.closest('[hidden]')) return;
             if ((el as HTMLInputElement).type === 'range') return;

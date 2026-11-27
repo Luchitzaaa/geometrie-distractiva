@@ -1,5 +1,6 @@
 // Caietul de greșeli, cap-coadă: o greșeală ajunge în cutia 1, lecția se încercuiește, repetarea o urcă în cutia 2.
 import { test, expect } from '@playwright/test';
+import { scrollThrough } from './helpers';
 
 test('o greșeală intră în caiet și urcă o cutie după repetare', async ({ page }) => {
   const errors: string[] = [];
@@ -8,6 +9,7 @@ test('o greșeală intră în caiet și urcă o cutie după repetare', async ({ 
   await page.goto('/#/trapez/linia-mijlocie');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await scrollThrough(page);
 
   // greșeala tipică la prima întrebare din quiz: B + b fără împărțire
   const q = page.locator('#quiz .quiz-item').first();

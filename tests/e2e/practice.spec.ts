@@ -1,11 +1,13 @@
 // Tipurile noi de probleme, cap-coadă, pe telefon.
 import { test, expect } from '@playwright/test';
+import { scrollThrough } from './helpers';
 
 test('găsește greșeala, probleme în pași, atelier peste lecție, barem EN, demonstrație ca în caiet', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto('/#/trapez/trapezul-dreptunghic');
+  await scrollThrough(page);
 
   const proof = page.locator('#proof');
   await proof.scrollIntoViewIfNeeded();

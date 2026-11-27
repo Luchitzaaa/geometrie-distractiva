@@ -1,0 +1,140 @@
+// Fișa de lucru pentru centrul de meditații: N probleme dintr-un capitol, cu numere alese după seed,
+// și baremul pe o pagină separată. Același link (același seed) dă exact aceeași fișă.
+import { h, rich } from '../core/dom';
+import { makeRng, freshSeed } from '../core/rng';
+import { href } from '../core/router';
+import { chapters, findChapter } from '../chapters/registry';
+import { shareLinkButton } from './pages';
+import type { Chapter, Question, ExamProblem, QuestionGen } from '../core/types';
+import { num } from '../core/format';
+
+/** Problemele care merg pe hârtie: exerciții numerice, probleme în pași, probleme fără desen. */
+export function paperPool(c: Chapter): QuestionGen[] {
+  return c.lessons.flatMap((l) => [...(l.exercises ?? []), ...(l.practice?.multi ?? []), ...(l.practice?.draw ?? [])]);
+}
+
+export interface Sheet {
+  items: { n: number; q: Question }[];
+  exam?: { n: number; p: ExamProblem };
+}
+
+/** Construiește fișa: același capitol, N și seed dau mereu aceleași probleme, cu aceleași numere. */
+export function buildSheet(c: Chapter, n: number, seed: number, withExam: boolean): Sheet {
+  const rng = makeRng(seed);
+  // Pe rând din lecții diferite, ca fișa să acopere capitolul, nu doar lecția cu cele mai multe probleme.
+  const byLesson = rng
+    .shuffle(c.lessons)
+    .map((l) => rng.shuffle([...(l.exercises ?? []), ...(l.practice?.multi ?? []), ...(l.practice?.draw ?? [])] as QuestionGen[]))
+    .filter((list) => list.length);
+  const picked: QuestionGen[] = [];
+  for (let round = 0; picked.length < n; round++) {
+    for (const list of byLesson) {
+      if (picked.length >= n) break;
+      picked.push(list[round % list.length]);
+    }
+  }
+  const items = picked.map((g, i) => ({ n: i + 1, q: g.make(makeRng(rng.int(1, 2 ** 31))) }));
+  const exams = c.lessons.flatMap((l) => l.practice?.exam ?? []);
+  const exam = withExam && exams.length ? { n: n + 1, p: rng.pick(exams).make(makeRng(rng.int(1, 2 ** 31))) } : undefined;
+  return { items, exam };
+}
+
+function answerOf(q: Question): string {
+  if (q.type === 'numeric') return `${num(q.answer)} ${q.unit}`;
+  if (q.type === 'multi') return q.parts.map((p) => `${p.label} ${num(p.answer)} ${p.unit}`).join('; ');
+  return '';
+}
+
+function problemBlock(n: number, q: Question): HTMLElement {
+  const box = h('section', { class: 'sheet-item' }, h('p', { class: 'sheet-n' }, `${n}.`));
+  box.appendChild(rich('div', q.prompt, 'sheet-prompt'));
+  if (q.type === 'multi') box.appendChild(h('ul', { class: 'sheet-parts' }, ...q.parts.map((p) => h('li', {}, h('b', { class: 'part-label' }, p.label), ' ', p.prompt))));
+  if (q.figure) box.appendChild(h('div', { class: 'sheet-fig' }, q.figure()));
+  if ((q.type === 'numeric' || q.type === 'multi') && q.drawFirst) box.appendChild(h('p', { class: 'hand-note' }, 'Fă desenul singur, pe pătrățele.'));
+  box.appendChild(h('div', { class: 'sheet-work', 'aria-hidden': 'true' }));
+  return box;
+}
+
+export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en?: boolean }): HTMLElement {
+  const ready = chapters.filter((c) => c.ready);
+  const c = findChapter(opts.chapter ?? '') ?? ready[0];
+  const n = opts.n ?? 6;
+  const seed = opts.seed ?? freshSeed();
+  const en = opts.en ?? true;
+  const go = (patch: Partial<{ c: string; n: number; seed: number; en: boolean }>) => {
+    location.hash = href.fisa(patch.c ?? c.id, patch.n ?? n, patch.seed ?? seed, patch.en ?? en);
+  };
+
+  // controalele (nu apar la print)
+  const chSel = h('select', { 'aria-label': 'capitolul' }, ...ready.map((x) => h('option', { value: x.id, selected: x === c }, x.title)));
+  chSel.addEventListener('change', () => go({ c: chSel.value }));
+  const nSel = h('select', { 'aria-label': 'câte probleme' }, ...[4, 6, 8, 10, 12].map((k) => h('option', { value: String(k), selected: k === n }, `${k} probleme`)));
+  nSel.addEventListener('change', () => go({ n: Number(nSel.value) }));
+  const enBox = h('input', { type: 'checkbox', checked: en });
+  enBox.addEventListener('change', () => go({ en: enBox.checked }));
+  const controls = h(
+    'div',
+    { class: 'sheet-controls no-print' },
+    h('p', {}, 'Alege capitolul și numărul de probleme. Fiecare fișă are alte numere; linkul de mai jos dă exact fișa asta.'),
+    h('div', { class: 'at-row' }, chSel, nSel, h('label', { class: 'chk' }, enBox, ' plus o problemă ca la Evaluarea Națională')),
+    h(
+      'div',
+      { class: 'at-row' },
+      h('button', { type: 'button', class: 'btn', onclick: () => go({ seed: freshSeed() }) }, 'Altă fișă'),
+      h('button', { type: 'button', class: 'btn btn-main', onclick: () => window.print() }, 'Printează'),
+    ),
+    h('p', {}, shareLinkButton(href.fisa(c.id, n, seed, en), 'Copiază linkul fișei')),
+  );
+
+  const sheet = buildSheet(c, n, seed, en);
+  const page = h('article', { class: 'sheet' });
+  page.append(
+    h(
+      'header',
+      { class: 'sheet-head' },
+      h('p', { class: 'sheet-meta' }, h('span', {}, 'Nume: ______________________'), h('span', {}, `Fișa nr. ${seed}`)),
+      h('h1', {}, `Fișă de lucru: ${c.title}`),
+      h('p', { class: 'muted' }, 'Scrie rezolvarea completă, cu desen și justificări. Un pătrățel are 0,5 cm.'),
+    ),
+  );
+  for (const it of sheet.items) page.appendChild(problemBlock(it.n, it.q));
+  if (sheet.exam) {
+    const p = sheet.exam.p;
+    const total = p.parts.reduce((s, x) => s + x.barem.reduce((t, b) => t + b.points, 0), 0);
+    page.appendChild(
+      h(
+        'section',
+        { class: 'sheet-item' },
+        h('p', { class: 'sheet-n' }, `${sheet.exam.n}.`, h('span', { class: 'exam-pts' }, ` (${total}p)`)),
+        rich('div', p.prompt, 'sheet-prompt'),
+        p.figure ? h('div', { class: 'sheet-fig' }, p.figure()) : null,
+        h('ul', { class: 'sheet-parts' }, ...p.parts.map((x) => h('li', {}, h('b', { class: 'part-label' }, x.label), ' ', rich('span', x.task)))),
+        h('div', { class: 'sheet-work', 'aria-hidden': 'true' }),
+      ),
+    );
+  }
+
+  // baremul, pe pagină nouă
+  const barem = h('article', { class: 'sheet sheet-barem' });
+  barem.appendChild(h('header', { class: 'sheet-head' }, h('p', { class: 'sheet-meta' }, h('span', {}, `Barem · fișa nr. ${seed}`)), h('h1', {}, 'Răspunsuri și rezolvări')));
+  for (const it of sheet.items) {
+    const q = it.q;
+    const sol = q.type === 'multi' ? q.parts.map((p) => `<p><b>${p.label}</b> ${p.explain}</p>`).join('') : q.type === 'numeric' ? q.explain : '';
+    barem.appendChild(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, h('span', { class: 'barem-answer' }, ` ${answerOf(q)}`)), rich('div', sol, 'barem-sol')));
+  }
+  if (sheet.exam) {
+    const p = sheet.exam.p;
+    barem.appendChild(
+      h(
+        'section',
+        { class: 'barem-item' },
+        h('p', { class: 'sheet-n' }, `${sheet.exam.n}.`),
+        ...p.parts.map((x) => h('div', {}, h('p', { class: 'barem-part' }, x.label), h('ul', { class: 'barem-list' }, ...x.barem.map((b) => h('li', {}, rich('span', b.text), h('span', { class: 'barem-p' }, ` ${b.points}p`)))))),
+      ),
+    );
+  }
+
+  const root = h('div', { class: 'fisa' }, controls, page, barem);
+  return root;
+}
+

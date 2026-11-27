@@ -1627,3 +1627,202 @@ figcaption {
     font-size: 0.95rem;
   }
 }
+
+/* ——— Etapa 5: fișa de lucru, progresul ca fișier ——— */
+.sheet-controls {
+  max-width: var(--col);
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+.sheet-controls select,
+.text-in {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.4);
+  border-radius: 2px;
+  background: var(--paper-sheet);
+  color: var(--ink);
+  font: inherit;
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+.chk input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ink);
+}
+.share-out {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  word-break: break-all;
+  color: var(--muted);
+}
+.sheet {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+.sheet-head h1 {
+  font-size: 1.5rem;
+  margin: 0.2rem 0;
+}
+.sheet-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.sheet-item {
+  margin: 1.2rem 0 0;
+  break-inside: avoid;
+}
+.sheet-n {
+  margin: 0 0 0.2rem;
+  font: 700 1.4rem/1 var(--hand);
+  color: var(--red);
+}
+.sheet-prompt p {
+  margin: 0 0 0.3rem;
+}
+.sheet-parts {
+  list-style: none;
+  margin: 0.2rem 0;
+  padding-left: 0.4rem;
+}
+.sheet-fig {
+  max-width: 20rem;
+  margin: 0.4rem 0;
+}
+/* loc de scris, cu pătrățele, ca în caiet */
+.sheet-work {
+  height: 7.5rem;
+  margin-top: 0.4rem;
+  border: 1px solid rgba(28, 61, 140, 0.25);
+  background-image: linear-gradient(var(--grid-fig) 1px, transparent 1px), linear-gradient(90deg, var(--grid-fig) 1px, transparent 1px);
+  background-size: 0.5cm 0.5cm;
+}
+.barem-item {
+  margin: 0.8rem 0;
+  break-inside: avoid;
+}
+.barem-answer {
+  font: 600 1rem var(--mono);
+  color: var(--ink);
+}
+.barem-sol {
+  padding-left: 1.6rem;
+  font-size: 0.95rem;
+}
+.barem-list {
+  margin: 0.2rem 0;
+  padding-left: 1.4rem;
+  font-size: 0.95rem;
+}
+.field {
+  display: grid;
+  gap: 0.3rem;
+  max-width: 22rem;
+  margin-bottom: 0.8rem;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+.report-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.report-table th,
+.report-table td {
+  padding: 0.35rem 0.4rem;
+  border-bottom: 1px solid rgba(28, 61, 140, 0.18);
+  text-align: left;
+  vertical-align: middle;
+}
+.report-table th {
+  font-weight: 600;
+  color: var(--muted);
+}
+.report-table .num {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+.report-mistakes {
+  list-style: none;
+  padding: 0;
+}
+.report-mistakes li {
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(28, 61, 140, 0.12);
+}
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm 18mm;
+}
+@media print {
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  body::before,
+  .top,
+  .footer,
+  .no-print,
+  .replay,
+  .fig-replay .replay {
+    display: none !important;
+  }
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+  .sheet {
+    max-width: none;
+    margin: 0;
+  }
+  .sheet-barem {
+    break-before: page;
+  }
+  .board {
+    border-color: #9bb0d0;
+  }
+  .sheet-fig {
+    max-width: 8.5cm;
+  }
+  .sheet-work {
+    height: 4.5cm;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+.report-table td:last-child {
+  white-space: nowrap;
+}
+@media (max-width: 420px) {
+  .report-table {
+    font-size: 0.85rem;
+  }
+  .report-table th,
+  .report-table td {
+    padding: 0.3rem 0.2rem;
+  }
+}
+input[type='file'] {
+  min-height: 44px;
+  padding: 0.5rem 0;
+  font: inherit;
+  font-size: 0.95rem;
+}
+/* loc ținut pentru secțiunile construite abia când ajungi la ele */
+.lazy-body {
+  min-height: 420px;
+}

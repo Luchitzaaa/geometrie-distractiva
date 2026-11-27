@@ -261,12 +261,15 @@ export function renderMulti(q: MultiQuestion, onAnswer?: (e: AnswerEvent) => voi
 /** Mini-quiz: câte o întrebare din fiecare generator, cu alte numere la fiecare încercare. */
 export function renderQuiz(
   gens: QuestionGen[],
-  opts: { onScore?: (score: number) => void; count?: number; onWrong?: (gen: QuestionGen, what: string) => void } = {},
+  opts: { onScore?: (score: number) => void; count?: number; onWrong?: (gen: QuestionGen, what: string) => void; seed?: number } = {},
 ): HTMLElement {
   const root = h('div', { class: 'quiz' });
+  // Cu seed din link, prima rundă e aceeași pentru toți elevii; „încă o dată” aduce numere noi.
+  let given = opts.seed;
   const run = () => {
     clear(root);
-    const seed = freshSeed();
+    const seed = given ?? freshSeed();
+    given = undefined;
     const rng = makeRng(seed);
     const chosen = opts.count && opts.count < gens.length ? rng.shuffle(gens).slice(0, opts.count) : gens;
     const results: (boolean | undefined)[] = chosen.map(() => undefined);
