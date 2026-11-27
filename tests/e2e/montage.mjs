@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = 'tests/e2e/shots';
+const dir = process.env.DIR ?? 'tests/e2e/shots';
 const prefix = process.argv[2] ?? '';
 const cols = Number(process.argv[3] ?? 3);
 const width = Number(process.argv[4] ?? 1200);

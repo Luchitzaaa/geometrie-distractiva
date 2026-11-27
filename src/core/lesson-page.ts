@@ -91,7 +91,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     section('proof', TITLES.proof, () => {
     const host = h('div', {});
     // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
-    const animated = renderProof(proofDef, { lazy: true, onFinish: () => progress.markProof(chapter.id, lesson.id) });
+    const animated = renderProof(proofDef, { lazy: true, otherLabel: proofDef.otherLabel, onFinish: () => progress.markProof(chapter.id, lesson.id) });
     if (lesson.schoolProofs?.length) {
       // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet.
       const written = h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof));

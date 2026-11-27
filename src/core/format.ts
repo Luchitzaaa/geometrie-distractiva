@@ -35,7 +35,7 @@ export function parseAnswer(raw: string): number | null {
   let s = raw.trim().toLowerCase();
   if (!s) return null;
   s = s
-    .replace(/de grade|grade|cm²|cm2|cm|°/g, '')
+    .replace(/de grade|grade|cm²|cm2|cm|°|π|pi/g, '')
     .replace(/\s+/g, '')
     .replace(/−/g, '-');
   const frac = s.match(/^(-?\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);

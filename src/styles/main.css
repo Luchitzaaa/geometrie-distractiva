@@ -495,7 +495,7 @@ figcaption {
 }
 .readout {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, 1fr);
   column-gap: 1rem;
   row-gap: 0.1rem;
   margin: 0;
@@ -1825,4 +1825,13 @@ input[type='file'] {
 /* loc ținut pentru secțiunile construite abia când ajungi la ele */
 .lazy-body {
   min-height: 420px;
+}
+
+/* Etapa 6: piese comune pentru capitolele noi */
+.no-fill {
+  fill: none;
+}
+.circle-fill {
+  fill: var(--ink-wash);
+  stroke: none;
 }

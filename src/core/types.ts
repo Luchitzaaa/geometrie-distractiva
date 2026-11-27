@@ -122,6 +122,8 @@ export interface ProofStep {
 
 export interface ProofDef {
   intro?: string;
+  /** Textul butonului care refă demonstrația pe altă figură; implicit „pe alt trapez”. */
+  otherLabel?: string;
   /** Construiește scena pentru varianta `variant` (0 = trapezul „de manual”, restul = altele). */
   build(variant: number): { scene: Scene; steps: ProofStep[] };
 }
@@ -180,6 +182,8 @@ export interface Chapter {
   ready: boolean;
   blurb: string;
   lessons: LessonDef[];
+  /** Notele de pe marginea paginii capitolului. Cele cu `red` sunt scrise cu roșu. */
+  notes?: { text: string; red?: boolean }[];
   /** Întrebările pentru testul de la finalul capitolului. */
   test?: QuestionGen[];
 }

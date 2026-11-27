@@ -1,0 +1,25 @@
+import type { Chapter } from '../../core/types';
+import { attachPractice } from '../common';
+import { introTri } from './lessons/intro';
+import { sumaLesson } from './lessons/suma';
+import { isoscelLesson } from './lessons/isoscel';
+import { dreptunghicLesson } from './lessons/dreptunghic';
+import { pitagoraLesson } from './lessons/pitagora';
+import { ariaTriLesson } from './lessons/aria';
+import { PRACTICE } from './practice';
+
+const lessons = attachPractice([introTri, sumaLesson, isoscelLesson, dreptunghicLesson, pitagoraLesson, ariaTriLesson], PRACTICE);
+
+export const triunghi: Chapter = {
+  id: 'triunghi',
+  title: 'Triunghiul',
+  grade: 'clasele a VI-a și a VII-a',
+  ready: true,
+  blurb: 'Suma unghiurilor, triunghiul isoscel și cel dreptunghic, teorema lui Pitagora, aria.',
+  lessons,
+  notes: [
+    { text: 'Lecțiile 1-3 sunt din clasa a VI-a. Pitagora cu demonstrație și aria vin în clasa a VII-a.' },
+    { text: 'Lecțiile 3 și 4 merg doar la triunghiul dreptunghic.', red: true },
+  ],
+  test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
+};

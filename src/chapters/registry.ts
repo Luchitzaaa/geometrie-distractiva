@@ -1,11 +1,12 @@
 // Lista capitolelor. Un capitol nou = un folder în chapters/ + o linie aici. Nimic altceva nu se rescrie.
 import type { Chapter, QuestionGen } from '../core/types';
 import { trapez } from './trapez';
+import { triunghi } from './triunghi';
 
 const soon = (id: string, title: string): Chapter => ({ id, title, grade: '', blurb: '', ready: false, lessons: [] });
 
 export const chapters: Chapter[] = [
-  soon('triunghi', 'Triunghiul'),
+  triunghi,
   soon('paralelogram', 'Paralelogramul'),
   soon('romb', 'Rombul'),
   trapez,

@@ -1,0 +1,296 @@
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, pathOv, dotOv, BOUNDS } from '../../../core/dragfig';
+import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
+import { sketchFig } from '../../../core/sketchfig';
+import { pt, mid, snap, clamp } from '../../../core/geometry';
+import { rightAnglePath } from '../../../core/svg';
+import { SQUARE, num } from '../../../core/format';
+import { calc, lenCm, cmText, scaledTriple } from '../../common';
+import { ariaTriunghi, inaltimeDinArie } from '../formulas';
+
+const SHAPES: [number, number][] = [
+  [150, 60],
+  [240, 80],
+  [110, 50],
+  [280, 95],
+];
+
+const proof: ProofDef = {
+  intro: 'Aria triunghiului vine din aria dreptunghiului, pe care o știi deja.',
+  otherLabel: 'pe alt triunghi',
+  build(variant) {
+    const [ax, ay] = SHAPES[variant % SHAPES.length];
+    const A = pt(ax, ay);
+    const B = pt(60, 235);
+    const C = pt(340, 235);
+    const H = pt(ax, 235);
+    const Pp = pt(B.x, ay);
+    const Q = pt(C.x, ay);
+    const P = new PolyScene({ A, B, C }, { shape: ['A', 'B', 'C'], label: 'aria triunghiului' });
+    P.seg('AH', A, H, 'aux dashed', 'aux');
+    P.right('rH', H, A, C);
+    P.point('H', H, 'H', A, 16);
+    P.fill('t1', [A, B, H], 'fill-piece blue');
+    P.fill('t2', [A, H, C], 'fill-piece');
+    P.poly('rect', [B, C, Q, Pp], 'aux dashed no-fill');
+    P.point('P', Pp, 'P', mid(B, C), 14);
+    P.point('Q', Q, 'Q', mid(B, C), 14);
+    P.fill('c1', [A, B, H], 'fill-piece blue');
+    P.fill('c2', [A, H, C], 'fill-piece');
+    P.label('h', pt(ax + 10, (ay + 235) / 2), 'h', 'lbl val start');
+    P.label('form', pt(200, 268), 'aria triunghiului = BC · h : 2', 'lbl hand-lbl em');
+    pivotAt(P.sc.get('c1'), mid(A, B));
+    pivotAt(P.sc.get('c2'), mid(A, C));
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: 'Ducem înălțimea <i>AH</i> pe baza <i>BC</i>. Ea taie triunghiul în două triunghiuri dreptunghice.',
+          apply: (s, a) => s.show(['AH', 'rH', 'H-dot', 'H-lbl', 'h', 't1', 't2'], a),
+        },
+        {
+          text: 'Desenăm dreptunghiul <i>BCQP</i>, cu baza <i>BC</i> și înălțimea <i>h</i>. Aria lui e <i>BC</i> · <i>h</i>.',
+          apply: (s, a) => s.show(['rect', 'P-dot', 'P-lbl', 'Q-dot', 'Q-lbl'], a),
+        },
+        {
+          text: 'Rotim o copie a triunghiului <i>ABH</i> cu 180° în jurul mijlocului lui <i>AB</i>. Ea umple exact colțul <i>BPA</i> al dreptunghiului.',
+          apply: async (s, a) => {
+            await s.show(['c1'], a);
+            await s.move('c1', rot(180), a, 1100);
+          },
+        },
+        {
+          text: 'La fel cu o copie a triunghiului <i>AHC</i>, în jurul mijlocului lui <i>AC</i>: umple colțul <i>AQC</i>.',
+          apply: async (s, a) => {
+            await s.show(['c2'], a);
+            await s.move('c2', rot(180), a, 1100);
+          },
+        },
+        {
+          text: 'Dreptunghiul e format din triunghiul <i>ABC</i> și încă o copie a lui. Deci aria triunghiului e jumătate din aria dreptunghiului: <b><i>BC</i> · <i>h</i> : 2</b>.',
+          apply: (s, a) => s.show(['form'], a),
+        },
+      ],
+    };
+  },
+};
+
+const ex = {
+  problem: '<p>Triunghiul <i>ABC</i> are <i>BC</i> = 10 cm, iar înălțimea din <i>A</i> are 6 cm. Află aria lui. Apoi află aria unui triunghi dreptunghic cu catetele de 6 cm și 8 cm.</p>',
+  figure: () =>
+    sketchFig({
+      pts: { A: pt(3.5, 6), B: pt(0, 0), C: pt(10, 0), H: pt(3.5, 0) },
+      shape: ['A', 'B', 'C'],
+      segs: [{ a: 'A', b: 'H', cls: 'aux dashed' }],
+      rights: [['H', 'A', 'C']],
+      sides: [
+        { a: 'B', b: 'C', t: '10 cm', at: 0.75 },
+        { a: 'A', b: 'H', t: '6 cm', flip: true, d: 22, at: 0.55 },
+      ],
+    }),
+  steps: [
+    `Baza și înălțimea care cade pe ea: ${calc(`aria = BC · h : 2 = 10 · 6 : 2 = ${ariaTriunghi(10, 6)} cm²`)}`,
+    'La triunghiul dreptunghic, o catetă e chiar înălțimea dusă pe cealaltă catetă.',
+    `${calc(`aria = 6 · 8 : 2 = ${ariaTriunghi(6, 8)} cm²`)}`,
+  ],
+  answer: `Răspuns: <span class="mono">30 cm²</span> și <span class="mono">24 cm²</span>.`,
+};
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'tr-aria-bh',
+    make(rng) {
+      const b = rng.int(4, 20);
+      const h = rng.int(3, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un triunghi are o latură de ${b} cm, iar înălțimea dusă pe ea are ${h} cm. Cât e aria triunghiului?</p>`,
+        answer: ariaTriunghi(b, h),
+        unit: 'cm²',
+        mistakes: [
+          { value: b * h, msg: `${b * h} e aria dreptunghiului cu aceeași bază și înălțime. Triunghiul are jumătate.` },
+          { value: b + h, msg: 'Aria se calculează cu înmulțire: baza ori înălțimea, împărțit la 2.' },
+        ],
+        hints: ['Aria triunghiului = baza · înălțimea : 2.', `Baza e ${b} cm, înălțimea ${h} cm.`, `${b} · ${h} : 2.`],
+        explain: `<p>${calc(`${b} · ${h} : 2 = ${num(ariaTriunghi(b, h))} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'tr-aria-dr',
+    make(rng) {
+      const [a, b, c] = scaledTriple(rng, 30);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un triunghi dreptunghic are catetele de ${a} cm și ${b} cm, iar ipotenuza de ${c} cm. Cât e aria lui?</p>`,
+        answer: ariaTriunghi(a, b),
+        unit: 'cm²',
+        mistakes: [
+          { value: a * b, msg: 'Ai uitat să împarți la 2.' },
+          { value: (a * c) / 2, msg: 'Ipotenuza nu e înălțimea niciunei catete. Folosește cele două catete.' },
+          { value: (b * c) / 2, msg: 'Ipotenuza nu e înălțimea niciunei catete. Folosește cele două catete.' },
+        ],
+        hints: ['La triunghiul dreptunghic, o catetă e înălțimea dusă pe cealaltă.', 'Aria = catetă · catetă : 2.', `Ipotenuza de ${c} cm nu-ți trebuie aici.`],
+        explain: `<p>${calc(`${a} · ${b} : 2 = ${ariaTriunghi(a, b)} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'tr-aria-h',
+    make(rng) {
+      const b = rng.int(4, 16);
+      const h = rng.int(3, 14);
+      const S = ariaTriunghi(b, h);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un triunghi are aria de ${num(S)} cm², iar latura <i>BC</i> are ${b} cm. Cât are înălțimea dusă pe <i>BC</i>?</p>`,
+        answer: inaltimeDinArie(S, b),
+        unit: 'cm',
+        mistakes: [
+          { value: S / b, msg: 'Aria e baza ori înălțimea împărțit la 2. Deci înălțimea = 2 · aria : bază.' },
+          { value: 2 * S, msg: `${num(2 * S)} e baza ori înălțimea. Mai împarți la baza de ${b} cm.` },
+        ],
+        hints: ['Scrie formula: aria = BC · h : 2.', `${num(S)} = ${b} · h : 2, deci ${b} · h = ${num(2 * S)}.`, `h = ${num(2 * S)} : ${b}.`],
+        explain: `<p>${calc(`${b} · h = 2 · ${num(S)} = ${num(2 * S)}`)}${calc(`h = ${num(2 * S)} : ${b} = ${h} cm`)}</p>`,
+      };
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'tr-aria-q',
+    make(rng) {
+      const b = 2 * rng.int(2, 9);
+      const h = rng.int(3, 12);
+      const ax = rng.next() < 0.25 ? -rng.int(1, 2) : rng.next() < 0.33 ? b + rng.int(1, 2) : rng.int(2, b - 2);
+      return {
+        type: 'numeric',
+        prompt: `<p>În triunghiul <i>ABC</i>, <i>BC</i> = ${b} cm și înălțimea <i>AD</i> = ${h} cm. Cât e aria?</p>`,
+        figure: () =>
+          sketchFig({
+            pts: { A: pt(ax, h), B: pt(0, 0), C: pt(b, 0), D: pt(ax, 0) },
+            shape: ['A', 'B', 'C'],
+            segs: [{ a: 'A', b: 'D', cls: 'aux dashed' }, ...(ax < 0 ? [{ a: 'D', b: 'B', cls: 'aux dashed' }] : ax > b ? [{ a: 'C', b: 'D', cls: 'aux dashed' }] : [])],
+            rights: [['D', 'A', ax > b ? 'B' : 'C']],
+            sides: [{ a: 'B', b: 'C', t: `${b} cm`, d: 26 }],
+          }),
+        answer: (b * h) / 2,
+        unit: 'cm²',
+        mistakes: [{ value: b * h, msg: 'Nu uita împărțirea la 2.' }],
+        explain: `<p>${calc(`${b} · ${h} : 2 = ${(b * h) / 2} cm²`)}${ax < 0 || ax > b ? ' Înălțimea cade în afara triunghiului, pe prelungirea bazei, dar formula e aceeași.' : ''}</p>`,
+      };
+    },
+  },
+  {
+    id: 'tr-aria-q-inaltime',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>Ce este înălțimea dusă din <i>A</i> în triunghiul <i>ABC</i>?</p>',
+      options: [
+        { text: 'segmentul dus din A perpendicular pe dreapta BC', correct: true },
+        { text: 'segmentul dintre A și mijlocul lui BC', why: 'Aceea e mediana. Ea coincide cu înălțimea doar în anumite triunghiuri (de exemplu isoscele, din vârf).' },
+        { text: 'latura AB', why: 'AB e înălțime doar dacă ∢B = 90°.' },
+        { text: 'segmentul care împarte unghiul A în două', why: 'Aceea e bisectoarea.' },
+      ],
+      explain: 'Înălțimea e perpendiculara dusă dintr-un vârf pe latura opusă (sau pe prelungirea ei).',
+    }),
+  },
+  {
+    id: 'tr-aria-q-dr',
+    make(rng) {
+      const a = rng.int(3, 14);
+      const b = rng.int(3, 14);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un triunghi dreptunghic are catetele de ${a} cm și ${b} cm. Cât e aria lui?</p>`,
+        answer: (a * b) / 2,
+        unit: 'cm²',
+        mistakes: [{ value: a * b, msg: 'Împarte la 2: triunghiul e jumătate dintr-un dreptunghi.' }],
+        explain: `<p>${calc(`${a} · ${b} : 2 = ${num((a * b) / 2)} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'tr-aria-q-paralela',
+    make(rng) {
+      const S = rng.int(8, 40);
+      return {
+        type: 'numeric',
+        prompt: `<p>Triunghiurile <i>ABC</i> și <i>DBC</i> au aceeași bază <i>BC</i>, iar <i>A</i> și <i>D</i> sunt pe o dreaptă paralelă cu <i>BC</i>. Aria lui <i>ABC</i> e ${S} cm². Cât e aria lui <i>DBC</i>?</p>`,
+        answer: S,
+        unit: 'cm²',
+        mistakes: [
+          { value: 2 * S, msg: 'Cele două triunghiuri au aceeași bază și aceeași înălțime (distanța dintre paralele).' },
+          { value: S / 2, msg: 'Cele două triunghiuri au aceeași bază și aceeași înălțime (distanța dintre paralele).' },
+        ],
+        explain: '<p>Înălțimile din <i>A</i> și din <i>D</i> sunt egale cu distanța dintre cele două paralele. Aceeași bază, aceeași înălțime, deci aceeași arie.</p>',
+      };
+    },
+  },
+];
+
+export const ariaTriLesson: LessonDef = {
+  id: 'aria-triunghiului',
+  title: 'Aria triunghiului',
+  short: 'baza · înălțimea : 2',
+  kind: 'full',
+  scope: 'orice triunghi',
+  statement: `
+    <p>Aria unui triunghi e <b>baza înmulțită cu înălțimea care cade pe ea, împărțit la 2</b>.</p>
+    <p>Poți lua ca bază oricare latură, dar înălțimea trebuie să fie cea dusă pe acea latură.</p>
+    <p>La triunghiul dreptunghic, catetele sunt înălțimi una pentru cealaltă: aria = cateta · cateta : 2.</p>`,
+  formula: 'A = b · h : 2',
+  margin: {
+    statement: 'La un triunghi cu unghi obtuz, înălțimea poate cădea în afara lui.',
+    explore: 'Mută A pe orizontală: baza și înălțimea rămân aceleași, deci și aria.',
+    pitfalls: 'Baza și înălțimea trebuie să fie perpendiculare.',
+  },
+  explore: {
+    title: 'Încearcă pe orice triunghi',
+    intro: 'Trage de <i>A</i>, <i>B</i> sau <i>C</i>. Linia punctată e înălțimea din <i>A</i>.',
+    mount(host) {
+      const foot = (p: Record<string, { x: number; y: number }>) => pt(p.A.x, 230);
+      const fig = dragFig({
+        start: { A: pt(160, 80), B: pt(60, 230), C: pt(340, 230) },
+        movable: ['A', 'B', 'C'],
+        drag(p, name, to) {
+          const x = snap(to.x, SQUARE);
+          if (name === 'A') return { ...p, A: pt(clamp(x, BOUNDS.minX, BOUNDS.maxX), clamp(snap(to.y, SQUARE), BOUNDS.minY, 190)) };
+          if (name === 'B') return { ...p, B: pt(clamp(x, BOUNDS.minX, p.C.x - 60), 230) };
+          return { ...p, C: pt(clamp(x, p.B.x + 60, BOUNDS.maxX), 230) };
+        },
+        shape: ['A', 'B', 'C'],
+        overlays: [
+          segOv((p) => [p.A, foot(p)], 'aux dashed', 'aux'),
+          segOv((p) => [foot(p), pt(clamp(p.A.x, p.B.x, p.C.x), 230)], 'aux dashed', 'aux'),
+          pathOv((p) => rightAnglePath(foot(p), p.A, p.A.x < p.C.x ? p.C : p.B, 8)),
+          dotOv(foot, 'H', pt(0, 18)),
+        ],
+        readout: (p) => {
+          const b = lenCm(p.B, p.C);
+          const h = lenCm(p.A, foot(p));
+          return [
+            { label: 'baza BC', value: cmText(b) },
+            { label: 'înălțimea AH', value: cmText(h) },
+            { label: 'aria', value: `${num(b)} · ${num(h)} : 2 = ${num(ariaTriunghi(b, h))} cm²`, em: true },
+          ];
+        },
+        check: (p) =>
+          p.A.x < p.B.x || p.A.x > p.C.x
+            ? 'Acum înălțimea cade în afara triunghiului, pe prelungirea bazei. Formula rămâne aceeași.'
+            : 'Mută <i>A</i> doar pe orizontală: aria nu se schimbă.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  example: ex,
+  pitfalls: [
+    { wrong: 'aria = baza · înălțimea', right: 'aria = baza · înălțimea : 2', why: 'Fără împărțire ai aria dreptunghiului, care e de două ori mai mare.' },
+    { wrong: 'aria = AB · BC : 2 la orice triunghi', right: 'doar dacă ∢B = 90°', why: 'Două laturi oarecare nu sunt perpendiculare. Ai nevoie de înălțime.' },
+    { wrong: 'la triunghiul dreptunghic: catetă · ipotenuză : 2', right: 'catetă · catetă : 2', why: 'Ipotenuza nu e perpendiculară pe nicio catetă.' },
+  ],
+  exercises,
+  quiz,
+};

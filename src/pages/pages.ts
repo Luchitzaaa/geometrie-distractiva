@@ -84,7 +84,7 @@ export function homePage(): HTMLElement {
     h(
       'aside',
       { class: 'side-note' },
-      h('p', {}, 'Începe cu trapezul. Celelalte capitole apar pe rând.'),
+      h('p', {}, 'Capitolele sunt în ordinea din programă. Poți începe cu oricare.'),
       h('p', {}, 'Progresul se salvează doar pe telefonul tău. Nu ai nevoie de cont.'),
       h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
     ),
@@ -126,8 +126,7 @@ export function chapterPage(c: Chapter): HTMLElement {
     h(
       'aside',
       { class: 'side-note' },
-      h('p', {}, 'Lecțiile 1-4 merg la orice trapez.'),
-      h('p', { class: 'red' }, 'Lecțiile 5-7 merg doar la trapezul isoscel. Verifică asta în enunț.'),
+      ...(c.notes ?? []).map((n) => h('p', { class: n.red ? 'red' : '' }, n.text)),
       h('p', {}, 'Lecțiile încercuite cu roșu au probleme greșite de repetat.'),
     ),
   );
