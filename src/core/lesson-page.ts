@@ -1,6 +1,7 @@
 // Pagina unei lecții, asamblată din definiția ei. Același șablon pentru orice capitol.
 import { h, rich } from './dom';
 import { renderProof } from './stepper';
+import { withReplay } from './choreo';
 import { renderQuiz, renderExercise } from './quiz-ui';
 import { href } from './router';
 import * as progress from './progress';
@@ -80,7 +81,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
       rich('p', ex.answer, 'answer-line'),
     ]);
     // schița se trasează singură când intră în ecran (vezi sketch)
-    if (ex.figure) fig.appendChild(ex.figure());
+    if (ex.figure) fig.appendChild(withReplay(ex.figure()));
   }
 
   // Secțiuni speciale ale lecției

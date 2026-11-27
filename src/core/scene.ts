@@ -1,7 +1,8 @@
 // O scenă = un desen ale cărui piese apar, se evidențiază sau se mișcă pe rând.
 // Demonstrațiile animate și exemplele rezolvate sunt construite din scene.
 import { board, type Board, type LayerName } from './board';
-import { drawOn, fadeIn, animate } from './motion';
+import { fadeIn, animate } from './motion';
+import { strokeReveal, writeOn } from './choreo';
 
 export class Scene {
   readonly b: Board;
@@ -68,7 +69,12 @@ export class Scene {
   }
 }
 
+const finished = (a: Animation | null): Promise<void> => (a ? a.finished.then(() => undefined, () => undefined) : Promise.resolve());
+const drawOn = (el: SVGGeometryElement, duration: number, delay: number) => finished(strokeReveal(el, duration, delay));
+
 function reveal(el: SVGElement, delay: number): Promise<void> {
+  // textele cu clasa .write se scriu de la stânga la dreapta, ca în caiet
+  if (el.classList.contains('write')) return finished(writeOn(el, 620, delay));
   const geom = el as unknown as SVGGeometryElement;
   const stroked = typeof geom.getTotalLength === 'function' && !el.classList.contains('fill-piece') && el.tagName !== 'text';
   if (stroked) return drawOn(geom, 650, delay);

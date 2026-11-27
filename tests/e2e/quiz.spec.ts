@@ -9,7 +9,8 @@ test('quiz: greșeala „B + b fără :2” e recunoscută, iar progresul se sal
 
   const q = page.locator('#quiz .quiz-item').first();
   await q.scrollIntoViewIfNeeded();
-  const prompt = await q.locator('.q-prompt').innerText();
+  await page.waitForTimeout(300);
+  const prompt = (await q.locator('.q-prompt').textContent()) ?? '';
   const [B, b] = [...prompt.matchAll(/=\s*(\d+)\s*cm/g)].map((m) => Number(m[1]));
   // greșeala tipică: adună bazele și uită să împartă
   await q.locator('input').fill(String(B + b));

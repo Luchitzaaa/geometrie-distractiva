@@ -6,6 +6,7 @@ import { h } from '../../../core/dom';
 import { lerp, mid, pt, lineIntersection } from '../../../core/geometry';
 import { cmv, num } from '../../../core/format';
 import { reducedMotion } from '../../../core/motion';
+import type { Playback } from '../../../core/choreo';
 import { TrapScene, shapeVerts, bases, n, frac, calc } from '../kit';
 import { sketch } from '../sketch';
 import { linieMijlocie, segmentDiagonale, bazaDinLm, perimetru } from '../formulas';
@@ -43,11 +44,13 @@ function exploreMount(host: HTMLElement): void {
       walker,
       pathOverlay((m) => `${ticksPath(m.v.A, m.M, 1)} ${ticksPath(m.M, m.v.D, 1)}`, 'mark'),
       pathOverlay((m) => `${ticksPath(m.v.B, m.N, 2)} ${ticksPath(m.N, m.v.C, 2)}`, 'mark'),
-      segOverlay((m) => [m.M, m.N], 'em-line'),
+      segOverlay((m) => [m.M, m.N], 'em-line mn-part'),
       pointOverlay((m) => m.M, 'M', pt(-14, -4)),
       pointOverlay((m) => m.N, 'N', pt(14, -4)),
-      textOverlay((m) => ({ p: pt((m.M.x + m.N.x) / 2, m.M.y - 10), t: cmv(m.Lm) }), 'lbl val em'),
+      textOverlay((m) => ({ p: pt((m.M.x + m.N.x) / 2, m.M.y - 10), t: cmv(m.Lm) }), 'lbl val em mn-part'),
     ],
+    // după ce s-a desenat trapezul, segmentul se plimbă singur între baze
+    afterIntro: () => slide(),
     readout: (m) => [
       { label: 'B = AB', value: cmv(m.B) },
       { label: 'b = CD', value: cmv(m.b) },
@@ -56,6 +59,9 @@ function exploreMount(host: HTMLElement): void {
     check: (m) =>
       `Cu formula: (${num(m.B)} + ${num(m.b)}) : 2 = <b>${num(linieMijlocie(m.B, m.b))} cm</b>, cât ai măsurat și pe desen.`,
   });
+
+  // linia mijlocie roșie stă ascunsă de la început: apare abia când segmentul plimbăreț ajunge la ea
+  if (!reducedMotion()) fig.svg.classList.add('sliding');
 
   const range = h('input', {
     type: 'range',
@@ -77,29 +83,53 @@ function exploreMount(host: HTMLElement): void {
     fig.refresh();
     describe();
   });
-  const play = h('button', { type: 'button', class: 'btn btn-quiet' }, 'Plimbă-l singur');
-  play.addEventListener('click', () => {
-    if (reducedMotion()) {
+  /**
+   * Segmentul punctat coboară de pe baza mică pe baza mare, urcă înapoi și se oprește la mijloc.
+   * Cât timp se plimbă, linia mijlocie roșie stă ascunsă; apare abia când segmentul ajunge la ea.
+   */
+  let raf = 0;
+  function slide(): Playback {
+    cancelAnimationFrame(raf);
+    const svg = fig.svg;
+    const land = () => {
       t = 0.5;
       range.value = '50';
+      svg.classList.remove('sliding');
       fig.refresh();
       describe();
-      return;
+    };
+    if (reducedMotion()) {
+      land();
+      return { done: Promise.resolve(), finish: land };
     }
+    svg.classList.add('sliding');
+    let resolveDone: () => void = () => undefined;
+    const done = new Promise<void>((r) => (resolveDone = r));
     const start = performance.now();
     const dur = 3200;
     const tick = (now: number) => {
       const k = Math.min(1, (now - start) / dur);
-      // coboară de pe baza mică pe baza mare, apoi urcă înapoi și se oprește la mijloc
       t = k < 0.5 ? k * 2 : 1 - (k - 0.5);
-      if (k >= 1) t = 0.5;
       range.value = String(Math.round(t * 100));
       fig.refresh();
-      if (k < 1) requestAnimationFrame(tick);
-      else describe();
+      if (k < 1) raf = requestAnimationFrame(tick);
+      else {
+        land();
+        resolveDone();
+      }
     };
-    requestAnimationFrame(tick);
-  });
+    raf = requestAnimationFrame(tick);
+    return {
+      done,
+      finish: () => {
+        cancelAnimationFrame(raf);
+        land();
+        resolveDone();
+      },
+    };
+  }
+  const play = h('button', { type: 'button', class: 'btn btn-quiet' }, 'Plimbă-l singur');
+  play.addEventListener('click', () => slide());
 
   describe();
   host.append(fig.el, h('div', { class: 'slider-row' }, h('span', { class: 'hand' }, 'b'), range, h('span', { class: 'hand' }, 'B'), play), say);

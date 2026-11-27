@@ -1,6 +1,6 @@
 import type { LessonDef, QuestionGen, ExerciseGen } from '../../../core/types';
-import { trapFigure, angleOverlay, pathOverlay } from '../figure';
-import { ticksPath } from '../../../core/svg';
+import { trapFigure, angleOverlay, pathOverlay, mirrorAnim } from '../figure';
+import { ticksPath, arcPath } from '../../../core/svg';
 import { pt } from '../../../core/geometry';
 import { deg, cmv } from '../../../core/format';
 import { TrapScene, shapeVerts, calc, pivot } from '../kit';
@@ -233,6 +233,8 @@ export const isoUnghiuri: LessonDef = {
       const fig = trapFigure({
         kind: 'isoscel',
         kindSwitch: ['isoscel', 'oarecare'],
+        // latura AD și unghiul A se răstoarnă peste axă: la isoscel cad exact pe BC și pe unghiul B
+        afterIntro: (f) => mirrorAnim(f, (m) => `M${m.v.A.x},${m.v.A.y} L${m.v.D.x},${m.v.D.y} ${arcPath(m.v.A, m.v.D, m.v.B, 20)}`),
         overlays: [
           pathOverlay((m) => (isIso(m) ? `${ticksPath(m.v.A, m.v.D, 1)} ${ticksPath(m.v.B, m.v.C, 1)}` : ''), 'mark'),
           angleOverlay((m) => [m.v.A, m.v.D, m.v.B], (m) => deg(r0(m.angA)), 'arc em'),

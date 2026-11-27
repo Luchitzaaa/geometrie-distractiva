@@ -1,6 +1,8 @@
 import type { LessonDef, QuestionGen, ExerciseGen } from '../../../core/types';
-import { trapFigure, segOverlay, pathOverlay, textOverlay } from '../figure';
-import { rightAnglePath, polygon } from '../../../core/svg';
+import { trapFigure, segOverlay, pathOverlay, textOverlay, type TrapFigure } from '../figure';
+import { rightAnglePath, polygon, s, text } from '../../../core/svg';
+import { reducedMotion, wait } from '../../../core/motion';
+import { writeOn, type Playback } from '../../../core/choreo';
 import { h } from '../../../core/dom';
 import { mid, pt, lerp, dist, type Pt } from '../../../core/geometry';
 import { cmv, num } from '../../../core/format';
@@ -10,6 +12,59 @@ import { aria, ariaDinLm, linieMijlocie, perimetru, inaltimeDinArie, bazaDinLm }
 import type { Verts, Measures } from '../model';
 
 const cm2 = (v: number) => `${num(v, 3)} cm²`;
+
+/**
+ * Pe trapezul elevului: triunghiurile de la colțuri se taie, se rotesc în jurul mijloacelor laturilor
+ * și formează dreptunghiul; formula se scrie sub el. Rămâne pe desen până când elevul trage de un punct.
+ */
+function cutAndMove(fig: TrapFigure): Playback {
+  const m = fig.get();
+  const c = cutPieces(m.v);
+  const g = s('g', { class: 'cut-anim' });
+  fig.layers.fill.appendChild(g);
+  const pieces: [SVGPolygonElement, Pt][] = [];
+  for (const [list, o] of [[c.left, c.M], [c.right, c.N]] as const) {
+    if (!list) continue;
+    const p = polygon(list, 'piece-outline');
+    pivot(p, o);
+    g.appendChild(p);
+    pieces.push([p, o]);
+  }
+  const rect = polygon(c.rect, 'rect-outline');
+  g.appendChild(rect);
+  // sub baza mare, sub literele A și B; dacă trapezul e prea jos, deasupra bazei mici
+  const fy = m.v.A.y <= 230 ? m.v.A.y + 40 : Math.max(16, m.v.D.y - 38);
+  const formula = text(pt(200, fy), `aria = Lm · h = ${num(m.Lm)} · ${num(m.h)} = ${cm2(m.area)}`, 'lbl val em');
+  g.appendChild(formula);
+  let stopped = false;
+  const finish = () => {
+    stopped = true;
+    g.remove();
+  };
+  if (reducedMotion()) {
+    // varianta statică: piesele deja mutate, dreptunghiul și formula
+    pieces.forEach(([p]) => (p.style.transform = 'rotate(180deg)'));
+    return { done: Promise.resolve(), finish };
+  }
+  rect.style.opacity = '0';
+  formula.style.opacity = '0';
+  const done = (async () => {
+    for (const [p] of pieces) {
+      await p.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, fill: 'backwards' }).finished;
+      await wait(250);
+      if (stopped) return;
+      await p.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], { duration: 950, easing: 'cubic-bezier(.3,.1,.25,1)', fill: 'forwards' }).finished;
+      p.style.transform = 'rotate(180deg)';
+      if (stopped) return;
+    }
+    rect.style.opacity = '';
+    await rect.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }).finished;
+    if (stopped) return;
+    formula.style.opacity = '';
+    await writeOn(formula, 900)?.finished;
+  })().catch(() => undefined);
+  return { done, finish };
+}
 
 /**
  * Bucata tăiată de perpendiculara pe baze dusă prin mijlocul unei laturi neparalele,
@@ -47,7 +102,9 @@ const proof: LessonDef['proof'] = {
     if (c.right) T.fill('cutR', c.right, 'piece-outline');
     T.sc.add('rect', polygon(c.rect, 'piece-outline'), 'aux');
     T.label('lLm', pt((c.M.x + c.N.x) / 2, v.D.y - 14), 'Lm', 'lbl val em');
-    T.label('lFormula', pt((c.M.x + c.N.x) / 2, v.A.y + 26), 'aria = Lm · h', 'lbl val em');
+    // formula se scrie sub dreptunghi, pe două rânduri, după ce piesele s-au așezat
+    T.label('f1', pt((c.M.x + c.N.x) / 2, v.A.y + 24), 'aria = Lm · h', 'lbl val em write');
+    T.label('f2', pt((c.M.x + c.N.x) / 2, v.A.y + 43), '= (B + b) · h : 2', 'lbl val em write');
     const has = (id: string) => (id === 'cutL' ? !!c.left : id === 'cutR' ? !!c.right : true);
     const spin = async (s: typeof T.sc, id: 'cutL' | 'cutR', o: Pt, a: boolean) => {
       if (!has(id)) return;
@@ -73,6 +130,8 @@ const proof: LessonDef['proof'] = {
           text: 'Perpendiculara prin <i>M</i> taie din trapez un triunghi mic. Îl rotim cu 180° în jurul lui <i>M</i>: intră exact în golul de partea cealaltă.',
           apply: async (s, a) => {
             if (has('cutL')) await s.show(['cutL'], a);
+            // o clipă de pauză: elevul vede întâi bucata tăiată, abia apoi cum se mută
+            if (a) await wait(350);
             await spin(s, 'cutL', c.M, a);
           },
         },
@@ -88,7 +147,9 @@ const proof: LessonDef['proof'] = {
           apply: async (s, a) => {
             s.dim(['trap']);
             await s.show(['rect'], a);
-            await s.show(['lLm', 'lFormula'], a);
+            await s.show(['lLm'], a);
+            await s.show(['f1'], a);
+            await s.show(['f2'], a);
           },
         },
       ],
@@ -316,6 +377,7 @@ export const ariaLesson: LessonDef = {
       const fig = trapFigure({
         kind: 'oarecare',
         kindSwitch: ['oarecare', 'isoscel', 'dreptunghic'],
+        afterIntro: cutAndMove,
         overlays: [
           segOverlay((m) => [m.v.C, pt(m.v.C.x, m.v.A.y)], 'aux dashed', 'aux'),
           pathOverlay((m) => rightAnglePath(pt(m.v.C.x, m.v.A.y), m.v.C, m.v.A, 8), 'mark'),

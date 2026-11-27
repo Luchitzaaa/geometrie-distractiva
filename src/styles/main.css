@@ -1209,3 +1209,87 @@ figcaption {
   font-weight: 700;
   color: var(--red);
 }
+
+/* ——— Animații de intrare ——— */
+/* Până pornește animația, desenul stă ascuns (doar foaia cu pătrățele se vede). */
+.intro-wait .layer-fill,
+.intro-wait .layer-aux,
+.intro-wait .layer-main,
+.intro-wait .layer-marks,
+.intro-wait .layer-labels,
+.intro-wait .layer-handles {
+  opacity: 0;
+}
+@media print {
+  .intro-wait * {
+    opacity: 1 !important;
+  }
+}
+.fig-replay {
+  position: relative;
+}
+.replay {
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  color: var(--ink-2);
+  text-decoration-style: dotted;
+}
+.fig-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: 34rem;
+}
+.proof-extra {
+  flex-wrap: wrap;
+}
+/* linia mijlocie stă ascunsă cât timp segmentul se plimbă, apoi apare */
+.mn-part {
+  transition: opacity 0.35s ease-out;
+}
+.sliding .mn-part {
+  opacity: 0;
+}
+.rect-outline {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+.mirror-copy {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+/* bifa de creion și sublinierea roșie */
+.tick {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+}
+.q-field {
+  position: relative;
+  display: inline-block;
+}
+.squiggle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  width: 100%;
+  height: 8px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.squiggle path {
+  stroke-dasharray: 1;
+}
+.fig-replay .replay {
+  display: inline-flex;
+  margin-top: 0.1rem;
+}

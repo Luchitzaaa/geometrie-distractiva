@@ -4,6 +4,7 @@ import { checkNumeric } from './quiz';
 import { nudge, reducedMotion } from './motion';
 import { makeRng, freshSeed } from './rng';
 import { s } from './svg';
+import { withReplay } from './choreo';
 import type { Question, NumericQuestion, ChoiceQuestion, QuestionGen, ExerciseGen, Exercise } from './types';
 
 export interface AnswerEvent {
@@ -11,25 +12,32 @@ export interface AnswerEvent {
   firstTry: boolean;
 }
 
-/** Bifa trasă de mână lângă un răspuns bun. Micro-animație de ~300ms. */
+/** Bifa de creion lângă un răspuns bun: se trasează dintr-o mișcare, în ~0,4 s. */
 function checkMark(): SVGSVGElement {
   const svg = s('svg', { viewBox: '0 0 24 20', class: 'tick', 'aria-hidden': 'true' });
-  const p = s('path', { d: 'M3 11 L9 16 L21 3', pathLength: 1 });
+  const p = s('path', { d: 'M3 11 C5 12.4 7 14 8.6 16.2 C11.5 11 15.8 6 21.5 2.2', pathLength: 1 });
   svg.appendChild(p);
   if (!reducedMotion()) {
-    p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], {
-      duration: 320,
-      easing: 'ease-out',
-      fill: 'backwards',
-    });
+    p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'backwards' });
   }
+  return svg;
+}
+
+/** Sublinierea ondulată, cu roșu, a răspunsului greșit. Se trasează ca o corectură de profesor. */
+function squiggle(): SVGSVGElement {
+  const svg = s('svg', { viewBox: '0 0 120 8', preserveAspectRatio: 'none', class: 'squiggle', 'aria-hidden': 'true' });
+  let d = 'M2 5';
+  for (let x = 2; x < 116; x += 8) d += ` Q${x + 2} 1 ${x + 4} 4 T${x + 8} 4`;
+  const p = s('path', { d, pathLength: 1 });
+  svg.appendChild(p);
+  if (!reducedMotion()) p.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 380, easing: 'ease-out', fill: 'backwards' });
   return svg;
 }
 
 function mountFigure(holder: HTMLElement, q: Question): void {
   if (!q.figure) return;
   const fig = q.figure();
-  holder.appendChild(h('div', { class: 'q-figure' }, fig));
+  holder.appendChild(h('div', { class: 'q-figure' }, withReplay(fig)));
 }
 
 export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
@@ -57,13 +65,16 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
     showSol.hidden = true;
   });
 
+  // câmpul de răspuns, cu loc pentru sublinierea roșie de dedesubt
+  const field = h('span', { class: 'q-field' }, input);
+  input.addEventListener('input', () => field.querySelector('.squiggle')?.remove());
   let attempts = 0;
   let solved = false;
   const form = h(
     'form',
     { class: 'q-answer' },
     h('label', { for: id, class: 'sr-only' }, 'Răspuns'),
-    input,
+    field,
     q.unit ? h('span', { class: 'q-unit' }, q.unit) : null,
     btn,
   );
@@ -90,7 +101,9 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
     } else {
       feedback.classList.add('bad');
       feedback.textContent = v.msg;
-      nudge(input);
+      field.querySelector('.squiggle')?.remove();
+      field.appendChild(squiggle());
+      nudge(field);
       // După o greșeală, rezolvarea devine disponibilă, dar nu se arată singură.
       showSol.hidden = !solution.hidden;
       if (attempts === 1) onAnswer?.({ firstTry: false });

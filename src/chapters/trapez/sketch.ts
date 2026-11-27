@@ -1,7 +1,8 @@
 // Desenul static dintr-o problemă: trapezul la scară, cu datele scrise pe el. Se trasează singur când apare.
 import { board } from '../../core/board';
 import { s, line, polygon, text, labelOutside, labelBeside, rightAnglePath, arcPath, bisectorPoint, ticksPath } from '../../core/svg';
-import { drawOn, whenVisible } from '../../core/motion';
+import { whenVisible } from '../../core/motion';
+import { introFigure, registerReplay, prepareIntro, type Playback } from '../../core/choreo';
 import { mid, pt, lerp, type Pt } from '../../core/geometry';
 import { type Kind, fromMeasures } from './model';
 
@@ -46,11 +47,9 @@ export function sketch(o: SketchOpts): SVGSVGElement {
   const v = { A: P(raw.A), B: P(raw.B), C: P(raw.C), D: P(raw.D) };
   const center = mid(mid(v.A, v.C), mid(v.B, v.D));
   const L = (layer: Parameters<typeof bd.layer>[0]) => bd.layer(layer);
-  const toDraw: SVGGeometryElement[] = [];
 
   const shape = polygon([v.A, v.B, v.C, v.D], 'trap');
   L('main').appendChild(shape);
-  toDraw.push(shape);
 
   // la o bază mică scurtă, C și D se scriu în lateral, ca deasupra să încapă lungimea ei
   const shortTop = Math.hypot(v.C.x - v.D.x, v.C.y - v.D.y) < 80;
@@ -82,7 +81,6 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     const top = tops[i];
     const hl = line(top, f, 'aux dashed');
     L('aux').appendChild(hl);
-    toDraw.push(hl);
     L('marks').appendChild(s('path', { d: rightAnglePath(f, top, v.B.x > f.x ? v.B : v.A, 8), class: 'mark' }));
     if (i === 0 && o.labels?.h) {
       // eticheta înălțimii stă în partea de jos, ca să nu cadă pe linia mijlocie
@@ -109,7 +107,6 @@ export function sketch(o: SketchOpts): SVGSVGElement {
   if (o.midline) {
     const ml = line(M, N, o.unknown === 'Lm' ? 'em-line' : 'ink-line');
     L('main').appendChild(ml);
-    toDraw.push(ml);
     L('labels').appendChild(text(labelOutside(M, center, 14), 'M', 'lbl small'));
     L('labels').appendChild(text(labelOutside(N, center, 14), 'N', 'lbl small'));
     if (o.labels?.Lm) L('labels').appendChild(text(pt((M.x + N.x) / 2, M.y - 13), o.labels.Lm, `lbl val ${o.unknown === 'Lm' ? 'em' : ''}`));
@@ -118,7 +115,6 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     for (const [a, b, key] of [[v.A, v.C, 'AC'], [v.B, v.D, 'BD']] as const) {
       const dl = line(a, b, 'aux');
       L('aux').appendChild(dl);
-      toDraw.push(dl);
       const t = o.labels?.[key];
       if (t) {
         const pos = mid(a, mid(a, b));
@@ -131,7 +127,6 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     const Q = mid(v.A, v.C);
     const ls = line(Q, Pp, o.unknown === 'Ls' ? 'em-line' : 'ink-line');
     L('main').appendChild(ls);
-    toDraw.push(ls);
     L('marks').appendChild(s('circle', { cx: Pp.x, cy: Pp.y, r: 3, class: 'pt' }));
     L('marks').appendChild(s('circle', { cx: Q.x, cy: Q.y, r: 3, class: 'pt' }));
     if (o.labels?.Ls) L('labels').appendChild(text(pt((Pp.x + Q.x) / 2, Pp.y + 16), o.labels.Ls, `lbl val ${o.unknown === 'Ls' ? 'em' : ''}`));
@@ -149,6 +144,14 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     L('labels').appendChild(text(bisectorPoint(vx, a, b, 30), t, 'lbl val small'));
   }
 
-  whenVisible(bd.svg, () => toDraw.forEach((el, i) => drawOn(el, i === 0 ? 800 : 450, i === 0 ? 0 : 500 + i * 120)));
+  // Se desenează singur când apare; butonul „reia” îl redesenează.
+  let run: Playback | null = null;
+  const play = () => {
+    run?.finish();
+    run = introFigure(bd.svg);
+  };
+  prepareIntro(bd.svg);
+  whenVisible(bd.svg, play);
+  registerReplay(bd.svg, play);
   return bd.svg;
 }

@@ -6,6 +6,7 @@ import { resetAll } from './core/progress';
 import { findChapter } from './chapters/registry';
 import { homePage, chapterPage, testPage, notFoundPage } from './pages/pages';
 import { atelierPage } from './atelier/atelier';
+import { reducedMotion } from './core/motion';
 
 const app = document.getElementById('app')!;
 
@@ -47,15 +48,30 @@ function footer(): HTMLElement {
   return h('footer', { class: 'footer' }, 'Progresul se păstrează doar în acest browser. ', btn);
 }
 
-onRoute((r) => {
+// Trecerea între pagini: cea veche se estompează (90 ms), cea nouă apare ușor ridicată (150 ms).
+let routeToken = 0;
+let firstRoute = true;
+onRoute(async (r) => {
+  const my = ++routeToken;
   const p = page(r);
-  clear(app);
-  app.append(p.el, footer());
-  document.title = p.title;
-  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
-    if (a.dataset.nav === p.nav) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
-  });
-  window.scrollTo(0, 0);
-  app.focus({ preventScroll: true });
+  const swap = () => {
+    clear(app);
+    app.append(p.el, footer());
+    document.title = p.title;
+    document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
+      if (a.dataset.nav === p.nav) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+  };
+  if (firstRoute || reducedMotion()) {
+    firstRoute = false;
+    swap();
+    return;
+  }
+  await app.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'ease-in' }).finished.catch(() => undefined);
+  if (my !== routeToken) return;
+  swap();
+  app.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out' });
 });

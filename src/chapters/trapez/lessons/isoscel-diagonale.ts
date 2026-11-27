@@ -1,5 +1,5 @@
 import type { LessonDef, QuestionGen, ExerciseGen } from '../../../core/types';
-import { trapFigure, segOverlay, textOverlay, pathOverlay } from '../figure';
+import { trapFigure, segOverlay, textOverlay, pathOverlay, mirrorAnim } from '../figure';
 import { ticksPath } from '../../../core/svg';
 import { lerp, pt } from '../../../core/geometry';
 import { cmv, num } from '../../../core/format';
@@ -236,6 +236,8 @@ export const isoDiagonale: LessonDef = {
       const fig = trapFigure({
         kind: 'isoscel',
         kindSwitch: ['isoscel', 'oarecare'],
+        // diagonala AC se răstoarnă peste axă și cade exact pe BD
+        afterIntro: (f) => mirrorAnim(f, (m) => `M${m.v.A.x},${m.v.A.y} L${m.v.C.x},${m.v.C.y}`),
         overlays: [
           pathOverlay((m) => (isIso(m) ? `${ticksPath(m.v.A, m.v.D, 1)} ${ticksPath(m.v.B, m.v.C, 1)}` : ''), 'mark'),
           segOverlay((m) => [m.v.A, m.v.C], 'em-line'),

@@ -13,7 +13,7 @@ for (const id of LESSONS) {
     const proof = page.locator('#proof');
     await proof.scrollIntoViewIfNeeded();
     await page.waitForSelector('#proof .proof-count');
-    const count = await page.locator('#proof .proof-count').innerText();
+    const count = (await page.locator('#proof .proof-count').textContent()) ?? '';
     const total = Number(count.match(/din (\d+)/)?.[1] ?? 1);
     for (let i = 1; i <= total; i++) {
       await page.waitForTimeout(2600);
@@ -21,7 +21,7 @@ for (const id of LESSONS) {
       if (i < total) await page.locator('#proof .btn-main').click();
     }
     // varianta pe alt trapez, la ultimul pas
-    await page.locator('#proof .proof-extra button').first().click();
+    await page.locator('#proof .proof-extra').getByRole('button', { name: 'pe alt trapez' }).click();
     await page.waitForTimeout(2600);
     await proof.screenshot({ path: `tests/e2e/shots/dem-${id}-alt.png` });
     expect(errors).toEqual([]);

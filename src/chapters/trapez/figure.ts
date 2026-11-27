@@ -2,7 +2,8 @@
 import { board } from '../../core/board';
 import { s, setS, line, setLine, polygon, ptsAttr, text, moveText, draggable, unitsPerPx, labelOutside, arcPath, bisectorPoint } from '../../core/svg';
 import { h } from '../../core/dom';
-import { drawOn, whenVisible } from '../../core/motion';
+import { whenVisible, reducedMotion } from '../../core/motion';
+import { introFigure, prepareIntro, replayButton, type Playback } from '../../core/choreo';
 import { mid, type Pt } from '../../core/geometry';
 import { type Kind, type TrapState, type Measures, type V, defaultState, dragVertex, measure } from './model';
 
@@ -42,6 +43,8 @@ export interface TrapFigureOpts {
   label?: string;
   /** Butoane pentru tipul de trapez (oarecare / isoscel / dreptunghic). */
   kindSwitch?: Kind[];
+  /** Animația proprie lecției, pornită după ce desenul s-a trasat (și la „reia”). */
+  afterIntro?: (fig: TrapFigure) => Playback | void;
 }
 
 export interface TrapFigure {
@@ -51,6 +54,10 @@ export interface TrapFigure {
   set(state: TrapState): void;
   /** Redesenează (de ex. după ce o lecție și-a schimbat propriile setări). */
   refresh(): void;
+  /** Straturile desenului, pentru animațiile proprii ale lecțiilor. */
+  layers: OverlayLayers;
+  /** Reia animația de intrare (și pe cea a lecției). */
+  replay(): void;
 }
 
 const KIND_LABEL: Record<Kind, string> = { oarecare: 'oarecare', isoscel: 'isoscel', dreptunghic: 'dreptunghic' };
@@ -88,7 +95,13 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
   }
 
   const readout = h('dl', { class: 'readout' });
-  const check = h('p', { class: 'check', 'aria-live': 'polite' });
+  const check = h('p', { class: 'check' });
+  // Anunțul pentru cititorul de ecran: doar la final de tragere sau la mutarea cu tastatura, nu la fiecare pixel.
+  const live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+  const announce = () => {
+    const t = check.textContent ?? '';
+    live.textContent = t;
+  };
 
   const render = () => {
     const m = measure(state);
@@ -126,11 +139,15 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
     if (!movable.has(n)) continue;
     const hd = handles.get(n)!;
     draggable(bd.svg, hd.g, {
-      onStart: sizeHits,
+      onStart: () => {
+        run?.finish();
+        sizeHits();
+      },
       onMove: (p: Pt) => {
         state = dragVertex(state, n, p, bounds);
         render();
       },
+      onEnd: announce,
     });
     // Tastatura: săgețile mută vârful cu câte un pătrățel.
     hd.g.addEventListener('keydown', (e) => {
@@ -141,6 +158,7 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
       const v = measure(state).v[n];
       state = dragVertex(state, n, { x: v.x + d[0], y: v.y + d[1] }, bounds);
       render();
+      announce();
     });
   }
 
@@ -153,23 +171,38 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
         state = defaultState(k);
         sw.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         render();
+        play();
       });
       sw.appendChild(b);
     }
     el.appendChild(sw);
   }
-  el.append(h('div', { class: 'fig-wrap' }, bd.svg), h('figcaption', {}, readout, check));
-  el.appendChild(h('p', { class: 'hint-hand' }, 'trage de punctele albastre'));
+  el.append(h('div', { class: 'fig-wrap' }, bd.svg), h('figcaption', {}, readout, check, live));
+  el.appendChild(h('p', { class: 'hint-hand fig-foot' }, h('span', {}, 'trage de punctele albastre'), replayButton(() => play())));
 
   render();
-  // La prima apariție, trapezul se desenează singur.
+  // La prima apariție, trapezul se desenează singur; apoi pornește animația lecției, dacă are una.
+  let run: Playback | null = null;
+  let token = 0;
+  const play = () => {
+    const my = ++token;
+    run?.finish();
+    const intro = introFigure(bd.svg);
+    run = intro;
+    intro.done.then(() => {
+      if (my !== token || !opts.afterIntro) return;
+      const extra = opts.afterIntro(api);
+      if (extra) run = extra;
+    });
+  };
+  prepareIntro(bd.svg);
   whenVisible(el, () => {
-    drawOn(shape, 900);
     sizeHits();
+    play();
   });
   window.addEventListener('resize', sizeHits, { passive: true });
 
-  return {
+  const api: TrapFigure = {
     el,
     svg: bd.svg,
     get: () => measure(state),
@@ -180,7 +213,10 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
     refresh: () => {
       render();
     },
+    layers: L,
+    replay: () => play(),
   };
+  return api;
 }
 
 // ——— Piese de desen refolosite de lecții ———
@@ -271,4 +307,33 @@ export function angleOverlay(
       moveText(t, bisectorPoint(v, a, b, r + 18), value(m));
     },
   };
+}
+
+/**
+ * O copie roșie a unor linii din desen (de exemplu latura AD și arcul unghiului A) se răstoarnă
+ * peste axa trapezului (mediatoarea bazei mari). La isoscel cade exact pe latura și unghiul din dreapta;
+ * la trapezul oarecare cade pe alături, și asta se vede.
+ * La mișcare redusă, copia apare direct răsturnată și rămâne până când elevul trage de un punct.
+ */
+export function mirrorAnim(fig: TrapFigure, path: (m: Measures) => string): Playback {
+  const m = fig.get();
+  const axisX = (m.v.A.x + m.v.B.x) / 2;
+  const copy = s('path', { d: path(m), class: 'mirror-copy' });
+  copy.style.transformBox = 'view-box';
+  copy.style.transformOrigin = `${axisX}px ${m.v.A.y}px`;
+  fig.layers.main.appendChild(copy);
+  const finish = () => copy.remove();
+  if (reducedMotion()) {
+    copy.style.transform = 'scaleX(-1)';
+    return { done: Promise.resolve(), finish };
+  }
+  const done = (async () => {
+    await copy.animate([{ opacity: 0 }, { opacity: 0.85 }], { duration: 220, fill: 'backwards' }).finished;
+    await copy.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(-1)' }], { duration: 1200, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).finished;
+    copy.style.transform = 'scaleX(-1)';
+    await new Promise((r) => setTimeout(r, 1100));
+    await copy.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 450, fill: 'forwards' }).finished;
+    copy.remove();
+  })().catch(() => undefined);
+  return { done, finish };
 }
