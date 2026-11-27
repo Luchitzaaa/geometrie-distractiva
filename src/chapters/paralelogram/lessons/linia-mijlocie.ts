@@ -1,0 +1,265 @@
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, dotOv, pathOv } from '../../../core/dragfig';
+import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
+import { sketchFig, type SideLabel } from '../../../core/sketchfig';
+import { type Pt, mid, pt } from '../../../core/geometry';
+import { ticksPath } from '../../../core/svg';
+import { num } from '../../../core/format';
+import { calc, dragTriangle, lenCm, cmText } from '../../common';
+import { linieMijlocieTri } from '../formulas';
+
+const TRIS: [Pt, Pt, Pt][] = [
+  [pt(160, 50), pt(50, 235), pt(320, 235)],
+  [pt(110, 45), pt(40, 235), pt(330, 235)],
+  [pt(220, 60), pt(60, 235), pt(300, 235)],
+  [pt(190, 70), pt(70, 235), pt(310, 235)],
+];
+
+const proof: ProofDef = {
+  intro: 'Prelungim linia mijlocie de două ori lungimea ei și găsim un paralelogram.',
+  otherLabel: 'pe alt triunghi',
+  build(variant) {
+    const [A, B, C] = TRIS[variant % TRIS.length];
+    const M = mid(A, B);
+    const N = mid(A, C);
+    const Pp = pt(2 * N.x - M.x, 2 * N.y - M.y);
+    const P = new PolyScene({ A, B, C }, { shape: ['A', 'B', 'C'], label: 'linia mijlocie în triunghi' });
+    P.point('M', M, 'M', C, 16).point('N', N, 'N', B, 16);
+    P.seg('MN', M, N, 'em-line');
+    P.ticks('tAM', A, M, 1).ticks('tMB', M, B, 1).ticks('tAN', A, N, 2).ticks('tNC', N, C, 2);
+    P.seg('NP', N, Pp, 'aux dashed', 'aux');
+    P.point('P', Pp, 'P', N, 16);
+    P.fill('t1', [A, M, N], 'fill-piece blue');
+    P.fill('mv', [A, M, N], 'fill-piece blue');
+    P.fill('t2', [C, Pp, N], 'fill-piece blue');
+    P.seg('CP', C, Pp, 'ink-line');
+    P.fill('par', [M, B, C, Pp], 'fill-piece');
+    P.seg('MP', M, Pp, 'em-line');
+    pivotAt(P.sc.get('mv'), N);
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: '<i>M</i> e mijlocul lui <i>AB</i>, iar <i>N</i> e mijlocul lui <i>AC</i>. Segmentul <i>MN</i> e o linie mijlocie. Vrem: <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+          apply: (s, a) => s.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN', 'tAM', 'tMB', 'tAN', 'tNC'], a),
+        },
+        {
+          text: 'Prelungim <i>MN</i> dincolo de <i>N</i> cu <i>NP</i> = <i>MN</i>.',
+          apply: (s, a) => s.show(['NP', 'P-dot', 'P-lbl'], a),
+        },
+        {
+          text: 'Δ<i>AMN</i> ≡ Δ<i>CPN</i> (cazul LUL): <i>AN</i> = <i>NC</i>, <i>MN</i> = <i>NP</i>, iar unghiurile din <i>N</i> sunt opuse la vârf. Rotit cu 180° în jurul lui <i>N</i>, primul triunghi cade peste al doilea.',
+          apply: async (s, a) => {
+            await s.show(['t1', 'mv'], a);
+            await s.move('mv', rot(180), a, 1200);
+            s.hide(['mv']);
+            await s.show(['t2'], false);
+          },
+        },
+        {
+          text: 'Din congruență, <i>CP</i> = <i>AM</i> = <i>MB</i>, iar ∢<i>NCP</i> = ∢<i>NAM</i>. Acestea sunt alterne interne, deci <i>CP</i> ∥ <i>AB</i>.',
+          apply: (s, a) => {
+            s.hide(['t1', 't2']);
+            return s.show(['CP'], a);
+          },
+        },
+        {
+          text: 'Patrulaterul <i>MBCP</i> are <i>MB</i> ∥ <i>CP</i> și <i>MB</i> = <i>CP</i>, deci e paralelogram. Atunci <i>MP</i> ∥ <i>BC</i> și <i>MP</i> = <i>BC</i>. Cum <i>MN</i> e jumătate din <i>MP</i>: <b><i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2</b>.',
+          apply: (s, a) => s.show(['par', 'MP'], a),
+        },
+      ],
+    };
+  },
+};
+
+const triSketch = (labels: SideLabel[], withMN = true) => {
+  const A = pt(3, 5);
+  const B = pt(0, 0);
+  const C = pt(9, 0);
+  return sketchFig({
+    pts: { A, B, C, M: mid(A, B), N: mid(A, C) },
+    shape: ['A', 'B', 'C'],
+    segs: withMN ? [{ a: 'M', b: 'N', cls: 'em-line' }] : [],
+    dots: ['M', 'N'],
+    ticks: [
+      ['A', 'M', 1],
+      ['M', 'B', 1],
+      ['A', 'N', 2],
+      ['N', 'C', 2],
+    ],
+    sides: labels,
+  });
+};
+
+const ex = {
+  problem: '<p>Triunghiul <i>ABC</i> are <i>AB</i> = 10 cm, <i>AC</i> = 12 cm și <i>BC</i> = 14 cm. <i>M</i> și <i>N</i> sunt mijloacele laturilor <i>AB</i> și <i>AC</i>. Află <i>MN</i> și perimetrul triunghiului <i>AMN</i>.</p>',
+  figure: () => triSketch([{ a: 'B', b: 'C', t: '14 cm' }]),
+  steps: [
+    `<i>MN</i> e linie mijlocie, paralelă cu <i>BC</i>: ${calc(`MN = 14 : 2 = ${linieMijlocieTri(14)} cm`)}`,
+    `<i>M</i> și <i>N</i> sunt mijloace: ${calc('AM = 10 : 2 = 5 cm, AN = 12 : 2 = 6 cm')}`,
+    `${calc('P(AMN) = 5 + 6 + 7 = 18 cm')} Adică exact jumătate din perimetrul lui <i>ABC</i> (36 cm).`,
+  ],
+  answer: 'Răspuns: <span class="mono">MN = 7 cm, P(AMN) = 18 cm</span>.',
+};
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'lmt-mn',
+    make(rng) {
+      const bc = rng.int(5, 30);
+      return {
+        type: 'numeric',
+        prompt: `<p>În triunghiul <i>ABC</i>, <i>BC</i> = ${bc} cm. <i>M</i> e mijlocul lui <i>AB</i>, iar <i>N</i> e mijlocul lui <i>AC</i>. Cât are <i>MN</i>?</p>`,
+        answer: linieMijlocieTri(bc),
+        unit: 'cm',
+        mistakes: [
+          { value: bc, msg: 'MN e paralelă cu BC, dar e doar jumătate din ea.' },
+          { value: 2 * bc, msg: 'Linia mijlocie e mai scurtă decât latura: e jumătate, nu dublu.' },
+        ],
+        hints: ['MN unește mijloacele a două laturi: e o linie mijlocie.', 'Linia mijlocie e paralelă cu a treia latură (BC) și e jumătate din ea.', `MN = ${bc} : 2.`],
+        explain: `<p>${calc(`MN = ${bc} : 2 = ${num(bc / 2)} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'lmt-bc',
+    make(rng) {
+      const mn = rng.int(3, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>În triunghiul <i>ABC</i>, <i>M</i> și <i>N</i> sunt mijloacele laturilor <i>AB</i> și <i>AC</i>, iar <i>MN</i> = ${mn} cm. Cât are <i>BC</i>?</p>`,
+        answer: 2 * mn,
+        unit: 'cm',
+        mistakes: [
+          { value: mn / 2, msg: 'BC e latura mare: e dublul liniei mijlocii.' },
+          { value: mn, msg: 'MN e jumătate din BC, nu egală cu ea.' },
+        ],
+        hints: ['MN e linie mijlocie.', 'MN = BC : 2.', `BC = 2 · ${mn}.`],
+        explain: `<p>${calc(`BC = 2 · ${mn} = ${2 * mn} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'lmt-perimetru',
+    make(rng) {
+      for (;;) {
+        const a = rng.int(4, 20);
+        const b = rng.int(4, 20);
+        const c = rng.int(4, 20);
+        if (a + b <= c || a + c <= b || b + c <= a) continue;
+        return {
+          type: 'numeric',
+          prompt: `<p>Un triunghi are laturile de ${a} cm, ${b} cm și ${c} cm. Unim mijloacele celor trei laturi. Ce perimetru are triunghiul format?</p>`,
+          answer: (a + b + c) / 2,
+          unit: 'cm',
+          mistakes: [
+            { value: a + b + c, msg: 'Acesta e perimetrul triunghiului mare. Fiecare latură a triunghiului mic e jumătate dintr-o latură a lui.' },
+            { value: (a + b + c) / 4, msg: 'Fiecare linie mijlocie e jumătate (nu un sfert) din latura paralelă cu ea.' },
+          ],
+          hints: ['Laturile triunghiului nou sunt cele trei linii mijlocii.', 'Fiecare linie mijlocie e jumătate din latura paralelă cu ea.', `Perimetrul = (${a} + ${b} + ${c}) : 2.`],
+          explain: `<p>${calc(`${a} : 2 + ${b} : 2 + ${c} : 2 = ${num((a + b + c) / 2)} cm`)} E jumătate din perimetrul triunghiului mare.</p>`,
+        };
+      }
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'lmt-q-mn',
+    make(rng) {
+      const bc = 2 * rng.int(3, 14);
+      return {
+        type: 'numeric',
+        prompt: `<p><i>M</i> și <i>N</i> sunt mijloacele laturilor <i>AB</i> și <i>AC</i> ale triunghiului <i>ABC</i>, iar <i>BC</i> = ${bc} cm. Cât are <i>MN</i>?</p>`,
+        figure: () => triSketch([{ a: 'B', b: 'C', t: `${bc} cm` }, { a: 'M', b: 'N', t: '?', em: true, flip: true }]),
+        answer: bc / 2,
+        unit: 'cm',
+        mistakes: [{ value: bc, msg: 'MN e jumătate din BC.' }],
+        explain: `<p>${calc(`MN = ${bc} : 2 = ${bc / 2} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'lmt-q-paralel',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>În triunghiul <i>ABC</i>, <i>M</i> e mijlocul lui <i>AB</i> și <i>N</i> e mijlocul lui <i>BC</i>. Cu ce latură e paralelă <i>MN</i>?</p>',
+      options: [
+        { text: 'AC', correct: true },
+        { text: 'AB', why: 'M e chiar pe AB, deci MN nu poate fi paralelă cu ea.' },
+        { text: 'BC', why: 'N e chiar pe BC.' },
+        { text: 'cu niciuna', why: 'Linia mijlocie e mereu paralelă cu latura pe care nu stau capetele ei.' },
+      ],
+      explain: 'M și N sunt pe AB și BC; a treia latură e AC. Linia mijlocie e paralelă cu ea și e jumătate din ea.',
+    }),
+  },
+  {
+    id: 'lmt-q-bc',
+    make(rng) {
+      const mn = rng.int(2, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>Linia mijlocie <i>MN</i> a triunghiului <i>ABC</i> (<i>M</i> ∈ <i>AB</i>, <i>N</i> ∈ <i>AC</i>) are ${mn} cm. Cât are <i>BC</i>?</p>`,
+        answer: 2 * mn,
+        unit: 'cm',
+        mistakes: [{ value: mn / 2, msg: 'BC e dublul liniei mijlocii, nu jumătate.' }],
+        explain: `<p>${calc(`BC = 2 · ${mn} = ${2 * mn} cm`)}</p>`,
+      };
+    },
+  },
+];
+
+export const liniaMijlocieTriLesson: LessonDef = {
+  id: 'linia-mijlocie-in-triunghi',
+  title: 'Linia mijlocie în triunghi',
+  short: 'MN ∥ BC, MN = BC : 2',
+  kind: 'full',
+  scope: 'orice triunghi',
+  statement: `
+    <p>Segmentul care unește <b>mijloacele a două laturi</b> ale unui triunghi se numește <b>linie mijlocie</b>.</p>
+    <p>Linia mijlocie e <b>paralelă cu a treia latură</b> și are <b>jumătate din lungimea ei</b>.</p>`,
+  formula: 'MN ∥ BC, MN = BC : 2',
+  margin: {
+    statement: 'O găsești în programă la paralelogram, pentru că demonstrația folosește un paralelogram.',
+    explore: 'Linia roșie e mereu jumătate din BC, oricum ai trage.',
+    pitfalls: 'Un triunghi are trei linii mijlocii.',
+  },
+  explore: {
+    title: 'Încearcă pe orice triunghi',
+    intro: 'Trage de vârfuri. <i>M</i> și <i>N</i> rămân la mijlocul laturilor <i>AB</i> și <i>AC</i>.',
+    mount(host) {
+      const M = (p: Record<string, Pt>) => mid(p.A, p.B);
+      const N = (p: Record<string, Pt>) => mid(p.A, p.C);
+      const fig = dragFig({
+        start: { A: pt(170, 60), B: pt(50, 230), C: pt(340, 230) },
+        movable: ['A', 'B', 'C'],
+        drag: dragTriangle,
+        shape: ['A', 'B', 'C'],
+        overlays: [
+          segOv((p) => [M(p), N(p)], 'em-line'),
+          dotOv(M, 'M', pt(-14, -4)),
+          dotOv(N, 'N', pt(14, -4)),
+          pathOv((p) => ticksPath(p.A, M(p), 1) + ' ' + ticksPath(M(p), p.B, 1)),
+          pathOv((p) => ticksPath(p.A, N(p), 2) + ' ' + ticksPath(N(p), p.C, 2)),
+        ],
+        readout: (p) => [
+          { label: 'MN', value: cmText(lenCm(M(p), N(p))), em: true },
+          { label: 'BC', value: cmText(lenCm(p.B, p.C)) },
+          { label: 'BC : 2', value: cmText(lenCm(p.B, p.C) / 2) },
+        ],
+        check: () => '<i>MN</i> rămâne paralelă cu <i>BC</i> și exact jumătate din ea.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  example: ex,
+  pitfalls: [
+    { wrong: 'MN = BC', right: 'MN = BC : 2', why: 'Linia mijlocie e paralelă cu latura, dar de două ori mai scurtă.' },
+    { wrong: 'MN ∥ AB (cu M pe AB)', right: 'MN ∥ latura care nu conține pe M și pe N', why: 'Un segment cu un capăt pe AB nu poate fi paralel cu AB.' },
+    { wrong: 'linia mijlocie din triunghi = (B + b) : 2', right: 'linia mijlocie = latura : 2', why: 'Formula cu două baze e a liniei mijlocii din trapez.' },
+  ],
+  exercises,
+  quiz,
+};

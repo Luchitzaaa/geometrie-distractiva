@@ -1,0 +1,262 @@
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, dotOv, pathOv } from '../../../core/dragfig';
+import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
+import { sketchFig } from '../../../core/sketchfig';
+import { mid, pt } from '../../../core/geometry';
+import { ticksPath } from '../../../core/svg';
+import { num } from '../../../core/format';
+import { calc, dragParallelogram, lenCm, cmText } from '../../common';
+import { parPoints, PAR_START } from '../kit';
+import { jumatateDiagonala } from '../formulas';
+
+const proof: ProofDef = {
+  intro: 'Folosim ce știm deja: laturile opuse sunt egale și paralele.',
+  otherLabel: 'pe alt paralelogram',
+  build(variant) {
+    const { A, B, C, D } = parPoints(variant);
+    const O = mid(A, C);
+    const P = new PolyScene({ A, B, C, D }, { shape: ['A', 'B', 'C', 'D'], label: 'diagonalele paralelogramului' });
+    P.seg('AC', A, C, 'ink-line').seg('BD', B, D, 'ink-line');
+    P.point('O', O, 'O', pt(O.x, O.y + 60), 16);
+    P.fill('t1', [A, O, B], 'fill-piece blue');
+    P.fill('t2', [C, O, D], 'fill-piece');
+    P.ticks('tAB', A, B, 1).ticks('tCD', D, C, 1);
+    P.arc('a1', A, B, C, 36, 'arc em');
+    P.arc('c1', C, D, A, 36, 'arc em');
+    P.arc('b1', B, D, A, 30, 'arc', 2);
+    P.arc('d1', D, B, C, 30, 'arc', 2);
+    P.fill('mv', [A, O, B], 'fill-piece blue');
+    P.ticks('tAO', A, O, 1, 'mark em').ticks('tOC', O, C, 1, 'mark em').ticks('tBO', B, O, 2).ticks('tOD', O, D, 2);
+    pivotAt(P.sc.get('mv'), O);
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: 'Ducem diagonalele <i>AC</i> și <i>BD</i>. Ele se taie în punctul <i>O</i>. Vrem să arătăm că <i>O</i> e mijlocul amândurora.',
+          apply: (s, a) => s.show(['AC', 'BD', 'O-dot', 'O-lbl'], a),
+        },
+        {
+          text: 'Comparăm triunghiurile <i>AOB</i> și <i>COD</i>. Știm <i>AB</i> = <i>CD</i> (laturi opuse).',
+          apply: (s, a) => s.show(['t1', 't2', 'tAB', 'tCD'], a),
+        },
+        {
+          text: '∢<i>OAB</i> = ∢<i>OCD</i> și ∢<i>OBA</i> = ∢<i>ODC</i>: perechi de unghiuri alterne interne, cu <i>AB</i> ∥ <i>CD</i>.',
+          apply: (s, a) => s.show(['a1', 'c1', 'b1', 'd1'], a),
+        },
+        {
+          text: 'Deci Δ<i>AOB</i> ≡ Δ<i>COD</i> (cazul ULU). Rotit cu 180° în jurul lui <i>O</i>, primul triunghi cade peste al doilea.',
+          apply: async (s, a) => {
+            await s.show(['mv'], a);
+            await s.move('mv', rot(180), a, 1200);
+            s.hide(['mv']);
+          },
+        },
+        {
+          text: 'Din congruență: <b><i>AO</i> = <i>OC</i></b> și <b><i>BO</i> = <i>OD</i></b>. Diagonalele se taie una pe alta în părți egale (se înjumătățesc).',
+          apply: (s, a) => s.show(['tAO', 'tOC', 'tBO', 'tOD'], a),
+        },
+      ],
+    };
+  },
+};
+
+const parSketch = (labels: { a: string; b: string; t: string; em?: boolean }[]) => {
+  const p = { A: pt(0, 0), B: pt(8, 0), D: pt(2.5, 4), C: pt(10.5, 4) };
+  return sketchFig({
+    pts: { ...p, O: mid(p.A, p.C) },
+    shape: ['A', 'B', 'C', 'D'],
+    segs: [
+      { a: 'A', b: 'C', cls: 'aux' },
+      { a: 'B', b: 'D', cls: 'aux' },
+    ],
+    dots: ['O'],
+    sides: labels.map((l) => ({ ...l, d: 10 })),
+  });
+};
+
+const ex = {
+  problem: '<p>În paralelogramul <i>ABCD</i>, diagonalele se taie în <i>O</i>. Știm <i>AC</i> = 12 cm, <i>BD</i> = 8 cm și <i>AB</i> = 7 cm. Află perimetrul triunghiului <i>AOB</i>.</p>',
+  figure: () => parSketch([{ a: 'A', b: 'B', t: '7 cm' }]),
+  steps: [
+    `Diagonalele se înjumătățesc: ${calc('AO = 12 : 2 = 6 cm')}`,
+    `${calc('BO = 8 : 2 = 4 cm')}`,
+    `${calc('P(AOB) = AB + AO + BO = 7 + 6 + 4 = 17 cm')}`,
+  ],
+  answer: 'Răspuns: <span class="mono">17 cm</span>.',
+};
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'par-ao',
+    make(rng) {
+      const d = rng.int(5, 30);
+      return {
+        type: 'numeric',
+        prompt: `<p>În paralelogramul <i>ABCD</i>, diagonala <i>AC</i> are ${d} cm, iar diagonalele se taie în <i>O</i>. Cât are <i>AO</i>?</p>`,
+        answer: jumatateDiagonala(d),
+        unit: 'cm',
+        mistakes: [
+          { value: d, msg: 'AO e doar o parte din AC: de la A până la punctul de intersecție.' },
+          { value: 2 * d, msg: 'AO e jumătate din AC, nu dublul ei.' },
+        ],
+        hints: ['Ce face punctul O cu diagonala AC?', 'Diagonalele paralelogramului se înjumătățesc: O e mijlocul lui AC.', `AO = ${d} : 2.`],
+        explain: `<p>${calc(`AO = ${d} : 2 = ${num(d / 2)} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'par-bd',
+    make(rng) {
+      const od = rng.int(3, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>În paralelogramul <i>ABCD</i>, diagonalele se taie în <i>O</i>, iar <i>OD</i> = ${od} cm. Cât are diagonala <i>BD</i>?</p>`,
+        answer: 2 * od,
+        unit: 'cm',
+        mistakes: [
+          { value: od, msg: 'OD e doar jumătate din BD.' },
+          { value: od / 2, msg: 'Diagonala e mai lungă decât OD: e dublul lui.' },
+        ],
+        hints: ['O e mijlocul diagonalei BD.', 'BO = OD.', `BD = 2 · ${od}.`],
+        explain: `<p>${calc(`BD = 2 · ${od} = ${2 * od} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'par-p-aob',
+    make(rng) {
+      const ac = 2 * rng.int(4, 12);
+      const bd = 2 * rng.int(3, 10);
+      const lo = Math.abs(ac - bd) / 2 + 1;
+      const hi = (ac + bd) / 2 - 1;
+      const ab = rng.int(Math.ceil(lo), Math.floor(hi));
+      return {
+        type: 'numeric',
+        prompt: `<p>În paralelogramul <i>ABCD</i>, <i>AC</i> = ${ac} cm, <i>BD</i> = ${bd} cm și <i>AB</i> = ${ab} cm. Diagonalele se taie în <i>O</i>. Cât e perimetrul triunghiului <i>AOB</i>?</p>`,
+        answer: ab + ac / 2 + bd / 2,
+        unit: 'cm',
+        mistakes: [
+          { value: ab + ac + bd, msg: 'Laturile triunghiului AOB sunt AO și BO, adică jumătăți de diagonale.' },
+          { value: ac / 2 + bd / 2, msg: 'Ai uitat latura AB.' },
+        ],
+        hints: ['Laturile triunghiului AOB sunt AB, AO și BO.', `AO = ${ac} : 2 și BO = ${bd} : 2.`, `P = ${ab} + ${ac / 2} + ${bd / 2}.`],
+        explain: `<p>${calc(`AO = ${ac / 2} cm, BO = ${bd / 2} cm`)}${calc(`P = ${ab} + ${ac / 2} + ${bd / 2} = ${ab + ac / 2 + bd / 2} cm`)}</p>`,
+      };
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'par-q-ao',
+    make(rng) {
+      const d = 2 * rng.int(3, 14);
+      return {
+        type: 'numeric',
+        prompt: `<p>Paralelogramul <i>ABCD</i> are diagonala <i>AC</i> = ${d} cm. Diagonalele se taie în <i>O</i>. Cât are <i>OC</i>?</p>`,
+        figure: () => parSketch([{ a: 'O', b: 'C', t: '?', em: true }]),
+        answer: d / 2,
+        unit: 'cm',
+        mistakes: [{ value: d, msg: 'OC e jumătate din AC.' }],
+        explain: `<p>${calc(`OC = ${d} : 2 = ${d / 2} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'par-q-bd',
+    make(rng) {
+      const bo = rng.int(3, 14);
+      return {
+        type: 'numeric',
+        prompt: `<p>În paralelogramul <i>ABCD</i>, <i>BO</i> = ${bo} cm, unde <i>O</i> e punctul de intersecție al diagonalelor. Cât are <i>BD</i>?</p>`,
+        answer: 2 * bo,
+        unit: 'cm',
+        mistakes: [{ value: bo, msg: 'BO e jumătate din BD.' }],
+        explain: `<p>${calc(`BD = 2 · ${bo} = ${2 * bo} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'par-q-diag',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>Ce știm sigur despre diagonalele <i>AC</i> și <i>BD</i> ale unui paralelogram, care se taie în <i>O</i>?</p>',
+      options: [
+        { text: 'AO = OC și BO = OD', correct: true },
+        { text: 'AC = BD', why: 'Diagonalele egale le are dreptunghiul. La un paralelogram oarecare, una e mai lungă.' },
+        { text: 'AC ⊥ BD', why: 'Diagonalele perpendiculare le are rombul.' },
+        { text: 'AO = BO', why: 'Asta ar însemna diagonale egale, ca la dreptunghi.' },
+      ],
+      explain: 'Diagonalele oricărui paralelogram se înjumătățesc: O e mijlocul fiecăreia.',
+    }),
+  },
+];
+
+export const diagonaleLesson: LessonDef = {
+  id: 'diagonalele-paralelogramului',
+  title: 'Diagonalele paralelogramului',
+  short: 'se taie în părți egale',
+  kind: 'full',
+  scope: 'orice paralelogram',
+  statement: `
+    <p>Diagonalele unui paralelogram <b>se înjumătățesc</b>: punctul lor de intersecție <i>O</i> e mijlocul fiecăreia.</p>
+    <p>Și invers: dacă diagonalele unui patrulater se înjumătățesc, patrulaterul e paralelogram.</p>`,
+  formula: 'AO = OC, BO = OD',
+  margin: {
+    statement: 'O se numește centrul paralelogramului.',
+    explore: 'AO și OC rămân egale, oricât de strâmb ar fi paralelogramul.',
+    pitfalls: 'Se înjumătățesc, dar nu sunt neapărat egale.',
+  },
+  explore: {
+    title: 'Încearcă pe orice paralelogram',
+    intro: 'Trage de <i>A</i>, <i>B</i> sau <i>D</i>. Liniuțele arată părțile egale ale diagonalelor.',
+    mount(host) {
+      const O = (p: Record<string, { x: number; y: number }>) => mid(p.A, p.C);
+      const fig = dragFig({
+        start: PAR_START,
+        movable: ['A', 'B', 'D'],
+        drag: dragParallelogram,
+        shape: ['A', 'B', 'C', 'D'],
+        overlays: [
+          segOv((p) => [p.A, p.C], 'ink-line'),
+          segOv((p) => [p.B, p.D], 'ink-line'),
+          dotOv(O, 'O', pt(0, 18)),
+          pathOv((p) => ticksPath(p.A, O(p), 1) + ' ' + ticksPath(O(p), p.C, 1), 'mark em'),
+          pathOv((p) => ticksPath(p.B, O(p), 2) + ' ' + ticksPath(O(p), p.D, 2)),
+        ],
+        readout: (p) => [
+          { label: 'AO și OC', value: `${cmText(lenCm(p.A, O(p)))} și ${cmText(lenCm(O(p), p.C))}`, em: true },
+          { label: 'BO și OD', value: `${cmText(lenCm(p.B, O(p)))} și ${cmText(lenCm(O(p), p.D))}` },
+        ],
+        check: (p) =>
+          Math.abs(lenCm(p.A, p.C) - lenCm(p.B, p.D)) < 1e-6
+            ? 'Acum diagonalele sunt și egale: paralelogramul tău e dreptunghi.'
+            : 'Fiecare diagonală e tăiată în două jumătăți egale. Diagonalele între ele au lungimi diferite.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  schoolProofs: [
+    {
+      title: 'Un patrulater cu diagonalele care se înjumătățesc e paralelogram',
+      tag: 'reciprocă',
+      ipoteza: 'patrulaterul <i>ABCD</i>, <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}, <i>AO</i> = <i>OC</i>, <i>BO</i> = <i>OD</i>',
+      concluzie: '<i>ABCD</i> e paralelogram',
+      pasi: [
+        'Δ<i>AOB</i> ≡ Δ<i>COD</i> (LUL): <i>AO</i> = <i>OC</i>, <i>BO</i> = <i>OD</i>, ∢<i>AOB</i> = ∢<i>COD</i> (opuse la vârf).',
+        'Deci ∢<i>OAB</i> = ∢<i>OCD</i>. Sunt alterne interne pentru dreptele <i>AB</i>, <i>CD</i> și secanta <i>AC</i>, așa că <i>AB</i> ∥ <i>CD</i>.',
+        'La fel, din Δ<i>AOD</i> ≡ Δ<i>COB</i> (LUL) rezultă <i>AD</i> ∥ <i>BC</i>.',
+        'Are laturile opuse paralele, deci <i>ABCD</i> e paralelogram.',
+      ],
+    },
+  ],
+  example: ex,
+  pitfalls: [
+    { wrong: 'AC = BD', right: 'AO = OC și BO = OD', why: 'Diagonalele paralelogramului se înjumătățesc. Egale sunt doar la dreptunghi.' },
+    { wrong: 'AO = AC', right: 'AO = AC : 2', why: 'O e la mijlocul diagonalei.' },
+    { wrong: 'P(AOB) = AB + AC + BD', right: 'P(AOB) = AB + AC : 2 + BD : 2', why: 'Laturile triunghiului AOB sunt jumătăți de diagonale.' },
+  ],
+  exercises,
+  quiz,
+};

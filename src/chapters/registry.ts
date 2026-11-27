@@ -2,12 +2,13 @@
 import type { Chapter, QuestionGen } from '../core/types';
 import { trapez } from './trapez';
 import { triunghi } from './triunghi';
+import { paralelogram } from './paralelogram';
 
 const soon = (id: string, title: string): Chapter => ({ id, title, grade: '', blurb: '', ready: false, lessons: [] });
 
 export const chapters: Chapter[] = [
   triunghi,
-  soon('paralelogram', 'Paralelogramul'),
+  paralelogram,
   soon('romb', 'Rombul'),
   trapez,
   soon('cerc', 'Cercul'),
