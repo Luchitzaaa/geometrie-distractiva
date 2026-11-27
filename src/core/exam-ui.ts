@@ -16,7 +16,8 @@ export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, t
       rich('div', pb.prompt, 'q-prompt'),
     );
     if (pb.figure) root.appendChild(h('div', { class: 'q-figure' }, withReplay(pb.figure())));
-    root.appendChild(h('ol', { class: 'exam-tasks', type: 'a' }, ...pb.parts.map((p) => rich('li', p.task))));
+    // „a)” și „b)”, ca pe foaia de examen
+    root.appendChild(h('ul', { class: 'exam-tasks' }, ...pb.parts.map((p) => h('li', {}, h('b', { class: 'part-label' }, p.label), ' ', rich('span', p.task)))));
     const sum = h('p', { class: 'exam-sum', 'aria-live': 'polite' });
     const barem = h('div', { class: 'exam-barem', hidden: true });
     const boxes: { el: HTMLInputElement; points: number }[] = [];

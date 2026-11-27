@@ -8,8 +8,9 @@ import { isoUnghiuri } from './lessons/isoscel-unghiuri';
 import { isoDiagonale } from './lessons/isoscel-diagonale';
 import { isoProiectie } from './lessons/isoscel-proiectie';
 import { dreptunghic } from './lessons/dreptunghic';
+import { withPractice, ALL_PRACTICE } from './practice';
 
-const lessons = [intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic];
+const lessons = withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic]);
 
 export const trapez: Chapter = {
   id: 'trapez',
@@ -19,5 +20,6 @@ export const trapez: Chapter = {
   blurb: 'Linia mijlocie, aria, trapezul isoscel și cel dreptunghic.',
   lessons,
   // Testul capitolului ia întrebări din toate lecțiile.
-  test: lessons.flatMap((l) => l.quiz ?? []),
+  // plus câteva probleme „găsește greșeala”
+  test: [...lessons.flatMap((l) => l.quiz ?? []), ...Object.values(ALL_PRACTICE).flatMap((p) => p.findError ?? [])],
 };

@@ -5,7 +5,11 @@ import { renderLesson } from './core/lesson-page';
 import { resetAll } from './core/progress';
 import { findChapter } from './chapters/registry';
 import { homePage, chapterPage, testPage, notFoundPage } from './pages/pages';
-import { atelierPage } from './atelier/atelier';
+import { atelierPage, openAtelierDialog } from './atelier/atelier';
+import { registerDrawPad } from './core/drawpad';
+
+// problemele fără desen deschid atelierul peste lecție
+registerDrawPad(openAtelierDialog);
 import { reducedMotion } from './core/motion';
 
 const app = document.getElementById('app')!;

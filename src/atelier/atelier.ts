@@ -49,7 +49,11 @@ function saveDrawing(d: Drawing): void {
   }
 }
 
-export function atelierPage(): HTMLElement {
+/**
+ * Atelierul. Cu `task`, apare ca fereastră peste o lecție: enunțul problemei stă sus,
+ * fără modurile și ghidul paginii de atelier.
+ */
+export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   const hist = new History(loadDrawing());
   let tool: Tool = 'segment';
   let pending: Id[] = []; // punctele sau segmentul atinse deja pentru unealta curentă
@@ -491,14 +495,16 @@ export function atelierPage(): HTMLElement {
   const root = h(
     'div',
     { class: 'atelier' },
-    h(
-      'header',
-      { class: 'chapter-head' },
-      h('h1', {}, 'Atelier'),
-      h('p', {}, 'Construiește singur o figură și verifică pe ea ce ai învățat. Un pătrățel are 0,5 cm, ca în caiet.'),
-    ),
-    modeBar,
-    challengeBox,
+    opts.task
+      ? h('div', { class: 'at-task-pin' }, h('p', { class: 'hand-title' }, 'Problema'), h('p', {}, opts.task))
+      : h(
+          'header',
+          { class: 'chapter-head' },
+          h('h1', {}, 'Atelier'),
+          h('p', {}, 'Construiește singur o figură și verifică pe ea ce ai învățat. Un pătrățel are 0,5 cm, ca în caiet.'),
+        ),
+    opts.task ? null : modeBar,
+    opts.task ? null : challengeBox,
     toolbar,
     hint,
     stage,
@@ -690,4 +696,20 @@ function makeRuler(svg: SVGSVGElement) {
 /** Săgeata mică de rotire de pe buton (desenată, nu un caracter). */
 function rotIcon(cx: number, cy: number): SVGGElement {
   return s('g', { transform: `translate(${cx} ${cy})`, class: 'pr-knob-lbl' }, s('path', { d: 'M-4.5,3.5 A5.5,5.5 0 1 1 3.5,4.5 M3.5,4.5 L4,0.5 M3.5,4.5 L-0.5,4.8' }));
+}
+
+/**
+ * Deschide atelierul într-o fereastră peste lecție, cu enunțul problemei sus.
+ * Lecția rămâne dedesubt, cu aceleași numere, ca elevul să revină și să răspundă.
+ */
+export function openAtelierDialog(task: string): void {
+  const dlg = document.createElement('dialog');
+  dlg.className = 'at-dialog';
+  dlg.setAttribute('aria-label', 'atelierul, pentru desenul problemei');
+  const close = h('button', { type: 'button', class: 'btn' }, 'Închide și răspunde');
+  close.addEventListener('click', () => dlg.close());
+  dlg.append(h('div', { class: 'at-dialog-bar' }, close), atelierPage({ task }));
+  dlg.addEventListener('close', () => dlg.remove());
+  document.body.appendChild(dlg);
+  dlg.showModal();
 }
