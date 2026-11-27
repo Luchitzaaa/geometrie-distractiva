@@ -1,0 +1,284 @@
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, dotOv, pathOv, rightOv, ticksOv } from '../../../core/dragfig';
+import { PolyScene, pivotAt } from '../../../core/polyscene';
+import { sketchFig, type SideLabel } from '../../../core/sketchfig';
+import { mid, pt, snap } from '../../../core/geometry';
+import { arcPath, rightAnglePath } from '../../../core/svg';
+import { SQUARE, num } from '../../../core/format';
+import { calc, lenCm, cmText } from '../../common';
+import { squareFrom, SQ_A } from '../kit';
+import { ariaPatrat, perimetruPatrat, ariaPatratDinDiagonala } from '../formulas';
+
+const SIZES = [95, 105, 85, 110];
+
+const proof: ProofDef = {
+  intro: 'Pătratul e dreptunghi cu toate laturile egale. Arătăm ce mai au în plus diagonalele lui.',
+  otherLabel: 'pe alt pătrat',
+  build(variant) {
+    const r = SIZES[variant % SIZES.length];
+    const O = pt(200, 145);
+    // pătratul așezat „pe colț”, ca diagonala AC să fie orizontală
+    const A = pt(O.x - r, O.y);
+    const B = pt(O.x, O.y + r);
+    const C = pt(O.x + r, O.y);
+    const D = pt(O.x, O.y - r);
+    const P = new PolyScene({ A, B, C, D }, { shape: ['A', 'B', 'C', 'D'], label: 'diagonalele pătratului' });
+    P.ticks('tAB', A, B, 1).ticks('tBC', B, C, 1).ticks('tCD', C, D, 1).ticks('tDA', D, A, 1);
+    P.right('rA', A, B, D).right('rB', B, C, A).right('rC', C, D, B).right('rD', D, A, C);
+    P.seg('AC', A, C, 'ink-line').seg('BD', B, D, 'ink-line');
+    P.point('O', O, 'O', pt(O.x + 40, O.y + 40), 14);
+    P.fill('t1', [A, O, B], 'fill-piece blue');
+    P.fill('t2', [A, O, D], 'fill-piece');
+    P.fill('mv', [A, O, B], 'fill-piece blue');
+    P.right('rO', O, C, B);
+    P.arc('a1', A, B, C, 38, 'arc em');
+    P.arc('a2', A, C, D, 44, 'arc em');
+    P.label('l45a', pt(A.x + 52, A.y + 22), '45°', 'lbl val small em');
+    P.label('l45b', pt(A.x + 52, A.y - 14), '45°', 'lbl val small em');
+    pivotAt(P.sc.get('mv'), O);
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: 'Pătratul are toate laturile egale și toate unghiurile drepte. E și dreptunghi, și romb.',
+          apply: (s, a) => s.show(['tAB', 'tBC', 'tCD', 'tDA', 'rA', 'rB', 'rC', 'rD'], a),
+        },
+        {
+          text: 'Fiind dreptunghi, diagonalele lui sunt <b>egale</b> și se înjumătățesc în <i>O</i>.',
+          apply: (s, a) => s.show(['AC', 'BD', 'O-dot', 'O-lbl'], a),
+        },
+        {
+          text: 'Δ<i>AOB</i> ≡ Δ<i>AOD</i> (cazul LLL): <i>AB</i> = <i>AD</i>, <i>OB</i> = <i>OD</i>, <i>AO</i> comună. Oglindit față de <i>AC</i>, primul triunghi cade peste al doilea.',
+          apply: async (s, a) => {
+            await s.show(['t1', 't2', 'mv'], a);
+            await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(1, -1)' }], a, 1200);
+            s.hide(['mv']);
+          },
+        },
+        {
+          text: 'Deci ∢<i>AOB</i> = ∢<i>AOD</i>. Împreună fac 180°, așa că fiecare are 90°: diagonalele sunt <b>perpendiculare</b>.',
+          apply: (s, a) => s.show(['rO'], a),
+        },
+        {
+          text: 'Tot din congruență, ∢<i>OAB</i> = ∢<i>OAD</i> = 90° : 2 = <b>45°</b>: diagonala e bisectoarea unghiului. Iar pătratul e făcut din 4 triunghiuri ca <i>AOB</i>, deci aria = 4 · (<i>d</i>/2 · <i>d</i>/2 : 2) = <b><i>d</i>² : 2</b>.',
+          apply: (s, a) => s.show(['a1', 'a2', 'l45a', 'l45b'], a),
+        },
+      ],
+    };
+  },
+};
+
+const sqSketch = (l: number, sides: SideLabel[], diag = false) =>
+  sketchFig({
+    pts: { A: pt(0, 0), B: pt(l, 0), C: pt(l, l), D: pt(0, l) },
+    shape: ['A', 'B', 'C', 'D'],
+    segs: diag ? [{ a: 'A', b: 'C', cls: 'em-line' }] : [],
+    rights: [['A', 'B', 'D']],
+    ticks: [
+      ['A', 'B', 1],
+      ['B', 'C', 1],
+      ['C', 'D', 1],
+      ['D', 'A', 1],
+    ],
+    // eticheta stă lângă liniuța de la mijlocul laturii, nu peste ea
+    sides: sides.map((s) => ({ at: 0.3, ...s })),
+    w: 260,
+  });
+
+const ex = {
+  problem: '<p>Pătratul <i>ABCD</i> are latura de 6 cm. Află perimetrul, aria și diagonala lui.</p>',
+  figure: () => sqSketch(6, [{ a: 'A', b: 'B', t: '6 cm' }, { a: 'A', b: 'C', t: '?', em: true, flip: true }], true),
+  steps: [
+    `${calc(`P = 4 · 6 = ${perimetruPatrat(6)} cm`)} ${calc(`aria = 6² = ${ariaPatrat(6)} cm²`)}`,
+    `În Δ<i>ABC</i>, dreptunghic în <i>B</i>: ${calc('AC² = 6² + 6² = 72')}`,
+    `${calc('AC = √72 = 6√2 cm ≈ 8,49 cm')} Verificare cu formula ariei din diagonală: ${calc(`72 : 2 = ${num(ariaPatratDinDiagonala(Math.sqrt(72)))} cm²`)}`,
+  ],
+  answer: 'Răspuns: <span class="mono">P = 24 cm, aria = 36 cm², AC = 6√2 cm</span>.',
+};
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'pat-aria',
+    make(rng) {
+      const l = rng.int(2, 20);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un pătrat are latura de ${l} cm. Cât e aria lui?</p>`,
+        answer: ariaPatrat(l),
+        unit: 'cm²',
+        mistakes: [
+          { value: 4 * l, msg: 'Acesta e perimetrul. Aria e latura înmulțită cu ea însăși.' },
+          { value: 2 * l, msg: 'l² înseamnă l · l, nu 2 · l.' },
+        ],
+        hints: ['Aria pătratului = latura · latura.', `${l} · ${l}.`],
+        explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'pat-aria-p',
+    make(rng) {
+      const l = rng.int(2, 15);
+      const P = 4 * l;
+      return {
+        type: 'numeric',
+        prompt: `<p>Un pătrat are perimetrul de ${P} cm. Cât e aria lui?</p>`,
+        answer: l * l,
+        unit: 'cm²',
+        mistakes: [
+          { value: P * P, msg: 'Întâi afli latura (perimetrul : 4), apoi o ridici la pătrat.' },
+          { value: (P / 2) ** 2, msg: 'Pătratul are 4 laturi, deci latura = perimetrul : 4.' },
+          { value: l, msg: `${l} cm e latura. Aria e latura la pătrat.` },
+        ],
+        hints: ['Din perimetru afli latura.', `l = ${P} : 4 = ${l} cm.`, `aria = ${l}².`],
+        explain: `<p>${calc(`l = ${P} : 4 = ${l} cm`)}${calc(`aria = ${l}² = ${l * l} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'pat-aria-d',
+    make(rng) {
+      const d = 2 * rng.int(2, 10);
+      return {
+        type: 'numeric',
+        prompt: `<p>Diagonala unui pătrat are ${d} cm. Cât e aria pătratului?</p>`,
+        answer: ariaPatratDinDiagonala(d),
+        unit: 'cm²',
+        mistakes: [
+          { value: d * d, msg: 'Diagonala nu e latura. Aria din diagonală e d² : 2.' },
+          { value: (d * d) / 4, msg: 'Pătratul e format din 4 triunghiuri cu catetele d : 2, deci aria e d² : 2.' },
+        ],
+        hints: ['Diagonalele pătratului sunt egale și perpendiculare.', 'Pătratul e făcut din 4 triunghiuri dreptunghice cu catetele d : 2.', `aria = ${d}² : 2.`],
+        explain: `<p>${calc(`aria = ${d}² : 2 = ${d * d} : 2 = ${(d * d) / 2} cm²`)}</p>`,
+      };
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'pat-q-aria',
+    make(rng) {
+      const l = rng.int(2, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>Pătratul <i>ABCD</i> are <i>AB</i> = ${l} cm. Cât e aria?</p>`,
+        figure: () => sqSketch(l, [{ a: 'A', b: 'B', t: `${l} cm` }]),
+        answer: l * l,
+        unit: 'cm²',
+        mistakes: [{ value: 4 * l, msg: 'Acesta e perimetrul.' }],
+        explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'pat-q-latura',
+    make(rng) {
+      const l = rng.int(2, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un pătrat are aria de ${l * l} cm². Cât are latura?</p>`,
+        answer: l,
+        unit: 'cm',
+        mistakes: [
+          { value: (l * l) / 4, msg: 'Latura nu e aria împărțită la 4. Cauți numărul care, înmulțit cu el însuși, dă aria.' },
+          { value: (l * l) / 2, msg: 'Cauți un număr care, înmulțit cu el însuși, dă aria.' },
+        ],
+        explain: `<p>${calc(`${l} · ${l} = ${l * l}`)}, deci latura are ${l} cm.</p>`,
+      };
+    },
+  },
+  {
+    id: 'pat-q-unghi',
+    make: () => ({
+      type: 'numeric',
+      prompt: '<p>În pătratul <i>ABCD</i>, cât are unghiul dintre latura <i>AB</i> și diagonala <i>AC</i>? (în grade)</p>',
+      answer: 45,
+      unit: '°',
+      mistakes: [
+        { value: 90, msg: '90° are tot unghiul A. Diagonala îl împarte în două.' },
+        { value: 30, msg: 'Diagonala e bisectoare: împarte 90° în două părți egale.' },
+        { value: 60, msg: 'Diagonala e bisectoare: împarte 90° în două părți egale.' },
+      ],
+      explain: '<p>Diagonala pătratului e bisectoare: 90° : 2 = 45°.</p>',
+    }),
+  },
+  {
+    id: 'pat-q-diag',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>Ce unghi fac între ele diagonalele unui pătrat?</p>',
+      options: [
+        { text: '90°', correct: true },
+        { text: '45°', why: '45° e unghiul dintre o diagonală și o latură.' },
+        { text: '60°', why: 'Diagonalele pătratului sunt perpendiculare.' },
+        { text: 'depinde de latură', why: 'La orice pătrat, oricât de mare, diagonalele sunt perpendiculare.' },
+      ],
+      explain: 'Diagonalele pătratului sunt egale, se înjumătățesc și sunt perpendiculare.',
+    }),
+  },
+];
+
+export const patratLesson: LessonDef = {
+  id: 'patratul',
+  title: 'Pătratul',
+  short: 'diagonale perpendiculare, aria l² = d² : 2',
+  kind: 'full',
+  scope: 'doar la pătrat',
+  statement: `
+    <p>Un <b>pătrat</b> e un dreptunghi cu toate laturile egale.</p>
+    <p>Diagonalele pătratului sunt <b>egale</b>, se <b>înjumătățesc</b>, sunt <b>perpendiculare</b> și sunt <b>bisectoare</b>: fac cu laturile unghiuri de 45°.</p>
+    <p>Aria e <b>l²</b>. Din diagonală: <b>aria = d² : 2</b>, iar <b>d² = 2 · l²</b>, adică d = l√2.</p>`,
+  formula: 'A = l² = d² : 2<br>P = 4 · l',
+  margin: {
+    statement: 'Pătratul are toate proprietățile dreptunghiului și ale rombului.',
+    explore: 'Oricât de mare ar fi pătratul, diagonala e de aproximativ 1,41 ori latura.',
+    pitfalls: 'Diagonala nu e latura: e mai lungă.',
+  },
+  explore: {
+    title: 'Încearcă pe orice pătrat',
+    intro: 'Trage de colțul <i>B</i> spre stânga sau spre dreapta.',
+    mount(host) {
+      const O = (p: Record<string, { x: number; y: number }>) => mid(p.A, p.C);
+      const fig = dragFig({
+        start: squareFrom(160),
+        movable: ['B'],
+        drag: (_p, _n, to) => squareFrom(snap(to.x, SQUARE) - SQ_A.x),
+        shape: ['A', 'B', 'C', 'D'],
+        overlays: [
+          ticksOv('A', 'B'),
+          ticksOv('B', 'C'),
+          ticksOv('C', 'D'),
+          ticksOv('D', 'A'),
+          segOv((p) => [p.A, p.C], 'em-line'),
+          segOv((p) => [p.B, p.D], 'ink-line'),
+          dotOv(O, 'O', pt(16, 4)),
+          pathOv((p) => rightAnglePath(O(p), p.C, p.B, 8)),
+          pathOv((p) => arcPath(p.A, p.B, p.C, 26), 'arc em'),
+          rightOv('A', 'B', 'D'),
+        ],
+        readout: (p) => {
+          const l = lenCm(p.A, p.B);
+          const d = lenCm(p.A, p.C);
+          return [
+            { label: 'latura', value: `${num(l)} cm` },
+            { label: 'aria', value: `${num(l * l)} cm²` },
+            { label: 'diagonala', value: cmText(d), em: true },
+            { label: 'd² = 2 · l²', value: `${num(d * d)} = 2 · ${num(l * l)}` },
+          ];
+        },
+        check: () => 'Unghiul roșu are mereu 45°, iar diagonalele se taie în unghi drept.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  example: ex,
+  pitfalls: [
+    { wrong: 'aria = 4 · l', right: 'aria = l · l', why: '4 · l e perimetrul.' },
+    { wrong: 'aria = d²', right: 'aria = d² : 2', why: 'Pătratul construit pe diagonală e de două ori mai mare decât pătratul inițial.' },
+    { wrong: 'd = 2 · l', right: 'd = l√2 ≈ 1,41 · l', why: 'Diagonala e mai scurtă decât două laturi puse cap la cap.' },
+  ],
+  exercises,
+  quiz,
+};

@@ -1,0 +1,270 @@
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, dotOv, pathOv, rightOv } from '../../../core/dragfig';
+import { PolyScene, pivotAt } from '../../../core/polyscene';
+import { sketchFig } from '../../../core/sketchfig';
+import { mid, pt } from '../../../core/geometry';
+import { ticksPath } from '../../../core/svg';
+import { num } from '../../../core/format';
+import { calc, lenCm, cmText } from '../../common';
+import { rectPoints, dragRect, RECT_START } from '../kit';
+import { ariaDreptunghi, perimetruDreptunghi } from '../formulas';
+
+const proof: ProofDef = {
+  intro: 'Comparăm două triunghiuri dreptunghice care au o latură comună.',
+  otherLabel: 'pe alt dreptunghi',
+  build(variant) {
+    const { A, B, C, D } = rectPoints(variant);
+    const O = mid(A, C);
+    const P = new PolyScene({ A, B, C, D }, { shape: ['A', 'B', 'C', 'D'], label: 'diagonalele dreptunghiului' });
+    P.right('rA', A, B, D).right('rB', B, C, A).right('rC', C, D, B).right('rD', D, A, C);
+    P.fill('t1', [A, B, C], 'fill-piece blue');
+    P.fill('t2', [B, A, D], 'fill-piece');
+    P.seg('AC', A, C, 'ink-line').seg('BD', B, D, 'ink-line');
+    P.ticks('tAD', A, D, 1).ticks('tBC', B, C, 1);
+    P.fill('mv', [A, B, C], 'fill-piece blue');
+    P.seg('AC2', A, C, 'em-line').seg('BD2', B, D, 'em-line');
+    P.point('O', O, 'O', pt(O.x, O.y + 50), 16);
+    P.ticks('t1o', A, O, 2, 'mark em').ticks('t2o', O, C, 2, 'mark em').ticks('t3o', B, O, 2, 'mark em').ticks('t4o', O, D, 2, 'mark em');
+    pivotAt(P.sc.get('mv'), mid(A, B));
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: 'Dreptunghiul e un paralelogram cu un unghi drept. Unghiurile opuse sunt egale și cele alăturate suplementare, deci <b>toate patru sunt drepte</b>.',
+          apply: (s, a) => s.show(['rA', 'rB', 'rC', 'rD'], a),
+        },
+        {
+          text: 'Ducem diagonalele și comparăm triunghiurile <i>ABC</i> și <i>BAD</i>: <i>AB</i> e comună, <i>BC</i> = <i>AD</i> (laturi opuse), iar ∢<i>B</i> = ∢<i>A</i> = 90°.',
+          apply: (s, a) => s.show(['AC', 'BD', 't1', 't2', 'tAD', 'tBC'], a),
+        },
+        {
+          text: 'Deci Δ<i>ABC</i> ≡ Δ<i>BAD</i> (cazul catetă-catetă). Întors ca într-o oglindă față de mijlocul lui <i>AB</i>, primul triunghi cade peste al doilea.',
+          apply: async (s, a) => {
+            await s.show(['mv'], a);
+            await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(-1, 1)' }], a, 1200);
+            s.hide(['mv']);
+          },
+        },
+        {
+          text: 'Din congruență: <b><i>AC</i> = <i>BD</i></b>. Diagonalele dreptunghiului sunt egale.',
+          apply: (s, a) => {
+            s.hide(['t1', 't2']);
+            return s.show(['AC2', 'BD2'], a);
+          },
+        },
+        {
+          text: 'Diagonalele se și înjumătățesc (dreptunghiul e paralelogram). Atunci <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>: <i>O</i> e la aceeași distanță de toate colțurile.',
+          apply: (s, a) => s.show(['O-dot', 'O-lbl', 't1o', 't2o', 't3o', 't4o'], a),
+        },
+      ],
+    };
+  },
+};
+
+const rectSketch = (L: number, l: number, sides: { a: string; b: string; t: string; em?: boolean }[], diag = false) =>
+  sketchFig({
+    pts: { A: pt(0, 0), B: pt(L, 0), C: pt(L, l), D: pt(0, l) },
+    shape: ['A', 'B', 'C', 'D'],
+    segs: diag ? [{ a: 'A', b: 'C', cls: 'aux' }, { a: 'B', b: 'D', cls: 'aux' }] : [],
+    rights: [['A', 'B', 'D']],
+    sides,
+  });
+
+const ex = {
+  problem: '<p>Dreptunghiul <i>ABCD</i> are <i>AB</i> = 8 cm și <i>BC</i> = 6 cm. Află aria, perimetrul, diagonala <i>AC</i> și <i>OB</i>, unde <i>O</i> e punctul de intersecție al diagonalelor.</p>',
+  figure: () => rectSketch(8, 6, [{ a: 'A', b: 'B', t: '8 cm' }, { a: 'B', b: 'C', t: '6 cm' }], true),
+  steps: [
+    `${calc(`aria = 8 · 6 = ${ariaDreptunghi(8, 6)} cm²`)} ${calc(`P = 2 · (8 + 6) = ${perimetruDreptunghi(8, 6)} cm`)}`,
+    `În Δ<i>ABC</i>, dreptunghic în <i>B</i>: ${calc('AC² = 8² + 6² = 100, AC = 10 cm')}`,
+    `Diagonalele sunt egale și se înjumătățesc: ${calc('OB = BD : 2 = AC : 2 = 5 cm')}`,
+  ],
+  answer: 'Răspuns: <span class="mono">48 cm², 28 cm, AC = 10 cm, OB = 5 cm</span>.',
+};
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'dr-aria',
+    make(rng) {
+      const L = rng.int(4, 20);
+      const l = rng.int(2, L - 1);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un dreptunghi are lungimea de ${L} cm și lățimea de ${l} cm. Cât e aria lui?</p>`,
+        answer: ariaDreptunghi(L, l),
+        unit: 'cm²',
+        mistakes: [
+          { value: perimetruDreptunghi(L, l), msg: 'Acesta e perimetrul. Aria e lungimea ori lățimea.' },
+          { value: L + l, msg: 'Aria e un produs, nu o sumă.' },
+          { value: (L * l) / 2, msg: 'Fără împărțire la 2: aceea e aria unui triunghi, jumătate din dreptunghi.' },
+        ],
+        hints: ['Aria dreptunghiului = lungimea · lățimea.', `${L} · ${l}.`],
+        explain: `<p>${calc(`${L} · ${l} = ${L * l} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'dr-latime',
+    make(rng) {
+      const L = rng.int(4, 20);
+      const l = rng.int(2, L - 1);
+      const S = L * l;
+      return {
+        type: 'numeric',
+        prompt: `<p>Un dreptunghi are aria de ${S} cm² și lungimea de ${L} cm. Cât e lățimea?</p>`,
+        answer: l,
+        unit: 'cm',
+        mistakes: [
+          { value: S - L, msg: 'Aria e lungimea ori lățimea, deci lățimea = aria : lungime.' },
+          { value: (2 * S) / L, msg: 'Nu se dublează aria: la dreptunghi nu există împărțire la 2.' },
+        ],
+        hints: ['Aria = L · l.', `${S} = ${L} · l.`, `l = ${S} : ${L}.`],
+        explain: `<p>${calc(`l = ${S} : ${L} = ${l} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'dr-latime-p',
+    make(rng) {
+      const L = rng.int(5, 25);
+      const l = rng.int(2, L - 1);
+      const P = 2 * (L + l);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un dreptunghi are perimetrul de ${P} cm și lungimea de ${L} cm. Cât e lățimea?</p>`,
+        answer: l,
+        unit: 'cm',
+        mistakes: [
+          { value: P - L, msg: 'Lungimea apare de două ori în perimetru.' },
+          { value: P - 2 * L, msg: 'Ai scăzut corect lungimile, dar rămân două lățimi. Mai împarți la 2.' },
+          { value: P / 2, msg: 'Acesta e semiperimetrul, adică L + l. Mai scazi lungimea.' },
+        ],
+        hints: ['P = 2 · (L + l).', `L + l = ${P} : 2 = ${P / 2}.`, `l = ${P / 2} − ${L}.`],
+        explain: `<p>${calc(`${P} : 2 = ${P / 2}`)}${calc(`l = ${P / 2} − ${L} = ${l} cm`)}</p>`,
+      };
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'dr-q-aria',
+    make(rng) {
+      const L = rng.int(3, 15);
+      const l = rng.int(2, 12);
+      return {
+        type: 'numeric',
+        prompt: `<p>Dreptunghiul <i>ABCD</i> are <i>AB</i> = ${L} cm și <i>AD</i> = ${l} cm. Cât e aria?</p>`,
+        figure: () => rectSketch(L, l, [{ a: 'A', b: 'B', t: `${L} cm` }, { a: 'A', b: 'D', t: `${l} cm` }]),
+        answer: L * l,
+        unit: 'cm²',
+        mistakes: [{ value: 2 * (L + l), msg: 'Acesta e perimetrul.' }],
+        explain: `<p>${calc(`${L} · ${l} = ${L * l} cm²`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'dr-q-p',
+    make(rng) {
+      const L = rng.int(3, 15);
+      const l = rng.int(2, 12);
+      return {
+        type: 'numeric',
+        prompt: `<p>Un dreptunghi are laturile de ${L} cm și ${l} cm. Cât e perimetrul?</p>`,
+        answer: 2 * (L + l),
+        unit: 'cm',
+        mistakes: [
+          { value: L + l, msg: 'Fiecare latură apare de două ori.' },
+          { value: L * l, msg: 'Aceasta e aria.' },
+        ],
+        explain: `<p>${calc(`2 · (${L} + ${l}) = ${2 * (L + l)} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'dr-q-oa',
+    make(rng) {
+      const bd = 2 * rng.int(3, 15);
+      return {
+        type: 'numeric',
+        prompt: `<p>În dreptunghiul <i>ABCD</i>, diagonala <i>BD</i> are ${bd} cm, iar diagonalele se taie în <i>O</i>. Cât are <i>OA</i>?</p>`,
+        answer: bd / 2,
+        unit: 'cm',
+        mistakes: [{ value: bd, msg: 'OA e jumătate din AC, iar AC = BD.' }],
+        explain: `<p>Diagonalele sunt egale și se înjumătățesc: ${calc(`OA = AC : 2 = BD : 2 = ${bd / 2} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'dr-q-diag',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>Ce au diagonalele <b>oricărui</b> dreptunghi?</p>',
+      options: [
+        { text: 'sunt egale și se înjumătățesc', correct: true },
+        { text: 'sunt perpendiculare', why: 'Perpendiculare sunt doar la pătrat (și la romb).' },
+        { text: 'sunt bisectoare ale unghiurilor', why: 'Doar la pătrat diagonala împarte unghiul drept în două unghiuri de 45°.' },
+        { text: 'sunt egale cu laturile', why: 'Diagonala e ipotenuză în triunghiul format cu două laturi, deci e mai lungă decât ele.' },
+      ],
+      explain: 'Ca la orice paralelogram, diagonalele se înjumătățesc; la dreptunghi sunt și egale.',
+    }),
+  },
+];
+
+export const dreptunghiLesson: LessonDef = {
+  id: 'dreptunghiul',
+  title: 'Dreptunghiul',
+  short: 'diagonale egale, aria L · l',
+  kind: 'full',
+  scope: 'doar la dreptunghi (și la pătrat)',
+  statement: `
+    <p>Un <b>dreptunghi</b> e un paralelogram cu un unghi drept. Atunci toate unghiurile lui sunt drepte.</p>
+    <p>Diagonalele dreptunghiului sunt <b>egale</b> și se înjumătățesc.</p>
+    <p>Aria e <b>lungimea ori lățimea</b>, iar perimetrul e <b>2 · (L + l)</b>.</p>`,
+  formula: 'AC = BD<br>A = L · l, P = 2 · (L + l)',
+  margin: {
+    statement: 'Și invers: un paralelogram cu diagonale egale e dreptunghi.',
+    explore: 'Cele patru jumătăți de diagonală sunt mereu egale.',
+    pitfalls: 'cm pentru perimetru, cm² pentru arie.',
+  },
+  explore: {
+    title: 'Încearcă pe orice dreptunghi',
+    intro: 'Trage de colțul <i>C</i>. Celelalte colțuri se așază singure.',
+    mount(host) {
+      const O = (p: Record<string, { x: number; y: number }>) => mid(p.A, p.C);
+      const fig = dragFig({
+        start: RECT_START,
+        movable: ['C'],
+        drag: dragRect,
+        shape: ['A', 'B', 'C', 'D'],
+        overlays: [
+          rightOv('A', 'B', 'D'),
+          segOv((p) => [p.A, p.C], 'ink-line'),
+          segOv((p) => [p.B, p.D], 'ink-line'),
+          dotOv(O, 'O', pt(0, 18)),
+          pathOv((p) => [ticksPath(p.A, O(p), 2), ticksPath(O(p), p.C, 2), ticksPath(p.B, O(p), 2), ticksPath(O(p), p.D, 2)].join(' '), 'mark em'),
+        ],
+        readout: (p) => {
+          const L = lenCm(p.A, p.B);
+          const l = lenCm(p.B, p.C);
+          return [
+            { label: 'L și l', value: `${num(L)} cm și ${num(l)} cm` },
+            { label: 'aria', value: `${num(L * l)} cm²` },
+            { label: 'perimetrul', value: `${num(2 * (L + l))} cm` },
+            { label: 'AC = BD', value: cmText(lenCm(p.A, p.C)), em: true },
+          ];
+        },
+        check: () => 'Diagonalele sunt mereu egale. Valorile cu ≈ sunt rotunjite.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  example: ex,
+  pitfalls: [
+    { wrong: 'aria = 2 · (L + l)', right: 'aria = L · l', why: '2 · (L + l) e perimetrul: lungimea gardului, nu suprafața.' },
+    { wrong: 'OA = AC', right: 'OA = AC : 2', why: 'O e mijlocul diagonalei.' },
+    { wrong: 'diagonalele sunt perpendiculare', right: 'diagonalele sunt egale', why: 'Perpendiculare sunt doar dacă dreptunghiul e pătrat.' },
+  ],
+  exercises,
+  quiz,
+};
