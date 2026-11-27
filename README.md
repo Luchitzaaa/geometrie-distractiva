@@ -4,6 +4,14 @@ Aplicație web de geometrie pentru gimnaziu. Primul capitol e trapezul: 9 lecți
 
 Nu are server, conturi sau colectare de date. Progresul și desenele din atelier se păstrează doar în `localStorage`, pe dispozitivul elevului.
 
+## Pentru profesori
+
+- **Fișe de lucru** (, link în subsolul paginii): alegi capitolul și numărul de probleme, apoi printezi. Baremul e pe o pagină separată. Fiecare fișă are un număr; linkul „Copiază linkul fișei” dă exact aceeași fișă, cu aceleași numere, oricui o deschide.
+- **Testul capitolului** are și el link cu număr (): toată grupa primește aceleași întrebări.
+- **Progresul unui elev, fără cont** (): elevul își salvează progresul ca fișier și ți-l trimite. Tu îl deschizi pe aceeași pagină și vezi lecțiile, quiz-urile și greșelile lui, fără să-ți schimbi datele tale. Tot de acolo elevul își poate muta progresul pe alt telefon.
+- **Caietul de greșeli** (): fiecare problemă greșită revine cu alte numere, după sistemul Leitner cu 3 cutii.
+- **Instalare pe telefon**: varianta publicată (GitHub Pages / Netlify) se poate adăuga pe ecranul telefonului și merge apoi și fără internet.
+
 ## Pornire
 
 ```
