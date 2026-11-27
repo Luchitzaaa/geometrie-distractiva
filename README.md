@@ -1,5 +1,7 @@
 # Caiet de geometrie
 
+Site-ul publicat: **https://luchitzaaa.github.io/geometrie-distractiva/**
+
 Aplicație web de geometrie pentru gimnaziu: șase capitole, în ordinea din programă (Triunghiul, Paralelogramul, Dreptunghiul și pătratul, Rombul, Trapezul, Cercul), fiecare cu lecțiile lui, testul capitolului și antrenament în plus, plus un atelier de desen.
 
 Fiecare lecție are o comparație din viața de zi cu zi („Unde o vezi în jur”, toate în `src/chapters/life.ts`), iar la problema rezolvată butonul „Altă problemă rezolvată” dă oricâte probleme noi, rezolvate, cu alte numere.
