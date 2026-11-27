@@ -1,6 +1,8 @@
 # Caiet de geometrie
 
-Aplicație web de geometrie pentru gimnaziu. Primul capitol e trapezul: 9 lecții, testul capitolului și un atelier de desen.
+Aplicație web de geometrie pentru gimnaziu: șase capitole, în ordinea din programă (Triunghiul, Paralelogramul, Dreptunghiul și pătratul, Rombul, Trapezul, Cercul), fiecare cu lecțiile lui, testul capitolului și antrenament în plus, plus un atelier de desen.
+
+Fiecare lecție are o comparație din viața de zi cu zi („Unde o vezi în jur”, toate în `src/chapters/life.ts`), iar la problema rezolvată butonul „Altă problemă rezolvată” dă oricâte probleme noi, rezolvate, cu alte numere.
 
 Nu are server, conturi sau colectare de date. Progresul și desenele din atelier se păstrează doar în `localStorage`, pe dispozitivul elevului.
 
@@ -69,9 +71,9 @@ Fiecare lecție e un obiect `LessonDef` (vezi `src/core/types.ts`) cu enunțul, 
 
 ## Cum adaugi un capitol nou
 
-1. Creezi `src/chapters/triunghi/` după modelul `trapez/`: un `index.ts` care exportă un `Chapter` și câte un fișier pe lecție în `lessons/`.
-2. În `src/chapters/registry.ts` înlocuiești `soon('triunghi', 'Triunghiul')` cu capitolul tău.
-3. Scrii formulele într-un `formulas.ts` cu teste, la fel ca la trapez. Testul din `content.test.ts` se poate copia: el verifică automat că fiecare problemă generată are un răspuns corect și „curat” și că fiecare greșeală prevăzută e recunoscută.
+1. Creezi `src/chapters/<capitol>/` după modelul `romb/` (cel mai scurt): un `index.ts` care exportă un `Chapter` și câte un fișier pe lecție în `lessons/`. Desenele folosesc piesele comune din `core/`: `dragfig.ts` (desenul interactiv), `sketchfig.ts` (schița unei probleme) și `polyscene.ts` (scena demonstrației).
+2. Adaugi capitolul în lista din `src/chapters/registry.ts` și comparațiile din viața reală în `src/chapters/life.ts`.
+3. Scrii formulele într-un `formulas.ts`, cu teste pe figuri construite din coordonate. Testul comun `src/chapters/chapters.test.ts` verifică singur fiecare problemă generată a capitolului (răspuns corect și „curat”, greșeli recunoscute, cele 7 părți ale lecțiilor, comparația din viața reală).
 
 Nu trebuie modificat nimic din `core/`, `atelier/` sau `pages/`.
 
