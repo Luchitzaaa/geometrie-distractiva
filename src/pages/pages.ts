@@ -68,13 +68,14 @@ export function chapterPage(c: Chapter): HTMLElement {
   const list = h('ol', { class: 'toc' });
   c.lessons.forEach((l, i) => {
     const p = lessonPct(c, l);
+    const started = !!progress.getLesson(c.id, l.id).seen;
     list.appendChild(
       h(
         'li',
         {},
         h('span', { class: 'n' }, `${i}`),
         h('span', { class: 't' }, h('a', { href: href.lesson(c.id, l.id) }, l.title), h('span', { class: 'd' }, l.short)),
-        h('span', { class: p >= 0.999 ? 'p done' : 'p' }, pctText(p)),
+        h('span', { class: p >= 0.999 ? 'p done' : 'p' }, p > 0 ? pctText(p) : started ? 'început' : ''),
       ),
     );
   });
