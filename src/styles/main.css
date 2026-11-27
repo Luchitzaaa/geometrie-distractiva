@@ -1008,3 +1008,180 @@ figcaption {
     animation-duration: 0s !important;
   }
 }
+
+/* ——— Atelier ——— */
+.atelier {
+  max-width: 52rem;
+}
+/* Pe telefon: un singur rând care se derulează cu degetul, ca foaia să rămână sus pe ecran. */
+.at-tools {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 4px;
+  margin-right: calc(-1 * var(--gutter));
+  padding-right: var(--gutter);
+  scrollbar-width: thin;
+}
+.at-tools .tool {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+@media (min-width: 700px) {
+  .at-tools {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin-right: 0;
+  }
+}
+.tool {
+  min-height: 44px;
+  padding: 0 0.7rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.4);
+  border-radius: 2px;
+  background: var(--paper-sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tool[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-sheet);
+}
+.at-hint {
+  min-height: 2.6em;
+  margin: 0.5rem 0 0.4rem;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.at-stage {
+  position: relative;
+}
+.atelier-board {
+  display: block;
+  width: 100%;
+  background: var(--paper-sheet);
+  border: 1px solid rgba(28, 61, 140, 0.35);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+.at-status {
+  margin: 0.3rem 0 0.6rem;
+  font-size: 0.85rem;
+}
+.at-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+.at-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.at-seg {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.at-seg.sel {
+  stroke: var(--red);
+  stroke-width: 3;
+}
+.at-line {
+  stroke: var(--pencil);
+  stroke-width: 1.3;
+  stroke-dasharray: 6 4;
+}
+.at-pt {
+  fill: var(--paper-sheet);
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+.at-pt.mid {
+  fill: var(--ink);
+  stroke: none;
+}
+.at-pt.on {
+  fill: var(--ink-wash);
+}
+.at-pt.sel {
+  stroke: var(--red);
+  fill: var(--red);
+}
+.protractor .pr-body {
+  fill: rgba(251, 247, 237, 0.72);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  cursor: move;
+  touch-action: none;
+}
+.ruler .ru-body {
+  fill: rgba(251, 247, 237, 0.8);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  cursor: move;
+  touch-action: none;
+}
+.pr-ticks,
+.pr-base,
+.pr-center {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 0.9;
+  pointer-events: none;
+}
+.pr-num,
+.ru-num {
+  font: 9.5px var(--mono);
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+.pr-num.inner {
+  fill: var(--muted);
+  font-size: 8px;
+}
+.pr-knob {
+  fill: var(--red);
+  stroke: var(--paper-sheet);
+  stroke-width: 2;
+  cursor: grab;
+  touch-action: none;
+}
+.pr-knob-lbl path {
+  fill: none;
+  stroke: var(--paper-sheet);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.pr-knob-lbl {
+  pointer-events: none;
+}
+.at-guide {
+  margin-top: 2rem;
+  max-width: 30rem;
+  font-family: var(--hand);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+.at-guide b {
+  font-weight: 700;
+}
+.at-guide ol {
+  margin: 0;
+  padding-left: 1.4rem;
+}
+.hand-title {
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+  color: var(--red);
+}

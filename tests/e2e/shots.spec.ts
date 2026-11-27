@@ -2,7 +2,23 @@
 // Rulează cu: npm run shots   (imaginile ajung în tests/e2e/shots/)
 import { test, expect, type Page } from '@playwright/test';
 
-const ROUTES = (process.env.ROUTES ?? '#/,#/trapez,#/trapez/ce-este-trapezul,#/trapez/linia-mijlocie,#/trapez/test,#/atelier')
+const ALL = [
+  '#/',
+  '#/trapez',
+  '#/trapez/ce-este-trapezul',
+  '#/trapez/linia-mijlocie',
+  '#/trapez/segmentul-dintre-diagonale',
+  '#/trapez/aria-si-perimetrul',
+  '#/trapez/unghiurile-alaturate',
+  '#/trapez/isoscel-unghiurile',
+  '#/trapez/isoscel-diagonalele',
+  '#/trapez/isoscel-proiectia',
+  '#/trapez/trapezul-dreptunghic',
+  '#/trapez/test',
+  '#/atelier',
+].join(',');
+
+const ROUTES = (process.env.ROUTES ?? ALL)
   .split(',')
   .filter(Boolean);
 
@@ -39,7 +55,18 @@ for (const w of WIDTHS) {
       const overflow = await page.evaluate(() => {
         const vw = document.documentElement.clientWidth;
         const bad: string[] = [];
+        // elementele din containere derulabile pe orizontală (bara de unelte) au voie să iasă din ecran
+        const inScroller = (el: Element) => {
+          for (let p = el.parentElement; p; p = p.parentElement) {
+            const ox = getComputedStyle(p).overflowX;
+            if (ox === 'auto' || ox === 'scroll') return true;
+          }
+          return false;
+        };
         document.querySelectorAll('body *').forEach((el) => {
+          if (inScroller(el)) return;
+          // interiorul unui SVG e decupat de SVG; contează doar marginea lui
+          if (el instanceof SVGElement && !(el instanceof SVGSVGElement)) return;
           const r = el.getBoundingClientRect();
           if (r.width > 0 && r.right > vw + 1 && getComputedStyle(el).position !== 'fixed') {
             bad.push(`${el.tagName.toLowerCase()}.${(el as HTMLElement).className || ''} → ${Math.round(r.right)}px`);
