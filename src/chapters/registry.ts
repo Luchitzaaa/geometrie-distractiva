@@ -5,8 +5,8 @@ import { triunghi } from './triunghi';
 import { paralelogram } from './paralelogram';
 import { dreptunghiPatrat } from './dreptunghi-patrat';
 import { romb } from './romb';
+import { cerc } from './cerc';
 
-const soon = (id: string, title: string): Chapter => ({ id, title, grade: '', blurb: '', ready: false, lessons: [] });
 
 export const chapters: Chapter[] = [
   triunghi,
@@ -14,7 +14,7 @@ export const chapters: Chapter[] = [
   dreptunghiPatrat,
   romb,
   trapez,
-  soon('cerc', 'Cercul'),
+  cerc,
 ];
 
 export const findChapter = (id: string): Chapter | undefined => chapters.find((c) => c.id === id);

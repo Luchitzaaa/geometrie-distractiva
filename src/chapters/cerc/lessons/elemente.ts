@@ -1,0 +1,278 @@
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, pathOv, textOv } from '../../../core/dragfig';
+import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
+import { sketchFig } from '../../../core/sketchfig';
+import { pt } from '../../../core/geometry';
+import { arcPath, bisectorPoint } from '../../../core/svg';
+import { calc, minorArcD, minorArc } from '../../common';
+import { CO, CR, at, dragOnCircle } from '../kit';
+import { arcMare } from '../formulas';
+
+/** Punct pe cerc pentru schițe (cm, cu y în sus). */
+export const cpt = (deg: number, r: number) => pt(r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180));
+
+const VARIANTS: [number, number, number][] = [
+  [150, 70, -10],
+  [170, 50, 40],
+  [130, 80, -40],
+  [200, 60, 20],
+];
+
+const proof: ProofDef = {
+  intro: 'Arătăm că două coarde egale „văd” din centru unghiuri egale, deci taie arce egale.',
+  otherLabel: 'cu alte coarde',
+  build(variant) {
+    const [a, span, c] = VARIANTS[variant % VARIANTS.length];
+    const O = CO;
+    const A = at(a);
+    const B = at(a - span);
+    const C = at(c);
+    const D = at(c - span);
+    const P = new PolyScene({ O, A, B, C, D }, { circle: { c: 'O', r: CR }, label: 'coarde egale, unghiuri la centru egale', center: O });
+    P.point('O', O, 'O', pt(O.x - 30, O.y + 30), 14);
+    for (const [n, q] of [['A', A], ['B', B], ['C', C], ['D', D]] as const) P.point(n, q, n, O, 16);
+    P.seg('AB', A, B, 'ink-line').seg('CD', C, D, 'ink-line');
+    P.ticks('tAB', A, B, 1).ticks('tCD', C, D, 1);
+    P.seg('OA', O, A, 'aux').seg('OB', O, B, 'aux').seg('OC', O, C, 'aux').seg('OD', O, D, 'aux');
+    P.ticks('t1', O, A, 2).ticks('t2', O, B, 2).ticks('t3', O, C, 2).ticks('t4', O, D, 2);
+    P.fill('f1', [O, A, B], 'fill-piece blue');
+    P.fill('f2', [O, C, D], 'fill-piece');
+    P.fill('mv', [O, A, B], 'fill-piece blue');
+    P.arc('u1', O, A, B, 26, 'arc em');
+    P.arc('u2', O, C, D, 26, 'arc em');
+    P.path('arc1', minorArcD(O, CR, B, A), 'em-line no-fill');
+    P.path('arc2', minorArcD(O, CR, D, C), 'em-line no-fill');
+    pivotAt(P.sc.get('mv'), O);
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: 'În cercul cu centrul <i>O</i> avem două coarde egale: <i>AB</i> = <i>CD</i>.',
+          apply: (s, an) => s.show(['O-dot', 'O-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'C-dot', 'C-lbl', 'D-dot', 'D-lbl', 'AB', 'CD', 'tAB', 'tCD'], an),
+        },
+        {
+          text: 'Ducem razele spre capetele coardelor. Toate razele au aceeași lungime: <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>.',
+          apply: (s, an) => s.show(['OA', 'OB', 'OC', 'OD', 't1', 't2', 't3', 't4'], an),
+        },
+        {
+          text: 'Triunghiurile <i>AOB</i> și <i>COD</i> au toate laturile egale două câte două, deci Δ<i>AOB</i> ≡ Δ<i>COD</i> (cazul LLL).',
+          apply: (s, an) => s.show(['f1', 'f2'], an),
+        },
+        {
+          text: 'Dacă rotim triunghiul <i>AOB</i> în jurul centrului, el cade exact peste <i>COD</i>.',
+          apply: async (s, an) => {
+            await s.show(['mv'], an);
+            await s.move('mv', rot(a - c), an, 1300);
+            s.hide(['mv']);
+          },
+        },
+        {
+          text: 'Din congruență, <b>∢<i>AOB</i> = ∢<i>COD</i></b>. Unghiul la centru are măsura arcului dintre laturile lui, deci și <b>arcele <i>AB</i> și <i>CD</i> sunt egale</b>.',
+          apply: (s, an) => s.show(['u1', 'u2', 'arc1', 'arc2'], an),
+        },
+      ],
+    };
+  },
+};
+
+const circSketch = (deg: number) => {
+  const r = 3;
+  return sketchFig({
+    pts: { O: pt(0, 0), A: cpt(200, r), B: cpt(200 - deg, r) },
+    circle: { c: 'O', r },
+    segs: [
+      { a: 'O', b: 'A', cls: 'ink-line' },
+      { a: 'O', b: 'B', cls: 'ink-line' },
+    ],
+    angles: [{ v: 'O', a: 'B', b: 'A', t: `${deg}°` }],
+    dots: ['O', 'A', 'B'],
+    w: 240,
+  });
+};
+
+const ex = {
+  problem: '<p>Cercul cu centrul <i>O</i> are raza de 5 cm. Punctele <i>A</i> și <i>B</i> sunt pe cerc, iar ∢<i>AOB</i> = 70°. Află diametrul, arcul mic <i>AB</i> și arcul mare <i>AB</i>.</p>',
+  figure: () => circSketch(70),
+  steps: [
+    `Diametrul e dublul razei: ${calc('d = 2 · 5 = 10 cm')}`,
+    `Arcul mic are măsura unghiului la centru: ${calc('arcul mic AB = 70°')}`,
+    `Tot cercul are 360°: ${calc(`arcul mare AB = 360° − 70° = ${arcMare(70)}°`)}`,
+  ],
+  answer: 'Răspuns: <span class="mono">10 cm, 70°, 290°</span>.',
+};
+
+const RATIOS: [number, number, number][] = [
+  [1, 2, 3],
+  [2, 3, 4],
+  [1, 3, 5],
+  [3, 4, 5],
+  [1, 2, 5],
+  [4, 5, 6],
+  [1, 1, 2],
+];
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'cerc-arc-mare',
+    make(rng) {
+      const u = rng.int(20, 170);
+      return {
+        type: 'numeric',
+        prompt: `<p>Punctele <i>A</i> și <i>B</i> sunt pe cercul cu centrul <i>O</i>, iar ∢<i>AOB</i> = ${u}°. Cât are arcul mare <i>AB</i>?</p>`,
+        answer: arcMare(u),
+        unit: '°',
+        mistakes: [
+          { value: u, msg: `${u}° e arcul mic. Arcul mare e restul cercului.` },
+          { value: 180 - u, msg: 'Tot cercul are 360°, nu 180°.' },
+        ],
+        hints: ['Arcul mic are măsura unghiului la centru.', 'Arcul mic și arcul mare formează tot cercul.', `360° − ${u}°.`],
+        explain: `<p>${calc(`360° − ${u}° = ${360 - u}°`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'cerc-diametru',
+    make(rng) {
+      const r = rng.int(2, 30);
+      const fromR = rng.next() < 0.5;
+      return {
+        type: 'numeric',
+        prompt: fromR ? `<p>Un cerc are raza de ${r} cm. Cât are diametrul?</p>` : `<p>Un cerc are diametrul de ${2 * r} cm. Cât are raza?</p>`,
+        answer: fromR ? 2 * r : r,
+        unit: 'cm',
+        mistakes: fromR ? [{ value: r / 2, msg: 'Diametrul e dublul razei, nu jumătatea.' }] : [{ value: 4 * r, msg: 'Raza e jumătate din diametru.' }],
+        hints: ['Diametrul trece prin centru, de la o margine la alta.', 'Diametrul e format din două raze.', fromR ? `d = 2 · ${r}.` : `r = ${2 * r} : 2.`],
+        explain: fromR ? `<p>${calc(`d = 2 · ${r} = ${2 * r} cm`)}</p>` : `<p>${calc(`r = ${2 * r} : 2 = ${r} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'cerc-arce-raport',
+    make(rng) {
+      const [p, q, s] = rng.pick(RATIOS);
+      const part = 360 / (p + q + s);
+      return {
+        type: 'numeric',
+        prompt: `<p>Trei puncte împart cercul în trei arce proporționale cu ${p}, ${q} și ${s}. Cât are cel mai mare arc?</p>`,
+        answer: s * part,
+        unit: '°',
+        mistakes: [
+          { value: (180 / (p + q + s)) * s, msg: 'Tot cercul are 360°, nu 180°.' },
+          { value: part, msg: `${part}° e o singură parte.` },
+        ],
+        hints: [`Arcele au ${p}, ${q} și ${s} părți egale.`, `În total ${p + q + s} părți = 360°.`, `O parte = ${part}°; cel mai mare arc are ${s} părți.`],
+        explain: `<p>${calc(`360° : ${p + q + s} = ${part}°`)}${calc(`${s} · ${part}° = ${s * part}°`)}</p>`,
+      };
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'cerc-q-arc',
+    make(rng) {
+      const u = 10 * rng.int(3, 16);
+      return {
+        type: 'numeric',
+        prompt: `<p>∢<i>AOB</i> = ${u}°, unde <i>O</i> e centrul cercului. Cât are arcul mic <i>AB</i>?</p>`,
+        figure: () => circSketch(u),
+        answer: u,
+        unit: '°',
+        mistakes: [
+          { value: u / 2, msg: 'Jumătate din arc e unghiul înscris. Unghiul la centru e cât arcul.' },
+          { value: 360 - u, msg: 'Acesta e arcul mare.' },
+        ],
+        explain: `<p>Unghiul la centru are aceeași măsură ca arcul: ${u}°.</p>`,
+      };
+    },
+  },
+  {
+    id: 'cerc-q-coarda',
+    make: () => ({
+      type: 'choice',
+      prompt: '<p>Care e cea mai lungă coardă a unui cerc?</p>',
+      options: [
+        { text: 'diametrul', correct: true },
+        { text: 'raza', why: 'Raza nu e coardă: un capăt al ei e centrul, nu un punct de pe cerc.' },
+        { text: 'oricare, toate sunt egale', why: 'Coardele pot avea lungimi diferite. Cu cât sunt mai aproape de centru, cu atât sunt mai lungi.' },
+        { text: 'arcul', why: 'Arcul e o bucată din cerc, nu un segment.' },
+      ],
+      explain: 'Coarda care trece prin centru e diametrul: are 2r și e cea mai lungă.',
+    }),
+  },
+  {
+    id: 'cerc-q-isoscel',
+    make(rng) {
+      const u = 2 * rng.int(10, 80);
+      return {
+        type: 'numeric',
+        prompt: `<p><i>A</i> și <i>B</i> sunt pe cercul cu centrul <i>O</i>, iar ∢<i>AOB</i> = ${u}°. Cât are ∢<i>OAB</i>?</p>`,
+        answer: (180 - u) / 2,
+        unit: '°',
+        mistakes: [
+          { value: 180 - u, msg: 'Triunghiul AOB e isoscel (OA = OB). Cele două unghiuri egale au împreună ' + (180 - u) + '°.' },
+          { value: u / 2, msg: 'OA și OB sunt raze, deci triunghiul AOB e isoscel. Folosește suma unghiurilor.' },
+        ],
+        explain: `<p><i>OA</i> = <i>OB</i> (raze), deci ${calc(`∢OAB = (180° − ${u}°) : 2 = ${(180 - u) / 2}°`)}</p>`,
+      };
+    },
+  },
+];
+
+export const elementeLesson: LessonDef = {
+  id: 'elementele-cercului',
+  title: 'Elementele cercului și unghiul la centru',
+  short: 'rază, coardă, diametru, arc',
+  kind: 'full',
+  scope: 'orice cerc',
+  statement: `
+    <p>Un <b>cerc</b> cu centrul <i>O</i> și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de <i>O</i>.</p>
+    <p>O <b>coardă</b> unește două puncte de pe cerc. Coarda care trece prin centru e <b>diametrul</b>: d = 2r. O bucată de cerc dintre două puncte e un <b>arc</b>.</p>
+    <p>Un <b>unghi la centru</b> are vârful în <i>O</i>. Măsura lui e egală cu <b>măsura arcului</b> dintre laturile lui. Tot cercul are 360°.</p>
+    <p>Coarde egale corespund unor arce egale (și invers).</p>`,
+  formula: 'd = 2r<br>m(∢AOB) = m(arc AB)',
+  margin: {
+    statement: 'Arcele se măsoară în grade, ca unghiurile.',
+    explore: 'Arcul roșu are exact câte grade are unghiul din O.',
+    pitfalls: 'Raza nu e coardă.',
+  },
+  explore: {
+    title: 'Încearcă pe cerc',
+    intro: 'Trage de <i>A</i> sau de <i>B</i> pe cerc.',
+    mount(host) {
+      const fig = dragFig({
+        start: { O: CO, A: at(150), B: at(40) },
+        movable: ['A', 'B'],
+        drag: dragOnCircle,
+        circle: ['O', 'A'],
+        overlays: [
+          segOv((p) => [p.O, p.A], 'ink-line'),
+          segOv((p) => [p.O, p.B], 'ink-line'),
+          segOv((p) => [p.A, p.B], 'aux dashed', 'aux'),
+          pathOv((p) => minorArcD(p.O, CR, p.A, p.B), 'em-line no-fill', 'main'),
+          pathOv((p) => arcPath(p.O, p.A, p.B, 22), 'arc em'),
+          textOv((p) => ({ at: bisectorPoint(p.O, p.A, p.B, 44), t: `${Math.round(minorArc(p.O, p.A, p.B))}°` }), 'lbl val small em'),
+        ],
+        readout: (p) => {
+          const u = Math.round(minorArc(p.O, p.A, p.B));
+          return [
+            { label: '∢AOB', value: `${u}°` },
+            { label: 'arcul mic AB', value: `${u}°`, em: true },
+            { label: 'arcul mare AB', value: `${360 - u}°` },
+          ];
+        },
+        check: (p) => (Math.round(minorArc(p.O, p.A, p.B)) === 180 ? 'Acum <i>AB</i> trece prin centru: e un <b>diametru</b>, iar arcele sunt semicercuri.' : 'Unghiul la centru și arcul mic au mereu aceeași măsură.'),
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  example: ex,
+  pitfalls: [
+    { wrong: 'd = r : 2', right: 'd = 2r', why: 'Diametrul e format din două raze.' },
+    { wrong: 'arcul mare = 180° − arcul mic', right: 'arcul mare = 360° − arcul mic', why: 'Cele două arce formează tot cercul, care are 360°.' },
+    { wrong: 'unghiul la centru = arcul : 2', right: 'unghiul la centru = arcul', why: 'Jumătate din arc e unghiul înscris, cu vârful pe cerc.' },
+  ],
+  exercises,
+  quiz,
+};

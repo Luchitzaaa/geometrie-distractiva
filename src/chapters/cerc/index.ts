@@ -1,0 +1,135 @@
+import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types';
+import { pt } from '../../core/geometry';
+import { sketchFig } from '../../core/sketchfig';
+import { attachPractice, calc, reasons, scaledTriple } from '../common';
+import { withLife } from '../life';
+import { elementeLesson } from './lessons/elemente';
+import { inscrisLesson } from './lessons/inscris';
+import { coardeLesson } from './lessons/coarde';
+import { lungimeArieLesson } from './lessons/lungime-arie';
+
+const feInscris: QuestionGen = {
+  id: 'cerc-fe-inscris',
+  make(rng) {
+    const u = 2 * rng.int(20, 80);
+    return {
+      type: 'find-error',
+      prompt: `<p>Pe cercul cu centrul <i>O</i>, ∢<i>AOB</i> = ${u}°, iar <i>M</i> e pe arcul mare <i>AB</i>. Radu caută ∢<i>AMB</i>.</p>`,
+      steps: [
+        `Unghiul la centru are măsura arcului: ${calc(`arcul mic AB = ${u}°`)}`,
+        '∢<i>AMB</i> are vârful pe cerc, deci e unghi înscris.',
+        `Unghiul înscris e egal cu arcul: ${calc(`∢AMB = ${u}°`)}`,
+      ],
+      wrongIndex: 2,
+      reasons: reasons(
+        'Unghiul înscris e jumătate din arcul cuprins, nu egal cu el.',
+        ['∢AMB nu e unghi înscris.', 'Este: vârful M e pe cerc.'],
+        ['Arcul mic nu e egal cu unghiul la centru.', 'Ba da, au aceeași măsură.'],
+      ),
+      explain: `${calc(`∢AMB = ${u}° : 2 = ${u / 2}°`)}`,
+    };
+  },
+};
+
+const feArie: QuestionGen = {
+  id: 'cerc-fe-aria',
+  make(rng) {
+    const r = rng.int(2, 12);
+    return {
+      type: 'find-error',
+      prompt: `<p>Un disc are diametrul de ${2 * r} cm. Ana îi caută aria.</p>`,
+      steps: ['Aria discului e π · r².', `Pun numerele: ${calc(`A = π · ${2 * r}² = ${4 * r * r}π cm²`)}`, `Răspuns: ${4 * r * r}π cm².`],
+      wrongIndex: 1,
+      reasons: reasons(
+        'A pus diametrul în locul razei.',
+        ['Formula ariei e greșită.', 'π · r² e formula corectă.'],
+        ['A ridicat greșit la pătrat.', `${2 * r}² = ${4 * r * r} e corect; doar că nu trebuia ${2 * r}.`],
+      ),
+      explain: `${calc(`r = ${r} cm, A = π · ${r}² = ${r * r}π cm²`)}`,
+    };
+  },
+};
+
+const multiCoarda: QuestionGen = {
+  id: 'cerc-multi',
+  make(rng) {
+    const [x, y, r] = scaledTriple(rng, 25);
+    const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
+    return {
+      type: 'multi',
+      prompt: `<p>Cercul cu centrul <i>O</i> are raza de ${r} cm. Coarda <i>AB</i> are ${2 * h} cm, iar <i>M</i> e mijlocul ei.</p>`,
+      parts: [
+        { label: 'a)', prompt: 'Află OM.', answer: d, unit: 'cm', mistakes: [{ value: r - h, msg: 'Folosește teorema lui Pitagora în triunghiul OMA.' }], explain: calc(`OM² = ${r * r} − ${h * h} = ${d * d}, OM = ${d} cm`) },
+        { label: 'b)', prompt: 'Află aria triunghiului OAB.', answer: h * d, unit: 'cm²', mistakes: [{ value: 2 * h * d, msg: 'Aria triunghiului = bază · înălțime : 2.' }], explain: calc(`${2 * h} · ${d} : 2 = ${h * d} cm²`) },
+        { label: 'c)', prompt: 'Află lungimea cercului (numărul din fața lui π).', answer: 2 * r, unit: 'π cm', mistakes: [{ value: r * r, msg: 'Acesta e coeficientul ariei.' }], explain: calc(`L = 2π · ${r} = ${2 * r}π cm`) },
+      ],
+    };
+  },
+};
+
+const enCerc: ExamGen = {
+  id: 'cerc-en',
+  make(rng) {
+    const [x, y, r] = scaledTriple(rng, 25);
+    const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
+    return {
+      prompt: `<p>În cercul cu centrul <i>O</i> și raza de ${r} cm se duce coarda <i>AB</i> = ${2 * h} cm. <i>M</i> e mijlocul coardei.</p>`,
+      figure: () =>
+        sketchFig({
+          pts: { O: pt(0, 0), A: pt(-h, -d), B: pt(h, -d), M: pt(0, -d) },
+          circle: { c: 'O', r },
+          segs: [
+            { a: 'A', b: 'B', cls: 'ink-line' },
+            { a: 'O', b: 'M', cls: 'aux dashed' },
+            { a: 'O', b: 'A', cls: 'ink-line' },
+            { a: 'O', b: 'B', cls: 'ink-line' },
+          ],
+          rights: [['M', 'O', 'B']],
+          dots: ['O', 'M'],
+          w: 260,
+        }),
+      parts: [
+        {
+          label: 'a)',
+          task: `Arată că <i>OM</i> = ${d} cm.`,
+          barem: [
+            { text: '<i>OA</i> = <i>OB</i>, deci Δ<i>OAB</i> e isoscel, iar mediana <i>OM</i> e și înălțime: <i>OM</i> ⊥ <i>AB</i>', points: 1 },
+            { text: `În Δ<i>OMA</i>: <i>OM</i>² = ${r}² − ${h}² = ${d * d}, <i>OM</i> = ${d} cm`, points: 1 },
+          ],
+        },
+        {
+          label: 'b)',
+          task: 'Calculează aria triunghiului <i>OAB</i> și aria discului.',
+          barem: [
+            { text: `Aria(<i>OAB</i>) = <i>AB</i> · <i>OM</i> : 2 = ${2 * h} · ${d} : 2`, points: 1 },
+            { text: `= ${h * d} cm²`, points: 1 },
+            { text: `Aria discului = π · ${r}² = ${r * r}π cm²`, points: 1 },
+          ],
+        },
+      ],
+      check: { r, d, h, ariaOAB: h * d, ariaDisc: r * r },
+    };
+  },
+};
+
+const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
+  'unghiul-inscris': { findError: [feInscris] },
+  coardele: { multi: [multiCoarda], exam: [enCerc] },
+  'lungimea-si-aria-cercului': { findError: [feArie] },
+};
+
+const lessons = withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, lungimeArieLesson], PRACTICE));
+
+export const cerc: Chapter = {
+  id: 'cerc',
+  title: 'Cercul',
+  grade: 'clasele a VI-a și a VII-a',
+  ready: true,
+  blurb: 'Elementele cercului, unghiul la centru și cel înscris, coardele, lungimea cercului și aria discului.',
+  lessons,
+  notes: [
+    { text: 'Lecția 0 e din clasa a VI-a; celelalte sunt din clasa a VII-a.' },
+    { text: 'Rezultatele cu π le scrii ca „număr · π”: 10π, nu 31,4.', red: true },
+  ],
+  test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
+};
