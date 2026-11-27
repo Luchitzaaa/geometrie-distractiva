@@ -62,3 +62,33 @@ describe('formulele cercului, din coordonate', () => {
     }
   });
 });
+
+import { regularPolygon } from './lessons/poligoane';
+import { tangentPoints } from './lessons/tangenta';
+
+describe('tangente și poligoane regulate, din coordonate', () => {
+  it('tangentele dintr-un punct exterior: perpendiculare pe rază și egale', () => {
+    for (const d of [6, 9, 13, 20]) {
+      const r = 5;
+      const P = pt(d, 0);
+      const { A, B } = tangentPoints(O, r, d);
+      expect(dist(O, A)).toBeCloseTo(r, 9);
+      expect(angleDeg(O, A, P)).toBeCloseTo(90, 8);
+      expect(dist(P, A)).toBeCloseTo(dist(P, B), 9);
+      expect(dist(P, A)).toBeCloseTo(Math.sqrt(d * d - r * r), 9);
+      expect(angleDeg(A, O, B)).toBeCloseTo(180 - angleDeg(A, P, B), 8);
+    }
+  });
+
+  it('poligoane regulate: unghiul la centru, unghiul poligonului, latura (l₆ = R, l₄ = R√2, l₃ = R√3)', () => {
+    for (const n of [3, 4, 5, 6, 8, 9, 10, 12]) {
+      const V = regularPolygon(O, 1, n);
+      expect(angleDeg(V[0], O, V[1])).toBeCloseTo(F.unghiCentralPoligon(n), 8);
+      expect(angleDeg(V[n - 1], V[0], V[1])).toBeCloseTo(F.unghiInteriorPoligon(n), 8);
+      expect(dist(V[0], V[1])).toBeCloseTo(F.laturaPoligon(n, 1), 9);
+    }
+    expect(F.laturaPoligon(6, 7)).toBeCloseTo(7, 12);
+    expect(F.laturaPoligon(4, 7)).toBeCloseTo(7 * Math.SQRT2, 12);
+    expect(F.laturaPoligon(3, 7)).toBeCloseTo(7 * Math.sqrt(3), 12);
+  });
+});

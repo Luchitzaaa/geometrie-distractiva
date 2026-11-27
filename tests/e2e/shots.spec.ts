@@ -45,6 +45,8 @@ const ALL = [
   '#/cerc/elementele-cercului',
   '#/cerc/unghiul-inscris',
   '#/cerc/coardele',
+  '#/cerc/tangenta-la-cerc',
+  '#/cerc/poligoane-regulate',
   '#/cerc/lungimea-si-aria-cercului',
   '#/cerc/test',
   '#/atelier',

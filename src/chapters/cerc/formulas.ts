@@ -17,3 +17,10 @@ export const coardaDinDistanta = (r: number, d: number): number => 2 * Math.sqrt
 export const lungimeCercPi = (r: number): number => 2 * r;
 /** Aria discului = πr²: întoarce r². */
 export const ariaCercPi = (r: number): number => r * r;
+
+/** Poligon regulat cu n laturi: unghiul la centru corespunzător unei laturi. */
+export const unghiCentralPoligon = (n: number): number => 360 / n;
+/** Poligon regulat cu n laturi: fiecare unghi al lui. */
+export const unghiInteriorPoligon = (n: number): number => (180 * (n - 2)) / n;
+/** Latura poligonului regulat înscris în cercul cu raza R: l = 2R · sin(180° : n). */
+export const laturaPoligon = (n: number, R: number): number => 2 * R * Math.sin(Math.PI / n);

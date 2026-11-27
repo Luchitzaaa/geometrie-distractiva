@@ -7,6 +7,8 @@ import { elementeLesson } from './lessons/elemente';
 import { inscrisLesson } from './lessons/inscris';
 import { coardeLesson } from './lessons/coarde';
 import { lungimeArieLesson } from './lessons/lungime-arie';
+import { tangentaLesson } from './lessons/tangenta';
+import { poligoaneLesson } from './lessons/poligoane';
 
 const feInscris: QuestionGen = {
   id: 'cerc-fe-inscris',
@@ -118,14 +120,14 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'lungimea-si-aria-cercului': { findError: [feArie] },
 };
 
-const lessons = withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, lungimeArieLesson], PRACTICE));
+const lessons = withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, tangentaLesson, poligoaneLesson, lungimeArieLesson], PRACTICE));
 
 export const cerc: Chapter = {
   id: 'cerc',
   title: 'Cercul',
   grade: 'clasele a VI-a și a VII-a',
   ready: true,
-  blurb: 'Elementele cercului, unghiul la centru și cel înscris, coardele, lungimea cercului și aria discului.',
+  blurb: 'Elementele cercului, unghiul la centru și cel înscris, coardele, tangentele, poligoanele regulate, lungimea cercului și aria discului.',
   lessons,
   notes: [
     { text: 'Lecția 0 e din clasa a VI-a; celelalte sunt din clasa a VII-a.' },

@@ -43,6 +43,8 @@ const LIFE: Record<string, Record<string, string>> = {
     'elementele-cercului': `<p>Roata de bicicletă: butucul e centrul, spițele sunt raze, iar o bară dusă prin butuc de la o margine la alta e un diametru. Acele unui ceas formează unghiuri la centru.</p>`,
     'unghiul-inscris': `<p>Într-o sală de teatru rotundă, toți spectatorii de pe același arc văd scena sub același unghi. Cei din centru o văd sub un unghi de două ori mai mare.</p>`,
     coardele: `<p>Tai o pizza cu o linie dreaptă care nu trece prin centru: tăietura e o coardă. Linia dusă din centru perpendicular pe tăietură o împarte exact în două.</p>`,
+    'tangenta-la-cerc': `<p>O roată care merge pe asfalt: drumul e tangent la roată, iar spița care atinge drumul stă perpendicular pe el. Tot așa, o minge de pe masă atinge masa într-un singur punct, chiar sub centrul ei.</p>`,
+    'poligoane-regulate': `<p>Celulele unui fagure de miere sunt hexagoane regulate, iar piulițele au formă de hexagon. Semnul STOP e un octogon regulat. Albinele „aleg” hexagonul pentru că pavează planul fără goluri și folosesc puțină ceară.</p>`,
     'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188 cm. Aria cercului îți spune cât aluat întinzi pentru o pizza rotundă.</p>`,
   },
 };
