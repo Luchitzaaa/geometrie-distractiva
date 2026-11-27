@@ -11,6 +11,7 @@ import * as progress from './progress';
 import { mistakes } from './mistakes';
 import type { Chapter, LessonDef, SectionKey, QuestionGen, LessonLink } from './types';
 import { openExplain } from './explain';
+import { mm } from '../math/mathml';
 import { findChapter } from '../chapters/registry';
 
 const TITLES: Record<SectionKey, string> = {
@@ -41,7 +42,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     h(
       'header',
       { class: 'lesson-head' },
-      h('p', { class: 'crumbs' }, h('a', { href: href.chapter(chapter.id) }, chapter.title), ` · lecția ${idx}`),
+      h('p', { class: 'crumbs' }, h('a', { href: href.chapter(chapter.id) }, chapter.title), ` · lecția ${chapter.lessons[0].kind === 'intro' ? idx : idx + 1}`),
       h('h1', {}, lesson.title),
       lesson.scope ? h('p', { class: 'scope' }, lesson.scope) : null,
     ),
@@ -322,6 +323,18 @@ function solvedFrom(pool: QuestionGen[], seed: number): Node[] | null {
         h('p', { class: 'sol-label' }, 'Rezolvare'),
         rich('div', q.explain, 'solution'),
         rich('p', `Răspuns: <span class="mono">${num(q.answer)} ${q.unit}</span>.`, 'answer-line'),
+      ];
+      return out.filter((x): x is Node => !!x);
+    }
+    if (q.type === 'expr') {
+      const hints = (q as { hints?: string[] }).hints ?? [];
+      const out: (Node | null)[] = [
+        rich('div', q.prompt, 'problem'),
+        hints.length ? h('p', { class: 'sol-label' }, 'Cum gândești') : null,
+        hints.length ? h('ol', { class: 'solution' }, ...hints.map((s) => rich('li', s))) : null,
+        h('p', { class: 'sol-label' }, 'Rezolvare'),
+        rich('div', q.explain, 'solution'),
+        rich('p', 'Răspuns: ' + mm(q.answer) + '.', 'answer-line'),
       ];
       return out.filter((x): x is Node => !!x);
     }

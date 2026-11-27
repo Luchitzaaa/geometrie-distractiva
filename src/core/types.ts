@@ -61,16 +61,29 @@ export interface MultiQuestion {
   parts: { label: string; prompt: string; answer: number; unit: string; tolerance?: number; mistakes: Mistake[]; explain: string }[];
 }
 
-export type Question = ChoiceQuestion | NumericQuestion | FindErrorQuestion | MultiQuestion;
+export type Question = ChoiceQuestion | NumericQuestion | FindErrorQuestion | MultiQuestion | ExprQuestion;
 
 export interface QuestionGen {
   id: string;
   make(rng: Rng): Question;
 }
 
-export interface Exercise extends NumericQuestion {
-  /** Indicii, de la vag la aproape-rezolvare. Se deblochează pe rând. */
-  hints: string[];
+/** Exercițiu: o întrebare cu răspuns, plus indicii de la vag la aproape-rezolvare, deblocate pe rând. */
+export type Exercise = (NumericQuestion | ExprQuestion) & { hints: string[] };
+
+/** Răspuns exact (fracții, radicali), scris cu tastatura matematică. */
+export interface ExprQuestion {
+  type: 'expr';
+  prompt: string;
+  figure?: () => SVGSVGElement;
+  /** Expresia de calculat, în scriere simplă (de ex. „√72”): testele verifică răspunsul față de ea. */
+  of: string;
+  /** Răspunsul corect, în scriere simplă (de ex. „6√2”). Îl calculează codul. */
+  answer: string;
+  /** Ce formă se cere: oricare, cea mai simplă, sau tot numărul sub un singur radical. */
+  form?: 'any' | 'simplest' | 'entire';
+  mistakes: { expr: string; msg: string }[];
+  explain: string;
 }
 
 export interface ExerciseGen {

@@ -7,6 +7,7 @@ import { chapters, findChapter } from '../chapters/registry';
 import { shareLinkButton } from './pages';
 import type { Chapter, Question, ExamProblem, QuestionGen } from '../core/types';
 import { num } from '../core/format';
+import { mm } from '../math/mathml';
 
 /** Problemele care merg pe hârtie: exerciții numerice, probleme în pași, probleme fără desen. */
 export function paperPool(c: Chapter): QuestionGen[] {
@@ -40,6 +41,7 @@ export function buildSheet(c: Chapter, n: number, seed: number, withExam: boolea
 }
 
 function answerOf(q: Question): string {
+  if (q.type === 'expr') return mm(q.answer);
   if (q.type === 'numeric') return `${num(q.answer)} ${q.unit}`;
   if (q.type === 'multi') return q.parts.map((p) => `${p.label} ${num(p.answer)} ${p.unit}`).join('; ');
   return '';
@@ -120,7 +122,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
   for (const it of sheet.items) {
     const q = it.q;
     const sol = q.type === 'multi' ? q.parts.map((p) => `<p><b>${p.label}</b> ${p.explain}</p>`).join('') : q.type === 'numeric' ? q.explain : '';
-    barem.appendChild(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, h('span', { class: 'barem-answer' }, ` ${answerOf(q)}`)), rich('div', sol, 'barem-sol')));
+    barem.appendChild(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, rich('span', ` ${answerOf(q)}`, 'barem-answer')), rich('div', sol, 'barem-sol')));
   }
   if (sheet.exam) {
     const p = sheet.exam.p;

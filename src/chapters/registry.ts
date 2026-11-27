@@ -7,6 +7,7 @@ import { paralelogram } from './paralelogram';
 import { dreptunghiPatrat } from './dreptunghi-patrat';
 import { romb } from './romb';
 import { cerc } from './cerc';
+import { numereReale } from './numere-reale';
 
 
 export const chapters: Chapter[] = [
@@ -16,6 +17,7 @@ export const chapters: Chapter[] = [
   romb,
   trapez,
   cerc,
+  numereReale,
 ];
 
 // Termenii tuturor capitolelor intră în glosarul comun.

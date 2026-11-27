@@ -5,6 +5,10 @@ import { test, expect, type Page } from '@playwright/test';
 const ALL = [
   '#/',
   '#/dictionar',
+  '#/numere-reale',
+  '#/numere-reale/scoaterea-factorilor',
+  '#/numere-reale/test',
+  '#/fisa?c=numere-reale&n=6&seed=4821&en=1',
   '#/trapez',
   '#/trapez/ce-este-trapezul',
   '#/trapez/linia-mijlocie',

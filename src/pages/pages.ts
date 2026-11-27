@@ -109,13 +109,15 @@ function fillToc(list: HTMLElement, items: typeof chapters): void {
 
 export function chapterPage(c: Chapter): HTMLElement {
   const list = h('ol', { class: 'toc' });
+  // un capitol cu lecție introductivă numerotează de la 0, altfel de la 1
+  const first = c.lessons[0]?.kind === 'intro' ? 0 : 1;
   c.lessons.forEach((l, i) => {
     const st = lessonState(c, l);
     list.appendChild(
       h(
         'li',
         { class: st === 'de refăcut' ? 'redo' : '' },
-        st === 'de refăcut' ? circled(`${i}`) : h('span', { class: 'n' }, `${i}`),
+        st === 'de refăcut' ? circled(`${i + first}`) : h('span', { class: 'n' }, `${i + first}`),
         h('span', { class: 't' }, h('a', { href: href.lesson(c.id, l.id) }, l.title), h('span', { class: 'd' }, l.short)),
         marginNote(st),
       ),

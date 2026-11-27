@@ -39,6 +39,9 @@ const LIFE: Record<string, Record<string, string>> = {
     'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două.</p>`,
     'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2.</p>`,
   },
+  'numere-reale': {
+    'scoaterea-factorilor': '<p>Latura unei grădini pătrate de 50 m² este √50 m. Scrisă ca 5√2 m, vezi dintr-o privire că e de 5 ori latura unei grădini de 2 m².</p>',
+  },
   cerc: {
     'elementele-cercului': `<p>Roata de bicicletă: butucul e centrul, spițele sunt raze, iar o bară dusă prin butuc de la o margine la alta e un diametru. Acele unui ceas formează unghiuri la centru.</p>`,
     'unghiul-inscris': `<p>Într-o sală de teatru rotundă, toți spectatorii de pe același arc văd scena sub același unghi. Cei din centru o văd sub un unghi de două ori mai mare.</p>`,

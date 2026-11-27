@@ -5,8 +5,10 @@ import { nudge, reducedMotion } from './motion';
 import { makeRng, freshSeed } from './rng';
 import { s } from './svg';
 import { withReplay } from './choreo';
-import type { Question, NumericQuestion, ChoiceQuestion, FindErrorQuestion, MultiQuestion, QuestionGen, ExerciseGen, Exercise } from './types';
+import type { Question, NumericQuestion, ChoiceQuestion, FindErrorQuestion, MultiQuestion, QuestionGen, ExerciseGen, Exercise, ExprQuestion } from './types';
 import { openDrawPad } from './drawpad';
+import { checkExpr } from '../math/check';
+import { mathInput } from '../math/keyboard';
 
 export interface AnswerEvent {
   /** Corect din prima încercare. */
@@ -53,14 +55,16 @@ function mountFigure(holder: HTMLElement, q: Question): void {
   holder.appendChild(h('div', { class: 'q-figure' }, withReplay(fig)));
 }
 
-export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
+export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
   const id = nextId('q');
-  const root = h('div', { class: 'q q-numeric' });
+  const root = h('div', { class: q.type === 'expr' ? 'q q-numeric q-expr' : 'q q-numeric' });
   root.appendChild(rich('div', q.prompt, 'q-prompt'));
   mountFigure(root, q);
-  if (q.drawFirst) root.appendChild(drawFirstBox(q.prompt));
+  if (q.type === 'numeric' && q.drawFirst) root.appendChild(drawFirstBox(q.prompt));
 
-  const input = h('input', {
+  // la răspunsuri cu radicali, câmpul are tastatura lui
+  const math = q.type === 'expr' ? mathInput(id) : null;
+  const input = math?.input ?? h('input', {
     id,
     type: 'text',
     inputmode: 'decimal',
@@ -80,7 +84,7 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
   });
 
   // câmpul de răspuns, cu loc pentru sublinierea roșie de dedesubt
-  const field = h('span', { class: 'q-field' }, input);
+  const field = math?.row ?? h('span', { class: 'q-field' }, input);
   input.addEventListener('input', () => field.querySelector('.squiggle')?.remove());
   let attempts = 0;
   let solved = false;
@@ -88,17 +92,18 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
     'form',
     { class: 'q-answer' },
     h('label', { for: id, class: 'sr-only' }, 'Răspuns'),
-    field,
-    q.unit ? h('span', { class: 'q-unit' }, q.unit) : null,
+    math?.el ?? field,
+    q.type === 'numeric' && q.unit ? h('span', { class: 'q-unit' }, q.unit) : null,
     btn,
   );
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (solved) return;
-    const v = checkNumeric(q, input.value);
+    const v = q.type === 'expr' ? checkExpr(q, input.value) : checkNumeric(q, input.value);
     clear(feedback);
     feedback.className = 'q-feedback';
-    if (v.status === 'empty' || v.status === 'invalid') {
+    // corect ca număr, dar scris neterminat: nu se numără ca greșeală, elevul mai lucrează la el
+    if (v.status === 'empty' || v.status === 'invalid' || v.status === 'form') {
       feedback.textContent = v.msg;
       return;
     }
@@ -106,6 +111,7 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
     if (v.status === 'correct') {
       solved = true;
       input.readOnly = true;
+      root.querySelector<HTMLElement>('.math-pad')?.setAttribute('hidden', '');
       btn.disabled = true;
       feedback.classList.add('ok');
       feedback.append(checkMark(), h('span', {}, attempts === 1 ? 'Corect.' : 'Corect, acum da.'));
@@ -171,6 +177,7 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
 export function renderQuestion(q: Question, seed: number, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
   switch (q.type) {
     case 'numeric':
+    case 'expr':
       return renderNumeric(q, onAnswer);
     case 'choice':
       return renderChoice(q, seed, onAnswer);

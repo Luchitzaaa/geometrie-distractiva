@@ -1,0 +1,82 @@
+import type { GlossEntry } from '../../core/glossary';
+import { mm } from '../../math/mathml';
+
+const see = [{ chapter: 'numere-reale', lesson: 'scoaterea-factorilor' }];
+
+export const REALE_GLOSSARY: GlossEntry[] = [
+  {
+    id: 'radical',
+    title: 'radical (rădăcină pătrată)',
+    aliases: ['radical', 'radacina patrata', '√'],
+    short: 'Radicalul din n, scris √n, e numărul pozitiv sau zero care înmulțit cu el însuși dă n. De exemplu, √25 = 5.',
+    long: `${mm('√49 = 7')}, pentru că ${mm('7·7 = 49')}. La fel ${mm('√0 = 0')}. Nu iese mereu număr natural: ${mm('√2')} e aproximativ 1,414.`,
+    why: 'Un pătrat cu aria n are latura exact √n, fiindcă latura înmulțită cu latura dă aria.',
+    alt: 'Întreabă-te: ce latură ar trebui să aibă un pătrat ca să conțină exact n pătrățele? Răspunsul e √n.',
+    see,
+  },
+  {
+    id: 'radicand',
+    title: 'numărul de sub radical',
+    aliases: ['radicand', 'sub radical'],
+    short: 'Numărul scris sub semnul √. În √72, numărul de sub radical e 72.',
+    long: `În ${mm('3√5')}, sub radical e doar 5, iar 3 stă în fața radicalului și se înmulțește cu el.`,
+    alt: 'Gândește-te la √ ca la un acoperiș: ce stă sub el se prelucrează cu radical, ce stă afară doar se înmulțește.',
+    see,
+  },
+  {
+    id: 'patrat-perfect',
+    title: 'pătrat perfect',
+    aliases: ['patrate perfecte'],
+    short: 'Un număr natural care se obține înmulțind un număr natural cu el însuși: 1, 4, 9, 16, 25, 36, 49 și așa mai departe.',
+    long: '36 = 6 · 6, deci e pătrat perfect. 40 nu e: între 6 · 6 = 36 și 7 · 7 = 49 nu mai e niciun număr natural.',
+    alt: 'Dacă poți aranja exact n pietricele într-un pătrat plin, n e pătrat perfect.',
+    see,
+  },
+  {
+    id: 'factor',
+    title: 'factor',
+    aliases: ['factori', 'inmultire'],
+    short: 'Fiecare dintre numerele care se înmulțesc. În 36 · 2, factorii sunt 36 și 2.',
+    long: '72 se poate scrie ca produs în mai multe feluri: 8 · 9, 6 · 12, 36 · 2. Fiecare număr dintr-un astfel de produs e un factor.',
+    alt: 'Ingredientele unui produs: dacă le înmulțești la loc, primești numărul înapoi.',
+    see,
+  },
+  {
+    id: 'scoatere-factor',
+    title: 'scoaterea factorilor de sub radical',
+    aliases: ['scoaterea factorului', 'scoatere'],
+    short: 'Rescrii radicalul ca număr înmulțit cu un radical mai mic: din numărul de sub radical scoți un pătrat perfect.',
+    long: `${mm('√72 = √(36·2) = √36·√2 = 6√2')}. Ce e sub radical nu mai are alt pătrat perfect în el, deci am terminat.`,
+    why: `Pentru numere pozitive sau zero, ${mm('(a√b)² = a²·b')}. Deci a√b e exact numărul al cărui pătrat e a²b, adică ${mm('√(a²·b)')}.`,
+    alt: 'Ca atunci când strângi lucruri în cutii: scoți din sac cutiile pline (pătratele) și lași în sac doar ce nu umple o cutie.',
+    see,
+  },
+  {
+    id: 'introducere-factor',
+    title: 'introducerea factorilor sub radical',
+    aliases: ['introducerea factorului', 'introducere'],
+    short: 'Pui numărul din față sub radical, ridicându-l la pătrat: 3√5 devine √45.',
+    long: `${mm('3√5 = √(3²·5) = √45')}. Merge când numărul din față e pozitiv sau zero.`,
+    why: `Pentru a ≥ 0, ${mm('a = √(a²)')}, iar radicalii pozitivi se înmulțesc: ${mm('√(a²)·√b = √(a²·b)')}.`,
+    alt: 'E drumul înapoi: la scoatere desfaci, la introducere pui la loc.',
+    see,
+  },
+  {
+    id: 'numar-irational',
+    title: 'număr irațional',
+    aliases: ['irational'],
+    short: 'Un număr care nu se poate scrie ca fracție de două numere întregi. De exemplu, √2.',
+    long: '√2 începe cu 1,41421356… și zecimalele nu se termină și nu se repetă. Fracțiile pot ajunge oricât de aproape, dar nu exact.',
+    alt: 'Ca un loc de pe riglă pe care nu-l nimerești cu nicio împărțire a unității în părți egale, oricât de mici.',
+    see,
+  },
+  {
+    id: 'axa-numerelor',
+    title: 'axa numerelor',
+    aliases: ['axa'],
+    short: 'O dreaptă pe care fiecare număr real are locul lui: zero la mijloc sau la început, apoi numerele la distanțe egale.',
+    long: 'Pe axă, 1, 2, 3 stau la câte o unitate distanță. √2 stă între 1 și 2, cam la 1,41.',
+    alt: 'Un termometru culcat: fiecare temperatură are locul ei pe linie.',
+    see,
+  },
+];

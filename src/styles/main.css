@@ -2172,3 +2172,54 @@ svg .hitline.sym-hi {
 .links li {
   margin: 0.25rem 0;
 }
+
+/* ——— Etapa 4: matematica (MathML), tastatura proprie ——— */
+math {
+  font-size: 1.06em;
+}
+.formula math {
+  font-size: 1.25em;
+}
+.math-field {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-width: 100%;
+}
+.math-input {
+  min-width: 11rem;
+}
+.math-preview {
+  min-height: 1.6em;
+  color: var(--ink);
+}
+.math-pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 56px));
+  gap: 4px;
+}
+.math-pad[hidden] {
+  display: none;
+}
+.math-key {
+  min-height: 44px;
+  font: 500 1.05rem var(--mono);
+  color: var(--ink);
+  background: var(--paper-sheet);
+  border: 1px solid var(--grid-fig);
+  border-bottom: 2px solid var(--ink-2);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.math-key:active {
+  background: var(--ink-wash);
+}
+.q-expr .q-answer {
+  align-items: flex-start;
+}
+.lbl.end {
+  text-anchor: end;
+}
+.hit-piece {
+  cursor: pointer;
+}

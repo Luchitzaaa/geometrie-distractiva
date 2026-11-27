@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { makeRng } from '../core/rng';
 import { isRound } from '../core/format';
 import { checkNumeric } from '../core/quiz';
+import { checkExpr } from '../math/check';
 import { chapters } from './registry';
 import type { Question, Mistake } from '../core/types';
 
@@ -22,6 +23,7 @@ function checkPart(p: { answer: number; tolerance?: number; mistakes: Mistake[] 
 }
 
 function checkQuestion(q: Question, where: string) {
+  if (q.type === 'expr') expect(checkExpr(q, q.answer).status, where).toBe('correct');
   if (q.type === 'numeric') {
     checkPart(q, where);
     expect(q.explain.length, where).toBeGreaterThan(10);
@@ -46,8 +48,8 @@ function checkQuestion(q: Question, where: string) {
 const fresh = chapters.filter((c) => c.ready && c.id !== 'trapez');
 
 describe('capitolele noi există', () => {
-  it('sunt toate cinci, gata', () => {
-    expect(fresh.map((c) => c.id).sort()).toEqual(['cerc', 'dreptunghi-patrat', 'paralelogram', 'romb', 'triunghi'].filter((id) => fresh.some((c) => c.id === id)).sort());
+  it('geometria și primul capitol de algebră, gata', () => {
+    expect(fresh.map((c) => c.id).sort()).toEqual(['cerc', 'dreptunghi-patrat', 'numere-reale', 'paralelogram', 'romb', 'triunghi']);
     expect(fresh.length).toBeGreaterThanOrEqual(1);
   });
 });
