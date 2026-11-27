@@ -4,6 +4,7 @@ import { trapez } from './trapez';
 import { triunghi } from './triunghi';
 import { paralelogram } from './paralelogram';
 import { dreptunghiPatrat } from './dreptunghi-patrat';
+import { romb } from './romb';
 
 const soon = (id: string, title: string): Chapter => ({ id, title, grade: '', blurb: '', ready: false, lessons: [] });
 
@@ -11,7 +12,7 @@ export const chapters: Chapter[] = [
   triunghi,
   paralelogram,
   dreptunghiPatrat,
-  soon('romb', 'Rombul'),
+  romb,
   trapez,
   soon('cerc', 'Cercul'),
 ];
