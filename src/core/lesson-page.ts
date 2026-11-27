@@ -2,10 +2,11 @@
 import { h, rich } from './dom';
 import { renderProof } from './stepper';
 import { withReplay } from './choreo';
-import { renderQuiz, renderExercise } from './quiz-ui';
+import { renderQuiz, renderExercise, practiceItem } from './quiz-ui';
+import { renderExam, renderSchoolProof } from './exam-ui';
 import { href } from './router';
 import * as progress from './progress';
-import type { Chapter, LessonDef, SectionKey } from './types';
+import type { Chapter, LessonDef, SectionKey, QuestionGen } from './types';
 
 const TITLES: Record<SectionKey, string> = {
   statement: 'Ce spune regula',
@@ -63,9 +64,24 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 3. Demonstrație
   if (lesson.proof) {
     const host = h('div', {});
-    section('proof', TITLES.proof, [host]);
     // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
-    host.appendChild(renderProof(lesson.proof, { lazy: true, onFinish: () => progress.markProof(chapter.id, lesson.id) }));
+    const animated = renderProof(lesson.proof, { lazy: true, onFinish: () => progress.markProof(chapter.id, lesson.id) });
+    if (lesson.schoolProofs?.length) {
+      // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet.
+      const written = h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof));
+      const tabs = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'cum vrei demonstrația' });
+      for (const [label, show] of [['Animată', animated], ['Ca în caiet', written]] as const) {
+        const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(show === animated) }, label);
+        b.addEventListener('click', () => {
+          animated.hidden = show !== animated;
+          written.hidden = show !== written;
+          tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        });
+        tabs.appendChild(b);
+      }
+      host.append(tabs, animated, written);
+    } else host.appendChild(animated);
+    section('proof', TITLES.proof, [host]);
   }
 
   // 4. Exemplu rezolvat
@@ -120,6 +136,23 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
       h('p', { class: 'muted' }, 'Indiciile apar câte unul. Încearcă întâi fără ele.'),
       box,
     ]);
+  }
+
+  // Antrenament în plus
+  const pr = lesson.practice;
+  const practiceList = (gens: QuestionGen[] | undefined, title: string, note: string) => {
+    if (!gens?.length) return;
+    const box = h('div', { class: 'practice' });
+    gens.forEach((g, i) => box.appendChild(practiceItem(g, i + 1, (first) => progress.recordPractice(chapter.id, lesson.id, g.id, first))));
+    section(null, title, [h('p', { class: 'muted' }, note), box]);
+  };
+  practiceList(pr?.findError, 'Găsește greșeala', 'Fiecare rezolvare are un singur pas greșit. Atinge-l, apoi spune de ce e greșit.');
+  practiceList(pr?.multi, 'Probleme în mai mulți pași', 'Rezolvă punctele pe rând: fiecare folosește ce ai aflat înainte.');
+  practiceList(pr?.draw, 'Fără desen dat', 'Desenul îl faci tu, în atelier. Abia apoi calculezi.');
+  if (pr?.exam?.length) {
+    const box = h('div', { class: 'practice' });
+    pr.exam.forEach((g, i) => box.appendChild(renderExam(g, i + 1, (got, total) => progress.recordExam(chapter.id, lesson.id, g.id, got / total))));
+    section(null, 'Ca la Evaluarea Națională', [box]);
   }
 
   // 7. Mini-quiz

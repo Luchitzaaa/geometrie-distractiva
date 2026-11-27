@@ -5,7 +5,8 @@ import { nudge, reducedMotion } from './motion';
 import { makeRng, freshSeed } from './rng';
 import { s } from './svg';
 import { withReplay } from './choreo';
-import type { Question, NumericQuestion, ChoiceQuestion, QuestionGen, ExerciseGen, Exercise } from './types';
+import type { Question, NumericQuestion, ChoiceQuestion, FindErrorQuestion, MultiQuestion, QuestionGen, ExerciseGen, Exercise } from './types';
+import { openDrawPad } from './drawpad';
 
 export interface AnswerEvent {
   /** Corect din prima încercare. */
@@ -34,6 +35,16 @@ function squiggle(): SVGSVGElement {
   return svg;
 }
 
+/** Problemă fără desen: un buton care deschide atelierul peste lecție, cu enunțul afișat sus. */
+function drawFirstBox(prompt: string): HTMLElement {
+  const d = document.createElement('div');
+  d.innerHTML = prompt;
+  const plain = d.textContent?.trim() ?? '';
+  const b = h('button', { type: 'button', class: 'btn' }, 'Desenează în atelier');
+  b.addEventListener('click', () => openDrawPad(plain));
+  return h('div', { class: 'draw-first' }, h('p', { class: 'hand' }, 'Aici nu ai desenul. Fă-l tu în atelier (un pătrățel are 0,5 cm), apoi răspunde.'), b);
+}
+
 function mountFigure(holder: HTMLElement, q: Question): void {
   if (!q.figure) return;
   const fig = q.figure();
@@ -45,6 +56,7 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
   const root = h('div', { class: 'q q-numeric' });
   root.appendChild(rich('div', q.prompt, 'q-prompt'));
   mountFigure(root, q);
+  if (q.drawFirst) root.appendChild(drawFirstBox(q.prompt));
 
   const input = h('input', {
     id,
@@ -155,7 +167,87 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
 }
 
 export function renderQuestion(q: Question, seed: number, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
-  return q.type === 'numeric' ? renderNumeric(q, onAnswer) : renderChoice(q, seed, onAnswer);
+  switch (q.type) {
+    case 'numeric':
+      return renderNumeric(q, onAnswer);
+    case 'choice':
+      return renderChoice(q, seed, onAnswer);
+    case 'find-error':
+      return renderFindError(q, seed, onAnswer);
+    case 'multi':
+      return renderMulti(q, onAnswer);
+  }
+}
+
+/**
+ * „Găsește greșeala”: elevul atinge pasul greșit, care se subliniază cu roșu, apoi alege de ce e greșit.
+ * Din prima înseamnă: pasul bun la prima atingere și motivul bun la prima alegere.
+ */
+export function renderFindError(q: FindErrorQuestion, seed: number, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
+  const root = h('div', { class: 'q q-find' });
+  root.appendChild(rich('div', q.prompt, 'q-prompt'));
+  mountFigure(root, q);
+  root.appendChild(h('p', { class: 'hand fe-hint' }, 'Atinge pasul greșit.'));
+  const feedback = h('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
+  const list = h('ol', { class: 'fe-steps' });
+  const reasonsBox = h('div', { class: 'fe-reasons', hidden: true });
+  let missed = false;
+  let found = false;
+  q.steps.forEach((stepText, i) => {
+    const b = h('button', { type: 'button', class: 'fe-step' }, rich('span', stepText));
+    b.addEventListener('click', () => {
+      if (found) return;
+      clear(feedback);
+      feedback.className = 'q-feedback';
+      if (i === q.wrongIndex) {
+        found = true;
+        b.classList.add('is-wrong-step');
+        b.appendChild(squiggle());
+        list.querySelectorAll('button').forEach((x) => x.setAttribute('aria-disabled', 'true'));
+        reasonsBox.hidden = false;
+      } else {
+        missed = true;
+        feedback.classList.add('bad');
+        feedback.textContent = 'Pasul ăsta e corect. Caută mai departe.';
+        nudge(b);
+      }
+    });
+    list.appendChild(h('li', {}, b));
+  });
+  const reasonQ: ChoiceQuestion = { type: 'choice', prompt: '<p>De ce e greșit pasul ăsta?</p>', options: q.reasons, explain: q.explain };
+  reasonsBox.appendChild(renderChoice(reasonQ, seed, (e) => onAnswer?.({ firstTry: e.firstTry && !missed })));
+  root.append(list, feedback, reasonsBox);
+  return root;
+}
+
+/** Problemă în mai mulți pași: fiecare punct are câmpul lui; contează după ce ai răspuns la toate. */
+export function renderMulti(q: MultiQuestion, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
+  const root = h('div', { class: 'q q-multi' });
+  root.appendChild(rich('div', q.prompt, 'q-prompt'));
+  mountFigure(root, q);
+  if (q.drawFirst) root.appendChild(drawFirstBox(q.prompt));
+  const firsts: (boolean | undefined)[] = q.parts.map(() => undefined);
+  q.parts.forEach((p, i) => {
+    const part = renderNumeric(
+      {
+        type: 'numeric',
+        prompt: `<p><b class="part-label">${p.label}</b> ${p.prompt}</p>`,
+        answer: p.answer,
+        unit: p.unit,
+        tolerance: p.tolerance,
+        mistakes: p.mistakes,
+        explain: p.explain,
+      },
+      (e) => {
+        if (firsts[i] !== undefined) return;
+        firsts[i] = e.firstTry;
+        if (firsts.every((x) => x !== undefined)) onAnswer?.({ firstTry: firsts.every(Boolean) });
+      },
+    );
+    part.classList.add('q-part');
+    root.appendChild(part);
+  });
+  return root;
 }
 
 /** Mini-quiz: câte o întrebare din fiecare generator, cu alte numere la fiecare încercare. */
@@ -246,6 +338,22 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
       });
     });
     root.append(head, q, hintsBox, hintBtn);
+  };
+  draw();
+  return root;
+}
+
+/** O problemă de antrenament, cu buton „alte numere”. Raportează dacă a ieșit din prima. */
+export function practiceItem(gen: QuestionGen, n: number, onFirst?: (firstTry: boolean) => void): HTMLElement {
+  const root = h('div', { class: 'exercise' });
+  const draw = () => {
+    clear(root);
+    const seed = freshSeed();
+    const q = gen.make(makeRng(seed));
+    root.append(
+      h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
+      renderQuestion(q, seed + 1, (e) => onFirst?.(e.firstTry)),
+    );
   };
   draw();
   return root;

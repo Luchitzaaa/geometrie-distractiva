@@ -27,7 +27,7 @@ function checkQuestion(q: Question, where: string) {
       expect(v.status, `${where}: greșeala ${m.value} trece drept corectă`).toBe('wrong');
     }
     expect(q.explain.length).toBeGreaterThan(10);
-  } else {
+  } else if (q.type === 'choice') {
     const correct = q.options.filter((o) => o.correct);
     expect(correct.length, `${where}: trebuie exact o variantă corectă`).toBe(1);
     for (const o of q.options) if (!o.correct) expect(o.why, `${where}: varianta „${o.text}” n-are explicație`).toBeTruthy();

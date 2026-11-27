@@ -34,9 +34,34 @@ export interface NumericQuestion {
   mistakes: Mistake[];
   /** Rezolvarea pe scurt, arătată după răspuns. */
   explain: string;
+  /** Problemă fără desen dat: elevul își face singur desenul în atelier, apoi răspunde. */
+  drawFirst?: boolean;
 }
 
-export type Question = ChoiceQuestion | NumericQuestion;
+/** „Găsește greșeala”: o rezolvare cu un singur pas greșit. Elevul atinge pasul, apoi alege de ce e greșit. */
+export interface FindErrorQuestion {
+  type: 'find-error';
+  prompt: string;
+  figure?: () => SVGSVGElement;
+  /** Pașii rezolvării, în ordine. Unul singur e greșit. */
+  steps: string[];
+  wrongIndex: number;
+  /** De ce e greșit pasul: exact o variantă corectă. */
+  reasons: ChoiceOption[];
+  /** Pasul scris corect și ce iese apoi. */
+  explain: string;
+}
+
+/** O problemă în mai mulți pași (a, b, c), fiecare cu răspunsul și greșelile lui. */
+export interface MultiQuestion {
+  type: 'multi';
+  prompt: string;
+  figure?: () => SVGSVGElement;
+  drawFirst?: boolean;
+  parts: { label: string; prompt: string; answer: number; unit: string; tolerance?: number; mistakes: Mistake[]; explain: string }[];
+}
+
+export type Question = ChoiceQuestion | NumericQuestion | FindErrorQuestion | MultiQuestion;
 
 export interface QuestionGen {
   id: string;
@@ -51,6 +76,36 @@ export interface Exercise extends NumericQuestion {
 export interface ExerciseGen {
   id: string;
   make(rng: Rng): Exercise;
+}
+
+/** Un pas din barem: ce trebuie să apară în rezolvare și câte puncte valorează. */
+export interface BaremStep {
+  text: string;
+  points: number;
+}
+
+/** Problemă ca la Evaluarea Națională (Subiectul al III-lea): enunț cu a) și b), barem pe pași. */
+export interface ExamProblem {
+  prompt: string;
+  figure?: () => SVGSVGElement;
+  parts: { label: string; task: string; barem: BaremStep[] }[];
+  /** Valorile calculate de cod, ca testele să poată verifica enunțul (de ex. „arată că h = 4”). */
+  check: Record<string, number>;
+}
+
+export interface ExamGen {
+  id: string;
+  make(rng: Rng): ExamProblem;
+}
+
+/** Demonstrația scrisă ca la școală. */
+export interface SchoolProof {
+  title: string;
+  ipoteza: string;
+  concluzie: string;
+  pasi: string[];
+  /** Ex.: „reciprocă”, ca să știe elevul că e altă teoremă. */
+  tag?: string;
 }
 
 export interface Pitfall {
@@ -105,6 +160,15 @@ export interface LessonDef {
   pitfalls?: Pitfall[];
   exercises?: ExerciseGen[];
   quiz?: QuestionGen[];
+  /** Demonstrațiile în format de caiet (Ipoteză / Concluzie / Demonstrație), lângă cea animată. */
+  schoolProofs?: SchoolProof[];
+  /** Antrenament în plus: găsește greșeala, probleme în pași, fără desen dat, ca la Evaluarea Națională. */
+  practice?: {
+    findError?: QuestionGen[];
+    multi?: QuestionGen[];
+    draw?: QuestionGen[];
+    exam?: ExamGen[];
+  };
   /** Secțiuni suplimentare (ex.: perimetrul în lecția despre arie). */
   extra?: { title: string; mount(host: HTMLElement): void }[];
 }

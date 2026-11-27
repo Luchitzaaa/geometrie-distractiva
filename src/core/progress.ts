@@ -11,6 +11,10 @@ export interface LessonProgress {
   proof?: true;
   /** A deschis lecția. */
   seen?: true;
+  /** Antrenamentul în plus: pentru fiecare problemă, dacă a ieșit din prima. */
+  practice?: Record<string, boolean>;
+  /** Problemele stil Evaluare Națională: cel mai bun punctaj bifat, între 0 și 1. */
+  exam?: Record<string, number>;
 }
 
 interface Store {
@@ -63,6 +67,11 @@ export const markExercise = (c: string, l: string, id: string) =>
   update(c, l, (p) => (p.ex = { ...(p.ex ?? {}), [id]: true }));
 export const recordQuiz = (c: string, l: string, score: number) =>
   update(c, l, (p) => (p.quiz = Math.max(p.quiz ?? 0, score)));
+
+export const recordPractice = (c: string, l: string, id: string, firstTry: boolean) =>
+  update(c, l, (p) => (p.practice = { ...(p.practice ?? {}), [id]: (p.practice?.[id] ?? false) || firstTry }));
+export const recordExam = (c: string, l: string, id: string, score: number) =>
+  update(c, l, (p) => (p.exam = { ...(p.exam ?? {}), [id]: Math.max(p.exam?.[id] ?? 0, score) }));
 
 export function recordTest(chapter: string, score: number): void {
   store.tests[chapter] = Math.max(store.tests[chapter] ?? 0, score);
