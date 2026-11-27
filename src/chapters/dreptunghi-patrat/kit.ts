@@ -4,7 +4,7 @@ import { BOUNDS, freePt, type Points } from '../../core/dragfig';
 
 /** Dreptunghi cu A fix (stânga-jos) și C tras liber: B și D se așază singure. */
 export const RECT_A = pt(60, 230);
-export function dragRect(p: Points, _name: string, to: Pt): Points {
+export function dragRect(_p: Points, _name: string, to: Pt): Points {
   const c = freePt(to);
   const C = pt(Math.max(RECT_A.x + 80, c.x), Math.min(RECT_A.y - 60, c.y));
   return { A: RECT_A, B: pt(C.x, RECT_A.y), C, D: pt(RECT_A.x, C.y) };
