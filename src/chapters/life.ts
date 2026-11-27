@@ -6,7 +6,7 @@ const LIFE: Record<string, Record<string, string>> = {
   trapez: {
     'ce-este-trapezul': `<p>Uită-te la o găleată din profil, la un abajur sau la acoperișul unei case: jos e mai lat, sus mai îngust, iar marginea de sus și cea de jos sunt paralele. Toate sunt trapeze.</p>`,
     'linia-mijlocie': `<p>Un raft cu trei poliței, mai lat jos și mai îngust sus. Polița din mijloc are exact media celor două: dacă jos are 80 cm și sus 40 cm, la mijloc are 60 cm.</p>`,
-    'segmentul-dintre-diagonale': `<p>Întinde două sfori în cruce pe o masă în formă de trapez, de la un colț la cel opus. Bucata dintre mijloacele sforilor arată cât e mai lungă marginea mare decât cea mică, împărțit la 2.</p>`,
+    'segmentul-dintre-diagonale': `<p>Segmentul acesta nu apare des în viața de zi cu zi. E mai degrabă o unealtă: te antrenează să folosești linia mijlocie în triunghi de două ori și te ajută la probleme unde afli o bază din linia mijlocie și din <i>PQ</i>.</p>`,
     'aria-si-perimetrul': `<p>Un strat de flori în formă de trapez: aria îți spune câte flori încap (sau cât pământ de flori cumperi), iar perimetrul îți spune câți metri de gard îți trebuie în jurul lui.</p>`,
     'unghiurile-alaturate': `<p>O scară sprijinită de un raft cu polițe paralele: cât de înclinată e scara față de o poliță, cu atât mai „deschisă” e față de cealaltă. Cele două unghiuri fac împreună mereu 180°.</p>`,
     'isoscel-unghiurile': `<p>Un acoperiș simetric, văzut din față: cele două pante sunt la fel de înclinate. Dacă una ar fi mai abruptă, acoperișul n-ar mai fi simetric.</p>`,

@@ -63,6 +63,7 @@ test('telefon: foaia de jos stă în ecran și se închide la apăsare în afar�
     document.querySelector('.lesson .sec p')!.before(p);
     const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     ln.setAttribute('data-sym', 'B');
+    ln.setAttribute('id', 'test-line');
     document.querySelector('.lesson svg .layer-main')!.appendChild(ln);
   });
   await page.locator('.gl.sym').click();
@@ -72,7 +73,7 @@ test('telefon: foaia de jos stă în ecran și se închide la apăsare în afar�
   const box = (await panel.boundingBox())!;
   expect(box.y + box.height).toBeLessThanOrEqual(741);
   expect(box.width).toBeLessThanOrEqual(361);
-  await expect(page.locator('svg line[data-sym="B"]')).toHaveClass(/sym-hi/);
+  await expect(page.locator('#test-line')).toHaveClass(/sym-hi/);
   await page.mouse.click(180, 60);
   await expect(panel).toBeHidden();
 });

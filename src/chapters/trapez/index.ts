@@ -11,8 +11,9 @@ import { dreptunghic } from './lessons/dreptunghic';
 import { withPractice, ALL_PRACTICE } from './practice';
 import { withLife } from '../life';
 import { TRAPEZ_GLOSSARY } from './glossary';
+import { withExtras } from './extras';
 
-const lessons = withLife('trapez', withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic]));
+const lessons = withExtras(withLife('trapez', withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic])));
 
 export const trapez: Chapter = {
   id: 'trapez',

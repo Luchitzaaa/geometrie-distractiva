@@ -62,6 +62,12 @@ export interface TrapFigure {
 
 const KIND_LABEL: Record<Kind, string> = { oarecare: 'oarecare', isoscel: 'isoscel', dreptunghic: 'dreptunghic' };
 
+/** Ținte în plus (apăsabile) pe care o lecție le dă desenului pe care îl construiește. Vezi extras.ts. */
+let pendingExtras: Overlay[] = [];
+export function setFigureExtras(list: Overlay[]): void {
+  pendingExtras = list;
+}
+
 export function trapFigure(opts: TrapFigureOpts): TrapFigure {
   let state: TrapState = opts.state ? { ...opts.state } : defaultState(opts.kind);
   const bd = board(FIG_W, FIG_H, { label: opts.label ?? 'trapez pe care îl poți modifica', cls: 'trap-fig' });
@@ -76,7 +82,8 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
 
   const shape = polygon([], 'trap');
   L.main.appendChild(shape);
-  for (const o of opts.overlays ?? []) o.create(L);
+  const overlays = [...(opts.overlays ?? []), ...pendingExtras];
+  for (const o of overlays) o.create(L);
 
   const names: V[] = ['A', 'B', 'C', 'D'];
   const labels = new Map<V, SVGTextElement>();
@@ -115,7 +122,7 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
       setS(hd.hit, { cx: p.x, cy: p.y });
       setS(hd.dot, { cx: p.x, cy: p.y });
     }
-    for (const o of opts.overlays ?? []) o.update(m);
+    for (const o of overlays) o.update(m);
     if (opts.readout) {
       const rows = opts.readout(m);
       readout.replaceChildren(
