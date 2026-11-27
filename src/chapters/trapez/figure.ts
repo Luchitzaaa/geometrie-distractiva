@@ -1,6 +1,6 @@
 // Trapezul interactiv: colțurile se trag, iar tot ce depinde de ele se recalculează pe loc.
 import { board } from '../../core/board';
-import { s, setS, line, setLine, polygon, ptsAttr, text, moveText, draggable, unitsPerPx, labelOutside } from '../../core/svg';
+import { s, setS, line, setLine, polygon, ptsAttr, text, moveText, draggable, unitsPerPx, labelOutside, arcPath, bisectorPoint } from '../../core/svg';
 import { h } from '../../core/dom';
 import { drawOn, whenVisible } from '../../core/motion';
 import { mid, type Pt } from '../../core/geometry';
@@ -243,5 +243,32 @@ export function pathOverlay(get: (m: Measures) => string, cls: string, layer: ke
       L[layer].appendChild(p);
     },
     update: (m) => p.setAttribute('d', get(m)),
+  };
+}
+
+/** Arc de unghi cu valoarea în grade, care urmărește vârful. */
+export function angleOverlay(
+  get: (m: Measures) => [Pt, Pt, Pt],
+  value: (m: Measures) => string,
+  cls = 'arc',
+  r = 20,
+  count = 1,
+): Overlay {
+  let p: SVGPathElement;
+  let t: SVGTextElement;
+  return {
+    create: (L) => {
+      p = s('path', { class: cls });
+      t = text({ x: 0, y: 0 }, '', `lbl val small${cls.includes('em') ? ' em' : ''}`);
+      L.marks.appendChild(p);
+      L.labels.appendChild(t);
+    },
+    update: (m) => {
+      const [v, a, b] = get(m);
+      let d = '';
+      for (let i = 0; i < count; i++) d += arcPath(v, a, b, r + i * 4) + ' ';
+      p.setAttribute('d', d.trim());
+      moveText(t, bisectorPoint(v, a, b, r + 18), value(m));
+    },
   };
 }

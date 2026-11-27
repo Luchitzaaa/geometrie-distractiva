@@ -103,6 +103,12 @@ export class TrapScene {
   }
 }
 
+/** Pregătește o piesă pentru rotire/simetrie în jurul punctului O (coordonate SVG). */
+export function pivot(el: SVGElement, o: Pt): void {
+  el.style.transformBox = 'view-box';
+  el.style.transformOrigin = `${o.x}px ${o.y}px`;
+}
+
 // ——— Numere pentru probleme ———
 
 /** Baze întregi, cu B > b, potrivite pentru clasa a VII-a. */
@@ -130,6 +136,36 @@ export const TRIPLES: [number, number, number][] = [
   [12, 5, 13],
   [12, 9, 15],
 ];
+
+/** Trapez isoscel cu toate lungimile întregi: proiecția p, înălțimea h, latura l (triplet), b ales. */
+export function isoWithLeg(rng: Rng): { B: number; b: number; h: number; l: number; p: number } {
+  const [p, h, l] = rng.pick(TRIPLES);
+  const b = rng.int(2, 12);
+  return { B: b + 2 * p, b, h, l, p };
+}
+
+/** Trapez dreptunghic cu latura oblică întreagă: B − b și h formează un triplet. */
+export function rightWithSlant(rng: Rng): { B: number; b: number; h: number; c: number } {
+  const [d, h, c] = rng.pick(TRIPLES);
+  const b = rng.int(2, 14);
+  return { B: b + d, b, h, c };
+}
+
+/**
+ * Trapeze isoscele cu baze, înălțime, latură și diagonală toate întregi.
+ * Diagonala: d² = ((B + b) / 2)² + h²; latura: l² = ((B − b) / 2)² + h². Căutate o singură dată.
+ */
+export const ISO_FULL: { B: number; b: number; h: number; l: number; d: number }[] = (() => {
+  const out: { B: number; b: number; h: number; l: number; d: number }[] = [];
+  const sq = (x: number) => Number.isInteger(Math.sqrt(x));
+  for (let h = 1; h <= 24; h++)
+    for (let m = 2; m <= 30; m++)
+      for (let p = 1; p < m; p++) {
+        if (!sq(m * m + h * h) || !sq(p * p + h * h)) continue;
+        out.push({ B: m + p, b: m - p, h, l: Math.sqrt(p * p + h * h), d: Math.sqrt(m * m + h * h) });
+      }
+  return out.filter((t) => t.B <= 40 && t.b >= 2);
+})();
 
 /** Scrie un număr așa cum îl scriem în text. */
 export const n = (v: number): string => num(v);
