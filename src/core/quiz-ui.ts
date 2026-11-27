@@ -11,6 +11,8 @@ import { openDrawPad } from './drawpad';
 export interface AnswerEvent {
   /** Corect din prima încercare. */
   firstTry: boolean;
+  /** La prima greșeală: ce a greșit elevul (mesajul diagnosticului), pentru caietul de greșeli. */
+  mistake?: string;
 }
 
 /** Bifa de creion lângă un răspuns bun: se trasează dintr-o mișcare, în ~0,4 s. */
@@ -118,7 +120,7 @@ export function renderNumeric(q: NumericQuestion, onAnswer?: (e: AnswerEvent) =>
       nudge(field);
       // După o greșeală, rezolvarea devine disponibilă, dar nu se arată singură.
       showSol.hidden = !solution.hidden;
-      if (attempts === 1) onAnswer?.({ firstTry: false });
+      if (attempts === 1) onAnswer?.({ firstTry: false, mistake: v.msg });
     }
   });
 
@@ -157,7 +159,7 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
         feedback.classList.add('bad');
         feedback.appendChild(rich('div', opt.why ?? 'Nu e asta. Mai încearcă.'));
         nudge(b);
-        if (first) onAnswer?.({ firstTry: false });
+        if (first) onAnswer?.({ firstTry: false, mistake: opt.why ?? `A ales „${opt.text}”.` });
       }
     });
     list.appendChild(b);
@@ -215,7 +217,11 @@ export function renderFindError(q: FindErrorQuestion, seed: number, onAnswer?: (
     list.appendChild(h('li', {}, b));
   });
   const reasonQ: ChoiceQuestion = { type: 'choice', prompt: '<p>De ce e greșit pasul ăsta?</p>', options: q.reasons, explain: q.explain };
-  reasonsBox.appendChild(renderChoice(reasonQ, seed, (e) => onAnswer?.({ firstTry: e.firstTry && !missed })));
+  reasonsBox.appendChild(
+    renderChoice(reasonQ, seed, (e) =>
+      onAnswer?.({ firstTry: e.firstTry && !missed, mistake: e.firstTry && !missed ? undefined : e.mistake ?? 'N-a găsit din prima pasul greșit.' }),
+    ),
+  );
   root.append(list, feedback, reasonsBox);
   return root;
 }
@@ -227,6 +233,7 @@ export function renderMulti(q: MultiQuestion, onAnswer?: (e: AnswerEvent) => voi
   mountFigure(root, q);
   if (q.drawFirst) root.appendChild(drawFirstBox(q.prompt));
   const firsts: (boolean | undefined)[] = q.parts.map(() => undefined);
+  let firstMistake: string | undefined;
   q.parts.forEach((p, i) => {
     const part = renderNumeric(
       {
@@ -241,7 +248,8 @@ export function renderMulti(q: MultiQuestion, onAnswer?: (e: AnswerEvent) => voi
       (e) => {
         if (firsts[i] !== undefined) return;
         firsts[i] = e.firstTry;
-        if (firsts.every((x) => x !== undefined)) onAnswer?.({ firstTry: firsts.every(Boolean) });
+        if (!e.firstTry && !firstMistake) firstMistake = `${p.label} ${e.mistake ?? ''}`.trim();
+        if (firsts.every((x) => x !== undefined)) onAnswer?.({ firstTry: firsts.every(Boolean), mistake: firstMistake });
       },
     );
     part.classList.add('q-part');
@@ -251,7 +259,10 @@ export function renderMulti(q: MultiQuestion, onAnswer?: (e: AnswerEvent) => voi
 }
 
 /** Mini-quiz: câte o întrebare din fiecare generator, cu alte numere la fiecare încercare. */
-export function renderQuiz(gens: QuestionGen[], opts: { onScore?: (score: number) => void; count?: number } = {}): HTMLElement {
+export function renderQuiz(
+  gens: QuestionGen[],
+  opts: { onScore?: (score: number) => void; count?: number; onWrong?: (gen: QuestionGen, what: string) => void } = {},
+): HTMLElement {
   const root = h('div', { class: 'quiz' });
   const run = () => {
     clear(root);
@@ -282,7 +293,10 @@ export function renderQuiz(gens: QuestionGen[], opts: { onScore?: (score: number
       const li = h('li', { class: 'quiz-item' });
       li.appendChild(
         renderQuestion(q, rng.int(1, 2 ** 31), (e) => {
-          if (results[i] === undefined) results[i] = e.firstTry;
+          if (results[i] === undefined) {
+            results[i] = e.firstTry;
+            if (!e.firstTry) opts.onWrong?.(g, e.mistake ?? 'Greșit din prima.');
+          }
           updateStatus();
         }),
       );
@@ -303,7 +317,7 @@ function verdictLine(score: number): string {
 }
 
 /** Un exercițiu cu indicii care se deblochează pe rând. */
-export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => void): HTMLElement {
+export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => void, onWrong?: (what: string) => void): HTMLElement {
   const root = h('div', { class: 'exercise' });
   const draw = () => {
     clear(root);
@@ -330,7 +344,9 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
       refresh();
     });
     refresh();
-    const q = renderNumeric(ex, () => undefined);
+    const q = renderNumeric(ex, (e) => {
+      if (!e.firstTry) onWrong?.(e.mistake ?? 'Greșit din prima.');
+    });
     // Exercițiul se consideră rezolvat când răspunsul e bun, indiferent de încercări.
     q.querySelector('form')?.addEventListener('submit', () => {
       queueMicrotask(() => {
@@ -344,7 +360,7 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
 }
 
 /** O problemă de antrenament, cu buton „alte numere”. Raportează dacă a ieșit din prima. */
-export function practiceItem(gen: QuestionGen, n: number, onFirst?: (firstTry: boolean) => void): HTMLElement {
+export function practiceItem(gen: QuestionGen, n: number, onFirst?: (firstTry: boolean, mistake?: string) => void): HTMLElement {
   const root = h('div', { class: 'exercise' });
   const draw = () => {
     clear(root);
@@ -352,7 +368,7 @@ export function practiceItem(gen: QuestionGen, n: number, onFirst?: (firstTry: b
     const q = gen.make(makeRng(seed));
     root.append(
       h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
-      renderQuestion(q, seed + 1, (e) => onFirst?.(e.firstTry)),
+      renderQuestion(q, seed + 1, (e) => onFirst?.(e.firstTry, e.mistake)),
     );
   };
   draw();

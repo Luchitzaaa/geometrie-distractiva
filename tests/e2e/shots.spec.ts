@@ -16,6 +16,7 @@ const ALL = [
   '#/trapez/trapezul-dreptunghic',
   '#/trapez/test',
   '#/atelier',
+  '#/greseli',
 ].join(',');
 
 const ROUTES = (process.env.ROUTES ?? ALL)

@@ -1,33 +1,53 @@
-// Paginile care nu sunt lecții: cuprinsul, pagina capitolului, testul capitolului.
-import { h } from '../core/dom';
+// Paginile care nu sunt lecții: cuprinsul, pagina capitolului, testul capitolului, caietul de greșeli.
+// Progresul apare ca note de margine scrise de mână (bife, cercuri), nu ca bare.
+import { h, clear } from '../core/dom';
 import { href } from '../core/router';
-import { renderQuiz } from '../core/quiz-ui';
+import { renderQuiz, renderQuestion } from '../core/quiz-ui';
+import { makeRng, freshSeed } from '../core/rng';
 import * as progress from '../core/progress';
-import { chapters } from '../chapters/registry';
+import { mistakes, type MistakeEntry } from '../core/mistakes';
+import { doneMark, circled } from '../core/marks';
+import { chapters, findChapter, findGen, lessonOfGen } from '../chapters/registry';
 import type { Chapter, LessonDef } from '../core/types';
 
 function lessonPct(c: Chapter, l: LessonDef): number {
   return progress.lessonScore(progress.getLesson(c.id, l.id), l.exercises?.length ?? 0, !!l.proof, l.kind === 'intro');
 }
 
-export function chapterPct(c: Chapter): number {
-  if (!c.lessons.length) return 0;
-  const parts = c.lessons.map((l) => lessonPct(c, l));
-  const test = progress.getTest(c.id) ?? 0;
-  // Testul cântărește cât două lecții.
-  return (parts.reduce((s, x) => s + x, 0) + 2 * test) / (parts.length + 2);
+/** Starea unei lecții, pentru nota de pe margine. */
+export function lessonState(c: Chapter, l: LessonDef): 'gata' | 'de refăcut' | 'început' | '' {
+  const p = progress.getLesson(c.id, l.id);
+  const stuck = mistakes.byLesson(c.id, l.id).some((e) => e.box === 1);
+  if (stuck || (p.quiz !== undefined && p.quiz < 0.5)) return 'de refăcut';
+  if (lessonPct(c, l) >= 0.999) return 'gata';
+  return p.seen ? 'început' : '';
 }
 
-const pctText = (p: number): string => (p <= 0 ? '' : p >= 0.999 ? 'gata' : `${Math.round(p * 100)}%`);
+export function chapterCounts(c: Chapter): { done: number; redo: number; total: number } {
+  const st = c.lessons.map((l) => lessonState(c, l));
+  return { done: st.filter((x) => x === 'gata').length, redo: st.filter((x) => x === 'de refăcut').length, total: c.lessons.length };
+}
 
-function bar(p: number): HTMLElement {
-  return h('div', { class: 'progress-line', role: 'img', 'aria-label': `progres ${Math.round(p * 100)}%` }, h('span', { style: `width:${Math.round(p * 100)}%` }));
+/** Nota de pe margine: bifă, „de refăcut” sau „început”, scrise de mână. */
+function marginNote(state: string): HTMLElement {
+  if (state === 'gata') return h('span', { class: 'p' }, doneMark());
+  if (state === 'de refăcut') return h('span', { class: 'p hand-note red' }, 'de refăcut');
+  if (state === 'început') return h('span', { class: 'p hand-note' }, 'început');
+  return h('span', { class: 'p' });
 }
 
 export function homePage(): HTMLElement {
   const list = h('ol', { class: 'toc' });
   chapters.forEach((c, i) => {
-    const p = c.ready ? chapterPct(c) : 0;
+    let note: HTMLElement;
+    if (!c.ready) note = h('span', { class: 'p' }, 'în curând');
+    else {
+      const k = chapterCounts(c);
+      note =
+        k.done === k.total
+          ? h('span', { class: 'p' }, doneMark())
+          : h('span', { class: 'p hand-note' }, k.done || k.redo ? `${k.done} din ${k.total}` : '');
+    }
     list.appendChild(
       h(
         'li',
@@ -39,10 +59,11 @@ export function homePage(): HTMLElement {
           c.ready ? h('a', { href: href.chapter(c.id) }, c.title) : h('span', { class: 'soon' }, c.title),
           c.ready ? h('span', { class: 'd' }, c.blurb) : null,
         ),
-        h('span', { class: c.ready && p >= 0.999 ? 'p done' : 'p' }, c.ready ? pctText(p) : 'în curând'),
+        note,
       ),
     );
   });
+  const due = mistakes.due().length;
   return h(
     'div',
     { class: 'home' },
@@ -53,6 +74,12 @@ export function homePage(): HTMLElement {
       h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
       list,
       h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoar-o.'),
+      h(
+        'p',
+        {},
+        h('a', { href: href.greseli() }, 'Caietul de greșeli'),
+        due ? `: ai ${due === 1 ? 'o problemă' : `${due} probleme`} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
+      ),
     ),
     h(
       'aside',
@@ -67,32 +94,32 @@ export function homePage(): HTMLElement {
 export function chapterPage(c: Chapter): HTMLElement {
   const list = h('ol', { class: 'toc' });
   c.lessons.forEach((l, i) => {
-    const p = lessonPct(c, l);
-    const started = !!progress.getLesson(c.id, l.id).seen;
+    const st = lessonState(c, l);
     list.appendChild(
       h(
         'li',
-        {},
-        h('span', { class: 'n' }, `${i}`),
+        { class: st === 'de refăcut' ? 'redo' : '' },
+        st === 'de refăcut' ? circled(`${i}`) : h('span', { class: 'n' }, `${i}`),
         h('span', { class: 't' }, h('a', { href: href.lesson(c.id, l.id) }, l.title), h('span', { class: 'd' }, l.short)),
-        h('span', { class: p >= 0.999 ? 'p done' : 'p' }, p > 0 ? pctText(p) : started ? 'început' : ''),
+        marginNote(st),
       ),
     );
   });
   const test = progress.getTest(c.id);
-  const p = chapterPct(c);
+  const k = chapterCounts(c);
+  const summary = k.done || k.redo ? `${k.done} din ${k.total} lecții gata${k.redo ? `, ${k.redo} de refăcut` : ''}` : '';
   return h(
     'div',
     { class: 'home' },
     h(
       'section',
       {},
-      h('header', { class: 'chapter-head' }, h('p', { class: 'crumbs' }, c.grade), h('h1', {}, c.title), h('p', {}, c.blurb), bar(p)),
+      h('header', { class: 'chapter-head' }, h('p', { class: 'crumbs' }, c.grade), h('h1', {}, c.title), h('p', {}, c.blurb), summary ? h('p', { class: 'hand-note chapter-sum' }, summary) : null),
       list,
       h(
         'div',
         { class: 'chapter-actions' },
-        h('a', { class: 'btn btn-main', href: href.lesson(c.id, c.lessons[0].id) }, p > 0 ? 'Continuă' : 'Începe cu prima lecție'),
+        h('a', { class: 'btn btn-main', href: href.lesson(c.id, c.lessons[0].id) }, k.done || k.redo ? 'Continuă' : 'Începe cu prima lecție'),
         h('a', { class: 'btn', href: href.test(c.id) }, test !== undefined ? `Testul capitolului (cel mai bun: ${Math.round(test * 100)}%)` : 'Testul capitolului'),
       ),
     ),
@@ -101,7 +128,7 @@ export function chapterPage(c: Chapter): HTMLElement {
       { class: 'side-note' },
       h('p', {}, 'Lecțiile 1-4 merg la orice trapez.'),
       h('p', { class: 'red' }, 'Lecțiile 5-7 merg doar la trapezul isoscel. Verifică asta în enunț.'),
-      h('p', {}, 'Lecția 0 e doar vocabularul. Dacă îl știi, sari peste ea.'),
+      h('p', {}, 'Lecțiile încercuite cu roșu au probleme greșite de repetat.'),
     ),
   );
 }
@@ -118,8 +145,134 @@ export function testPage(c: Chapter): HTMLElement {
       h('h1', {}, 'Testul capitolului'),
       h('p', {}, '10 întrebări din toate lecțiile, cu alte numere la fiecare încercare. Contează răspunsul dat din prima.'),
     ),
-    h('div', { class: 'sec' }, renderQuiz(gens, { count: 10, onScore: (s) => progress.recordTest(c.id, s) })),
+    h(
+      'div',
+      { class: 'sec' },
+      renderQuiz(gens, {
+        count: 10,
+        onScore: (s) => progress.recordTest(c.id, s),
+        onWrong: (g, what) => {
+          const lesson = lessonOfGen(c.id, g.id);
+          if (lesson) mistakes.record(c.id, lesson, g.id, what);
+        },
+      }),
+    ),
   );
+}
+
+// ——— Caietul de greșeli ———
+
+const BOX_LABEL = ['Cutia 1', 'Cutia 2', 'Cutia 3'];
+const BOX_NOTE = ['se repetă azi', 'revine după o zi', 'revine după trei zile'];
+
+function whenText(e: MistakeEntry): string {
+  const days = Math.ceil((e.due - Date.now()) / (24 * 60 * 60 * 1000));
+  return days <= 0 ? 'azi' : days === 1 ? 'mâine' : `peste ${days} zile`;
+}
+
+function lessonTitle(e: MistakeEntry): string {
+  return findChapter(e.chapter)?.lessons.find((l) => l.id === e.lesson)?.title ?? e.lesson;
+}
+
+export function mistakesPage(): HTMLElement {
+  const root = h('div', { class: 'greseli' });
+  const draw = () => {
+    clear(root);
+    const all = mistakes.all();
+    const due = mistakes.due();
+    root.appendChild(
+      h(
+        'header',
+        { class: 'chapter-head' },
+        h('h1', {}, 'Caietul de greșeli'),
+        h('p', {}, 'Aici ajunge fiecare problemă greșită din prima. Revine cu alte numere: dacă o rezolvi, urcă o cutie; dacă o greșești, se întoarce în cutia 1. Din cutia 3, rezolvată încă o dată, iese din caiet.'),
+      ),
+    );
+    if (!all.length) {
+      root.appendChild(
+        h('p', { class: 'side-note' }, mistakes.learned ? `Caietul e gol. Ai scos din el ${mistakes.learned} ${mistakes.learned === 1 ? 'problemă' : 'probleme'}.` : 'Deocamdată n-ai nicio greșeală aici.'),
+      );
+      return;
+    }
+    const start = h('button', { type: 'button', class: 'btn btn-main' }, due.length ? `Repetă acum (${due.length})` : 'Nimic de repetat azi');
+    start.toggleAttribute('disabled', !due.length);
+    start.addEventListener('click', () => session(due));
+    root.appendChild(h('div', { class: 'chapter-actions' }, start));
+
+    const boxes = h('div', { class: 'leitner' });
+    for (const b of [1, 2, 3] as const) {
+      const items = all.filter((e) => e.box === b);
+      boxes.appendChild(
+        h(
+          'section',
+          { class: 'box' },
+          h('p', { class: 'box-title' }, BOX_LABEL[b - 1], h('span', { class: 'box-note' }, ` · ${BOX_NOTE[b - 1]}`)),
+          items.length
+            ? h(
+                'ul',
+                {},
+                ...items.map((e) =>
+                  h('li', {}, h('span', { class: 'box-lesson' }, lessonTitle(e)), h('span', { class: 'box-what' }, e.what), h('span', { class: 'box-when' }, `${whenText(e)} · greșită de ${e.wrong} ${e.wrong === 1 ? 'dată' : 'ori'}`)),
+                ),
+              )
+            : h('p', { class: 'muted' }, 'gol'),
+        ),
+      );
+    }
+    root.appendChild(boxes);
+    if (mistakes.learned) root.appendChild(h('p', { class: 'hand-note' }, `Scoase din caiet până acum: ${mistakes.learned}.`));
+  };
+
+  /** O sesiune scurtă: problemele de azi, pe rând, cu alte numere. */
+  const session = (items: MistakeEntry[]) => {
+    clear(root);
+    let i = 0;
+    let good = 0;
+    const box = h('div', { class: 'session' });
+    const counter = h('p', { class: 'quiz-status' });
+    const next = h('button', { type: 'button', class: 'btn btn-main', hidden: true }, 'Următoarea');
+    const show = () => {
+      clear(box);
+      next.hidden = true;
+      if (i >= items.length) {
+        counter.textContent = '';
+        box.append(
+          h('p', {}, `Gata. Din prima: ${good} din ${items.length}.`),
+          h('button', { type: 'button', class: 'btn', onclick: draw }, 'Înapoi la caiet'),
+        );
+        return;
+      }
+      const e = items[i];
+      counter.textContent = `${i + 1} din ${items.length}`;
+      const gen = findGen(e.chapter, e.lesson, e.gen);
+      if (!gen) {
+        // generatorul nu mai există (de ex. după o actualizare): scoatem intrarea
+        mistakes.review(e.key, true);
+        i++;
+        show();
+        return;
+      }
+      const seed = freshSeed();
+      box.append(
+        h('p', { class: 'hand-note' }, `${lessonTitle(e)}. Data trecută: ${e.what}`),
+        renderQuestion(gen.make(makeRng(seed)), seed + 1, (ev) => {
+          mistakes.review(e.key, ev.firstTry, ev.mistake);
+          if (ev.firstTry) good++;
+          next.hidden = false;
+          next.textContent = i + 1 < items.length ? 'Următoarea' : 'Termină';
+        }),
+      );
+    };
+    next.addEventListener('click', () => {
+      i++;
+      show();
+    });
+    root.append(h('header', { class: 'chapter-head' }, h('h1', {}, 'Repetare'), counter), box, h('div', { class: 'chapter-actions' }, next));
+    show();
+  };
+
+  draw();
+  return root;
 }
 
 export function notFoundPage(): HTMLElement {

@@ -1510,3 +1510,111 @@ figcaption {
 .exam-tasks li {
   margin-bottom: 0.3rem;
 }
+
+/* ——— Etapa 4: note de margine și caietul de greșeli ——— */
+.mark-done {
+  width: 28px;
+  height: 22px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hand-note {
+  font-family: var(--hand);
+  font-size: 1.2rem;
+  color: var(--ink-2);
+}
+.toc .p.hand-note {
+  font-family: var(--hand);
+  font-size: 1.15rem;
+}
+.toc .p.red,
+.hand-note.red {
+  color: var(--red);
+}
+.circled {
+  position: relative;
+  display: inline-block;
+}
+.mark-circle {
+  position: absolute;
+  left: -12px;
+  top: -9px;
+  width: 44px;
+  height: 36px;
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.chapter-sum {
+  margin: 0.2rem 0 0;
+  transform: rotate(-1deg);
+}
+.top nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.leitner {
+  display: grid;
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+@media (min-width: 760px) {
+  .leitner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.box {
+  padding-top: 0.4rem;
+  border-top: 1.5px solid var(--ink);
+}
+.box-title {
+  margin: 0 0 0.4rem;
+  font-weight: 600;
+}
+.box-note {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.box li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(28, 61, 140, 0.15);
+}
+.box-lesson {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.box-what {
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  color: var(--red);
+}
+.box-when {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.session {
+  max-width: var(--col);
+}
+@media (max-width: 420px) {
+  .top nav a {
+    padding: 0 0.35rem;
+    font-size: 0.95rem;
+  }
+  .brand small {
+    font-size: 0.95rem;
+  }
+}

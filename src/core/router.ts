@@ -6,12 +6,14 @@ export type Route =
   | { name: 'lesson'; chapter: string; lesson: string }
   | { name: 'test'; chapter: string }
   | { name: 'atelier' }
+  | { name: 'greseli' }
   | { name: 'notfound' };
 
 export function parseHash(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
   if (parts.length === 0) return { name: 'home' };
   if (parts[0] === 'atelier') return { name: 'atelier' };
+  if (parts[0] === 'greseli') return { name: 'greseli' };
   if (parts.length === 1) return { name: 'chapter', chapter: parts[0] };
   if (parts.length === 2 && parts[1] === 'test') return { name: 'test', chapter: parts[0] };
   if (parts.length === 2) return { name: 'lesson', chapter: parts[0], lesson: parts[1] };
@@ -24,6 +26,7 @@ export const href = {
   lesson: (c: string, l: string) => `#/${c}/${l}`,
   test: (c: string) => `#/${c}/test`,
   atelier: () => '#/atelier',
+  greseli: () => '#/greseli',
 };
 
 export function onRoute(fn: (r: Route) => void): void {

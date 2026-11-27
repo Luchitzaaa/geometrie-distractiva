@@ -4,7 +4,7 @@ import { clear, h } from './core/dom';
 import { renderLesson } from './core/lesson-page';
 import { resetAll } from './core/progress';
 import { findChapter } from './chapters/registry';
-import { homePage, chapterPage, testPage, notFoundPage } from './pages/pages';
+import { homePage, chapterPage, testPage, notFoundPage, mistakesPage } from './pages/pages';
 import { atelierPage, openAtelierDialog } from './atelier/atelier';
 import { registerDrawPad } from './core/drawpad';
 
@@ -21,6 +21,8 @@ function page(r: Route): { el: HTMLElement; title: string; nav: string } {
     case 'atelier':
       // Atelierul are doar ~7 KB comprimat: îl încărcăm direct, ca pagina să nu sară când apare.
       return { el: atelierPage(), title: 'Atelier · Caiet de geometrie', nav: 'atelier' };
+    case 'greseli':
+      return { el: mistakesPage(), title: 'Caietul de greșeli · Caiet de geometrie', nav: 'greseli' };
     case 'chapter': {
       const c = findChapter(r.chapter);
       if (!c?.ready) break;

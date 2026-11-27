@@ -6,6 +6,7 @@ import { renderQuiz, renderExercise, practiceItem } from './quiz-ui';
 import { renderExam, renderSchoolProof } from './exam-ui';
 import { href } from './router';
 import * as progress from './progress';
+import { mistakes } from './mistakes';
 import type { Chapter, LessonDef, SectionKey, QuestionGen } from './types';
 
 const TITLES: Record<SectionKey, string> = {
@@ -130,7 +131,9 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   if (lesson.exercises?.length) {
     const box = h('div', { class: 'exercises' });
     lesson.exercises.forEach((g, i) =>
-      box.appendChild(renderExercise(g, i + 1, () => progress.markExercise(chapter.id, lesson.id, g.id))),
+      box.appendChild(
+        renderExercise(g, i + 1, () => progress.markExercise(chapter.id, lesson.id, g.id), (what) => mistakes.record(chapter.id, lesson.id, g.id, what)),
+      ),
     );
     section('exercises', TITLES.exercises, [
       h('p', { class: 'muted' }, 'Indiciile apar câte unul. Încearcă întâi fără ele.'),
@@ -143,7 +146,14 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   const practiceList = (gens: QuestionGen[] | undefined, title: string, note: string) => {
     if (!gens?.length) return;
     const box = h('div', { class: 'practice' });
-    gens.forEach((g, i) => box.appendChild(practiceItem(g, i + 1, (first) => progress.recordPractice(chapter.id, lesson.id, g.id, first))));
+    gens.forEach((g, i) =>
+      box.appendChild(
+        practiceItem(g, i + 1, (first, what) => {
+          progress.recordPractice(chapter.id, lesson.id, g.id, first);
+          if (!first) mistakes.record(chapter.id, lesson.id, g.id, what ?? 'Greșit din prima.');
+        }),
+      ),
+    );
     section(null, title, [h('p', { class: 'muted' }, note), box]);
   };
   practiceList(pr?.findError, 'Găsește greșeala', 'Fiecare rezolvare are un singur pas greșit. Atinge-l, apoi spune de ce e greșit.');
@@ -158,7 +168,10 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 7. Mini-quiz
   if (lesson.quiz?.length) {
     section('quiz', TITLES.quiz, [
-      renderQuiz(lesson.quiz, { onScore: (sc) => progress.recordQuiz(chapter.id, lesson.id, sc) }),
+      renderQuiz(lesson.quiz, {
+        onScore: (sc) => progress.recordQuiz(chapter.id, lesson.id, sc),
+        onWrong: (g, what) => mistakes.record(chapter.id, lesson.id, g.id, what),
+      }),
     ]);
   }
 
