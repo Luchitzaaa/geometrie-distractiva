@@ -1,0 +1,56 @@
+// „Unde o vezi în jur”: câte o comparație din viața de zi cu zi pentru fiecare lecție.
+// Stau toate aici, ca profesorul să le poată citi și schimba dintr-un singur loc.
+import type { LessonDef } from '../core/types';
+
+const LIFE: Record<string, Record<string, string>> = {
+  trapez: {
+    'ce-este-trapezul': `<p>Uită-te la o găleată din profil, la un abajur sau la acoperișul unei case: jos e mai lat, sus mai îngust, iar marginea de sus și cea de jos sunt paralele. Toate sunt trapeze.</p>`,
+    'linia-mijlocie': `<p>Un raft cu trei poliței, mai lat jos și mai îngust sus. Polița din mijloc are exact media celor două: dacă jos are 80 cm și sus 40 cm, la mijloc are 60 cm.</p>`,
+    'segmentul-dintre-diagonale': `<p>Întinde două sfori în cruce pe o masă în formă de trapez, de la un colț la cel opus. Bucata dintre mijloacele sforilor arată cât e mai lungă marginea mare decât cea mică, împărțit la 2.</p>`,
+    'aria-si-perimetrul': `<p>Un strat de flori în formă de trapez: aria îți spune câte flori încap (sau cât pământ de flori cumperi), iar perimetrul îți spune câți metri de gard îți trebuie în jurul lui.</p>`,
+    'unghiurile-alaturate': `<p>O scară sprijinită de un raft cu polițe paralele: cât de înclinată e scara față de o poliță, cu atât mai „deschisă” e față de cealaltă. Cele două unghiuri fac împreună mereu 180°.</p>`,
+    'isoscel-unghiurile': `<p>Un acoperiș simetric, văzut din față: cele două pante sunt la fel de înclinate. Dacă una ar fi mai abruptă, acoperișul n-ar mai fi simetric.</p>`,
+    'isoscel-diagonalele': `<p>La o masă în formă de trapez isoscel, cele două sfori întinse în cruce, de la un colț la cel opus, ies exact la fel de lungi. Asta e un mod rapid de a verifica dacă masa e simetrică.</p>`,
+    'isoscel-proiectia': `<p>Proiecția unei laturi pe bază e <b>umbra</b> ei atunci când soarele e chiar deasupra. Latura oblică e „bățul”, înălțimea e cât de sus ajunge, iar proiecția e umbra de pe jos. Cele trei formează un triunghi dreptunghic.</p>`,
+    'trapezul-dreptunghic': `<p>O rampă pentru biciclete lipită de un perete: peretele e vertical (unghi drept cu podeaua), iar rampa e latura oblică. Profilul rampei împreună cu peretele formează un trapez dreptunghic.</p>`,
+  },
+  triunghi: {
+    'ce-este-triunghiul': `<p>Triunghiul e figura care nu se deformează: de aceea îl vezi la stâlpii de înaltă tensiune, la macarale și la poduri. Un dreptunghi din bețe se strâmbă ușor, unul cu o diagonală (adică din două triunghiuri) rămâne fix.</p>`,
+    'suma-unghiurilor': `<p>Rupe cele trei colțuri ale unui triunghi de hârtie și pune-le unul lângă altul, cu vârfurile în același punct. Vor forma o linie dreaptă, adică 180°.</p>`,
+    'triunghiul-isoscel': `<p>Un leagăn sau un umeraș de haine: din punctul de sus pornesc două brațe egale. Pentru că brațele sunt egale, unghiurile de jos ies egale și umerașul stă drept.</p>`,
+    'triunghiul-dreptunghic': `<p>O scară sprijinită de perete formează cu peretele și podeaua un triunghi dreptunghic. Mijlocul scării e mereu la aceeași distanță de colțul camerei ca și capetele scării față de mijloc.</p>`,
+    'teorema-lui-pitagora': `<p>Diagonala unui ecran de televizor: un ecran de 80 cm lățime și 60 cm înălțime are diagonala de 100 cm. Tot așa verifică meseriașii dacă un colț e drept: măsoară 3 pe o latură, 4 pe cealaltă și se uită să iasă 5 pe diagonală.</p>`,
+    'aria-triunghiului': `<p>O velă de barcă sau o felie de pizza tăiată drept: câtă pânză îți trebuie e baza ori înălțimea, împărțit la 2. E exact jumătate din dreptunghiul în care încape.</p>`,
+  },
+  paralelogram: {
+    'ce-este-paralelogramul': `<p>Împinge lateral o cutie de chibrituri sau o carte de pe raft: dreptunghiul se „culcă”, dar marginile opuse rămân paralele. Așa obții un paralelogram. Îl vezi și la grilajul unui gard sau la treptele unei scări rulante, văzute din lateral.</p>`,
+    'laturile-si-unghiurile': `<p>O lampă de birou cu braț articulat sau un mecanism de foarfecă: barele opuse sunt la fel de lungi, așa că oricum ai mișca brațul, figura rămâne paralelogram.</p>`,
+    'diagonalele-paralelogramului': `<p>Când închizi o poartă din două diagonale de lemn prinse cu un șurub, șurubul stă exact la mijlocul fiecărei diagonale.</p>`,
+    'linia-mijlocie-in-triunghi': `<p>Un acoperiș în formă de triunghi cu o grindă pusă la jumătatea înălțimii: grinda e paralelă cu podeaua și are exact jumătate din lățimea casei.</p>`,
+    'aria-paralelogramului': `<p>O parcare cu locuri trase oblic: fiecare loc e un paralelogram. Spațiul pe care îl ocupă e cât al unui dreptunghi cu aceeași lățime și aceeași adâncime, pentru că triunghiul tăiat dintr-o parte se mută în cealaltă.</p>`,
+  },
+  'dreptunghi-patrat': {
+    'ce-sunt-dreptunghiul-si-patratul': `<p>Ușile, foile de caiet, ecranele și cărămizile sunt dreptunghiuri. Pătrățelele din caiet, plăcile de faianță și tabla de șah sunt pătrate.</p>`,
+    dreptunghiul: `<p>Când montează o ramă sau toarnă fundația unei case, meseriașii măsoară cele două diagonale. Dacă ies egale, colțurile sunt drepte.</p>`,
+    patratul: `<p>Pliază o batistă pătrată pe diagonală: cele două jumătăți se suprapun exact, iar pliul taie colțul în două unghiuri de 45°.</p>`,
+  },
+  romb: {
+    'ce-este-rombul': `<p>Romburile apar pe zmeie, pe gardurile din plasă de sârmă și pe semnul de „drum cu prioritate”.</p>`,
+    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două.</p>`,
+    'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2.</p>`,
+  },
+  cerc: {
+    'elementele-cercului': `<p>Roata de bicicletă: butucul e centrul, spițele sunt raze, iar o bară dusă prin butuc de la o margine la alta e un diametru. Acele unui ceas formează unghiuri la centru.</p>`,
+    'unghiul-inscris': `<p>Într-o sală de teatru rotundă, toți spectatorii de pe același arc văd scena sub același unghi. Cei din centru o văd sub un unghi de două ori mai mare.</p>`,
+    coardele: `<p>Tai o pizza cu o linie dreaptă care nu trece prin centru: tăietura e o coardă. Linia dusă din centru perpendicular pe tăietură o împarte exact în două.</p>`,
+    'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188 cm. Aria cercului îți spune cât aluat întinzi pentru o pizza rotundă.</p>`,
+  },
+};
+
+/** Pune comparațiile din viața reală la lecțiile unui capitol. */
+export function withLife(chapterId: string, lessons: LessonDef[]): LessonDef[] {
+  const m = LIFE[chapterId] ?? {};
+  return lessons.map((l) => (m[l.id] && !l.life ? { ...l, life: m[l.id] } : l));
+}
+
+export const LIFE_TEXTS = LIFE;

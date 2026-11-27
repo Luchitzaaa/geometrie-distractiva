@@ -119,3 +119,14 @@ describe('id-urile sunt unice în toată aplicația', () => {
     expect(dup).toEqual([]);
   });
 });
+
+describe('fiecare lecție are o comparație din viața reală', () => {
+  it('în toate capitolele gata', () => {
+    for (const c of chapters.filter((x) => x.ready)) {
+      for (const l of c.lessons) {
+        expect(l.life, `${c.id}/${l.id}`).toBeTruthy();
+        expect(/[şţŞŢ—–]/.test(l.life!), `${c.id}/${l.id}: sedilă sau linie lungă`).toBe(false);
+      }
+    }
+  });
+});

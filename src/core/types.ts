@@ -154,6 +154,8 @@ export interface LessonDef {
   scope?: string;
   statement: string;
   formula?: string;
+  /** Unde se vede regula în viața de zi cu zi (o comparație scurtă, pe înțelesul elevului). */
+  life?: string;
   /** Note scrise de mână pe marginea caietului, puse lângă secțiunea potrivită. */
   margin?: Partial<Record<SectionKey, string>>;
   explore?: ExploreDef;

@@ -1,5 +1,6 @@
 import type { Chapter } from '../../core/types';
 import { attachPractice } from '../common';
+import { withLife } from '../life';
 import { introTri } from './lessons/intro';
 import { sumaLesson } from './lessons/suma';
 import { isoscelLesson } from './lessons/isoscel';
@@ -8,7 +9,7 @@ import { pitagoraLesson } from './lessons/pitagora';
 import { ariaTriLesson } from './lessons/aria';
 import { PRACTICE } from './practice';
 
-const lessons = attachPractice([introTri, sumaLesson, isoscelLesson, dreptunghicLesson, pitagoraLesson, ariaTriLesson], PRACTICE);
+const lessons = withLife('triunghi', attachPractice([introTri, sumaLesson, isoscelLesson, dreptunghicLesson, pitagoraLesson, ariaTriLesson], PRACTICE));
 
 export const triunghi: Chapter = {
   id: 'triunghi',

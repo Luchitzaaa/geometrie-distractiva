@@ -1835,3 +1835,31 @@ input[type='file'] {
   fill: var(--ink-wash);
   stroke: none;
 }
+
+/* „Unde o vezi în jur”: o comparație din viața reală, scrisă ca o notiță lipită în caiet */
+.life {
+  margin: 1rem 0 0;
+  padding: 0.6rem 0.9rem 0.7rem;
+  border-left: 3px solid var(--ink);
+  background: var(--ink-wash);
+  max-width: 38rem;
+}
+.life-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--hand);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.life-body p {
+  margin: 0.2rem 0;
+}
+.example-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+}
+.example-box .hand-note {
+  margin-top: 0;
+}

@@ -1,5 +1,6 @@
 import type { Chapter } from '../../core/types';
 import { attachPractice } from '../common';
+import { withLife } from '../life';
 import { introPar } from './lessons/intro';
 import { proprietatiLesson } from './lessons/proprietati';
 import { diagonaleLesson } from './lessons/diagonale';
@@ -7,7 +8,7 @@ import { liniaMijlocieTriLesson } from './lessons/linia-mijlocie';
 import { ariaParLesson } from './lessons/aria';
 import { PRACTICE } from './practice';
 
-const lessons = attachPractice([introPar, proprietatiLesson, diagonaleLesson, liniaMijlocieTriLesson, ariaParLesson], PRACTICE);
+const lessons = withLife('paralelogram', attachPractice([introPar, proprietatiLesson, diagonaleLesson, liniaMijlocieTriLesson, ariaParLesson], PRACTICE));
 
 export const paralelogram: Chapter = {
   id: 'paralelogram',

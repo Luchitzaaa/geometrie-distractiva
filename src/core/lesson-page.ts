@@ -5,6 +5,8 @@ import { withReplay } from './choreo';
 import { renderQuiz, renderExercise, practiceItem } from './quiz-ui';
 import { renderExam, renderSchoolProof } from './exam-ui';
 import { href } from './router';
+import { makeRng, freshSeed } from './rng';
+import { num } from './format';
 import * as progress from './progress';
 import { mistakes } from './mistakes';
 import type { Chapter, LessonDef, SectionKey, QuestionGen } from './types';
@@ -73,6 +75,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 1. Enunț
   const statementBody: Node[] = [rich('div', lesson.statement, 'statement')];
   if (lesson.formula) statementBody.push(rich('div', lesson.formula, 'formula'));
+  if (lesson.life) statementBody.push(h('div', { class: 'life' }, h('p', { class: 'life-title' }, 'Unde o vezi în jur'), rich('div', lesson.life, 'life-body')));
   section('statement', lesson.kind === 'intro' ? 'Pe scurt' : TITLES.statement, statementBody);
 
   // 2. Desen interactiv
@@ -111,17 +114,41 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     });
   }
 
-  // 4. Exemplu rezolvat
+  // 4. Exemplu rezolvat, plus oricâte altele generate din problemele lecției
   if (lesson.example) {
     const ex = lesson.example;
-    section('example', TITLES.example, () => [
-      rich('div', ex.problem, 'problem'),
-      // schița se trasează singură când intră în ecran (vezi sketch)
-      h('div', { class: 'example-fig' }, ex.figure ? withReplay(ex.figure()) : null),
-      h('p', { class: 'sol-label' }, 'Rezolvare'),
-      h('ol', { class: 'solution' }, ...ex.steps.map((s) => rich('li', s))),
-      rich('p', ex.answer, 'answer-line'),
-    ]);
+    const pool = [...(lesson.exercises ?? []), ...(lesson.quiz ?? [])] as QuestionGen[];
+    section('example', TITLES.example, () => {
+      const box = h('div', { class: 'example-box' });
+      const original = (): Node[] => [
+        rich('div', ex.problem, 'problem'),
+        // schița se trasează singură când intră în ecran (vezi sketch)
+        h('div', { class: 'example-fig' }, ex.figure ? withReplay(ex.figure()) : null),
+        h('p', { class: 'sol-label' }, 'Rezolvare'),
+        h('ol', { class: 'solution' }, ...ex.steps.map((s) => rich('li', s))),
+        rich('p', ex.answer, 'answer-line'),
+      ];
+      box.append(...original());
+      const controls = h('div', { class: 'example-controls' });
+      const more = h('button', { type: 'button', class: 'btn' }, 'Altă problemă rezolvată');
+      const back = h('button', { type: 'button', class: 'linkish', hidden: true }, 'înapoi la problema din lecție');
+      let count = 0;
+      more.addEventListener('click', () => {
+        const solved = solvedFrom(pool, freshSeed());
+        if (!solved) return;
+        count++;
+        box.replaceChildren(h('p', { class: 'hand-note' }, `Problema ${count + 1}, cu alte numere`), ...solved);
+        back.hidden = false;
+        box.scrollIntoView({ block: 'nearest' });
+      });
+      back.addEventListener('click', () => {
+        count = 0;
+        box.replaceChildren(...original());
+        back.hidden = true;
+      });
+      if (solvedFrom(pool, 1)) controls.append(more, back);
+      return [box, controls];
+    });
   }
 
   // Secțiuni speciale ale lecției
@@ -220,4 +247,37 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     ),
   );
   return art;
+}
+
+/**
+ * O problemă rezolvată nouă, din problemele lecției: enunțul, desenul, cum gândești (indiciile),
+ * rezolvarea și răspunsul. Întoarce null dacă lecția n-are probleme numerice.
+ */
+function solvedFrom(pool: QuestionGen[], seed: number): Node[] | null {
+  const rng = makeRng(seed);
+  for (const g of rng.shuffle(pool)) {
+    const q = g.make(makeRng(rng.int(1, 2 ** 31)));
+    if (q.type === 'numeric') {
+      const hints = (q as { hints?: string[] }).hints ?? [];
+      const out: (Node | null)[] = [
+        rich('div', q.prompt, 'problem'),
+        h('div', { class: 'example-fig' }, q.figure ? withReplay(q.figure()) : null),
+        hints.length ? h('p', { class: 'sol-label' }, 'Cum gândești') : null,
+        hints.length ? h('ol', { class: 'solution' }, ...hints.map((s) => rich('li', s))) : null,
+        h('p', { class: 'sol-label' }, 'Rezolvare'),
+        rich('div', q.explain, 'solution'),
+        rich('p', `Răspuns: <span class="mono">${num(q.answer)} ${q.unit}</span>.`, 'answer-line'),
+      ];
+      return out.filter((x): x is Node => !!x);
+    }
+    if (q.type === 'multi') {
+      return [
+        rich('div', q.prompt, 'problem'),
+        h('div', { class: 'example-fig' }, q.figure ? withReplay(q.figure()) : null),
+        h('p', { class: 'sol-label' }, 'Rezolvare'),
+        h('ol', { class: 'solution' }, ...q.parts.map((p) => rich('li', `<b>${p.label}</b> ${p.prompt} ${p.explain} <span class="mono">${num(p.answer)} ${p.unit}</span>`))),
+      ];
+    }
+  }
+  return null;
 }

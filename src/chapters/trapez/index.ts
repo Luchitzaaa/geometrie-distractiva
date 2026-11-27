@@ -9,8 +9,9 @@ import { isoDiagonale } from './lessons/isoscel-diagonale';
 import { isoProiectie } from './lessons/isoscel-proiectie';
 import { dreptunghic } from './lessons/dreptunghic';
 import { withPractice, ALL_PRACTICE } from './practice';
+import { withLife } from '../life';
 
-const lessons = withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic]);
+const lessons = withLife('trapez', withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic]));
 
 export const trapez: Chapter = {
   id: 'trapez',
