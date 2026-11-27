@@ -9,6 +9,8 @@ import {
   remove, movePoint, isMovable, nearestPoint, nearestSegment, nearestLine, nearestAngle, angleValue, History,
 } from './model';
 import { exportPng } from './export';
+import { findQuads } from './detect';
+import { CHALLENGES, type Challenge } from './challenges';
 
 type Tool = 'move' | 'point' | 'segment' | 'parallel' | 'perp' | 'mid' | 'angle' | 'delete';
 
@@ -66,7 +68,13 @@ export function atelierPage(): HTMLElement {
 
   const stage = h('div', { class: 'at-stage' }, svg);
   const hint = h('p', { class: 'at-hint hand', 'aria-live': 'polite' });
-  const status = h('p', { class: 'at-status muted', 'aria-live': 'polite' });
+  const status = h('p', { class: 'at-status muted' });
+  // ce patrulatere vede detectorul pe desen (în modul liber)
+  const detectBox = h('div', { class: 'at-detect', 'aria-live': 'polite' });
+  // anunțuri pentru cititorul de ecran, la mutarea punctelor din tastatură
+  const kbLive = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+  let mode: 'liber' | 'provocari' = 'liber';
+  let kbSel: Id | null = null;
 
   // ——— dimensiunea foii vizibile ———
   let W = 360;
@@ -136,7 +144,7 @@ export function atelierPage(): HTMLElement {
       const p = r.points.get(o.id);
       if (!p) continue;
       const sel = pending.includes(o.id);
-      const cls = `at-pt ${o.def.type}${sel ? ' sel' : ''}`;
+      const cls = `at-pt ${o.def.type}${sel ? ' sel' : ''}${kbSel === o.id ? ' kb' : ''}`;
       L.pts.appendChild(s('circle', { cx: p.x, cy: p.y, r: o.def.type === 'mid' ? 3.5 : 5, class: cls }));
       L.labels.appendChild(text(pt(p.x + 11, p.y - 11), o.name, 'lbl vlbl'));
     }
@@ -155,6 +163,23 @@ export function atelierPage(): HTMLElement {
       if (o.kind === 'segment') counts.s++;
     }
     status.textContent = dr.objs.length ? `${counts.p} puncte, ${counts.s} segmente` : 'Foaia e goală.';
+    renderDetect(dr, r);
+  }
+
+  /** În modul liber: ce patrulatere ai desenat și de ce sunt ce sunt. */
+  function renderDetect(dr: Drawing, r: Resolved): void {
+    if (mode !== 'liber') {
+      detectBox.hidden = true;
+      return;
+    }
+    const qs = findQuads(dr, r);
+    detectBox.hidden = !qs.length;
+    const KIND: Record<string, string> = { 'nu-e-convex': 'nu e patrulater convex', patrulater: 'patrulater oarecare' };
+    detectBox.replaceChildren(
+      ...qs.slice(0, 3).map((q) =>
+        h('div', { class: 'at-q' }, h('p', { class: 'at-q-title' }, `${q.names.join('')}: `, h('b', {}, KIND[q.kind] ?? q.kind)), h('ul', {}, ...q.why.map((w) => h('li', {}, w)))),
+      ),
+    );
   }
 
   const commit = (next: Drawing) => {
@@ -386,6 +411,83 @@ export function atelierPage(): HTMLElement {
     e.preventDefault();
   });
 
+  // ——— modurile: liber / provocări ———
+  let current: Challenge = CHALLENGES[0];
+  const taskText = h('p', { class: 'at-task' });
+  const verdict = h('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
+  const pickList = h('div', { class: 'at-picks', role: 'group', 'aria-label': 'alege provocarea' });
+  const pickBtns = CHALLENGES.map((ch) => {
+    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(ch === current) }, ch.title);
+    b.addEventListener('click', () => {
+      current = ch;
+      pickBtns.forEach((x, i) => x.setAttribute('aria-pressed', String(CHALLENGES[i] === ch)));
+      taskText.textContent = ch.task;
+      verdict.replaceChildren();
+      verdict.className = 'q-feedback';
+    });
+    pickList.appendChild(b);
+    return b;
+  });
+  const checkBtn = h('button', { type: 'button', class: 'btn btn-main' }, 'Verifică desenul');
+  checkBtn.addEventListener('click', () => {
+    const v = current.check(hist.current, resolve(hist.current));
+    verdict.className = `q-feedback ${v.ok ? 'ok' : 'bad'}`;
+    verdict.textContent = v.msg;
+  });
+  taskText.textContent = current.task;
+  const challengeBox = h('section', { class: 'at-challenge', hidden: true }, pickList, taskText, checkBtn, verdict);
+  const modeBar = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'modul atelierului' });
+  for (const [m, label] of [['liber', 'Desen liber'], ['provocari', 'Provocări']] as const) {
+    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(m === mode) }, label);
+    b.addEventListener('click', () => {
+      mode = m;
+      modeBar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      challengeBox.hidden = m !== 'provocari';
+      render();
+    });
+    modeBar.appendChild(b);
+  }
+
+  // ——— tastatura: N alege următorul punct, săgețile îl mută cu un pătrățel ———
+  svg.setAttribute('tabindex', '0');
+  svg.setAttribute('aria-label', 'foaia atelierului. Tasta N alege următorul punct, săgețile îl mută cu câte un pătrățel.');
+  const movablePoints = () => hist.current.objs.filter((o) => isMovable(o)).map((o) => o.id);
+  const announce = (id: Id) => {
+    const dr = hist.current;
+    const r = resolve(dr);
+    const p = r.points.get(id);
+    const o = dr.objs.find((x) => x.id === id);
+    if (!p || !o || o.kind !== 'point') return;
+    const parts: string[] = [];
+    for (const s2 of dr.objs) {
+      if (s2.kind !== 'segment' || (s2.a !== id && s2.b !== id)) continue;
+      const other = dr.objs.find((x) => x.id === (s2.a === id ? s2.b : s2.a));
+      const q = r.points.get(s2.a === id ? s2.b : s2.a);
+      if (other?.kind === 'point' && q) parts.push(`${o.name}${other.name} = ${num(dist(p, q) / UNIT_PER_CM)} cm`);
+    }
+    kbLive.textContent = `Punctul ${o.name}${parts.length ? ': ' + parts.join(', ') : ''}.`;
+  };
+  svg.addEventListener('keydown', (e) => {
+    const ids = movablePoints();
+    if (!ids.length) return;
+    if (e.key === 'n' || e.key === 'N') {
+      const i = kbSel ? ids.indexOf(kbSel) : -1;
+      kbSel = ids[(i + 1) % ids.length];
+      render();
+      announce(kbSel);
+      e.preventDefault();
+      return;
+    }
+    const d = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
+    if (!d) return;
+    e.preventDefault();
+    if (!kbSel || !ids.includes(kbSel)) kbSel = ids[0];
+    const p = resolve(hist.current).points.get(kbSel);
+    if (!p) return;
+    commit(movePoint(hist.current, kbSel, pt(p.x + d[0] * SQUARE, p.y + d[1] * SQUARE)));
+    announce(kbSel);
+  });
+
   const root = h(
     'div',
     { class: 'atelier' },
@@ -395,10 +497,14 @@ export function atelierPage(): HTMLElement {
       h('h1', {}, 'Atelier'),
       h('p', {}, 'Construiește singur o figură și verifică pe ea ce ai învățat. Un pătrățel are 0,5 cm, ca în caiet.'),
     ),
+    modeBar,
+    challengeBox,
     toolbar,
     hint,
     stage,
     status,
+    detectBox,
+    kbLive,
     actions,
     rich(
       'aside',
