@@ -31,9 +31,12 @@ const fonts = await page.evaluate(async () => {
 // o greșeală tipică în quiz, ca să vedem că explicațiile merg și offline
 await page.goto(url + '#/trapez/linia-mijlocie');
 await page.waitForTimeout(500);
+// secțiunile de jos se construiesc când ajungi la ele
+await page.locator('#quiz').scrollIntoViewIfNeeded();
+await page.waitForTimeout(300);
 const q = page.locator('#quiz .quiz-item').first();
 await q.scrollIntoViewIfNeeded();
-const prompt = await q.locator('.q-prompt').innerText();
+const prompt = (await q.locator('.q-prompt').textContent()) ?? '';
 const [B, b] = [...prompt.matchAll(/=\s*(\d+)\s*cm/g)].map((m) => Number(m[1]));
 await q.locator('input').fill(String(B + b));
 await q.getByRole('button', { name: 'Verifică' }).click();
