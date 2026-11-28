@@ -79,7 +79,7 @@ const feRegulate = fe(
   (k) => ['Îl împarte în șase triunghiuri echilaterale.', `Ia aria unui triunghi: ${2 * k} · ${2 * k} : 2 = ${2 * k * k}.`, 'Înmulțește cu 6.'],
   'Aria triunghiului echilateral este l²√3/4: baza ori latura nu e baza ori înălțimea.',
   [['Sunt patru triunghiuri.', 'Sunt șase.'], ['Aria nu se înmulțește.', 'Se adună șase arii egale.']],
-  (k) => calc(`6 · ${k * k}√3 = ${6 * k * k}√3`),
+  (k) => calc(`6 · ${k === 1 ? '' : k * k}√3 = ${6 * k * k}√3`),
 );
 
 const multiMetric: QuestionGen = {

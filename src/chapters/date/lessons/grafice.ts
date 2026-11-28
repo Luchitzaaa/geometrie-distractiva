@@ -1,4 +1,5 @@
 // Dependențe prin tabele, diagrame și grafice; poligonul frecvențelor.
+import { cuNumar } from '../../../core/format';
 import type { LessonDef, LifeScene, ProofDef } from '../../../core/types';
 import { Scene } from '../../../core/scene';
 import { board, type Board } from '../../../core/board';
@@ -276,9 +277,9 @@ export const poligonLesson: LessonDef = {
     { wrong: 'suma valorilor = numărul de date', right: 'suma frecvențelor = numărul de date', why: 'Aduni de câte ori apar valorile, nu valorile.' },
   ],
   exercises: [
-    { id: 'fr-numar', make: (rng) => { const v = rng.pick(NOTES); const data = Array.from({ length: 12 }, () => rng.pick(NOTES)); data[0] = v; const f = data.filter((d) => d === v).length; return { ...number(`<p>Datele: ${data.join(', ')}. Care este frecvența valorii ${v}?</p>`, f, `<p>Valoarea ${v} apare de ${f} ori.</p>`, v === f ? [] : [[v, 'Se cere de câte ori apare, nu valoarea.']]), hints: ['Caută fiecare apariție a valorii.', 'Bifează-le pe rând.', 'Numără bifele.'] }; } },
+    { id: 'fr-numar', make: (rng) => { const v = rng.pick(NOTES); const data = Array.from({ length: 12 }, () => rng.pick(NOTES)); data[0] = v; const f = data.filter((d) => d === v).length; return { ...number(`<p>Datele: ${data.join(', ')}. Care este frecvența valorii ${v}?</p>`, f, `<p>Valoarea ${v} apare ${f === 1 ? 'o dată' : `de ${f} ori`}.</p>`, v === f ? [] : [[v, 'Se cere de câte ori apare, nu valoarea.']]), hints: ['Caută fiecare apariție a valorii.', 'Bifează-le pe rând.', 'Numără bifele.'] }; } },
     { id: 'fr-total', make: (rng) => { const f = NOTES.map(() => rng.int(1, 8)); const t = f.reduce((a, b) => a + b, 0); return { ...number('<p>Câte note sunt în total, după poligonul din desen?</p>', t, `<p>${f.join(' + ')} = ${t}.</p>`, [[5, 'Sunt cinci valori diferite, dar fiecare poate apărea de mai multe ori.']]), figure: () => chartSketch(NOTES, f, 9, { join: true, xName: 'nota' }), hints: ['Citește frecvența fiecărei note.', 'Sunt cinci numere.', 'Adună-le.'] }; } },
-    { id: 'fr-lipsa', make: (rng) => { const f = NOTES.map(() => rng.int(1, 7)); const t = f.reduce((a, b) => a + b, 0); const i = rng.int(0, 4); const shown = f.map((x, j) => (j === i ? '?' : x)); return { ...number(`<p>${table('nota', 'frecvența', NOTES, shown)} Sunt ${t} note în total. Ce număr lipsește?</p>`, f[i], `<p>${t} − ${t - f[i]} = ${f[i]}.</p>`, [[t - f[i], 'Aceasta este suma celorlalte.']]), hints: ['Suma frecvențelor este totalul.', 'Adună frecvențele cunoscute.', 'Scade suma din total.'] }; } },
+    { id: 'fr-lipsa', make: (rng) => { const f = NOTES.map(() => rng.int(1, 7)); const t = f.reduce((a, b) => a + b, 0); const i = rng.int(0, 4); const shown = f.map((x, j) => (j === i ? '?' : x)); return { ...number(`<p>${table('nota', 'frecvența', NOTES, shown)} Sunt ${cuNumar(t, 'note')} în total. Ce număr lipsește?</p>`, f[i], `<p>${t} − ${t - f[i]} = ${f[i]}.</p>`, [[t - f[i], 'Aceasta este suma celorlalte.']]), hints: ['Suma frecvențelor este totalul.', 'Adună frecvențele cunoscute.', 'Scade suma din total.'] }; } },
   ],
   quiz: [
     { id: 'fr-q-max', make: (rng) => { const f = rng.shuffle([1, 2, 3, 5, 7]); const i = f.indexOf(7); return { ...number('<p>Care notă apare cel mai des?</p>', NOTES[i], `<p>Cel mai înalt punct este deasupra notei ${NOTES[i]}.</p>`, [[7, 'Aceasta este frecvența; se cere nota.']]), figure: () => chartSketch(NOTES, f, 8, { join: true, xName: 'nota' }) }; } },

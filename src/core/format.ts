@@ -47,3 +47,9 @@ export function parseAnswer(raw: string): number | null {
   if (!/^-?\d+(?:[.,]\d+)?$/.test(s)) return null;
   return Number(s.replace(',', '.'));
 }
+
+/** Numărul urmat de substantiv, cu acordul românesc: „5 ani”, dar „39 de ani” (de la 20 în sus). */
+export const cuNumar = (n: number, plural: string): string => {
+  const r = Math.abs(n) % 100;
+  return `${num(n)} ${Number.isInteger(n) && Math.abs(n) >= 20 && (r === 0 || r >= 20) ? 'de ' : ''}${plural}`;
+};

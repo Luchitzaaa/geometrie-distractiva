@@ -120,7 +120,7 @@ const exercises: ExerciseGen[] = [
           { value: Math.sqrt(t.l * t.l - (t.B - t.b) ** 2), msg: 'Ai folosit B − b ca proiecție. Proiecția e (B − b) : 2.' },
           { value: t.l, msg: 'Latura oblică e ipotenuza, mai lungă decât înălțimea.' },
           { value: t.l - t.p, msg: 'Pitagora nu înseamnă scădere de laturi: lucrezi cu pătratele lor.' },
-        ],
+        ].filter((x) => Number.isFinite(x.value)),
         hints: [
           `Proiecția: AE = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`,
           'Triunghiul ADE e dreptunghic: AD e ipotenuza, AE și DE sunt catetele.',
@@ -181,7 +181,7 @@ export const isoProjQuiz: QuestionGen[] = [
         mistakes: [
           { value: Math.sqrt(t.l * t.l - (t.B - t.b) ** 2), msg: 'Ai luat toată diferența B − b ca proiecție. La isoscel ea se împarte la 2.' },
           { value: t.l, msg: 'Latura oblică nu e înălțimea.' },
-        ],
+        ].filter((x) => Number.isFinite(x.value)),
         explain: `<p>${calc(`proiecția = ${n(t.p)}`)}${calc(`h = √(${n(t.l * t.l)} − ${n(t.p * t.p)}) = ${n(t.h)} cm`)}</p>`,
       };
     },

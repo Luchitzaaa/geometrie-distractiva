@@ -3,7 +3,7 @@
 import type { QuestionGen, ExamGen, LessonDef, MultiQuestion, Mistake } from '../../core/types';
 import { reasons } from '../common';
 import { mm } from '../../math/mathml';
-import { num } from '../../core/format';
+import { num, cuNumar } from '../../core/format';
 import { root, SQUAREFREE } from './generators';
 import { weightedMean } from './lessons/rat-medii-ecuatie';
 import { lowerRoot } from './lessons/irationale';
@@ -48,7 +48,7 @@ const multiPodea: QuestionGen = {
     const l = rng.pick([20, 25, 40, 50]);
     return {
       type: 'multi',
-      prompt: `<p>O cameră pătrată e acoperită cu ${n * n} plăci pătrate de gresie, fiecare cu latura de ${l} cm.</p>`,
+      prompt: `<p>O cameră pătrată e acoperită cu ${cuNumar(n * n, 'plăci')} pătrate de gresie, fiecare cu latura de ${l} cm.</p>`,
       parts: [
         part('a)', 'Câte plăci sunt pe o latură a camerei?', n, `√${n * n} = ${n}.`, [[(n * n) / 4, 'Nu împărți la 4: cauți numărul care înmulțit cu el însuși dă numărul de plăci.']]),
         part('b)', 'Cât are latura camerei, în metri?', r2((n * l) / 100), `${n} · ${l} cm = ${n * l} cm.`, [[n * l, 'Ai rămas în centimetri.']], 'm'),
@@ -174,7 +174,7 @@ const multiTemperatura: QuestionGen = {
     const eve = rng.int(1, night - 1 > 0 ? night - 1 : 1);
     return {
       type: 'multi',
-      prompt: `<p>Într-o zi de iarnă, noaptea au fost −${night} grade, la prânz ${day} grade, iar seara −${eve} grade.</p>`,
+      prompt: `<p>Într-o zi de iarnă, noaptea a fost o temperatură de −${night}°, la prânz de ${day}°, iar seara de −${eve}°.</p>`,
       parts: [
         part('a)', 'Cu câte grade a crescut temperatura de noaptea până la prânz?', night + day, `|−${night} − ${day}| = ${night + day}.`, [[Math.abs(day - night), 'De la o temperatură negativă la una pozitivă treci prin zero: distanțele se adună.']]),
         part('b)', 'Cu câte grade diferă temperatura de seara față de cea de noaptea?', night - eve, `|−${eve} − (−${night})| = ${night - eve}.`, [[night + eve, 'Amândouă sunt sub zero: distanțele față de zero se scad.']]),

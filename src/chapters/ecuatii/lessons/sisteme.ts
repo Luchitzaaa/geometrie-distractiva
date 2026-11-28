@@ -1,4 +1,5 @@
 // Sisteme de două ecuații cu două necunoscute: substituție și reducere; probleme rezolvate cu ecuații.
+import { cuNumar } from '../../../core/format';
 import type { LessonDef, QuestionGen, ExerciseGen, LifeScene } from '../../../core/types';
 import { h, rich } from '../../../core/dom';
 import { g } from '../../../core/glossary';
@@ -245,7 +246,7 @@ export const problemeLesson: LessonDef = {
         const child = rng.int(6, 16);
         const k = rng.int(2, 4);
         const sum = child * (k + 1);
-        return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${sum} ani. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, 'În sumă intră și vârsta copilului: x + kx.'], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`] };
+        return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, 'În sumă intră și vârsta copilului: x + kx.'], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`] };
       },
     },
     {
@@ -255,7 +256,7 @@ export const problemeLesson: LessonDef = {
         const ten = rng.int(2, 12);
         const n = five + ten;
         const sum = 5 * five + 10 * ten;
-        return { ...expr(`<p>Ana are ${n} bancnote, de 5 lei și de 10 lei, în total ${sum} lei. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = n − y.'] };
+        return { ...expr(`<p>Ana are ${n} bancnote, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = n − y.'] };
       },
     },
     {

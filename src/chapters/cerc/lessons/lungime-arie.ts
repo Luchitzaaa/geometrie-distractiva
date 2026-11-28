@@ -38,7 +38,7 @@ export function sectorTarget(i: number, n: number, r: number, row: { x0: number;
 }
 
 const proof: ProofDef = {
-  intro: 'Tăiem discul în felii și le așezăm altfel. Formula ariei iese din aria paralelogramului.',
+  intro: 'Tăiem discul în felii și le așezăm altfel. Formula ariei iese din aria paralelogramului. E o justificare intuitivă, nu o demonstrație riguroasă.',
   otherLabel: 'cu alt număr de felii',
   build(variant) {
     const n = NS[variant % NS.length];

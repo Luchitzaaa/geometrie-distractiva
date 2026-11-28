@@ -2,7 +2,7 @@ import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types'
 import type { GlossEntry } from '../../core/glossary';
 import { attachPractice, reasons } from '../common';
 import { withLife } from '../life';
-import { calc, cutSketch, side } from './kit';
+import { calc, cutSketch, side, ratioText } from './kit';
 import { segmenteLesson, thalesLesson, reciprocaLesson } from './lessons/thales';
 import { fundamentalaLesson, criteriiLesson } from './lessons/triunghiuri';
 
@@ -46,7 +46,7 @@ const feThales = fe(
 const feReciproca = fe(
   'rt-fe',
   (a) => `<p>Cora verifică dacă <i>MN</i> ∥ <i>BC</i>: <i>AM</i> = ${a}, <i>MB</i> = ${a + 1}, <i>AN</i> = ${a + 2}, <i>NC</i> = ${a + 3}.</p>`,
-  (a) => [`Calculează MB − AM = 1 și NC − AN = 1.`, `Spune că diferențele egale înseamnă segmente proporționale.`, `Trage concluzia că MN ∥ BC (pentru ${a}, ${a + 1}).`],
+  () => [`Calculează MB − AM = 1 și NC − AN = 1.`, `Spune că diferențele egale înseamnă segmente proporționale.`, 'Trage concluzia că MN ∥ BC.'],
   'Proporționalitatea se verifică prin rapoarte, nu prin diferențe.',
   [['Diferențele sunt calculate greșit.', 'Sunt corecte.'], ['Reciproca lui Thales nu există.', 'Există și e în programă.']],
   (a) => `${a}/${a + 1} ≠ ${a + 2}/${a + 3}, deci MN nu e paralelă cu BC.`,
@@ -65,7 +65,7 @@ const feCriterii = fe(
   () => ['Așază laturile crescător în ambele.', 'Vede că fiecare latură e cu 2 mai mare, deci spune că sunt proporționale.', 'Trage concluzia că triunghiurile sunt asemenea.'],
   'Laturi proporționale înseamnă același raport, nu aceeași diferență.',
   [['Laturile nu trebuie ordonate.', 'Ordonarea ajută la potrivirea lor.'], ['Trei laturi nu ajung niciodată.', 'Criteriul LLL folosește exact trei laturi.']],
-  (a) => `(${a + 3})/(${a + 1}) ≠ (${a + 5})/(${a + 3}), deci nu sunt asemenea.`,
+  (a) => `${a + 3}/${a + 1} ≠ ${a + 5}/${a + 3}, deci nu sunt asemenea.`,
 );
 
 const multiAsemanare: QuestionGen = {
@@ -95,7 +95,8 @@ const enAsemanare: ExamGen = {
   id: 'asemanare-en',
   make(rng) {
     const m = rng.int(2, 4);
-    const n = rng.int(2, 5);
+    let n = rng.int(2, 5);
+    if (n === m) n++;
     const u = rng.int(3, 5);
     const v = u + rng.int(1, 2);
     const w = rng.int(v - u + 1, v + u - 1); // laturile formează un triunghi
@@ -109,7 +110,7 @@ const enAsemanare: ExamGen = {
       prompt: `<p>În triunghiul <i>ABC</i>, <i>M</i> ∈ <i>AB</i> și <i>N</i> ∈ <i>AC</i>, cu <i>AM</i> = ${am} cm, <i>MB</i> = ${mb} cm, <i>AN</i> = ${an} cm, <i>NC</i> = ${nc} cm și <i>BC</i> = ${bc} cm.</p>`,
       figure: () => cutSketch([side('A', 'M', am), side('M', 'B', mb), side('A', 'N', an), side('N', 'C', nc), side('B', 'C', bc)], m / (m + n)),
       parts: [
-        { label: 'a)', task: 'Arată că <i>MN</i> ∥ <i>BC</i>.', barem: [{ text: calc(`AM/MB = ${am}/${mb} și AN/NC = ${an}/${nc}, ambele egale cu ${m}/${n}`), points: 1 }, { text: 'Din reciproca teoremei lui Thales, <i>MN</i> ∥ <i>BC</i>', points: 1 }] },
+        { label: 'a)', task: 'Arată că <i>MN</i> ∥ <i>BC</i>.', barem: [{ text: calc(`AM/MB = ${am}/${mb} și AN/NC = ${an}/${nc}, ambele egale cu ${ratioText(m, n)}`), points: 1 }, { text: 'Din reciproca teoremei lui Thales, <i>MN</i> ∥ <i>BC</i>', points: 1 }] },
         {
           label: 'b)',
           task: 'Calculează lungimea segmentului <i>MN</i>.',
@@ -140,7 +141,7 @@ const enLul: ExamGen = {
     return {
       prompt: `<p>În triunghiul <i>ABC</i>, <i>AB</i> = ${ab} cm, <i>AC</i> = ${ac} cm și <i>BC</i> = ${bc} cm. Pe <i>AB</i> se ia <i>M</i> cu <i>AM</i> = ${am} cm, iar pe <i>AC</i> se ia <i>N</i> cu <i>AN</i> = ${an} cm.</p>`,
       parts: [
-        { label: 'a)', task: 'Arată că Δ<i>AMN</i> ∼ Δ<i>ACB</i>.', barem: [{ text: calc(`AM/AC = ${am}/${ac} și AN/AB = ${an}/${ab}, ambele egale cu ${s}/${p}`), points: 1 }, { text: 'Unghiul <i>A</i> este comun, deci triunghiurile sunt asemenea (LUL)', points: 1 }] },
+        { label: 'a)', task: 'Arată că Δ<i>AMN</i> ∼ Δ<i>ACB</i>.', barem: [{ text: calc(`AM/AC = ${am}/${ac} și AN/AB = ${an}/${ab}, ambele egale cu ${ratioText(s, p)}`), points: 1 }, { text: 'Unghiul <i>A</i> este comun, deci triunghiurile sunt asemenea (LUL)', points: 1 }] },
         {
           label: 'b)',
           task: 'Calculează lungimea segmentului <i>MN</i>.',

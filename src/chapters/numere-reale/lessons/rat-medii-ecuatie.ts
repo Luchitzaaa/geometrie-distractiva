@@ -78,7 +78,7 @@ export const rationalizareLesson: LessonDef = {
       const ans = rationalized(a, c, b);
       const src = `${a}/(${c === 1 ? '' : c}√${b})`;
       return {
-        ...expr(`<p>Raționalizează numitorul și scrie cât mai simplu: ${mm(src)}.</p>`, src, ans, `<p>${mm(`${src} = ${a}√${b}/${c * b} = ${ans}`)}</p>`, [[`${a}/${c * b}`, 'Ai pierdut radicalul: amplifici și numărătorul cu √.'], [`${a}√${b}/${c}`, `√${b} · √${b} = ${b} trebuie să apară la numitor.`]]),
+        ...expr(`<p>Raționalizează numitorul și scrie cât mai simplu: ${mm(src)}.</p>`, src, ans, `<p>${mm(`${src} = ${a}√${b}/${c * b} = ${ans}`)}</p>`, [[`${a}/${c * b}`, `Ai pierdut radicalul: amplifici și numărătorul cu √${b}.`], [`${a}√${b}/${c}`, `√${b} · √${b} = ${b} trebuie să apară la numitor.`]]),
         hints: [`Amplifică fracția cu √${b}.`, `La numitor obții ${c === 1 ? '' : `${c} · `}${b}.`, 'Simplifică numerele din afara radicalului.'],
       };
     },
@@ -216,7 +216,7 @@ export const mediiLesson: LessonDef = {
           b = rng.int(2, 32);
         } while (a === b);
         const ans = X.show(X.sqrt(X.rational(a * b)));
-        return { ...expr(`<p>Află media geometrică a numerelor ${a} și ${b}.</p>`, `√(${a}·${b})`, ans, `<p>${mm(`√(${a}·${b}) = √${a * b} = ${ans}`)}</p>`, [[`${a * b}`, 'Mai trebuie radicalul.']]), hints: ['Înmulțește numerele.', `Produsul este ${a * b}.`, 'Scoate factorii de sub radical.'] };
+        return { ...expr(`<p>Află media geometrică a numerelor ${a} și ${b}.</p>`, `√(${a}·${b})`, ans, `<p>${mm(`√(${a}·${b}) = √${a * b}${ans === `√${a * b}` ? '' : ` = ${ans}`}`)}</p>`, [[`${a * b}`, 'Mai trebuie radicalul.']]), hints: ['Înmulțește numerele.', `Produsul este ${a * b}.`, 'Scoate factorii de sub radical.'] };
       },
     },
     {

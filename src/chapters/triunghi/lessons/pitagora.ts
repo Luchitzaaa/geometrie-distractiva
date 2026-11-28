@@ -258,7 +258,7 @@ export const pitagoraLesson: LessonDef = {
     <p><b>Reciproca:</b> dacă într-un triunghi pătratul unei laturi e egal cu suma pătratelor celorlalte două, triunghiul e dreptunghic. Unghiul drept e opus laturii celei mai mari.</p>`,
   formula: 'BC² = AB² + AC²',
   margin: {
-    statement: 'În clasa a VI-a o folosești fără demonstrație. Demonstrația vine în clasa a VII-a.',
+    statement: 'În clasa a VI-a programa nu cere demonstrația. Mai jos vezi totuși una, cu patru triunghiuri.',
     explore: 'Pe pătrățele, catetele ies din jumătate în jumătate de cm. Ipotenuza iese rar „rotundă”.',
     pitfalls: 'Ridici la pătrat, aduni, apoi radical. Nu aduni laturile.',
   },

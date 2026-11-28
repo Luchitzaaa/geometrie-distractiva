@@ -1,3 +1,4 @@
+import { cuNumar } from '../../core/format';
 import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types';
 import { attachPractice, reasons } from '../common';
 import { withLife } from '../life';
@@ -132,7 +133,7 @@ const enSys: ExamGen = {
     const t1 = 3 * pen + 2 * book;
     const t2 = 5 * pen + book;
     return {
-      prompt: `<p>Trei pixuri și două caiete costă ${t1} lei. Cinci pixuri și un caiet de același fel costă ${t2} lei.</p>`,
+      prompt: `<p>Trei pixuri și două caiete costă ${cuNumar(t1, 'lei')}. Cinci pixuri și un caiet de același fel costă ${cuNumar(t2, 'lei')}.</p>`,
       parts: [
         {
           label: 'a)',
@@ -168,15 +169,15 @@ const enEc: ExamGen = {
           label: 'a)',
           task: `Verifică dacă ${mm(`x = ${e.x}`)} este soluție.`,
           barem: [
-            { text: `membrul stâng: ${e.a} · ${e.x} + (${e.b}) = ${e.a * e.x + e.b}`, points: 1 },
-            { text: `membrul drept: ${e.c} · ${e.x} + (${e.d}) = ${e.c * e.x + e.d}; sunt egale`, points: 1 },
+            { text: `membrul stâng: ${e.a} · ${e.x} ${e.b < 0 ? `− ${-e.b}` : `+ ${e.b}`} = ${e.a * e.x + e.b}`, points: 1 },
+            { text: `membrul drept: ${e.c} · ${e.x} ${e.d < 0 ? `− ${-e.d}` : `+ ${e.d}`} = ${e.c * e.x + e.d}; sunt egale`, points: 1 },
           ],
         },
         {
           label: 'b)',
           task: 'Rezolvă ecuația și arată că nu are altă soluție.',
           barem: [
-            { text: mm(`${lin(e.a, 0)} − ${lin(e.c, 0)} = ${e.d} − (${e.b})`), points: 1 },
+            { text: mm(`${lin(e.a, 0)} − ${lin(e.c, 0)} = ${e.d} ${e.b < 0 ? `+ ${-e.b}` : `− ${e.b}`}`), points: 1 },
             { text: mm(`${lin(e.a - e.c, 0)} = ${e.d - e.b}`), points: 1 },
             { text: `x = ${e.x}, unica soluție, deoarece coeficientul lui x este diferit de 0`, points: 1 },
           ],

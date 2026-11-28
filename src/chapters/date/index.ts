@@ -47,7 +47,7 @@ const feAxe: QuestionGen = {
     return {
       type: 'find-error',
       prompt: `<p>Gabi reprezintă punctul <i>A</i>${pair(-x, y)}.</p>`,
-      steps: ['Pornește din origine.', `Urcă ${x} unități în jos pe Oy pentru primul număr.`, 'Pune punctul și îl notează A.'],
+      steps: ['Pornește din origine.', `Coboară ${x === 1 ? 'o unitate' : `${x} unități`} pe Oy, folosind primul număr.`, 'Pune punctul și îl notează A.'],
       wrongIndex: 1,
       reasons: reasons('Primul număr se măsoară pe orizontală, pe Ox.', ['Nu se pornește din origine.', 'Se pornește din origine.'], ['Punctul nu se notează.', 'Se notează.']),
       explain: `${x} la stânga pe Ox, apoi ${y} în sus.`,

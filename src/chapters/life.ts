@@ -26,7 +26,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'centrul-de-greutate': '<p>Un triunghi de carton, la fel de gros peste tot, stă în echilibru pe un vârf de creion pus sub centrul de greutate.</p>',
     'ce-este-paralelogramul': `<p>Împinge lateral o cutie de chibrituri sau o carte de pe raft: dreptunghiul se „culcă”, dar marginile opuse rămân paralele. Așa obții un paralelogram. Îl vezi și la grilajul unui gard sau la treptele unei scări rulante, văzute din lateral.</p>`,
     'laturile-si-unghiurile': `<p>O lampă de birou cu braț articulat sau un mecanism de foarfecă: barele opuse sunt la fel de lungi, așa că oricum ai mișca brațul, figura rămâne paralelogram.</p>`,
-    'diagonalele-paralelogramului': `<p>Când închizi o poartă din două diagonale de lemn prinse cu un șurub, șurubul stă exact la mijlocul fiecărei diagonale.</p>`,
+    'diagonalele-paralelogramului': `<p>La o poartă dreptunghiulară întărită cu două diagonale de lemn prinse cu un șurub, șurubul stă la mijlocul fiecărei diagonale.</p>`,
     'linia-mijlocie-in-triunghi': `<p>Un acoperiș în formă de triunghi cu o grindă pusă la jumătatea înălțimii: grinda e paralelă cu podeaua și are exact jumătate din lățimea casei.</p>`,
     'aria-paralelogramului': `<p>O parcare cu locuri trase oblic: fiecare loc e un paralelogram. Spațiul pe care îl ocupă e cât al unui dreptunghi cu aceeași lățime și aceeași adâncime, pentru că triunghiul tăiat dintr-o parte se mută în cealaltă.</p>`,
   },
@@ -55,7 +55,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'criterii-de-asemanare': '<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport.</p>',
   },
   'relatii-metrice': {
-    'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului din mijloc se calculează din cele două bucăți de grindă.</p>',
+    'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos.</p>',
     'teorema-catetei': '<p>Aici nu am un exemplu de zi cu zi care să sune firesc. Teorema e o unealtă de calcul: din ea iese teorema lui Pitagora, pe care o folosești mult mai des.</p>',
     'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități.</p>',
     'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează.</p>',
