@@ -16,7 +16,7 @@ page.on('request', (r) => {
   if (!/^(file|data|blob):/.test(r.url())) external.push(r.url());
 });
 
-const routes = ['#/', '#/trapez', '#/trapez/linia-mijlocie', '#/trapez/aria-si-perimetrul', '#/trapez/trapezul-dreptunghic', '#/trapez/test', '#/atelier'];
+const routes = ['#/', '#/trapez', '#/trapez/linia-mijlocie', '#/trapez/aria-si-perimetrul', '#/trapez/trapezul-dreptunghic', '#/trapez/test', '#/atelier', '#/relatii-metrice/teorema-inaltimii', '#/asemanare/teorema-lui-thales', '#/date/sistemul-de-axe', '#/ecuatii/egalitati-echivalente', '#/numere-reale', '#/dictionar'];
 const pages = {};
 for (const r of routes) {
   await page.goto(url + r);

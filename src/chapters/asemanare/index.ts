@@ -125,12 +125,43 @@ const enAsemanare: ExamGen = {
   },
 };
 
+const enLul: ExamGen = {
+  id: 'asemanare-en-lul',
+  make(rng) {
+    const s = rng.int(1, 3);
+    const p = rng.int(2 * s, 3 * s + 2);
+    const q = rng.int(2, 8);
+    const ab = 4 * p;
+    const ac = 5 * p;
+    const am = 5 * s;
+    const an = 4 * s;
+    const bc = q * p;
+    const mn = q * s;
+    return {
+      prompt: `<p>În triunghiul <i>ABC</i>, <i>AB</i> = ${ab} cm, <i>AC</i> = ${ac} cm și <i>BC</i> = ${bc} cm. Pe <i>AB</i> se ia <i>M</i> cu <i>AM</i> = ${am} cm, iar pe <i>AC</i> se ia <i>N</i> cu <i>AN</i> = ${an} cm.</p>`,
+      parts: [
+        { label: 'a)', task: 'Arată că Δ<i>AMN</i> ∼ Δ<i>ACB</i>.', barem: [{ text: calc(`AM/AC = ${am}/${ac} și AN/AB = ${an}/${ab}, ambele egale cu ${s}/${p}`), points: 1 }, { text: 'Unghiul <i>A</i> este comun, deci triunghiurile sunt asemenea (LUL)', points: 1 }] },
+        {
+          label: 'b)',
+          task: 'Calculează lungimea segmentului <i>MN</i>.',
+          barem: [
+            { text: 'Scrie laturile corespunzătoare: <i>MN</i> îi corespunde lui <i>CB</i>', points: 1 },
+            { text: calc(`MN/CB = ${s}/${p}`), points: 1 },
+            { text: calc(`MN = ${mn} cm`), points: 1 },
+          ],
+        },
+      ],
+      check: { ab, ac, bc, am, an, mn },
+    };
+  },
+};
+
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'segmente-proportionale': { findError: [feSegmente] },
   'teorema-lui-thales': { findError: [feThales] },
   'reciproca-lui-thales': { findError: [feReciproca] },
   'teorema-fundamentala': { findError: [feFund], multi: [multiAsemanare], exam: [enAsemanare] },
-  'criterii-de-asemanare': { findError: [feCriterii] },
+  'criterii-de-asemanare': { findError: [feCriterii], exam: [enLul] },
 };
 
 const lessons = withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson], PRACTICE));

@@ -3,6 +3,8 @@ import type { GlossEntry } from '../../core/glossary';
 import { attachPractice, reasons } from '../common';
 import { withLife } from '../life';
 import { calc } from '../asemanare/kit';
+import { sketchFig } from '../../core/sketchfig';
+import { pt } from '../../core/geometry';
 import { rtSketch, side } from './kit';
 import { inaltimeLesson, catetaLesson, pitagoraReciprocaLesson } from './lessons/inaltime-cateta';
 import { functiiLesson, rezolvareLesson, regulateLesson } from './lessons/trigonometrie';
@@ -124,12 +126,39 @@ const enMetric: ExamGen = {
   },
 };
 
+const enTrapez: ExamGen = {
+  id: 'metrice-en-trapez',
+  make(rng) {
+    const h = rng.int(2, 9);
+    const small = rng.int(3, 12);
+    const big = small + 2 * h;
+    const area = (small + h) * h;
+    return {
+      prompt: `<p>Trapezul isoscel <i>ABCD</i> are baza mare <i>AB</i> = ${big} cm, baza mică <i>CD</i> = ${small} cm și ∢<i>A</i> = 45°. Fie <i>DE</i> ⊥ <i>AB</i>, <i>E</i> ∈ <i>AB</i>.</p>`,
+      figure: () => sketchFig({ pts: { A: pt(0, 0), B: pt(big, 0), C: pt(h + small, h), D: pt(h, h), E: pt(h, 0) }, shape: ['A', 'B', 'C', 'D'], segs: [{ a: 'D', b: 'E', cls: 'em-line' }], rights: [['E', 'A', 'D']], sides: [{ a: 'D', b: 'C', t: `${small}` }] }),
+      parts: [
+        { label: 'a)', task: `Arată că <i>DE</i> = ${h} cm.`, barem: [{ text: calc(`AE = (${big} − ${small}) : 2 = ${h} cm`), points: 1 }, { text: 'Triunghiul <i>ADE</i> are un unghi de 45°, deci <i>DE</i> = <i>AE</i> · tg 45° = <i>AE</i>', points: 1 }] },
+        {
+          label: 'b)',
+          task: 'Calculează aria trapezului.',
+          barem: [
+            { text: 'Scrie formula: (<i>AB</i> + <i>CD</i>) · <i>DE</i> : 2', points: 1 },
+            { text: calc(`(${big} + ${small}) · ${h} : 2`), points: 1 },
+            { text: calc(`S = ${area} cm²`), points: 1 },
+          ],
+        },
+      ],
+      check: { big, small, h, area },
+    };
+  },
+};
+
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'teorema-inaltimii': { findError: [feInaltime] },
   'teorema-catetei': { findError: [feCateta], multi: [multiMetric] },
   'pitagora-si-reciproca': { findError: [fePitagora], exam: [enMetric] },
   'functii-trigonometrice': { findError: [feTrig] },
-  'rezolvarea-triunghiului': { findError: [feRezolvare] },
+  'rezolvarea-triunghiului': { findError: [feRezolvare], exam: [enTrapez] },
   'figuri-regulate': { findError: [feRegulate] },
 };
 

@@ -146,12 +146,39 @@ const enDist: ExamGen = {
   },
 };
 
+const enNote: ExamGen = {
+  id: 'date-en-note',
+  make(rng) {
+    const total = rng.pick([20, 25]);
+    const f = [1, 1, 1, 1, 1];
+    for (let i = 5; i < total; i++) f[rng.int(0, 4)]++;
+    const high = f[3] + f[4];
+    const percent = (high * 100) / total;
+    return {
+      prompt: `<p>Tabelul arată notele obținute de elevii unei clase la o lucrare.</p>${table('nota', 'elevi', [6, 7, 8, 9, 10], f)}`,
+      parts: [
+        { label: 'a)', task: `Arată că în clasă sunt ${total} de elevi.`, barem: [{ text: `Adună frecvențele: ${f.join(' + ')}`, points: 1 }, { text: `Obține ${total}`, points: 1 }] },
+        {
+          label: 'b)',
+          task: 'Ce procent dintre elevi au luat cel puțin nota 9?',
+          barem: [
+            { text: `Numără elevii cu 9 sau 10: ${f[3]} + ${f[4]} = ${high}`, points: 1 },
+            { text: `Scrie raportul ${high}/${total}`, points: 1 },
+            { text: `Obține ${percent}%`, points: 1 },
+          ],
+        },
+      ],
+      check: { total, high, percent, a: f[0], b: f[1], c: f[2], d: f[3], e: f[4] },
+    };
+  },
+};
+
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'produsul-cartezian': { findError: [feProdus] },
   'sistemul-de-axe': { findError: [feAxe] },
   'distanta-dintre-puncte': { findError: [feDist], multi: [multiTriunghi], exam: [enDist] },
   'tabele-si-grafice': { findError: [feTabel] },
-  'poligonul-frecventelor': { findError: [feFrecventa] },
+  'poligonul-frecventelor': { findError: [feFrecventa], exam: [enNote] },
 };
 
 // ordinea din programă

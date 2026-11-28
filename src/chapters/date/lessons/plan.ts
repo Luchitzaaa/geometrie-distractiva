@@ -379,6 +379,37 @@ const distProof: ProofDef = {
   },
 };
 
+const park: LifeScene = {
+  title: 'Scurtătura prin parc',
+  intro: 'Pe străzi mergi întâi spre est, apoi spre nord. Prin parc mergi drept. Model simplificat: străzile sunt perpendiculare, iar un pătrat de pe hartă are latura de 100 m.',
+  mount(host) {
+    let e = 4;
+    let n = 3;
+    const draw = visual(host, {
+      h: 240,
+      label: 'harta cu drumul pe străzi și drumul prin parc',
+      hint: 'mută destinația',
+      grid: false,
+      controls: [slider('spre est (pătrate)', 1, 8, e, (v) => ((e = v), draw())), slider('spre nord (pătrate)', 1, 6, n, (v) => ((n = v), draw()))],
+      render(bd, info) {
+        const k = 30;
+        const A = pt(60, 210);
+        const C = pt(A.x + e * k, A.y);
+        const B = pt(C.x, A.y - n * k);
+        for (let i = 0; i <= 9; i++) bd.layer('aux').appendChild(line(pt(60 + i * k, 210), pt(60 + i * k, 30), 'plane-grid'));
+        for (let j = 0; j <= 6; j++) bd.layer('aux').appendChild(line(pt(60, 210 - j * k), pt(330, 210 - j * k), 'plane-grid'));
+        bd.layer('main').append(line(A, C, 'ink-line'), line(C, B, 'ink-line'), line(A, B, 'em-line'));
+        for (const [q, name] of [[A, 'tu'], [B, 'școala']] as const) {
+          bd.layer('marks').appendChild(s('circle', { cx: q.x, cy: q.y, r: 5, class: 'pt' }));
+          bd.layer('labels').appendChild(text(pt(q.x, q.y + (name === 'tu' ? 20 : -10)), name, 'lbl val'));
+        }
+        const d2 = e * e + n * n;
+        info.innerHTML = `Pe străzi: ${(e + n) * 100} m. Prin parc: ${rootText(d2)} pătrate, adică ≈ <b>${Math.round(Math.sqrt(d2) * 100)} m</b>.`;
+      },
+    });
+  },
+};
+
 export const distantaLesson: LessonDef = {
   id: 'distanta-dintre-puncte',
   title: 'Distanța dintre două puncte',
@@ -452,5 +483,6 @@ export const distantaLesson: LessonDef = {
     { id: 'dist-q-verticala', make: (rng) => { const a = rng.int(1, 5); const b = rng.int(1, 5); return number(`<p>Distanța dintre (2; −${a}) și (2; ${b}) este:</p>`, a + b, `<p>Abscisele sunt egale: ${b} − (−${a}) = ${a + b}.</p>`, [[Math.abs(b - a), 'Punctele sunt de o parte și de alta a axei Ox.']]); } },
     { id: 'dist-q-formula', make: () => choice('<p>Pentru A(1; 2) și B(4; 6), care calcul dă AB?</p>', '√(3² + 4²)', [['3 + 4', 'Aceasta e suma catetelor.'], ['√(5² + 8²)', 'Se scad coordonatele, nu se adună.']], 'Diferențele sunt 3 și 4.') },
   ],
+  lifeScene: park,
   links: { needs: [{ chapter: 'triunghi', lesson: 'teorema-lui-pitagora', why: ': formula vine din ea.' }, { chapter: 'date', lesson: 'sistemul-de-axe', why: ': coordonatele.' }] },
 };

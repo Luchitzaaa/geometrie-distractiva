@@ -4,6 +4,7 @@ import { Scene } from '../../../core/scene';
 import { board, type Board } from '../../../core/board';
 import { h, rich } from '../../../core/dom';
 import { s, line, text } from '../../../core/svg';
+import { makeRng } from '../../../core/rng';
 import { pt } from '../../../core/geometry';
 import { explainable } from '../../../core/explain';
 import { g } from '../../../core/glossary';
@@ -34,7 +35,7 @@ export function chartParts(xs: number[], ys: number[], yMax: number, opts: { joi
   return { axes, labels, bars, dots, segs };
 }
 
-function drawChart(bd: Board, xs: number[], ys: number[], yMax: number, opts: Parameters<typeof chartParts>[3] = {}, name: (i: number) => string = (i) => `${xs[i]}: ${ys[i]}`): void {
+export function drawChart(bd: Board, xs: number[], ys: number[], yMax: number, opts: Parameters<typeof chartParts>[3] = {}, name: (i: number) => string = (i) => `${xs[i]}: ${ys[i]}`): void {
   const p = chartParts(xs, ys, yMax, opts);
   bd.layer('aux').append(...p.axes);
   bd.layer('labels').append(...p.labels);
@@ -178,6 +179,42 @@ export const dependenteLesson: LessonDef = {
 
 const NOTES = [6, 7, 8, 9, 10];
 
+const dice: LifeScene = {
+  title: 'Aruncă zarul',
+  intro: 'Fiecare apăsare simulează 10 aruncări. Urmărește cum arată poligonul după puține aruncări și după multe. Zarul e simulat de aplicație.',
+  mount(host) {
+    const faces = [1, 2, 3, 4, 5, 6];
+    let rng = makeRng(2024);
+    let data: number[] = [];
+    const draw = visual(host, {
+      h: 262,
+      grid: false,
+      label: 'poligonul frecvențelor pentru aruncările unui zar',
+      hint: 'aruncă de mai multe ori',
+      controls: [],
+      render(bd, info) {
+        const f = frequencies(data, faces);
+        drawChart(bd, faces, f, Math.max(6, ...f), { join: true, xName: 'fața', yName: 'de câte ori' }, (i) => `fața ${i + 1} a ieșit de ${f[i]} ori`);
+        info.innerHTML = data.length ? `${data.length} aruncări. Cu cât arunci mai mult, cu atât fețele tind să iasă cam la fel de des.` : 'Încă n-ai aruncat.';
+      },
+    });
+    const row = h('div', { class: 'kind-switch balance-ops', role: 'group', 'aria-label': 'aruncări' });
+    const roll = h('button', { type: 'button', class: 'chip' }, 'aruncă de 10 ori');
+    roll.addEventListener('click', () => {
+      if (data.length < 600) data = [...data, ...Array.from({ length: 10 }, () => rng.int(1, 6))];
+      draw();
+    });
+    const reset = h('button', { type: 'button', class: 'chip' }, 'ia de la capăt');
+    reset.addEventListener('click', () => {
+      rng = makeRng(2024);
+      data = [];
+      draw();
+    });
+    row.append(roll, reset);
+    host.appendChild(row);
+  },
+};
+
 export const poligonLesson: LessonDef = {
   id: 'poligonul-frecventelor',
   title: 'Poligonul frecvențelor',
@@ -248,5 +285,6 @@ export const poligonLesson: LessonDef = {
     { id: 'fr-q-def', make: () => choice('<p>Frecvența unei valori arată:</p>', 'de câte ori apare ea', [['cât de mare este', 'Mărimea este valoarea însăși.'], ['poziția ei în listă', 'Poziția nu contează.']], 'Numărăm aparițiile.') },
     { id: 'fr-q-punct', make: (rng) => { const n = rng.pick(NOTES); const k = rng.int(2, 5); return choice(`<p>Nota ${n} apare de ${k} ori. Ce punct punem?</p>`, `(${n}; ${k})`, [[`(${k}; ${n})`, 'Valoarea pe orizontală, frecvența pe verticală.'], [`(${n}; ${n})`, 'Pe verticală stă frecvența.']], 'Punctul (valoare; frecvență).'); } },
   ],
+  lifeScene: dice,
   links: { needs: [{ chapter: 'date', lesson: 'tabele-si-grafice', why: ': cum se construiește un grafic.' }, { chapter: 'numere-reale', lesson: 'mediile', why: ': frecvențele sunt ponderile unei medii.' }] },
 };

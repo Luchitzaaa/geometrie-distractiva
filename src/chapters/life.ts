@@ -50,7 +50,7 @@ const LIFE: Record<string, Record<string, string>> = {
   asemanare: {
     'segmente-proportionale': '<p>Pe o hartă la scara 1 : 100 000, un centimetru înseamnă un kilometru. Toate distanțele sunt micșorate în același raport.</p>',
     'teorema-lui-thales': '<p>Cu liniile paralele și egal depărtate ale caietului poți împărți un băț în părți egale, fără riglă.</p>',
-    'reciproca-lui-thales': '<p>Un tâmplar verifică dacă o poliță e paralelă cu alta într-un cadru triunghiular măsurând cât a prins din fiecare latură.</p>',
+    'reciproca-lui-thales': '<p>Ca să prinzi drept o poliță sub o scară, poți măsura cât cobori pe perete și cât pe scară: rapoartele trebuie să fie egale.</p>',
     'teorema-fundamentala': '<p>Înălțimea unui copac se poate afla din umbra lui și umbra unui băț, măsurate în același moment.</p>',
     'criterii-de-asemanare': '<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport.</p>',
   },

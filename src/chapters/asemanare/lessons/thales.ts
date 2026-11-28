@@ -281,6 +281,33 @@ const reciprocalProof: ProofDef = {
   },
 };
 
+const stairs: LifeScene = {
+  title: 'Polița de sub scară',
+  intro: 'Sub o scară, spațiul e un triunghi: peretele are 200 cm, iar scara coboară oblic spre podea, pe 300 cm. Prinzi polița de perete și de scară, măsurând de sus. E paralelă cu podeaua?',
+  mount(host) {
+    let wall = 80;
+    let slope = 150;
+    const draw = visual(host, {
+      h: 230,
+      label: 'o poliță prinsă sub scară',
+      hint: 'mută capetele poliței',
+      grid: false,
+      controls: [slider('pe perete, de sus (cm)', 40, 160, wall, (v) => ((wall = v), draw()), num, 20), slider('pe scară, de sus (cm)', 60, 240, slope, (v) => ((slope = v), draw()), num, 30)],
+      render(bd, info) {
+        const A = pt(70, 30);
+        const B = pt(70, 200);
+        const C = pt(340, 200);
+        const M = lerp(A, B, wall / 200);
+        const N = lerp(A, C, slope / 300);
+        const ok = wall * 300 === slope * 200;
+        bd.layer('main').append(line(A, B, 'ink-line'), line(B, C, 'ink-line'), line(A, C, 'ink-line'), line(M, N, 'em-line'));
+        bd.layer('labels').append(text(pt(M.x - 28, M.y + 4), `${wall}`, 'lbl val'), text(pt(N.x + 30, N.y - 6), `${slope}`, 'lbl val'), text(pt(205, 218), 'podeaua', 'lbl val small'));
+        info.innerHTML = `${wall}/200 = ${num(wall / 200)} și ${slope}/300 = ${num(slope / 300)}. ${ok ? '<b>Rapoarte egale: polița e paralelă cu podeaua.</b>' : 'Rapoartele diferă: polița stă înclinată.'}`;
+      },
+    });
+  },
+};
+
 export const reciprocaLesson: LessonDef = {
   id: 'reciproca-lui-thales',
   title: 'Reciproca teoremei lui Thales',
@@ -331,5 +358,6 @@ export const reciprocaLesson: LessonDef = {
     { id: 'rt-q-nu', make: (rng) => { const u = rng.int(2, 6); return choiceQ(`<p><i>AM</i> = ${u}, <i>MB</i> = ${u + 2}, <i>AN</i> = ${u + 3}, <i>NC</i> = ${u + 5}. Este <i>MN</i> ∥ <i>BC</i>?</p>`, 'nu', [['da, diferențele sunt egale', 'Contează rapoartele, nu diferențele.'], ['da, mereu', 'Verifică: rapoartele diferă.']], `${u}/${u + 2} ≠ ${u + 3}/${u + 5}.`); } },
     { id: 'rt-q-ce', make: () => choiceQ('<p>La ce folosește reciproca teoremei lui Thales?</p>', 'să arăți că două drepte sunt paralele', [['să arăți că un unghi e drept', 'Pentru asta există reciproca lui Pitagora.'], ['să afli aria', 'Nu dă arii.']], 'Concluzia ei este un paralelism.') },
   ],
+  lifeScene: stairs,
   links: { needs: [link('teorema-lui-thales', ': teorema directă.')], next: [link('teorema-fundamentala', ': triunghiuri asemenea.')] },
 };

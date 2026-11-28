@@ -158,6 +158,35 @@ const halfProof: ProofDef = {
   },
 };
 
+const tower: LifeScene = {
+  title: 'Cât de înalt e blocul',
+  intro: 'Stai la 20 m de un bloc și măsori unghiul sub care vezi acoperișul. Model simplificat: terenul e drept, iar măsurătoarea se face de la nivelul solului.',
+  mount(host) {
+    let u = 45;
+    const draw = visual(host, {
+      h: 240,
+      label: 'un bloc privit sub un unghi',
+      hint: 'schimbă unghiul',
+      grid: false,
+      controls: [slider('unghiul (grade)', 30, 60, u, (v) => ((u = v), draw()), num, 15)],
+      render(bd, info) {
+        const a = u as 30 | 45 | 60;
+        const k = 5.6;
+        const ht = 20 * Math.tan((u * Math.PI) / 180);
+        const O = pt(80, 204);
+        const F = pt(O.x + 20 * k, 204);
+        const T = pt(F.x, 204 - ht * k);
+        bd.layer('fill').appendChild(polygon([F, pt(F.x + 60, 204), pt(F.x + 60, T.y), T], 'fill-piece blue'));
+        bd.layer('main').append(line(pt(30, 204), pt(370, 204), 'ink-line'), line(F, T, 'ink-line'), line(O, T, 'em-line'));
+        bd.layer('marks').append(s('path', { d: arcPath(O, F, T, 30), class: 'arc em' }), s('path', { d: rightAnglePath(F, O, T, 9), class: 'mark' }));
+        bd.layer('labels').append(text(pt(O.x + 48, 196), `${u}°`, 'lbl val em'), text(pt((O.x + F.x) / 2, 226), '20 m', 'lbl val'), text(pt(F.x + 30, (T.y + 204) / 2), 'h', 'lbl val em'));
+        const exact = a === 45 ? '20' : a === 30 ? '20√3/3' : '20√3';
+        info.innerHTML = `h = 20 · tg ${u}° = ${exact} m${a === 45 ? '' : ` ≈ ${num(ht)} m`}.`;
+      },
+    });
+  },
+};
+
 export const rezolvareLesson: LessonDef = {
   id: 'rezolvarea-triunghiului',
   title: 'Rezolvarea triunghiului dreptunghic',
@@ -214,6 +243,7 @@ export const rezolvareLesson: LessonDef = {
     { id: 'rm-r-q-tg', make: () => choiceQ('<p>Pentru ce unghi tangenta este 1?</p>', '45°', [['30°', 'tg 30° = √3/3.'], ['60°', 'tg 60° = √3.']], 'La 45° catetele sunt egale.') },
     { id: 'rm-r-q-unghi', make: (rng) => { const c = rng.int(3, 15); return numQ(`<p>Ipotenuza are ${2 * c} cm și o catetă ${c} cm. Ce unghi se opune acelei catete?</p>`, 30, `<p>Raportul e 1/2, deci unghiul are 30°.</p>`, [[60, 'La 60° raportul opusă/ipotenuză e √3/2.']], '°'); } },
   ],
+  lifeScene: tower,
   links: { needs: [link('functii-trigonometrice', ': definițiile.')], next: [link('figuri-regulate', ': aplicații la figuri regulate.')] },
 };
 

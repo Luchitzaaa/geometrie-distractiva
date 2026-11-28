@@ -158,6 +158,35 @@ const critProof: ProofDef = {
   },
 };
 
+const roofs: LifeScene = {
+  title: 'Două acoperișuri',
+  intro: 'Primul acoperiș are la bază unghiuri de 40° și 60°. Alege unghiurile celui de-al doilea, mai mic: când au aceeași formă?',
+  mount(host) {
+    let left = 50;
+    let right = 50;
+    const draw = visual(host, {
+      h: 200,
+      label: 'două acoperișuri văzute din față',
+      hint: 'schimbă unghiurile',
+      grid: false,
+      controls: [slider('unghiul din stânga', 30, 70, left, (v) => ((left = v), draw()), num, 10), slider('unghiul din dreapta', 30, 70, right, (v) => ((right = v), draw()), num, 10)],
+      render(bd, info) {
+        const roof = (x: number, w: number, a: number, b: number, cls: string) => {
+          const ta = Math.tan((a * Math.PI) / 180);
+          const tb = Math.tan((b * Math.PI) / 180);
+          const d = (w * tb) / (ta + tb);
+          bd.layer('main').appendChild(polygon([pt(x, 160), pt(x + d, 160 - d * ta), pt(x + w, 160)], cls));
+          bd.layer('labels').append(text(pt(x + 12, 180), `${a}°`, 'lbl val small'), text(pt(x + w - 12, 180), `${b}°`, 'lbl val small'));
+        };
+        roof(20, 190, 40, 60, 'trap');
+        roof(250, 100, left, right, 'ink-line no-fill');
+        const same = (left === 40 && right === 60) || (left === 60 && right === 40);
+        info.innerHTML = same ? '<b>Aceleași două unghiuri: acoperișurile sunt asemenea (UU).</b>' + (left === 60 ? ' Al doilea e întors în oglindă.' : '') : 'Unghiurile nu se potrivesc: forme diferite.';
+      },
+    });
+  },
+};
+
 export const criteriiLesson: LessonDef = {
   id: 'criterii-de-asemanare',
   title: 'Criteriile de asemănare',
@@ -226,6 +255,7 @@ export const criteriiLesson: LessonDef = {
     { id: 'cr-q-ech', make: () => choiceQ('<p>Oricare două triunghiuri echilaterale sunt:</p>', 'asemenea', [['congruente', 'Pot avea laturi diferite.'], ['nici una, nici alta', 'Au toate unghiurile de 60°.']], 'Toate unghiurile au 60°.') },
     { id: 'cr-q-nu', make: () => choiceQ('<p>Care NU este criteriu de asemănare?</p>', 'o latură proporțională și un unghi egal', [['UU', 'Este criteriu.'], ['LLL', 'Este criteriu.']], 'O singură pereche de laturi nu ajunge.') },
   ],
+  lifeScene: roofs,
   links: { needs: [link('teorema-fundamentala', ': demonstrația se sprijină pe ea.')] },
 };
 
