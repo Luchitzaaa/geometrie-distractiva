@@ -87,7 +87,7 @@ export const numereReale: Chapter = {
   blurb: 'Radicali, numere iraționale, modul, operații, raționalizare, medii și ecuația x² = a.',
   lessons,
   glossary: REALE_GLOSSARY,
-  notes: [{ text: 'Lecțiile sunt în ordinea din programă.' }, { text: 'Răspunsurile cu radicali se scriu cu tastatura matematică de sub câmp. La două soluții folosești ±.', red: true }],
+  notes: [{ text: 'Începe cu rădăcina pătrată. Celelalte lecții se sprijină pe ea.' }, { text: 'Răspunsurile cu radicali se scriu cu tastatura matematică de sub câmp. La două soluții folosești ±.', red: true }],
   // două întrebări din fiecare lecție, plus problemele „găsește greșeala”
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

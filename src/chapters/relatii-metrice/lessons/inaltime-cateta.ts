@@ -232,7 +232,7 @@ const reciprocalProof: ProofDef = {
 
 const rope: LifeScene = {
   title: 'Colțul drept al zidarului',
-  intro: 'Pe o sfoară cu laturile de 3 m și 4 m, a treia latură decide unghiul. Când iese 90°?',
+  intro: 'Faci un triunghi din sfoară, cu două laturi de 3 m și 4 m. Cât trebuie să aibă a treia ca unghiul dintre primele două să fie de 90°?',
   mount(host) {
     let c = 4;
     const draw = visual(host, {
@@ -269,7 +269,7 @@ export const pitagoraReciprocaLesson: LessonDef = {
   margin: { statement: 'La reciprocă, verifici întâi latura cea mai lungă.' },
   explore: {
     title: 'Suma rămâne aceeași',
-    intro: 'Trage <i>A</i>. Catetele se schimbă, suma pătratelor lor nu.',
+    intro: 'Trage <i>A</i>. Catetele se schimbă, dar suma pătratelor lor rămâne aceeași.',
     mount(host) {
       host.appendChild(
         rightFig({

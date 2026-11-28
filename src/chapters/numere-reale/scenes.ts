@@ -51,7 +51,7 @@ const rigla: LifeScene = {
 
 const drum: LifeScene = {
   title: 'Prin parc sau pe alee?',
-  intro: 'Un parc pătrat. Poți merge în diagonală prin iarbă sau pe două alei, pe margine. Comparăm fără să măsurăm.',
+  intro: 'Într-un parc pătrat poți merge în diagonală, prin iarbă, sau pe două alei de pe margine. Compară cele două drumuri fără să le măsori.',
   mount(host) {
     let a = 60;
     const draw = visual(host, {
@@ -74,7 +74,7 @@ const drum: LifeScene = {
 
 const termometru: LifeScene = {
   title: 'Termometrul',
-  intro: 'Diferența dintre două temperaturi e modulul diferenței lor: o distanță pe scara termometrului.',
+  intro: 'Cu câte grade diferă două temperaturi afli din modulul diferenței lor, adică din distanța dintre ele pe scara termometrului.',
   mount(host) {
     let a = -6;
     let b = 8;

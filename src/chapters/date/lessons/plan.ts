@@ -51,8 +51,8 @@ const productProof: ProofDef = {
       scene,
       steps: [
         ...ids.map((column, i) => ({
-          text: `Primul element „${'abcde'[i]}” formează câte o pereche cu fiecare element din B: încă ${b} perechi.`,
-          why: 'În pereche, primul element vine din A, al doilea din B. Pentru un element fixat din A, avem atâtea alegeri câte elemente are B.',
+          text: `Elementul „${'abcde'[i]}” din A formează câte o pereche cu fiecare element din B: ${i ? 'încă ' : ''}${b} perechi.`,
+          why: i ? 'La fel ca pentru „a”: alegem un element din A și îl combinăm cu fiecare element din B.' : 'În pereche, primul element vine din A, al doilea din B. Pentru un element fixat din A, avem atâtea alegeri câte elemente are B.',
           apply: (sc: Scene, an: boolean) => sc.show(column, an),
         })),
         { text: `În total sunt ${a} coloane de câte ${b} perechi: ${mm(`${a}·${b} = ${a * b}`)}.`, why: 'Coloanele nu au perechi comune, deci se adună: același număr de atâtea ori înseamnă înmulțire.', apply: () => undefined },

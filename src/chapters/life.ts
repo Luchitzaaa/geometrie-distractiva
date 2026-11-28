@@ -56,7 +56,7 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   'relatii-metrice': {
     'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos.</p>',
-    'teorema-catetei': '<p>Aici nu am un exemplu de zi cu zi care să sune firesc. Teorema e o unealtă de calcul: din ea iese teorema lui Pitagora, pe care o folosești mult mai des.</p>',
+    'teorema-catetei': '<p>Teorema catetei nu prea apare direct în viața de zi cu zi. E o unealtă de calcul: din ea iese teorema lui Pitagora, pe care o folosești mult mai des.</p>',
     'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități.</p>',
     'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează.</p>',
     'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept.</p>',
@@ -64,18 +64,18 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   ecuatii: {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',
-    'ecuatia-de-gradul-intai': '<p>Când compari două abonamente, afli de la câte ore sau gigaocteți se merită unul rezolvând o ecuație.</p>',
+    'ecuatia-de-gradul-intai': '<p>Când compari două abonamente, rezolvi o ecuație ca să afli de la câte ore sau gigaocteți merită să-l alegi pe unul dintre ele.</p>',
     'sisteme-substitutie': '<p>Știi cât ai plătit pentru doi covrigi și un suc și cât costă sucul față de covrig. Înlocuiești prețul sucului și rămâne o singură necunoscută.</p>',
     'sisteme-reducere': '<p>Ai două bonuri de la același magazin, cu aceleași produse în cantități diferite. Scăzând un bon din altul, un produs poate dispărea din calcul.</p>',
-    'probleme-cu-ecuatii': '<p>Bani de buzunar, bilete, vârste: dacă știi relațiile dintre numere, ecuația le găsește pe cele necunoscute.</p>',
+    'probleme-cu-ecuatii': '<p>La problemele cu bani, bilete sau vârste, scrii relațiile dintre numere ca ecuații și afli ce lipsește.</p>',
   },
   'numere-reale': {
     'radical-din-patrat-perfect': '<p>Pui gresie într-o cameră pătrată și ai numărat 144 de plăci. Pe o latură sunt √144 = 12 plăci.</p>',
     'numere-irationale': '<p>Un calculator îți arată √2 = 1,414213562, dar și el rotunjește. Când măsori în metri, o aproximare cu două zecimale înseamnă o precizie de un centimetru.</p>',
     'compararea-numerelor': '<p>Care e mai lung: diagonala unei foi pătrate cu latura 3, adică √18, sau un băț de 4? Compari 18 cu 16, fără să măsori.</p>',
     'modulul': '<p>Diferența de temperatură dintre −3 grade și 5 grade este |−3 − 5| = 8 grade. Nu contează în ce ordine scazi.</p>',
-    'operatii-numere-reale': '<p>Lecția e mai ales o unealtă: o folosești când aduni lungimi ieșite din teorema lui Pitagora, de exemplu două diagonale de pătrate.</p>',
-    'rationalizarea': '<p>Aici nu există o situație de zi cu zi: e o regulă de scriere. Te ajută să compari și să aduni fracții cu radicali, pentru că numitorii devin numere naturale.</p>',
+    'operatii-numere-reale': '<p>Operațiile cu radicali îți trebuie mai ales când aduni lungimi ieșite din teorema lui Pitagora, de exemplu diagonalele a două pătrate.</p>',
+    'rationalizarea': '<p>Raționalizarea e o regulă de scriere și nu apare direct în viața de zi cu zi. Te ajută să compari și să aduni fracții cu radicali, pentru că numitorii devin numere naturale.</p>',
     'mediile': '<p>Mediile ponderate apar la note, când o lucrare contează mai mult decât alta.</p>',
     'ecuatia-x-patrat': '<p>Vrei un strat pătrat de 20 de metri pătrați. Latura rezolvă x² = 20, iar în practică păstrezi doar soluția pozitivă, pentru că o lungime nu e negativă.</p>',
     'scoaterea-factorilor': '<p>Latura unei grădini pătrate de 50 m² este √50 m. Scrisă ca 5√2 m, vezi dintr-o privire că e de 5 ori latura unei grădini de 2 m².</p>',
@@ -85,8 +85,8 @@ const LIFE: Record<string, Record<string, string>> = {
     'unghiul-inscris': `<p>Într-o sală de teatru rotundă, toți spectatorii de pe același arc văd scena sub același unghi. Cei din centru o văd sub un unghi de două ori mai mare.</p>`,
     coardele: `<p>Tai o pizza cu o linie dreaptă care nu trece prin centru: tăietura e o coardă. Linia dusă din centru perpendicular pe tăietură o împarte exact în două.</p>`,
     'tangenta-la-cerc': `<p>O roată care merge pe asfalt: drumul e tangent la roată, iar spița care atinge drumul stă perpendicular pe el. Tot așa, o minge de pe masă atinge masa într-un singur punct, chiar sub centrul ei.</p>`,
-    'poligoane-regulate': `<p>Celulele unui fagure de miere sunt hexagoane regulate, iar piulițele au formă de hexagon. Semnul STOP e un octogon regulat. Albinele „aleg” hexagonul pentru că pavează planul fără goluri și folosesc puțină ceară.</p>`,
-    'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188 cm. Aria cercului îți spune cât aluat întinzi pentru o pizza rotundă.</p>`,
+    'poligoane-regulate': `<p>Celulele unui fagure de miere sunt hexagoane regulate, iar piulițele au formă de hexagon. Semnul STOP e un octogon regulat. Cu celule hexagonale, albinele acoperă fagurele fără goluri și consumă puțină ceară.</p>`,
+    'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188 cm. Aria discului îți spune cât aluat întinzi pentru o pizza rotundă.</p>`,
   },
 };
 

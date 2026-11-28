@@ -367,7 +367,7 @@ export const scoatereLesson: LessonDef = {
   quiz: radQuiz,
   lifeScene: {
     title: 'O grădină pătrată',
-    intro: 'Problemă din viață: ai o grădină pătrată cu aria dată și vrei să-i pui gard. Cât de lungă e o latură și câți metri de gard îți trebuie? Radicalul dă răspunsul exact, rotunjirea dă ce cumperi.',
+    intro: 'Ai o grădină pătrată cu aria dată și vrei să-i pui gard. Cât are o latură și câți metri de gard îți trebuie? Radicalul dă lungimea exactă, iar rotunjirea îți spune cât cumperi.',
     mount: gardenScene,
   },
   links: {

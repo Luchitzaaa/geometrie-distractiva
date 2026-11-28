@@ -31,7 +31,7 @@ const proofBalance: ProofDef = {
           await Promise.all(Array.from({ length: d }, (_, i) => s.move(`ru${i}`, tr(0, 32), animated, 600)));
         } },
         { text: `Scoatem ${b} bile de pe fiecare taler: ${mm(`${lin(k, 0)} = ${d - b}`)}.`, why: 'Din nou aceeași operație pe ambele părți: balanța rămâne în echilibru.', apply: (s) => s.hide(balls) },
-        { text: `Împărțim ambele talere la ${k}: ${mm(`x = ${v.x}`)}.`, why: 'Dacă două cantități sunt egale, și o parte din fiecare, luată la fel, este egală. Împărțim la un număr diferit de zero.', apply: (s) => s.hide(rest) },
+        { text: `Împărțim ambele talere la ${k}: ${mm(`x = ${v.x}`)}.`, why: 'Dacă împarți două cantități egale în același număr de părți, și părțile sunt egale. Împărțim la un număr diferit de zero.', apply: (s) => s.hide(rest) },
       ],
     };
   },
@@ -216,8 +216,8 @@ export const gradulIntaiLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'g1-q-baza', make: (rng) => { const a = rng.int(2, 9); const x = rng.int(2, 9); return expr(`<p>Soluția ecuației ${mm(`${a}x − ${a * x} = 0`)} este:</p>`, `${a * x}/${a}`, `${x}`, `<p>${mm(`x = ${x}`)}</p>`, [[`-${x}`, 'Verifică semnul: a·x trebuie să fie egal cu termenul pozitiv.']], 'any'); } },
-    { id: 'g1-q-zero', make: (rng) => { const b = rng.int(2, 9); return choice(`<p>Câte soluții are ${mm(`0·x + ${b} = 0`)}?</p>`, 'niciuna', [['una', `0·x este 0 pentru orice x, iar ${b} nu este 0.`], ['o infinitate', 'Ar fi așa dacă și b ar fi 0.']], `Egalitatea ${b} = 0 e falsă.`); } },
+    { id: 'g1-q-baza', make: (rng) => { const a = rng.int(2, 9); const x = rng.int(2, 9); return expr(`<p>Soluția ecuației ${mm(`${a}x − ${a * x} = 0`)} este:</p>`, `${a * x}/${a}`, `${x}`, `<p>${mm(`x = ${x}`)}</p>`, [[`-${x}`, `Verifică semnul: din ${a}x − ${a * x} = 0 iese ${a}x = ${a * x}.`]], 'any'); } },
+    { id: 'g1-q-zero', make: (rng) => { const b = rng.int(2, 9); return choice(`<p>Câte soluții are ${mm(`0·x + ${b} = 0`)}?</p>`, 'niciuna', [['una', `0·x este 0 pentru orice x, iar ${b} nu este 0.`], ['o infinitate', 'Ar fi așa dacă și termenul liber ar fi 0.']], `Egalitatea ${b} = 0 e falsă.`); } },
     { id: 'g1-q-echiv', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>Care ecuație este echivalentă cu ${mm(`x + ${k} = 0`)}?</p>`, mm(`2x = −${2 * k}`), [[mm(`2x = ${2 * k}`), `Soluția ei e ${k}, nu −${k}.`], [mm(`x − ${k} = 0`), `Soluția ei e ${k}.`]], `Ambele au soluția −${k}.`); } },
   ],
   lifeScene: abScene,

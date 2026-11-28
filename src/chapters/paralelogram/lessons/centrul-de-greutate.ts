@@ -97,7 +97,7 @@ const sketch = (labels: SideLabel[]) => {
 
 const plate: LifeScene = {
   title: 'Triunghiul în echilibru',
-  intro: 'Un triunghi decupat dintr-un carton de grosime egală stă în echilibru pe un vârf de creion așezat sub centrul de greutate. Trage vârfurile și vezi unde ajunge punctul.',
+  intro: 'Imaginează-ți un triunghi decupat dintr-un carton la fel de gros peste tot. Trage de vârfuri și vezi unde ar trebui pus vârful creionului ca să-l ții în echilibru.',
   mount(host) {
     const G = (p: Record<string, Pt>) => centroid(p.A, p.B, p.C);
     host.appendChild(

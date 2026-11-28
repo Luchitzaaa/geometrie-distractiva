@@ -237,7 +237,7 @@ export const tangentaLesson: LessonDef = {
     <p>Dintr-un punct <i>P</i> exterior se pot duce două tangente, <i>PA</i> și <i>PB</i>. Ele sunt <b>egale</b>, iar <i>PO</i> e bisectoarea unghiului dintre ele.</p>`,
   formula: 'OT ⊥ d<br>PA = PB',
   margin: {
-    statement: 'Perpendicularitatea pe rază o folosim ca proprietate; în manual se arată prin reducere la absurd.',
+    statement: 'Perpendicularitatea pe rază o luăm ca proprietate. Ea se poate demonstra prin reducere la absurd.',
     explore: 'Oriunde ar fi T, unghiul dintre rază și tangentă rămâne drept.',
     pitfalls: 'În triunghiul OAP, ipotenuza e OP.',
   },

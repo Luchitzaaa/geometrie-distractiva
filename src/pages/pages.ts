@@ -73,7 +73,7 @@ export function homePage(): HTMLElement {
       { class: 'side-note' },
       h('p', {}, 'Capitolele sunt în ordinea din programă. Poți începe cu oricare.'),
       h('p', {}, 'Cuvintele subliniate cu punctișoare se pot apăsa: îți explică ce înseamnă.'),
-      h('p', {}, 'Progresul se salvează doar pe telefonul tău. Nu ai nevoie de cont.'),
+      h('p', {}, 'Progresul se salvează doar pe dispozitivul tău. Nu ai nevoie de cont.'),
       h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
     ),
   );

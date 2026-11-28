@@ -39,7 +39,7 @@ const squeeze: ProofDef = {
       sc.add(`r${d}`, text(pt(X(Math.sqrt(n)), y - 18), `√${n}`, 'lbl val em'), 'labels');
       return {
         text: `${mm(`${num(lo)}² = ${num(Math.round(lo * lo * 10000) / 10000, 4)} < ${n} < ${num(Math.round(hi * hi * 10000) / 10000, 4)} = ${num(hi)}²`)}, deci ${mm(`√${n}`)} este între ${num(lo)} și ${num(hi)}.`,
-        why: 'Pentru numere pozitive, cel cu pătratul mai mare este mai mare. De aceea comparăm pătratele în locul radicalilor.',
+        why: d === 0 ? 'Pentru numere pozitive, cel cu pătratul mai mare este mai mare. De aceea comparăm pătratele în locul radicalilor.' : 'Aceeași comparație, cu o zecimală în plus. Intervalul se îngustează de zece ori.',
         apply: (s: Scene, a: boolean) => s.show([`a${d}`, `lo${d}`, `hi${d}`, `t${d}`, `u${d}`, `p${d}`, `r${d}`], a),
       };
     });

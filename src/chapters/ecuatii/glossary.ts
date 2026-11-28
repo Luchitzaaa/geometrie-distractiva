@@ -46,7 +46,7 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     aliases: ['solutii', 'multimea solutiilor'],
     short: 'O valoare a necunoscutei care face ecuația adevărată. Toate soluțiile la un loc formează mulțimea soluțiilor, notată S.',
     long: 'Pentru 2x = 6, soluția este 3, deci S = {3}.',
-    alt: 'Cheia care se potrivește în lacăt: o pui în locul lui x și egalitatea se deschide.',
+    alt: 'Numărul care, pus în locul lui x, dă o egalitate adevărată.',
     see: [at('ecuatia-de-gradul-intai')],
   },
   {
@@ -64,7 +64,7 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     aliases: ['substitutie'],
     short: 'Exprimi o necunoscută dintr-o ecuație și o înlocuiești în cealaltă, ca să rămână o singură necunoscută.',
     long: 'Din y = 5 − x, a doua ecuație x − y = 1 devine x − (5 − x) = 1, deci x = 3.',
-    alt: 'Ca la fotbal: scoți un jucător de pe teren și pui în locul lui pe altcineva care face același lucru.',
+    alt: 'Ca la o schimbare într-un meci: în locul unei litere pui altceva care are aceeași valoare.',
     see: [at('sisteme-substitutie')],
   },
   {
@@ -73,7 +73,7 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     aliases: ['reducere'],
     short: 'Aduni sau scazi ecuațiile membru cu membru, astfel încât o necunoscută să dispară.',
     long: 'Din x + y = 5 și x − y = 1, adunând obții 2x = 6, deci x = 3.',
-    alt: 'Pui una peste alta două liste de cumpărături: ce apare cu plus și cu minus se anulează.',
+    alt: 'Dacă într-o ecuație ai +2y și în cealaltă −2y, prin adunare ele dispar.',
     see: [at('sisteme-reducere')],
   },
 ];

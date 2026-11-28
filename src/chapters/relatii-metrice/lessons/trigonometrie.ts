@@ -278,7 +278,7 @@ const hexProof: ProofDef = {
 
 const tiles: LifeScene = {
   title: 'Gresie hexagonală',
-  intro: 'O placă hexagonală are latura în centimetri. Calculează distanța dintre două laturi opuse: atât ocupă pe un rând.',
+  intro: 'Alege latura unei plăci hexagonale. Distanța dintre două laturi opuse arată cât loc ocupă placa pe un rând.',
   mount(host) {
     let l = 10;
     const draw = visual(host, {

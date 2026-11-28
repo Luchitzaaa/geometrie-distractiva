@@ -132,7 +132,7 @@ const T_VARIANTS = [
 ];
 
 const thalesProof: ProofDef = {
-  intro: 'Programa cere teorema fără demonstrație. Aici o verificăm cu paralele echidistante, o proprietate pe care o primim ca adevărată.',
+  intro: 'Teorema se folosește fără demonstrație. O putem totuși verifica cu paralele echidistante, o proprietate pe care o luăm ca adevărată.',
   otherLabel: 'cu alt raport',
   build(variant) {
     const [n, m] = T_VARIANTS[variant % T_VARIANTS.length];
@@ -204,7 +204,7 @@ export const thalesLesson: LessonDef = {
   scope: 'paralelă la o latură',
   statement: `<p>${g('paralele-echidistante', 'Paralelele echidistante')} (la distanțe egale) taie pe orice secantă segmente egale.</p>
     <p>${g('teorema-thales', 'Teorema lui Thales')}: o paralelă la o latură a unui triunghi, care taie celelalte două laturi, determină pe ele <b>segmente proporționale</b>.</p>
-    <p>Programa cere ambele rezultate fără demonstrație.</p>`,
+    <p>Pe amândouă le folosim fără demonstrație, cum cere programa.</p>`,
   formula: 'MN ∥ BC ⇒ AM/MB = AN/NC',
   margin: { statement: 'Merg și AM/AB = AN/AC, și MB/AB = NC/AC.', pitfalls: 'Aceeași ordine pe ambele laturi.' },
   explore: {
@@ -273,7 +273,7 @@ const reciprocalProof: ProofDef = {
       scene: P.sc,
       steps: [
         { text: 'Știm că <i>AM</i>/<i>MB</i> = <i>AN</i>/<i>NC</i>. Vrem să arătăm că <i>MN</i> ∥ <i>BC</i>.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
-        { text: "Ducem prin <i>M</i> paralela la <i>BC</i>; ea taie <i>AC</i> în <i>N'</i>. În desen o punem intenționat în alt loc, ca să vedem de ce nu se poate.", why: 'Prin M trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(['MQ', 'Q-dot', 'Q-lbl'], a) },
+        { text: "Ducem prin <i>M</i> paralela la <i>BC</i>; ea taie <i>AC</i> în <i>N'</i>. În desen o punem, de probă, în alt loc, ca să vedem de ce asta nu se poate.", why: 'Prin M trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(['MQ', 'Q-dot', 'Q-lbl'], a) },
         { text: "Thales pentru <i>MN'</i>: <i>AM</i>/<i>MB</i> = <i>AN'</i>/<i>N'C</i>. Deci <i>AN'</i>/<i>N'C</i> = <i>AN</i>/<i>NC</i>.", why: 'Ambele rapoarte sunt egale cu AM/MB.', apply: () => undefined },
         { text: "Pe segmentul <i>AC</i> un singur punct îl împarte într-un raport dat, deci <i>N'</i> = <i>N</i> și <b><i>MN</i> ∥ <i>BC</i></b>.", why: "Dacă mergi de la A spre C, raportul AN'/N'C crește mereu, deci nu ia de două ori aceeași valoare.", apply: async (s2, a) => { s2.hide(['MQ', 'Q-dot', 'Q-lbl', 'MN']); await s2.show(['ok'], a); } },
       ],

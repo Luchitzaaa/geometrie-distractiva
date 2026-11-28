@@ -17,7 +17,7 @@ export const DATE_GLOSSARY: GlossEntry[] = [
   term('ordonata', 'ordonata', 'sistemul-de-axe', 'A doua coordonată a unui punct: cât urci sau cobori față de axa orizontală.', 'La punctul (−3; 4), ordonata este 4.', 'Numărul de etaje urcate sau coborâte.', ['ordonată', 'y']),
   term('distanta-puncte', 'distanța dintre două puncte', 'distanta-dintre-puncte', 'Lungimea segmentului care unește cele două puncte. În reper o afli cu teorema lui Pitagora.', 'Între (0; 0) și (3; 4) distanța este 5.', 'Drumul în linie dreaptă, peste câmp, nu pe străzi.', ['distanta']),
   term('dependenta', 'dependență', 'tabele-si-grafice', 'Legătura dintre două mărimi în care valoarea uneia ține de valoarea celeilalte.', 'Costul cumpărăturii depinde de câte kilograme iei.', 'Cu cât stai mai mult în ploaie, cu atât te uzi mai tare.', ['dependente']),
-  term('grafic', 'grafic', 'tabele-si-grafice', 'Desenul în reper al perechilor de valori dintr-o dependență, ca puncte, uneori unite.', 'Pentru perechile (1; 2), (2; 4), graficul are două puncte.', 'O hartă a datelor: fiecare pereche are locul ei.', ['grafice', 'diagrama']),
+  term('grafic', 'grafic', 'tabele-si-grafice', 'Desenul în reper al perechilor de valori dintr-o dependență, ca puncte, uneori unite.', 'Pentru perechile (1; 2), (2; 4), graficul are două puncte.', 'Un desen pe care fiecare pereche de valori își are locul ei.', ['grafice', 'diagrama']),
   term('frecventa', 'frecvență', 'poligonul-frecventelor', 'Numărul care arată de câte ori apare o valoare într-un set de date.', 'În 7, 8, 7, 7, frecvența lui 7 este 3.', 'La un vot, câte buletine a primit fiecare variantă.', ['frecventa', 'frecvente']),
   term('poligon-frecvente', 'poligonul frecvențelor', 'poligonul-frecventelor', 'Linia frântă care unește punctele (valoare; frecvență), în ordinea valorilor.', 'Pentru notele 8 (de 2 ori) și 9 (de 3 ori) se unesc (8; 2) și (9; 3).', 'Profilul unui deal: urcă unde valorile apar des.', ['poligon']),
 ];
@@ -32,7 +32,7 @@ const feProdus: QuestionGen = {
       prompt: `<p>Fane numără perechile din <i>A</i> × <i>B</i>, unde <i>A</i> are ${m} elemente și <i>B</i> are ${n}.</p>`,
       steps: [`Fiecare element din A face perechi cu toate cele ${n} din B.`, `Adună numerele de elemente: ${m} + ${n}.`, `Răspunde: ${m + n} perechi.`],
       wrongIndex: 1,
-      reasons: reasons('Perechile se numără prin înmulțire.', ['Elementele din A nu fac perechi cu cele din B.', 'Fac: asta e definiția produsului.'], ['Trebuia scădere.', 'Nu se scade nimic.']),
+      reasons: reasons('Perechile se numără prin înmulțire.', ['Elementele din A nu fac perechi cu cele din B.', 'Fac: asta e definiția produsului.'], ['Trebuia scăzut.', 'Nu se scade nimic.']),
       explain: mm(`${m}·${n} = ${m * n}`),
     };
   },

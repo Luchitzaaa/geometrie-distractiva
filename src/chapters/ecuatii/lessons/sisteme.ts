@@ -75,7 +75,7 @@ const sysChoice = (id: string, shape: 'substitution' | 'reduction'): QuestionGen
       pair(s.x, s.y),
       bad.map(([x, y]) => {
         const [ok1] = holds(s, x, y);
-        return [pair(x, y), ok1 ? 'Verifică prima ecuație, merge, dar a doua nu.' : 'Înlocuiește în prima ecuație: egalitatea nu iese.'] as [string, string];
+        return [pair(x, y), ok1 ? 'Prima ecuație se verifică, dar a doua nu.' : 'Înlocuiește în prima ecuație: egalitatea nu iese.'] as [string, string];
       }),
       'O soluție trebuie să verifice ambele ecuații.',
     );
@@ -122,8 +122,8 @@ export const substitutieLesson: LessonDef = {
   ],
   quiz: [
     sysChoice('sub-q-pereche', 'substitution'),
-    { id: 'sub-q-pas', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>Din ${mm(`x − y = ${k}`)} rezultă:</p>`, mm(`x = y + ${k}`), [[mm(`x = y − ${k}`), 'Adaugi y în ambii membri: x = k + y.'], [mm(`x = ${k} − y`), 'Semnul lui y se schimbă când trece în dreapta.']], 'Adunăm y în ambii membri.'); } },
-    { id: 'sub-q-inlocuire', make: (rng) => { const k = rng.int(2, 6); return choice(`<p>Dacă ${mm(`y = x + ${k}`)}, ce devine ${mm('3y')}?</p>`, mm(`3x + ${3 * k}`), [[mm(`3x + ${k}`), '3 înmulțește și pe termenul liber.'], [mm(`x + ${3 * k}`), '3 înmulțește și pe x.']], '3(x + k) = 3x + 3k.'); } },
+    { id: 'sub-q-pas', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>Din ${mm(`x − y = ${k}`)} rezultă:</p>`, mm(`x = y + ${k}`), [[mm(`x = y − ${k}`), `Adaugi y în ambii membri: x = ${k} + y.`], [mm(`x = ${k} − y`), 'Semnul lui y se schimbă când trece în dreapta.']], 'Adunăm y în ambii membri.'); } },
+    { id: 'sub-q-inlocuire', make: (rng) => { const k = rng.int(2, 6); return choice(`<p>Dacă ${mm(`y = x + ${k}`)}, ce devine ${mm('3y')}?</p>`, mm(`3x + ${3 * k}`), [[mm(`3x + ${k}`), '3 înmulțește și pe termenul liber.'], [mm(`x + ${3 * k}`), '3 înmulțește și pe x.']], `3(x + ${k}) = 3x + ${3 * k}.`); } },
   ],
   links: {
     needs: [{ chapter: 'ecuatii', lesson: 'ecuatia-de-gradul-intai', why: ': după înlocuire rezolvi o ecuație.' }],
@@ -246,7 +246,7 @@ export const problemeLesson: LessonDef = {
         const child = rng.int(6, 16);
         const k = rng.int(2, 4);
         const sum = child * (k + 1);
-        return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, 'În sumă intră și vârsta copilului: x + kx.'], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`] };
+        return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, `În sumă intră și vârsta copilului: x + ${k}x.`], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`] };
       },
     },
     {
@@ -256,7 +256,7 @@ export const problemeLesson: LessonDef = {
         const ten = rng.int(2, 12);
         const n = five + ten;
         const sum = 5 * five + 10 * ten;
-        return { ...expr(`<p>Ana are ${n} bancnote, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = n − y.'] };
+        return { ...expr(`<p>Ana are ${n} bancnote, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = ${n} − y.'] };
       },
     },
     {

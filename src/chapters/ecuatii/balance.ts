@@ -78,7 +78,7 @@ function paint(bd: Board, p: Pans, x: number): void {
     bd.layer('marks').appendChild(g);
     explainable(g, it.id[1] === 'x' ? 'o cutie x' : 'o bilă de o unitate', () =>
       it.id[1] === 'x'
-        ? { title: 'o cutie x', short: 'Toate cutiile cântăresc la fel. Nu știm cât: acesta e necunoscutul x.' }
+        ? { title: 'o cutie x', short: 'Toate cutiile cântăresc la fel. Nu știm cât cântărește una: asta e necunoscuta x.' }
         : { title: 'o bilă', short: 'Cântărește o unitate. Numărul de bile e termenul liber de pe acel taler.' },
     );
   }

@@ -219,7 +219,7 @@ export const unghiuriLesson: LessonDef = {
     <p>La fel pe cealaltă latură neparalelă: ∢<i>B</i> + ∢<i>C</i> = 180°.</p>`,
   formula: '∢A + ∢D = 180°<br>∢B + ∢C = 180°',
   margin: {
-    statement: 'În manual le găsești ca „unghiuri interne de aceeași parte a secantei”.',
+    statement: 'Se mai numesc „unghiuri interne de aceeași parte a secantei”.',
     explore: 'Când ∢A se mărește, ∢D se micșorează exact cu cât a crescut ∢A.',
     pitfalls: 'Perechile merg pe laturile oblice, nu pe baze.',
   },

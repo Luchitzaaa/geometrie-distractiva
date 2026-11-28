@@ -92,7 +92,7 @@ const multiEstimare: QuestionGen = {
       parts: [
         part('a)', 'Care este partea întreagă a laturii?', lo, `${lo}² = ${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, [[lo + 1, 'Pătratul acestui număr depășește aria.']], 'm'),
         part('b)', 'Aproximarea prin lipsă cu o zecimală?', lo1, `${num(lo1)}² ≤ ${n}.`, [[r2(lo1 + 0.1), 'Aceasta este aproximarea prin adaos.']], 'm'),
-        part('c)', 'Dacă iei gard pentru latura prin adaos (cu o zecimală), câți metri cumperi pentru toate cele patru laturi?', r2(4 * (lo1 + 0.1)), `4 · ${num(r2(lo1 + 0.1))}.`, [[r2(4 * lo1), 'Cu aproximarea prin lipsă gardul n-ar ajunge.']], 'm'),
+        part('c)', 'Cumperi gard socotind latura aproximată prin adaos, cu o zecimală. Câți metri iei pentru toate cele patru laturi?', r2(4 * (lo1 + 0.1)), `4 · ${num(r2(lo1 + 0.1))}.`, [[r2(4 * lo1), 'Cu aproximarea prin lipsă gardul n-ar ajunge.']], 'm'),
       ],
     };
   },
@@ -174,7 +174,7 @@ const multiTemperatura: QuestionGen = {
     const eve = rng.int(1, night - 1 > 0 ? night - 1 : 1);
     return {
       type: 'multi',
-      prompt: `<p>Într-o zi de iarnă, noaptea a fost o temperatură de −${night}°, la prânz de ${day}°, iar seara de −${eve}°.</p>`,
+      prompt: `<p>Într-o zi de iarnă s-au măsurat −${night}° noaptea, ${day}° la prânz și −${eve}° seara.</p>`,
       parts: [
         part('a)', 'Cu câte grade a crescut temperatura de noaptea până la prânz?', night + day, `|−${night} − ${day}| = ${night + day}.`, [[Math.abs(day - night), 'De la o temperatură negativă la una pozitivă treci prin zero: distanțele se adună.']]),
         part('b)', 'Cu câte grade diferă temperatura de seara față de cea de noaptea?', night - eve, `|−${eve} − (−${night})| = ${night - eve}.`, [[night + eve, 'Amândouă sunt sub zero: distanțele față de zero se scad.']]),

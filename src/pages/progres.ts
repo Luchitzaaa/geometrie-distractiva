@@ -47,7 +47,7 @@ export function parseProgressFile(text: string): ProgressFile | string {
     return 'Fișierul nu e un fișier de progres (nu se poate citi).';
   }
   const f = d as Partial<ProgressFile>;
-  if (f?.app !== 'caiet-geometrie' || f.v !== 1) return 'Fișierul nu vine din Caietul de geometrie.';
+  if (f?.app !== 'caiet-geometrie' || f.v !== 1) return 'Fișierul nu vine din această aplicație.';
   if (!f.progress || typeof f.progress.lessons !== 'object') return 'Fișierul nu are progresul pe lecții.';
   return {
     app: 'caiet-geometrie',

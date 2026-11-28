@@ -164,7 +164,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     title: 'arie',
     aliases: ['aria', 'suprafata'],
     short: 'Câtă suprafață ocupă o figură, măsurată în pătrățele cu latura de o unitate: cm² sau m².',
-    long: 'Un dreptunghi de 5 cm pe 3 cm încape exact 15 pătrățele de 1 cm², deci are aria 15 cm².',
+    long: 'Într-un dreptunghi de 5 cm pe 3 cm încap exact 15 pătrățele de 1 cm², deci are aria 15 cm².',
     alt: 'Câtă vopsea îți trebuie ca să acoperi o figură. Perimetrul ar fi doar conturul ei.',
     see: [at('aria-si-perimetrul')],
   },
