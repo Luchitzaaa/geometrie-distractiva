@@ -11,6 +11,7 @@ import { numereReale } from './numere-reale';
 import { ecuatii } from './ecuatii';
 import { date } from './date';
 import { asemanare } from './asemanare';
+import { relatiiMetrice } from './relatii-metrice';
 
 
 export const chapters: Chapter[] = [
@@ -21,6 +22,7 @@ export const chapters: Chapter[] = [
   trapez,
   cerc,
   asemanare,
+  relatiiMetrice,
   numereReale,
   ecuatii,
   date,

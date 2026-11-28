@@ -54,6 +54,14 @@ const LIFE: Record<string, Record<string, string>> = {
     'teorema-fundamentala': '<p>Înălțimea unui copac se poate afla din umbra lui și umbra unui băț, măsurate în același moment.</p>',
     'criterii-de-asemanare': '<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport.</p>',
   },
+  'relatii-metrice': {
+    'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului din mijloc se calculează din cele două bucăți de grindă.</p>',
+    'teorema-catetei': '<p>Aici nu am un exemplu de zi cu zi care să sune firesc. Teorema e o unealtă de calcul: din ea iese teorema lui Pitagora, pe care o folosești mult mai des.</p>',
+    'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități.</p>',
+    'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează.</p>',
+    'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept.</p>',
+    'figuri-regulate': '<p>Plăcile hexagonale și piulițele au dimensiuni care se calculează cu apotema hexagonului regulat.</p>',
+  },
   ecuatii: {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',
     'ecuatia-de-gradul-intai': '<p>Când compari două abonamente, afli de la câte ore sau gigaocteți se merită unul rezolvând o ecuație.</p>',

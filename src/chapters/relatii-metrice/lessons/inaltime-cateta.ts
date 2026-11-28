@@ -1,0 +1,311 @@
+// Proiecțiile pe ipotenuză: teorema înălțimii, teorema catetei, Pitagora și reciproca.
+import type { LessonDef, ProofDef, LifeScene } from '../../../core/types';
+import { PolyScene } from '../../../core/polyscene';
+import { s, line, text, polygon, rightAnglePath } from '../../../core/svg';
+import { type Pt, pt, angleDeg } from '../../../core/geometry';
+import { num } from '../../../core/format';
+import { g } from '../../../core/glossary';
+import { slider, visual, expr } from '../../numere-reale/kit';
+import { calc, numQ, ex, choiceQ } from '../../asemanare/kit';
+import { B0, C0, arcPoint, foot, cm, rightFig, rtSketch, side, rootText, link } from '../kit';
+
+const triScene = (variant: number, label: string) => {
+  const A = arcPoint([110, 70, 125][variant % 3]);
+  const D = foot(A);
+  const P = new PolyScene({ A, B: B0, C: C0 }, { shape: ['A', 'B', 'C'], label });
+  P.sc.add('rA', s('path', { d: rightAnglePath(A, B0, C0, 11), class: 'mark' }), 'marks', true);
+  P.seg('AD', A, D, 'em-line').point('D', D, 'D', A, 18).right('rD', D, A, C0);
+  return { P, A, D };
+};
+
+// ——— teorema înălțimii ———
+
+const heightProof: ProofDef = {
+  intro: 'Înălțimea taie triunghiul în două triunghiuri mici, asemenea între ele.',
+  otherLabel: 'pe alt triunghi',
+  build(variant) {
+    const { P, A, D } = triScene(variant, 'teorema înălțimii');
+    P.fill('t1', [A, B0, D], 'fill-piece blue').fill('t2', [A, D, C0], 'fill-piece');
+    P.arc('aB', B0, A, D, 24).arc('aDAC', A, D, C0, 24);
+    return {
+      scene: P.sc,
+      steps: [
+        { text: 'Ducem înălțimea <i>AD</i> din vârful unghiului drept.', why: 'D este proiecția lui A pe ipotenuză.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD'], a) },
+        { text: '∢<i>ABD</i> = ∢<i>CAD</i>.', why: 'Amândouă sunt complementul unghiului BAD: în triunghiul ABD suma unghiurilor ascuțite e 90°, iar în A avem ∢BAD + ∢DAC = 90°.', apply: (s2, a) => s2.show(['aB', 'aDAC'], a) },
+        { text: 'Δ<i>ABD</i> ∼ Δ<i>CAD</i> (cazul UU).', why: 'Au câte un unghi drept în D și unghiurile de mai sus egale.', apply: (s2, a) => s2.show(['t1', 't2'], a) },
+        { text: `Laturile corespunzătoare: ${calc('AD/CD = BD/AD')}, deci <b>AD² = BD · DC</b>.`, why: 'Într-o proporție, produsul mezilor e egal cu produsul extremilor.', apply: () => undefined },
+      ],
+    };
+  },
+};
+
+const roof: LifeScene = {
+  title: 'Stâlpul din pod',
+  intro: 'Un acoperiș văzut din față: cele două pante se întâlnesc în unghi drept, iar un stâlp vertical le sprijină vârful. Model simplificat, fără grosimea lemnului.',
+  mount(host) {
+    let p = 2;
+    const draw = visual(host, {
+      h: 230,
+      label: 'un acoperiș cu stâlp central',
+      hint: 'mută stâlpul',
+      grid: false,
+      controls: [slider('stâlpul, de la capătul stâng (m)', 1, 9, p, (v) => ((p = v), draw()))],
+      render(bd, info) {
+        const k = 32;
+        const ht = Math.sqrt(p * (10 - p));
+        const B = pt(40, 200);
+        const C = pt(40 + 10 * k, 200);
+        const D = pt(40 + p * k, 200);
+        const A = pt(D.x, 200 - ht * k);
+        bd.layer('main').append(polygon([A, B, C], 'trap'), line(A, D, 'em-line'));
+        bd.layer('marks').appendChild(s('path', { d: rightAnglePath(A, B, C, 10), class: 'mark' }));
+        bd.layer('labels').append(text(pt((B.x + D.x) / 2, 218), `${p} m`, 'lbl val'), text(pt((D.x + C.x) / 2, 218), `${10 - p} m`, 'lbl val'), text(pt(D.x + 30, (A.y + D.y) / 2 + 8), `≈ ${num(ht)}`, 'lbl val em'));
+        info.innerHTML = `Stâlpul² = ${p} · ${10 - p} = ${p * (10 - p)}, deci are ≈ <b>${num(ht)} m</b>. Cel mai înalt iese la mijloc.`;
+      },
+    });
+  },
+};
+
+export const inaltimeLesson: LessonDef = {
+  id: 'teorema-inaltimii',
+  title: 'Proiecții și teorema înălțimii',
+  short: 'AD² = BD · DC',
+  kind: 'full',
+  scope: 'doar triunghiul dreptunghic',
+  statement: `<p>Fie Δ<i>ABC</i> cu ∢<i>A</i> = 90° și <i>AD</i> ⊥ <i>BC</i>. Segmentele <i>BD</i> și <i>DC</i> sunt ${g('proiectie', 'proiecțiile')} catetelor pe ${g('ipotenuza', 'ipotenuză')}.</p>
+    <p>${g('teorema-inaltimii', 'Teorema înălțimii')}: pătratul înălțimii din unghiul drept este egal cu produsul proiecțiilor catetelor pe ipotenuză.</p>`,
+  formula: 'AD² = BD · DC',
+  margin: { statement: 'Înălțimea trebuie să plece din unghiul drept.', pitfalls: 'Produs, nu sumă.' },
+  explore: {
+    title: 'Plimbă vârful drept',
+    intro: 'Trage <i>A</i>. Unghiul din <i>A</i> rămâne drept. Ipotenuza are 10 cm.',
+    mount(host) {
+      host.appendChild(
+        rightFig({
+          readout: (a) => {
+            const bd = cm(B0, foot(a));
+            return [
+              { label: 'BD și DC', value: `${num(bd)} și ${num(10 - bd)} cm` },
+              { label: 'AD²', value: num(cm(a, foot(a)) ** 2), em: true },
+              { label: 'BD · DC', value: num(bd * (10 - bd)), em: true },
+            ];
+          },
+          check: () => 'Cele două valori colorate sunt mereu egale.',
+        }).el,
+      );
+    },
+  },
+  proof: heightProof,
+  example: {
+    problem: '<p>În Δ<i>ABC</i> cu ∢<i>A</i> = 90°, înălțimea <i>AD</i> împarte ipotenuza în <i>BD</i> = 4 cm și <i>DC</i> = 9 cm. Află <i>AD</i>.</p>',
+    figure: () => rtSketch(7.2, 10.8, [side('B', 'D', '4'), side('D', 'C', '9'), side('A', 'D', '?', true)]),
+    steps: [`${calc('AD² = BD · DC')}`, `${calc('AD² = 4 · 9 = 36')}`, `${calc('AD = 6 cm')}`],
+    why: ['Teorema înălțimii.', 'Înlocuim proiecțiile.', 'Lungimea este pozitivă: radicalul lui 36.'],
+    answer: 'Răspuns: <span class="mono">AD = 6 cm</span>.',
+  },
+  pitfalls: [
+    { wrong: 'AD = BD · DC', right: 'AD² = BD · DC', why: 'Produsul dă pătratul înălțimii; mai trebuie radicalul.' },
+    { wrong: 'AD² = BD + DC', right: 'AD² = BD · DC', why: 'Suma proiecțiilor este chiar ipotenuza.' },
+  ],
+  exercises: [
+    { id: 'rm-h-ad', make: (rng) => { const k = rng.int(1, 6); const p = rng.int(1, 3); const q = p + rng.int(1, 3); return ex(numQ(`<p><i>BD</i> = ${k * p * p} cm, <i>DC</i> = ${k * q * q} cm. Cât are înălțimea <i>AD</i>?</p>`, k * p * q, `<p>${calc(`AD² = ${k * p * p} · ${k * q * q} = ${(k * p * q) ** 2}`)}, deci <i>AD</i> = ${k * p * q} cm.</p>`, [[(k * p * q) ** 2, 'Mai trebuie radicalul.'], [(k * (p * p + q * q)) / 2, 'Nu e media aritmetică a proiecțiilor.']]), 'Teorema înălțimii.', 'AD² = BD · DC.', 'Extrage radicalul.'); } },
+    { id: 'rm-h-dc', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p><i>AD</i> = ${12 * k} cm și <i>BD</i> = ${9 * k} cm. Cât are <i>DC</i>?</p>`, 16 * k, `<p>${calc(`DC = ${12 * k}² : ${9 * k} = ${16 * k} cm`)}</p>`, [[(12 * k) / (9 * k), 'Întâi ridică AD la pătrat.']], 'cm', () => rtSketch(15, 20, [side('B', 'D', 9 * k), side('A', 'D', 12 * k), side('D', 'C', '?', true)])), 'AD² = BD · DC.', 'Necunoscuta e DC.', 'Împarte AD² la BD.'); } },
+    { id: 'rm-h-bc', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p><i>AD</i> = ${12 * k} cm și <i>DC</i> = ${16 * k} cm. Cât are ipotenuza <i>BC</i>?</p>`, 25 * k, `<p><i>BD</i> = ${9 * k} cm, deci <i>BC</i> = ${25 * k} cm.</p>`, [[9 * k, 'Aceasta e BD. Se cere toată ipotenuza.']]), 'Află întâi BD.', 'BD = AD² : DC.', 'BC = BD + DC.'); } },
+  ],
+  quiz: [
+    { id: 'rm-h-q-formula', make: () => choiceQ('<p>În Δ<i>ABC</i>, ∢<i>A</i> = 90°, <i>AD</i> ⊥ <i>BC</i>. Care relație e teorema înălțimii?</p>', 'AD² = BD · DC', [['AD² = BD · BC', 'Aceasta e teorema catetei, pentru AB².'], ['AD = BD + DC', 'BD + DC este ipotenuza.']], 'Pătratul înălțimii = produsul proiecțiilor.') },
+    { id: 'rm-h-q-rad', make: (rng) => { const a = rng.pick([2, 3, 5]); const b = rng.pick([6, 7, 10, 11]); return expr(`<p><i>BD</i> = ${a} cm, <i>DC</i> = ${b} cm. Cât are <i>AD</i>? Scrie cât mai simplu.</p>`, `√(${a}·${b})`, rootText(a * b), `<p>${calc(`AD² = ${a * b}`)}</p>`, [[`${a * b}`, 'Mai trebuie radicalul.']]); } },
+    { id: 'rm-h-q-egal', make: (rng) => { const a = rng.int(2, 15); return numQ(`<p>Dacă <i>BD</i> = <i>DC</i> = ${a} cm, cât are <i>AD</i>?</p>`, a, `<p><i>AD</i>² = ${a} · ${a}.</p>`, [[a * a, 'Mai trebuie radicalul.'], [2 * a, 'Aceasta e ipotenuza.']]); } },
+  ],
+  lifeScene: roof,
+  links: { needs: [link('criterii-de-asemanare', ': demonstrația folosește criteriul UU.', 'asemanare')], next: [link('teorema-catetei', ': legătura dintre catetă și proiecția ei.')] },
+};
+
+// ——— teorema catetei ———
+
+const legProof: ProofDef = {
+  intro: 'Triunghiul mic de lângă catetă e asemenea cu tot triunghiul.',
+  otherLabel: 'pe alt triunghi',
+  build(variant) {
+    const { P, A, D } = triScene(variant, 'teorema catetei');
+    P.fill('big', [A, B0, C0], 'fill-piece').fill('small', [A, B0, D], 'fill-piece blue');
+    P.arc('aB', B0, A, C0, 24);
+    P.seg('AB', A, B0, 'em-line');
+    return {
+      scene: P.sc,
+      steps: [
+        { text: 'Ducem <i>AD</i> ⊥ <i>BC</i>. <i>BD</i> este proiecția catetei <i>AB</i> pe ipotenuză.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'AB'], a) },
+        { text: 'Triunghiurile <i>DBA</i> și <i>ABC</i> au unghiul <i>B</i> comun și câte un unghi drept.', why: 'Unghiul drept al unuia este în D, al celuilalt în A.', apply: (s2, a) => s2.show(['aB', 'big', 'small'], a) },
+        { text: 'Δ<i>DBA</i> ∼ Δ<i>ABC</i> (cazul UU).', why: 'Două unghiuri respectiv egale ajung.', apply: () => undefined },
+        { text: `${calc('BD/AB = AB/BC')}, deci <b>AB² = BD · BC</b>.`, why: 'AB apare în ambele rapoarte: e cateta în triunghiul mare și ipotenuza în cel mic.', apply: () => undefined },
+      ],
+    };
+  },
+};
+
+export const catetaLesson: LessonDef = {
+  id: 'teorema-catetei',
+  title: 'Teorema catetei',
+  short: 'AB² = BD · BC',
+  kind: 'full',
+  scope: 'doar triunghiul dreptunghic',
+  statement: `<p>${g('teorema-catetei', 'Teorema catetei')}: pătratul unei ${g('cateta', 'catete')} este egal cu produsul dintre proiecția ei pe ipotenuză și ipotenuză.</p>
+    <p>Pentru cealaltă catetă: <i>AC</i>² = <i>DC</i> · <i>BC</i>.</p>`,
+  formula: 'AB² = BD · BC, AC² = DC · BC',
+  margin: { statement: 'Fiecare catetă cu proiecția ei, cea lipită de ea.' },
+  explore: {
+    title: 'Cateta și proiecția ei',
+    intro: 'Trage <i>A</i> și compară pătratele catetelor cu produsele.',
+    mount(host) {
+      host.appendChild(
+        rightFig({
+          readout: (a) => {
+            const bd = cm(B0, foot(a));
+            return [
+              { label: 'AB²', value: num(cm(a, B0) ** 2), em: true },
+              { label: 'BD · BC', value: num(bd * 10), em: true },
+              { label: 'AC²', value: num(cm(a, C0) ** 2) },
+              { label: 'DC · BC', value: num((10 - bd) * 10) },
+            ];
+          },
+          check: () => 'Adună ultimele două produse: ies mereu 100, adică <i>BC</i>².',
+        }).el,
+      );
+    },
+  },
+  proof: legProof,
+  example: {
+    problem: '<p>Δ<i>ABC</i> are ∢<i>A</i> = 90°, <i>BC</i> = 25 cm și <i>BD</i> = 9 cm, unde <i>AD</i> ⊥ <i>BC</i>. Află <i>AB</i> și <i>AC</i>.</p>',
+    figure: () => rtSketch(15, 20, [side('B', 'D', '9'), side('A', 'B', '?', true), side('A', 'C', '?', true)]),
+    steps: [`${calc('AB² = 9 · 25 = 225, deci AB = 15 cm')}`, `${calc('DC = 25 − 9 = 16 cm')}`, `${calc('AC² = 16 · 25 = 400, deci AC = 20 cm')}`],
+    why: ['Teorema catetei pentru AB.', 'Proiecțiile adunate dau ipotenuza.', 'Teorema catetei pentru AC.'],
+    answer: 'Răspuns: <span class="mono">AB = 15 cm, AC = 20 cm</span>.',
+  },
+  pitfalls: [
+    { wrong: 'AB² = BD · DC', right: 'AB² = BD · BC', why: 'BD · DC este pătratul înălțimii.' },
+    { wrong: 'AB² = DC · BC', right: 'AB² = BD · BC', why: 'Proiecția lui AB este BD, segmentul care pleacă din B.' },
+  ],
+  exercises: [
+    { id: 'rm-c-ab', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p><i>BC</i> = ${25 * k} cm, <i>BD</i> = ${9 * k} cm. Cât are <i>AB</i>?</p>`, 15 * k, `<p>${calc(`AB² = ${9 * k} · ${25 * k} = ${(15 * k) ** 2}`)}</p>`, [[12 * k, 'Aceasta este înălțimea.'], [(15 * k) ** 2, 'Mai trebuie radicalul.']]), 'Teorema catetei.', 'AB² = BD · BC.', 'Extrage radicalul.'); } },
+    { id: 'rm-c-bd', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p><i>AB</i> = ${15 * k} cm, <i>BC</i> = ${25 * k} cm. Cât are proiecția <i>BD</i>?</p>`, 9 * k, `<p>${calc(`BD = ${15 * k}² : ${25 * k} = ${9 * k} cm`)}</p>`, [[16 * k, 'Aceasta e proiecția celeilalte catete.']], 'cm', () => rtSketch(15, 20, [side('A', 'B', 15 * k), { ...side('B', 'C', `BC = ${25 * k}`), d: 30 }, side('B', 'D', '?', true)])), 'AB² = BD · BC.', 'Necunoscuta e BD.', 'Împarte la BC.'); } },
+    { id: 'rm-c-ac', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p><i>BD</i> = ${9 * k} cm, <i>DC</i> = ${16 * k} cm. Cât are cateta <i>AC</i>?</p>`, 20 * k, `<p><i>BC</i> = ${25 * k}, <i>AC</i>² = ${16 * k} · ${25 * k}.</p>`, [[15 * k, 'Aceasta e AB.']]), 'Află ipotenuza.', 'AC² = DC · BC.', 'Extrage radicalul.'); } },
+  ],
+  quiz: [
+    { id: 'rm-c-q-formula', make: () => choiceQ('<p>∢<i>A</i> = 90°, <i>AD</i> ⊥ <i>BC</i>. Atunci <i>AC</i>² =</p>', 'DC · BC', [['BD · BC', 'BD este proiecția lui AB.'], ['BD · DC', 'Acesta este AD².']], 'Cateta cu proiecția ei.') },
+    { id: 'rm-c-q-rad', make: (rng) => { const a = rng.pick([2, 3, 5]); const t = rng.pick([6, 7, 10, 11]); return expr(`<p><i>BD</i> = ${a} cm, <i>BC</i> = ${t} cm. Cât are <i>AB</i>?</p>`, `√(${a}·${t})`, rootText(a * t), `<p>${calc(`AB² = ${a * t}`)}</p>`, [[`${a * t}`, 'Mai trebuie radicalul.']]); } },
+    { id: 'rm-c-q-calc', make: (rng) => { const k = rng.int(2, 9); return numQ(`<p><i>BD</i> = ${k} cm, <i>BC</i> = ${4 * k} cm. Cât are <i>AB</i>?</p>`, 2 * k, `<p><i>AB</i>² = ${4 * k * k}.</p>`, [[4 * k * k, 'Mai trebuie radicalul.']]); } },
+  ],
+  links: { needs: [link('teorema-inaltimii', ': aceleași proiecții.')], next: [link('pitagora-si-reciproca', ': adunând cele două relații obții Pitagora.')] },
+};
+
+// ——— Pitagora și reciproca ———
+
+const reciprocalProof: ProofDef = {
+  intro: 'Construim lângă triunghiul dat unul dreptunghic cu aceleași două laturi.',
+  otherLabel: 'pe alt desen',
+  build(variant) {
+    const [c, b] = [
+      [3, 4],
+      [4, 3],
+      [3.5, 3.5],
+    ][variant % 3];
+    const u = 34;
+    const A = pt(40, 220);
+    const B = pt(40, 220 - c * u);
+    const C = pt(40 + b * u * 0.9, 220);
+    const off = 200;
+    const [Q, M, N] = [A, B, C].map((p: Pt) => pt(p.x + off, p.y));
+    const P = new PolyScene({ A, B, C }, { shape: ['A', 'B', 'C'], label: 'reciproca teoremei lui Pitagora' });
+    P.poly('t', [Q, M, N]).point('Q', Q, "A'", N, 18).point('M', M, "B'", N, 18).point('N', N, "C'", Q, 18).right('rQ', Q, M, N, 11);
+    P.right('rA', A, B, C, 11);
+    return {
+      scene: P.sc,
+      steps: [
+        { text: 'Știm că <i>BC</i>² = <i>AB</i>² + <i>AC</i>². Vrem să arătăm că ∢<i>A</i> = 90°.', why: 'Aceasta e ipoteza: laturile, nu unghiul.', apply: () => undefined },
+        { text: "Construim Δ<i>A'B'C'</i> cu unghi drept în <i>A'</i>, <i>A'B'</i> = <i>AB</i> și <i>A'C'</i> = <i>AC</i>.", why: 'Un astfel de triunghi se poate desena oricând.', apply: (s2, a) => s2.show(['t', 'Q-dot', 'Q-lbl', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rQ'], a) },
+        { text: "Pitagora în el: <i>B'C'</i>² = <i>AB</i>² + <i>AC</i>² = <i>BC</i>², deci <i>B'C'</i> = <i>BC</i>.", why: 'Triunghiul nou este dreptunghic, deci aici teorema directă se aplică.', apply: () => undefined },
+        { text: "Δ<i>ABC</i> ≡ Δ<i>A'B'C'</i> (LLL), deci <b>∢<i>A</i> = ∢<i>A'</i> = 90°</b>.", why: 'Au toate cele trei laturi egale.', apply: (s2, a) => s2.show(['rA'], a) },
+      ],
+    };
+  },
+};
+
+const rope: LifeScene = {
+  title: 'Colțul drept al zidarului',
+  intro: 'Pe o sfoară cu laturile de 3 m și 4 m, a treia latură decide unghiul. Când iese 90°?',
+  mount(host) {
+    let c = 4;
+    const draw = visual(host, {
+      h: 230,
+      label: 'triunghi făcut din sfoară',
+      hint: 'schimbă latura a treia',
+      grid: false,
+      controls: [slider('a treia latură (m)', 3, 6, c, (v) => ((c = v), draw()), num, 0.5)],
+      render(bd, info) {
+        const k = 44;
+        const A = pt(180, 190);
+        const B = pt(A.x + 4 * k, A.y);
+        const th = Math.acos((9 + 16 - c * c) / 24);
+        const C = pt(A.x + 3 * k * Math.cos(th), A.y - 3 * k * Math.sin(th));
+        bd.layer('main').appendChild(polygon([A, B, C], 'trap'));
+        const deg = angleDeg(B, A, C);
+        if (c === 5) bd.layer('marks').appendChild(s('path', { d: rightAnglePath(A, B, C, 12), class: 'mark' }));
+        bd.layer('labels').append(text(pt((A.x + B.x) / 2, 210), '4 m', 'lbl val'), text(pt((A.x + C.x) / 2 - 24, (A.y + C.y) / 2), '3 m', 'lbl val'), text(pt((B.x + C.x) / 2 + 22, (B.y + C.y) / 2 - 8), `${num(c)} m`, 'lbl val em'));
+        info.innerHTML = `${num(c)}² = ${num(c * c)}, iar 3² + 4² = 25. Unghiul are ${c === 5 ? '<b>exact 90°</b>' : `≈ ${Math.round(deg)}°`}.`;
+      },
+    });
+  },
+};
+
+export const pitagoraReciprocaLesson: LessonDef = {
+  id: 'pitagora-si-reciproca',
+  title: 'Pitagora și reciproca ei',
+  short: 'BC² = AB² + AC² ⇔ ∢A = 90°',
+  kind: 'full',
+  scope: 'recunoști un unghi drept',
+  statement: `<p><b>Teorema lui Pitagora:</b> într-un triunghi dreptunghic, pătratul ipotenuzei este egal cu suma pătratelor catetelor. Rezultă din teorema catetei, adunând <i>AB</i>² = <i>BD</i> · <i>BC</i> cu <i>AC</i>² = <i>DC</i> · <i>BC</i>.</p>
+    <p>${g('reciproca-pitagora', 'Reciproca')}: dacă pătratul unei laturi este egal cu suma pătratelor celorlalte două, triunghiul e dreptunghic, cu unghiul drept opus acelei laturi.</p>`,
+  formula: 'BC² = AB² + AC²',
+  margin: { statement: 'La reciprocă, verifici întâi latura cea mai lungă.' },
+  explore: {
+    title: 'Suma rămâne aceeași',
+    intro: 'Trage <i>A</i>. Catetele se schimbă, suma pătratelor lor nu.',
+    mount(host) {
+      host.appendChild(
+        rightFig({
+          height: false,
+          readout: (a) => [
+            { label: 'AB²', value: num(cm(a, B0) ** 2) },
+            { label: 'AC²', value: num(cm(a, C0) ** 2) },
+            { label: 'AB² + AC²', value: num(cm(a, B0) ** 2 + cm(a, C0) ** 2), em: true },
+            { label: 'BC²', value: '100', em: true },
+          ],
+          check: () => 'Atât timp cât unghiul din <i>A</i> e drept, suma e egală cu <i>BC</i>².',
+        }).el,
+      );
+    },
+  },
+  proof: reciprocalProof,
+  example: {
+    problem: '<p>Un triunghi are laturile 9 cm, 40 cm și 41 cm. Este dreptunghic?</p>',
+    steps: [`Cea mai lungă latură: ${calc('41² = 1681')}`, `${calc('9² + 40² = 81 + 1600 = 1681')}`, 'Cele două sunt egale, deci triunghiul este dreptunghic.'],
+    why: ['Numai latura cea mai lungă poate fi ipotenuză.', 'Adunăm pătratele celorlalte.', 'Reciproca teoremei lui Pitagora.'],
+    answer: 'Răspuns: da, cu unghiul drept opus laturii de 41 cm.',
+  },
+  pitfalls: [
+    { wrong: '9 + 40 > 41, deci e dreptunghic', right: 'compari pătratele', why: 'Inegalitatea laturilor arată doar că triunghiul există.' },
+    { wrong: 'verific 9² = 40² + 41²', right: 'verific 41² = 9² + 40²', why: 'Ipotenuza e latura cea mai lungă.' },
+  ],
+  exercises: [
+    { id: 'rm-p-ip', make: (rng) => { const [a, b, c] = rng.pick([[9, 40, 41], [11, 60, 61], [20, 21, 29], [12, 35, 37], [5, 12, 13], [8, 15, 17]]); return ex(numQ(`<p>Catetele au ${a} cm și ${b} cm. Cât are ipotenuza?</p>`, c, `<p>${calc(`c² = ${a * a} + ${b * b} = ${c * c}`)}</p>`, [[a + b, 'Se adună pătratele, apoi se extrage radicalul.']]), 'Pitagora.', 'Adună pătratele catetelor.', 'Extrage radicalul.'); } },
+    { id: 'rm-p-aria', make: (rng) => { const [a, b, c] = rng.pick([[9, 40, 41], [20, 21, 29], [12, 35, 37], [5, 12, 13], [8, 15, 17], [7, 24, 25]]); return ex(numQ(`<p>Un triunghi are laturile ${a} cm, ${c} cm și ${b} cm. Arată că e dreptunghic și află aria.</p>`, (a * b) / 2, `<p>${calc(`${a}² + ${b}² = ${c}²`)}, deci catetele sunt ${a} și ${b}. Aria: ${num((a * b) / 2)} cm².</p>`, [[(a * c) / 2, 'Ipotenuza nu e catetă.'], [a * b, 'Împarte la 2.']], 'cm²'), 'Care e latura cea mai lungă?', 'Verifică reciproca lui Pitagora.', 'Aria = produsul catetelor : 2.'); } },
+    { id: 'rm-p-inaltime', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p>Triunghiul cu laturile ${15 * k}, ${20 * k}, ${25 * k} (cm) este dreptunghic. Cât are înălțimea pe latura cea mai lungă?</p>`, 12 * k, `<p>${calc(`h = ${15 * k} · ${20 * k} : ${25 * k} = ${12 * k} cm`)}</p>`, [[(15 * k * 20 * k) / 2, 'Aceasta e aria; mai trebuie legată de ipotenuză.']]), 'Aria se poate scrie în două feluri.', 'AB · AC = BC · h.', 'Împarte la ipotenuză.'); } },
+  ],
+  quiz: [
+    { id: 'rm-p-q-da', make: (rng) => { const k = rng.int(1, 5); return choiceQ(`<p>Laturile ${6 * k}, ${8 * k}, ${10 * k}: triunghiul este</p>`, 'dreptunghic', [['isoscel', 'Laturile sunt diferite.'], ['obtuzunghic', 'Suma pătratelor e exact pătratul laturii mari.']], `${(6 * k) ** 2} + ${(8 * k) ** 2} = ${(10 * k) ** 2}.`); } },
+    { id: 'rm-p-q-nu', make: (rng) => { const a = rng.int(4, 9); return choiceQ(`<p>Laturile ${a}, ${a + 1}, ${a + 2}. Este triunghiul dreptunghic?</p>`, 'nu', [['da', 'Verifică pătratele: sunt egale doar pentru 3, 4, 5.'], ['nu se poate ști', 'Cu trei laturi se poate verifica.']], `${a}² + ${a + 1}² = ${a * a + (a + 1) ** 2}, iar ${a + 2}² = ${(a + 2) ** 2}.`); } },
+    { id: 'rm-p-q-rad', make: (rng) => { const a = rng.int(1, 6); return expr(`<p>Un triunghi dreptunghic isoscel are catetele de ${a} cm. Ipotenuza:</p>`, `√(${a}² + ${a}²)`, a === 1 ? '√2' : `${a}√2`, `<p>${calc(`c² = 2 · ${a * a}`)}</p>`, [[`${2 * a}`, 'Se adună pătratele.']]); } },
+  ],
+  lifeScene: rope,
+  links: { needs: [link('teorema-lui-pitagora', ': prima întâlnire cu teorema.', 'triunghi'), link('teorema-catetei', ': din ea iese demonstrația.')], next: [link('functii-trigonometrice', ': legătura dintre unghiuri și laturi.')] },
+};

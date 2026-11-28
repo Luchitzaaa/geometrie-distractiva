@@ -2318,3 +2318,13 @@ math {
 .answer .vtable {
   display: table;
 }
+
+/* nota de margine rămâne cât textul ei: întinsă pe toată înălțimea, rotirea ar scoate-o din ecran */
+.side-note {
+  align-self: start;
+}
+/* numele lungi de capitole nu lățesc lista de alegere peste ecran */
+.at-row select {
+  max-width: 100%;
+  min-width: 0;
+}
