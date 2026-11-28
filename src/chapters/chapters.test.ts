@@ -48,8 +48,8 @@ function checkQuestion(q: Question, where: string) {
 const fresh = chapters.filter((c) => c.ready && c.id !== 'trapez');
 
 describe('capitolele noi există', () => {
-  it('geometria și primul capitol de algebră, gata', () => {
-    expect(fresh.map((c) => c.id).sort()).toEqual(['cerc', 'dreptunghi-patrat', 'numere-reale', 'paralelogram', 'romb', 'triunghi']);
+  it('geometria și capitolele de algebră gata', () => {
+    expect(fresh.map((c) => c.id).sort()).toEqual(['cerc', 'dreptunghi-patrat', 'ecuatii', 'numere-reale', 'paralelogram', 'romb', 'triunghi']);
     expect(fresh.length).toBeGreaterThanOrEqual(1);
   });
 });

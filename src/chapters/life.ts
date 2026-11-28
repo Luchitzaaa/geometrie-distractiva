@@ -39,6 +39,13 @@ const LIFE: Record<string, Record<string, string>> = {
     'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două.</p>`,
     'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2.</p>`,
   },
+  ecuatii: {
+    'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',
+    'ecuatia-de-gradul-intai': '<p>Când compari două abonamente, afli de la câte ore sau gigaocteți se merită unul rezolvând o ecuație.</p>',
+    'sisteme-substitutie': '<p>Știi cât ai plătit pentru doi covrigi și un suc și cât costă sucul față de covrig. Înlocuiești prețul sucului și rămâne o singură necunoscută.</p>',
+    'sisteme-reducere': '<p>Ai două bonuri de la același magazin, cu aceleași produse în cantități diferite. Scăzând un bon din altul, un produs poate dispărea din calcul.</p>',
+    'probleme-cu-ecuatii': '<p>Bani de buzunar, bilete, vârste: dacă știi relațiile dintre numere, ecuația le găsește pe cele necunoscute.</p>',
+  },
   'numere-reale': {
     'radical-din-patrat-perfect': '<p>Pui gresie într-o cameră pătrată și ai numărat 144 de plăci. Pe o latură sunt √144 = 12 plăci.</p>',
     'numere-irationale': '<p>Un calculator îți arată √2 = 1,414213562, dar și el rotunjește. Când măsori în metri, o aproximare cu două zecimale înseamnă o precizie de un centimetru.</p>',

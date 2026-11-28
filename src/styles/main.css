@@ -2233,3 +2233,53 @@ math {
   fill: var(--red);
   font-weight: 600;
 }
+
+/* ——— Ecuații: balanța, sistemele ——— */
+.box {
+  fill: var(--paper-sheet);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.box.adult {
+  fill: var(--red-wash);
+  stroke: var(--red);
+}
+.ball {
+  fill: var(--ink-wash);
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+.item {
+  cursor: pointer;
+}
+.balance-eq {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+}
+.balance-ops {
+  flex-wrap: wrap;
+}
+.balance-ops .chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.system {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-left: 0.7rem;
+  margin: 0.2rem 0.3rem;
+  border-left: 2px solid var(--ink);
+  border-radius: 8px 0 0 8px;
+  vertical-align: middle;
+}
+.pair-rows p {
+  margin: 0.4rem 0;
+}
+.pair-rows .ok {
+  color: var(--ink);
+  font-weight: 600;
+}
+.pair-rows .bad {
+  color: var(--red);
+}
