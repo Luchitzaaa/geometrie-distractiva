@@ -10,6 +10,7 @@ import { cerc } from './cerc';
 import { numereReale } from './numere-reale';
 import { ecuatii } from './ecuatii';
 import { date } from './date';
+import { asemanare } from './asemanare';
 
 
 export const chapters: Chapter[] = [
@@ -19,6 +20,7 @@ export const chapters: Chapter[] = [
   romb,
   trapez,
   cerc,
+  asemanare,
   numereReale,
   ecuatii,
   date,

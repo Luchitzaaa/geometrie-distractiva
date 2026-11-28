@@ -49,7 +49,7 @@ const fresh = chapters.filter((c) => c.ready && c.id !== 'trapez');
 
 describe('capitolele noi există', () => {
   it('geometria și capitolele de algebră gata', () => {
-    expect(fresh.map((c) => c.id).sort()).toEqual(['cerc', 'date', 'dreptunghi-patrat', 'ecuatii', 'numere-reale', 'paralelogram', 'romb', 'triunghi']);
+    expect(fresh.map((c) => c.id).sort()).toEqual(['asemanare', 'cerc', 'date', 'dreptunghi-patrat', 'ecuatii', 'numere-reale', 'paralelogram', 'romb', 'triunghi']);
     expect(fresh.length).toBeGreaterThanOrEqual(1);
   });
 });

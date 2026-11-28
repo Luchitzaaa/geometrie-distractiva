@@ -23,6 +23,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'aria-triunghiului': `<p>O velă de barcă sau o felie de pizza tăiată drept: câtă pânză îți trebuie e baza ori înălțimea, împărțit la 2. E exact jumătate din dreptunghiul în care încape.</p>`,
   },
   paralelogram: {
+    'centrul-de-greutate': '<p>Un triunghi de carton, la fel de gros peste tot, stă în echilibru pe un vârf de creion pus sub centrul de greutate.</p>',
     'ce-este-paralelogramul': `<p>Împinge lateral o cutie de chibrituri sau o carte de pe raft: dreptunghiul se „culcă”, dar marginile opuse rămân paralele. Așa obții un paralelogram. Îl vezi și la grilajul unui gard sau la treptele unei scări rulante, văzute din lateral.</p>`,
     'laturile-si-unghiurile': `<p>O lampă de birou cu braț articulat sau un mecanism de foarfecă: barele opuse sunt la fel de lungi, așa că oricum ai mișca brațul, figura rămâne paralelogram.</p>`,
     'diagonalele-paralelogramului': `<p>Când închizi o poartă din două diagonale de lemn prinse cu un șurub, șurubul stă exact la mijlocul fiecărei diagonale.</p>`,
@@ -45,6 +46,13 @@ const LIFE: Record<string, Record<string, string>> = {
     'distanta-dintre-puncte': '<p>Într-un joc pe calculator, distanța dintre personaj și o monedă se află din coordonatele lor, cu aceeași formulă.</p>',
     'tabele-si-grafice': '<p>Aplicația de vreme arată temperatura pe ore ca grafic: vezi dintr-o privire când e cel mai cald.</p>',
     'poligonul-frecventelor': '<p>După o lucrare, profesorul numără câți elevi au luat fiecare notă și vede unde s-au adunat cele mai multe.</p>',
+  },
+  asemanare: {
+    'segmente-proportionale': '<p>Pe o hartă la scara 1 : 100 000, un centimetru înseamnă un kilometru. Toate distanțele sunt micșorate în același raport.</p>',
+    'teorema-lui-thales': '<p>Cu liniile paralele și egal depărtate ale caietului poți împărți un băț în părți egale, fără riglă.</p>',
+    'reciproca-lui-thales': '<p>Un tâmplar verifică dacă o poliță e paralelă cu alta într-un cadru triunghiular măsurând cât a prins din fiecare latură.</p>',
+    'teorema-fundamentala': '<p>Înălțimea unui copac se poate afla din umbra lui și umbra unui băț, măsurate în același moment.</p>',
+    'criterii-de-asemanare': '<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport.</p>',
   },
   ecuatii: {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',

@@ -1,0 +1,277 @@
+// Centrul de greutate al triunghiului, demonstrat cu un paralelogram (cum cere programa).
+import type { LessonDef, ProofDef, LifeScene } from '../../../core/types';
+import { dragFig, segOv, dotOv, pathOv } from '../../../core/dragfig';
+import { PolyScene } from '../../../core/polyscene';
+import { sketchFig, type SideLabel } from '../../../core/sketchfig';
+import { type Pt, mid, pt, dist } from '../../../core/geometry';
+import { ticksPath } from '../../../core/svg';
+import { num } from '../../../core/format';
+import { calc, dragTriangle, lenCm, cmText } from '../../common';
+
+/** G = media vârfurilor: pe fiecare mediană, la două treimi de vârf. */
+export const centroid = (a: Pt, b: Pt, c: Pt): Pt => pt((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
+
+const TRIS: [Pt, Pt, Pt][] = [
+  [pt(170, 40), pt(50, 235), pt(330, 235)],
+  [pt(100, 45), pt(45, 230), pt(345, 235)],
+  [pt(250, 40), pt(55, 235), pt(320, 225)],
+];
+
+const proof: ProofDef = {
+  intro: 'Luăm două mediane și găsim un paralelogram în jurul punctului în care se taie.',
+  otherLabel: 'pe alt triunghi',
+  build(variant) {
+    const [A, B, C] = TRIS[variant % TRIS.length];
+    const M = mid(A, C);
+    const N = mid(A, B);
+    const G = centroid(A, B, C);
+    const Pp = mid(B, G);
+    const Q = mid(C, G);
+    const P = new PolyScene({ A, B, C }, { shape: ['A', 'B', 'C'], label: 'centrul de greutate' });
+    P.point('M', M, 'M', B, 14).point('N', N, 'N', C, 14);
+    P.seg('BM', B, M).seg('CN', C, N);
+    P.ticks('tAN', A, N, 1).ticks('tNB', N, B, 1).ticks('tAM', A, M, 2).ticks('tMC', M, C, 2);
+    P.point('G', G, 'G', mid(B, C), 16);
+    P.point('P', Pp, 'P', C, 14).point('Q', Q, 'Q', B, 14);
+    P.fill('par', [N, M, Q, Pp], 'fill-piece');
+    P.seg('MN', N, M, 'em-line').seg('PQ', Pp, Q, 'em-line');
+    P.seg('NP', N, Pp, 'aux dashed', 'aux').seg('MQ', M, Q, 'aux dashed', 'aux');
+    P.seg('AA', A, mid(B, C), 'em-line');
+    P.point('D', mid(B, C), 'D', A, 14);
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: '<i>BM</i> și <i>CN</i> sunt mediane: <i>M</i> e mijlocul lui <i>AC</i>, <i>N</i> e mijlocul lui <i>AB</i>. Ele se taie în <i>G</i>.',
+          why: 'O mediană unește un vârf cu mijlocul laturii opuse.',
+          apply: (s, a) => s.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'BM', 'CN', 'tAN', 'tNB', 'tAM', 'tMC', 'G-dot', 'G-lbl'], a),
+        },
+        {
+          text: '<i>MN</i> e linie mijlocie în Δ<i>ABC</i>: <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+          why: 'M și N sunt mijloacele a două laturi.',
+          apply: (s, a) => s.show(['MN'], a),
+        },
+        {
+          text: 'Luăm <i>P</i> mijlocul lui <i>BG</i> și <i>Q</i> mijlocul lui <i>CG</i>. În Δ<i>GBC</i>: <i>PQ</i> ∥ <i>BC</i> și <i>PQ</i> = <i>BC</i> : 2.',
+          why: 'PQ e linie mijlocie în triunghiul GBC.',
+          apply: (s, a) => s.show(['P-dot', 'P-lbl', 'Q-dot', 'Q-lbl', 'PQ'], a),
+        },
+        {
+          text: '<i>MN</i> și <i>PQ</i> sunt paralele și egale, deci <i>MNPQ</i> e paralelogram.',
+          why: 'Un patrulater cu două laturi opuse paralele și egale e paralelogram.',
+          apply: (s, a) => s.show(['par', 'NP', 'MQ'], a),
+        },
+        {
+          text: 'Diagonalele lui, <i>MP</i> și <i>NQ</i>, se înjumătățesc în <i>G</i>: <i>MG</i> = <i>GP</i> = <i>PB</i>. Deci <b><i>BG</i> = 2 · <i>GM</i></b>, și la fel <i>CG</i> = 2 · <i>GN</i>.',
+          why: 'P e mijlocul lui BG, iar G e mijlocul lui MP: mediana BM e tăiată în trei părți egale.',
+          apply: () => undefined,
+        },
+        {
+          text: 'A treia mediană, <i>AD</i>, taie și ea <i>BM</i> la două treimi de <i>B</i>, deci trece tot prin <i>G</i>. <b>Cele trei mediane sunt concurente.</b>',
+          why: 'Repetăm raționamentul pentru BM și AD: punctul lor comun e la două treimi de B pe BM, iar acolo e un singur punct.',
+          apply: (s, a) => s.show(['D-dot', 'D-lbl', 'AA'], a),
+        },
+      ],
+    };
+  },
+};
+
+const sketch = (labels: SideLabel[]) => {
+  const A = pt(4, 6);
+  const B = pt(0, 0);
+  const C = pt(9, 0);
+  const M = mid(A, C);
+  return sketchFig({
+    pts: { A, B, C, M, G: centroid(A, B, C) },
+    shape: ['A', 'B', 'C'],
+    segs: [{ a: 'B', b: 'M', cls: 'em-line' }],
+    dots: ['M', 'G'],
+    ticks: [
+      ['A', 'M', 1],
+      ['M', 'C', 1],
+    ],
+    // lungimea stă deasupra medianei, spre capătul B, ca să nu acopere litera G
+    sides: labels.map((l) => ({ at: 0.36, flip: true, ...l })),
+  });
+};
+
+const plate: LifeScene = {
+  title: 'Triunghiul în echilibru',
+  intro: 'Un triunghi decupat dintr-un carton de grosime egală stă în echilibru pe un vârf de creion așezat sub centrul de greutate. Trage vârfurile și vezi unde ajunge punctul.',
+  mount(host) {
+    const G = (p: Record<string, Pt>) => centroid(p.A, p.B, p.C);
+    host.appendChild(
+      dragFig({
+        start: { A: pt(200, 50), B: pt(60, 220), C: pt(340, 220) },
+        movable: ['A', 'B', 'C'],
+        drag: dragTriangle,
+        shape: ['A', 'B', 'C'],
+        overlays: [
+          segOv((p) => [p.A, mid(p.B, p.C)], 'aux dashed', 'aux'),
+          segOv((p) => [p.B, mid(p.A, p.C)], 'aux dashed', 'aux'),
+          segOv((p) => [p.C, mid(p.A, p.B)], 'aux dashed', 'aux'),
+          pathOv((p) => `M ${G(p).x} ${G(p).y + 6} l -9 26 h 18 Z`, 'em-line no-fill', 'main'),
+          dotOv(G, 'G', pt(16, -6)),
+        ],
+        check: () => 'Punctul de sprijin e mereu în interiorul triunghiului. E un model simplificat: cartonul trebuie să fie la fel de gros peste tot.',
+      }).el,
+    );
+  },
+};
+
+export const centrulDeGreutateLesson: LessonDef = {
+  id: 'centrul-de-greutate',
+  title: 'Centrul de greutate al triunghiului',
+  short: 'AG = 2 · GD',
+  kind: 'full',
+  scope: 'orice triunghi',
+  statement: `
+    <p>Cele trei <b>mediane</b> ale unui triunghi trec prin același punct, notat <i>G</i> și numit <b>centrul de greutate</b>.</p>
+    <p><i>G</i> se află pe fiecare mediană la <b>două treimi de vârf</b> și o treime de mijlocul laturii.</p>`,
+  formula: 'AG = ⅔ · AD, GD = ⅓ · AD',
+  margin: { statement: 'Partea dinspre vârf e cea lungă.', pitfalls: 'Mediana, nu înălțimea.' },
+  explore: {
+    title: 'Trage de vârfuri',
+    intro: 'Urmărește cele două bucăți ale medianei <i>BM</i>.',
+    mount(host) {
+      const M = (p: Record<string, Pt>) => mid(p.A, p.C);
+      const G = (p: Record<string, Pt>) => centroid(p.A, p.B, p.C);
+      host.appendChild(
+        dragFig({
+          start: { A: pt(170, 50), B: pt(50, 230), C: pt(340, 230) },
+          movable: ['A', 'B', 'C'],
+          drag: dragTriangle,
+          shape: ['A', 'B', 'C'],
+          overlays: [
+            segOv((p) => [p.A, mid(p.B, p.C)], 'aux dashed', 'aux'),
+            segOv((p) => [p.C, mid(p.A, p.B)], 'aux dashed', 'aux'),
+            segOv((p) => [p.B, M(p)], 'em-line'),
+            dotOv(M, 'M', pt(14, -6)),
+            dotOv(G, 'G', pt(14, -8)),
+            pathOv((p) => ticksPath(p.A, M(p), 1) + ' ' + ticksPath(M(p), p.C, 1)),
+          ],
+          readout: (p) => [
+            { label: 'BG', value: cmText(lenCm(p.B, G(p))), em: true },
+            { label: 'GM', value: cmText(lenCm(G(p), M(p))) },
+            { label: 'BG : GM', value: num(dist(p.B, G(p)) / dist(G(p), M(p))), em: true },
+          ],
+          check: () => 'Raportul <i>BG</i> : <i>GM</i> rămâne 2, oricum ai trage.',
+        }).el,
+      );
+    },
+  },
+  proof,
+  example: {
+    problem: '<p>În triunghiul <i>ABC</i>, mediana <i>BM</i> are 12 cm, iar <i>G</i> e centrul de greutate. Află <i>BG</i> și <i>GM</i>.</p>',
+    figure: () => sketch([{ a: 'B', b: 'M', t: '12 cm' }]),
+    steps: [`${calc('GM = 12 : 3 = 4 cm')}`, `${calc('BG = 2 · 4 = 8 cm')}`, `Verificare: ${calc('8 + 4 = 12 cm')}`],
+    why: ['GM este o treime din mediană.', 'BG este dublul lui GM.', 'Cele două bucăți formează mediana.'],
+    answer: 'Răspuns: <span class="mono">BG = 8 cm, GM = 4 cm</span>.',
+  },
+  pitfalls: [
+    { wrong: 'G e la mijlocul medianei', right: 'G e la două treimi de vârf', why: 'Bucata dinspre vârf e dublă față de cealaltă.' },
+    { wrong: 'centrul de greutate e intersecția înălțimilor', right: 'este intersecția medianelor', why: 'Înălțimile se taie în alt punct, în general.' },
+  ],
+  exercises: [
+    {
+      id: 'cg-vf',
+      make(rng) {
+        const k = rng.int(2, 12);
+        return {
+          type: 'numeric',
+          prompt: `<p>Mediana <i>AD</i> a triunghiului <i>ABC</i> are ${3 * k} cm. <i>G</i> e centrul de greutate. Cât are <i>AG</i>?</p>`,
+          answer: 2 * k,
+          unit: 'cm',
+          mistakes: [
+            { value: k, msg: 'Aceasta e bucata scurtă, GD.' },
+            { value: 1.5 * k, msg: 'G nu e la mijlocul medianei.' },
+          ],
+          hints: ['G împarte mediana în trei părți egale.', `O parte are ${k} cm.`, 'AG are două părți.'],
+          explain: `<p>${calc(`AG = ⅔ · ${3 * k} = ${2 * k} cm`)}</p>`,
+        };
+      },
+    },
+    {
+      id: 'cg-mediana',
+      make(rng) {
+        const k = rng.int(2, 12);
+        return {
+          type: 'numeric',
+          prompt: `<p><i>G</i> e centrul de greutate, iar <i>GD</i> = ${k} cm, unde <i>AD</i> e mediană. Cât are toată mediana?</p>`,
+          answer: 3 * k,
+          unit: 'cm',
+          mistakes: [
+            { value: 2 * k, msg: 'Aceasta e AG. Mai adaugă GD.' },
+            { value: 1.5 * k, msg: 'Mediana e de trei ori GD.' },
+          ],
+          hints: ['GD e o treime din mediană.', `AG = 2 · ${k}.`, 'Adună cele două bucăți.'],
+          explain: `<p>${calc(`AD = 3 · ${k} = ${3 * k} cm`)}</p>`,
+        };
+      },
+    },
+    {
+      id: 'cg-gd',
+      make(rng) {
+        const k = rng.int(2, 12);
+        return {
+          type: 'numeric',
+          prompt: `<p>Într-un triunghi, <i>AG</i> = ${2 * k} cm, unde <i>G</i> e centrul de greutate, iar <i>D</i> e mijlocul lui <i>BC</i>. Cât are <i>GD</i>?</p>`,
+          answer: k,
+          unit: 'cm',
+          mistakes: [
+            { value: 4 * k, msg: 'GD e bucata scurtă: jumătate din AG.' },
+            { value: 2 * k, msg: 'GD nu e egală cu AG.' },
+          ],
+          hints: ['AG = 2 · GD.', `${2 * k} = 2 · GD.`, 'Împarte la 2.'],
+          explain: `<p>${calc(`GD = ${2 * k} : 2 = ${k} cm`)}</p>`,
+        };
+      },
+    },
+  ],
+  quiz: [
+    {
+      id: 'cg-q-ce',
+      make: () => ({
+        type: 'choice',
+        prompt: '<p>Centrul de greutate al unui triunghi este punctul în care se taie:</p>',
+        options: [
+          { text: 'medianele', correct: true },
+          { text: 'înălțimile', why: 'Acela e alt punct, ortocentrul.' },
+          { text: 'bisectoarele', why: 'Acela e centrul cercului înscris.' },
+          { text: 'mediatoarele', why: 'Acela e centrul cercului circumscris.' },
+        ],
+        explain: 'Medianele sunt concurente în G.',
+      }),
+    },
+    {
+      id: 'cg-q-raport',
+      make: () => ({
+        type: 'choice',
+        prompt: '<p><i>AD</i> e mediană și <i>G</i> centrul de greutate. Care egalitate e adevărată?</p>',
+        options: [
+          { text: 'AG = 2 · GD', correct: true },
+          { text: 'AG = GD', why: 'G nu e mijlocul medianei.' },
+          { text: 'GD = 2 · AG', why: 'Invers: bucata dinspre vârf e cea lungă.' },
+        ],
+        explain: 'AG este două treimi din AD.',
+      }),
+    },
+    {
+      id: 'cg-q-calc',
+      make(rng) {
+        const k = rng.int(3, 15);
+        return {
+          type: 'numeric',
+          prompt: `<p>Mediana <i>BM</i> are ${3 * k} cm. Cât are <i>BG</i>?</p>`,
+          figure: () => sketch([{ a: 'B', b: 'M', t: `${3 * k} cm` }]),
+          answer: 2 * k,
+          unit: 'cm',
+          mistakes: [{ value: k, msg: 'Aceasta e GM.' }],
+          explain: `<p>${calc(`BG = ⅔ · ${3 * k} = ${2 * k} cm`)}</p>`,
+        };
+      },
+    },
+  ],
+  lifeScene: plate,
+  links: { needs: [{ chapter: 'paralelogram', lesson: 'linia-mijlocie-in-triunghi', why: ': demonstrația folosește două linii mijlocii.' }], next: [{ chapter: 'asemanare', lesson: 'segmente-proportionale', why: ': rapoarte între segmente.' }] },
+};

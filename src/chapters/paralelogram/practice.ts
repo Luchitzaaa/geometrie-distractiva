@@ -52,6 +52,21 @@ const feLm: QuestionGen = {
   },
 };
 
+const feCentru: QuestionGen = {
+  id: 'cg-fe',
+  make(rng) {
+    const k = rng.int(2, 9);
+    return {
+      type: 'find-error',
+      prompt: `<p>Mediana <i>AD</i> are ${3 * k} cm, iar <i>G</i> e centrul de greutate. Radu caută <i>AG</i>.</p>`,
+      steps: ['<i>G</i> se află pe mediana <i>AD</i>.', `<i>G</i> e la mijlocul medianei, deci <i>AG</i> = ${3 * k} : 2.`, `Răspunde: <i>AG</i> = ${num((3 * k) / 2)} cm.`],
+      wrongIndex: 1,
+      reasons: reasons('G e la două treimi de vârf, nu la mijloc.', ['G nu e pe mediană.', 'Este: toate medianele trec prin G.'], ['AD nu e mediană.', 'Enunțul spune că este.']),
+      explain: `${calc(`AG = ⅔ · ${3 * k} = ${2 * k} cm`)}`,
+    };
+  },
+};
+
 const multiPar: QuestionGen = {
   id: 'par-multi',
   make(rng) {
@@ -208,6 +223,7 @@ const enMid: ExamGen = {
 
 export const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'laturile-si-unghiurile': { findError: [feUnghi] },
+  'centrul-de-greutate': { findError: [feCentru] },
   'linia-mijlocie-in-triunghi': { findError: [feLm], draw: [drawLm], exam: [enMid] },
   'aria-paralelogramului': { multi: [multiPar], exam: [en30] },
 };
