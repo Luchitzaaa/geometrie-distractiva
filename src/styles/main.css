@@ -2283,3 +2283,38 @@ math {
 .pair-rows .bad {
   color: var(--red);
 }
+
+/* ——— Organizarea datelor: reperul, graficele, tabelele de valori ——— */
+.plane-grid {
+  stroke: rgba(28, 61, 140, 0.14);
+  stroke-width: 1;
+}
+.bar {
+  fill: var(--ink-wash);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.chart-dot {
+  cursor: pointer;
+}
+.vtable {
+  border-collapse: collapse;
+  margin: 0.5rem 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+.vtable th,
+.vtable td {
+  border: 1.5px solid rgba(28, 61, 140, 0.35);
+  padding: 0.25rem 0.5rem;
+  text-align: center;
+}
+.vtable th {
+  font-family: var(--serif);
+  font-weight: 600;
+  text-align: left;
+}
+.statement .vtable,
+.answer .vtable {
+  display: table;
+}

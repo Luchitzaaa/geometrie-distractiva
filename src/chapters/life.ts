@@ -39,6 +39,13 @@ const LIFE: Record<string, Record<string, string>> = {
     'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două.</p>`,
     'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2.</p>`,
   },
+  date: {
+    'produsul-cartezian': '<p>La o cantină cu 3 feluri întâi și 4 feluri doi poți alcătui 3 · 4 = 12 meniuri diferite.</p>',
+    'sistemul-de-axe': '<p>Latitudinea și longitudinea de pe hartă lucrează ca două coordonate: împreună spun exact un loc. E un model simplificat, pentru că Pământul nu e plat.</p>',
+    'distanta-dintre-puncte': '<p>Într-un joc pe calculator, distanța dintre personaj și o monedă se află din coordonatele lor, cu aceeași formulă.</p>',
+    'tabele-si-grafice': '<p>Aplicația de vreme arată temperatura pe ore ca grafic: vezi dintr-o privire când e cel mai cald.</p>',
+    'poligonul-frecventelor': '<p>După o lucrare, profesorul numără câți elevi au luat fiecare notă și vede unde s-au adunat cele mai multe.</p>',
+  },
   ecuatii: {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',
     'ecuatia-de-gradul-intai': '<p>Când compari două abonamente, afli de la câte ore sau gigaocteți se merită unul rezolvând o ecuație.</p>',

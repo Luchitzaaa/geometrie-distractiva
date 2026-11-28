@@ -9,6 +9,7 @@ import { romb } from './romb';
 import { cerc } from './cerc';
 import { numereReale } from './numere-reale';
 import { ecuatii } from './ecuatii';
+import { date } from './date';
 
 
 export const chapters: Chapter[] = [
@@ -20,6 +21,7 @@ export const chapters: Chapter[] = [
   cerc,
   numereReale,
   ecuatii,
+  date,
 ];
 
 // Termenii tuturor capitolelor intră în glosarul comun.

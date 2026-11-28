@@ -43,6 +43,8 @@ export interface DragFigOpts {
   shape?: string[];
   /** Cerc principal: centrul și un punct de pe el. */
   circle?: [string, string];
+  /** `false` când desenul își trasează singur grila (reperul cartezian). */
+  grid?: boolean;
   overlays?: Ov[];
   readout?: (p: Points) => Row[];
   check?: (p: Points) => string;
@@ -67,7 +69,7 @@ export function dragFig(o: DragFigOpts): DragFig {
   const W = o.w ?? 400;
   const H = o.h ?? 280;
   let pts: Points = { ...o.start };
-  const bd = board(W, H, { label: o.label ?? 'desen pe care îl poți modifica', cls: 'trap-fig' });
+  const bd = board(W, H, { label: o.label ?? 'desen pe care îl poți modifica', cls: 'trap-fig', grid: o.grid });
   const L: Layers = { fill: bd.layer('fill'), aux: bd.layer('aux'), main: bd.layer('main'), marks: bd.layer('marks'), labels: bd.layer('labels') };
   const shape = o.shape ? polygon([], 'trap') : null;
   if (shape) L.main.appendChild(shape);

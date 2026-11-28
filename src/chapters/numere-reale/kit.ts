@@ -57,8 +57,8 @@ export function slider(label: string, min: number, max: number, value: number, o
 }
 
 /** Un vizual: desenul, explicația vie de sub el, cursoarele și butonul „reia”. */
-export function visual(host: HTMLElement, opts: { h?: number; label: string; controls: HTMLElement[]; hint: string; render: (bd: Board, info: HTMLElement) => void }): () => void {
-  const bd = board(400, opts.h ?? 200, { label: opts.label, cls: 'trap-fig' });
+export function visual(host: HTMLElement, opts: { h?: number; label: string; controls: HTMLElement[]; hint: string; grid?: boolean; render: (bd: Board, info: HTMLElement) => void }): () => void {
+  const bd = board(400, opts.h ?? 200, { label: opts.label, cls: 'trap-fig', grid: opts.grid });
   const info = h('div', { class: 'check', 'aria-live': 'polite' });
   const draw = () => {
     for (const l of ['fill', 'aux', 'main', 'marks', 'labels'] as const) bd.layer(l).replaceChildren();

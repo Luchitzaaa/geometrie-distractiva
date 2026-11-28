@@ -8,8 +8,8 @@ export class Scene {
   readonly b: Board;
   private els = new Map<string, SVGElement>();
 
-  constructor(w: number, h: number, label = 'desen') {
-    this.b = board(w, h, { label, cls: 'scene' });
+  constructor(w: number, h: number, label = 'desen', grid = true) {
+    this.b = board(w, h, { label, cls: 'scene', grid });
   }
 
   get svg(): SVGSVGElement {

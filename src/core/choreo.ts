@@ -97,7 +97,8 @@ export function introFigure(svg: SVGSVGElement, opts: { pace?: number } = {}): P
   const pace = opts.pace ?? 1;
   const q = (sel: string) => Array.from(svg.querySelectorAll<SVGGeometryElement>(sel)).filter((el) => !isHidden(el));
   const shape = q('.layer-main .trap');
-  const notFill = (el: Element) => !el.classList.contains('fill-piece');
+  // grila unui reper sau a unui grafic e fundal: nu se desenează linie cu linie
+  const notFill = (el: Element) => !el.classList.contains('fill-piece') && !el.classList.contains('plane-grid');
   // Fazele merg una după alta: liniile ajutătoare (de ex. perpendiculara care „cade”) se termină
   // înainte să înceapă cele din stratul principal (de ex. proiecția colorată).
   const phases = [
