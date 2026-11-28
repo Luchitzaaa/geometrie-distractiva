@@ -3,6 +3,7 @@ import type { LessonDef } from '../../../core/types';
 import { line, text } from '../../../core/svg';
 import { pt } from '../../../core/geometry';
 import { g } from '../../../core/glossary';
+import { explainable } from '../../../core/explain';
 import { mm, calc, expr, number, choice, slider, visual, axis, axisPoint, linesProof } from '../kit';
 import { SQUAREFREE, root } from '../generators';
 
@@ -128,6 +129,13 @@ export const operatiiLesson: LessonDef = {
             const b = pt(20 + (i + 1) * u - 1, 55);
             bd.layer('main').append(line(a, b, i < m ? 'ink-line' : 'em-line'), line(pt(a.x, 47), pt(a.x, 63), 'aux'));
             bd.layer('labels').appendChild(text(pt((a.x + b.x) / 2, 40), '√2', 'lbl val small'));
+            const hit = line(a, b, 'hitline');
+            bd.layer('labels').appendChild(hit);
+            explainable(hit, 'o bucată de lungime radical din 2', () => ({
+              title: 'o bucată de lungime √2',
+              live: `în total ${m + n} bucăți`,
+              short: 'Toate bucățile au aceeași lungime, de aceea le poți număra: sunt radicali asemenea.',
+            }));
           }
           info.innerHTML = `${mm(`${m}√2 + ${n}√2 = ${m + n}√2`)}. Se numără bucățile de aceeași lungime.`;
         },

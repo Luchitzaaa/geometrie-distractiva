@@ -5,6 +5,7 @@ import { pt } from '../../../core/geometry';
 import { g } from '../../../core/glossary';
 import { splitSquare } from '../../../math/exact';
 import * as X from '../../../math/exact';
+import { explainable } from '../../../core/explain';
 import { mm, num, calc, expr, number, choice, slider, visual, axis, axisPoint, linesProof } from '../kit';
 import { SQUAREFREE } from '../generators';
 
@@ -112,7 +113,9 @@ const noteScene: LifeScene = {
         axisPoint(bd, X2(small), 70, 'mic', 'lbl val', 34);
         axisPoint(bd, X2(big), 70, 'mare', 'lbl val', 14);
         bd.layer('main').appendChild(line(pt(X2(m), 56), pt(X2(m), 86), 'em-line'));
-        info.innerHTML = `Media: ${mm(`(${small}·1 + ${big}·2) : 3`)} ≈ <b>${num(m)}</b>. Bun-simț: e între cele două note și mai aproape de testul mare.`;
+        // „=” doar când împărțirea iese exact
+        const sign = (small + 2 * big) % 3 === 0 ? '=' : '≈';
+        info.innerHTML = `Media: ${mm(`(${small}·1 + ${big}·2) : 3`)} ${sign} <b>${num(m)}</b>. Bun-simț: e între cele două note și mai aproape de testul mare.`;
       },
     });
   },
@@ -150,6 +153,13 @@ export const mediiLesson: LessonDef = {
           const A = pt(x0, y);
           const B = pt(x0 + (a + b) * k, y);
           bd.layer('main').append(s('path', { d: `M ${A.x} ${y} A ${R} ${R} 0 0 1 ${B.x} ${y} Z`, class: 'trap' }), polygon([A, B, T], 'ink-line no-fill'), line(H, T, 'em-line'));
+          const hit = line(H, T, 'hitline');
+          bd.layer('labels').appendChild(hit);
+          explainable(hit, 'înălțimea h', () => ({
+            title: 'înălțimea h',
+            live: `h² = ${a} · ${b} = ${a * b}`,
+            short: 'Perpendiculara pe diametru, până la semicerc. Lungimea ei este media geometrică a celor două bucăți.',
+          }));
           bd.layer('marks').appendChild(s('path', { d: rightAnglePath(H, T, B, 8), class: 'mark' }));
           bd.layer('labels').append(text(pt((A.x + H.x) / 2, y + 20), `a = ${a}`, 'lbl val small'), text(pt((H.x + B.x) / 2, y + 20), `b = ${b}`, 'lbl val small'), text(pt(T.x, T.y - 8), 'h', 'lbl val em'));
           const { k: w, r } = splitSquare(a * b);

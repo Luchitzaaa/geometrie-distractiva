@@ -9,6 +9,7 @@ import { num } from '../../core/format';
 import { whenVisible } from '../../core/motion';
 import { introFigure, prepareIntro, replayButton } from '../../core/choreo';
 import { mm } from '../../math/mathml';
+import { explainable } from '../../core/explain';
 
 export { mm, num };
 export const calc = (x: string) => `<span class="calc">${mm(x)}</span>`;
@@ -91,9 +92,26 @@ export function axis(bd: Board, min: number, max: number, y: number, opts: { eve
 export function axisPoint(bd: Board, x: number, y: number, label: string, cls = 'lbl val em', up = 12): void {
   bd.layer('marks').appendChild(s('circle', { cx: x, cy: y, r: 5, class: 'pt' }));
   bd.layer('labels').appendChild(text(pt(x, y - up), label, cls));
+  const hit = s('circle', { cx: x, cy: y, r: 14, class: 'hitdot' });
+  bd.layer('labels').appendChild(hit);
+  explainable(hit, `punctul ${label}`, () => ({
+    title: 'un punct pe axa numerelor',
+    live: label,
+    short: 'Locul numărului pe axă. Cu cât punctul e mai la dreapta, cu atât numărul e mai mare.',
+    long: 'Distanța dintre două puncte de pe axă este modulul diferenței numerelor. De exemplu, între −2 și 3 sunt 5 unități.',
+  }));
 }
 
-export const square = (bd: Board, x: number, y: number, side: number, cls = 'trap') => bd.layer(cls.includes('fill') ? 'fill' : 'main').appendChild(polygon([pt(x, y), pt(x + side, y), pt(x + side, y - side), pt(x, y - side)], cls));
+/** Un pătrat desenat de la colțul din stânga-jos; apăsat, amintește legătura dintre arie și latură. */
+export function square(bd: Board, x: number, y: number, side: number): void {
+  const el = polygon([pt(x, y), pt(x + side, y), pt(x + side, y - side), pt(x, y - side)], 'trap');
+  bd.layer('main').appendChild(el);
+  explainable(el, 'pătratul', () => ({
+    title: 'pătratul',
+    short: 'Aria lui este latura înmulțită cu latura. Invers, latura este radicalul ariei.',
+    long: 'Un pătrat cu latura 7 are aria 49. Dacă știi doar aria, 49, latura este radical din 49, adică 7.',
+  }));
+}
 
 // ——— demonstrații scrise rând cu rând ———
 

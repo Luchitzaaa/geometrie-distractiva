@@ -9,6 +9,8 @@ import { modulLesson, operatiiLesson } from './lessons/modul-operatii';
 import { rationalizareLesson, mediiLesson, ecuatiaLesson } from './lessons/rat-medii-ecuatie';
 import { pickRoot, root } from './generators';
 import { REALE_GLOSSARY } from './glossary';
+import { MORE_PRACTICE } from './practice';
+import { SCENES } from './scenes';
 
 const feRadical: QuestionGen = {
   id: 'rad-fe',
@@ -64,13 +66,16 @@ const enRadical: ExamGen = {
 };
 
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
+  ...MORE_PRACTICE,
   'scoaterea-factorilor': { findError: [feRadical], exam: [enRadical] },
 };
 
 // ordinea din programă
 const lessons = withLife(
   'numere-reale',
-  attachPractice([patrateLesson, irationaleLesson, comparareLesson, modulLesson, scoatereLesson, operatiiLesson, rationalizareLesson, mediiLesson, ecuatiaLesson], PRACTICE),
+  attachPractice([patrateLesson, irationaleLesson, comparareLesson, modulLesson, scoatereLesson, operatiiLesson, rationalizareLesson, mediiLesson, ecuatiaLesson], PRACTICE).map((l) =>
+    SCENES[l.id] ? { ...l, lifeScene: SCENES[l.id] } : l,
+  ),
 );
 
 export const numereReale: Chapter = {

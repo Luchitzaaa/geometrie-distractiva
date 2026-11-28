@@ -35,6 +35,30 @@ for (const id of LESSONS) {
     await scrollThrough(page);
     await expect(page.locator('#exercises .exercise')).toHaveCount(3);
     await expect(page.locator('#links a').first()).toBeVisible();
+    // antrenamentul în plus
+    await expect(page.locator('.fe-step').first()).toBeAttached();
+    // cursoarele la capătul din dreapta (la ecuație, sub zero nu există soluții, deci nici puncte)
+    for (const sl of await page.locator('#explore input[type=range]').all()) {
+      await sl.focus();
+      await page.keyboard.press('End');
+    }
+    // un element din desen se explică la apăsare
+    const hit = page.locator('#explore svg .xp').first();
+    await hit.scrollIntoViewIfNeeded();
+    await hit.click({ force: true });
+    await expect(page.locator('.xp-panel .xp-title')).not.toBeEmpty();
+    await page.keyboard.press('Escape');
+    // scena reală, unde există: cursoarele la capete nu strică nimic
+    if (!['operatii-numere-reale', 'rationalizarea'].includes(id)) {
+      await page.locator('#life .figure').scrollIntoViewIfNeeded();
+      for (const sl of await page.locator('#life input[type=range]').all()) {
+        for (const key of ['End', 'Home']) {
+          await sl.focus();
+          await page.keyboard.press(key);
+          expect(await page.locator('#life').textContent()).not.toMatch(/NaN|undefined|Infinity/);
+        }
+      }
+    }
     expect(errors).toEqual([]);
   });
 }
