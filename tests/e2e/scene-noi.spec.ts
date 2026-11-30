@@ -60,7 +60,7 @@ test('acoperișurile devin asemenea la aceleași unghiuri', async ({ page }) => 
 test('zarul adună aruncări', async ({ page }) => {
   const life = await open(page, 'date/poligonul-frecventelor');
   for (let i = 0; i < 3; i++) await life.getByRole('button', { name: 'aruncă de 10 ori' }).tap();
-  await expect(life.locator('.check')).toContainText('30 aruncări');
+  await expect(life.locator('.check')).toContainText('30 de aruncări');
   await life.screenshot({ path: 'tests/e2e/shots/scene/zar-30.png' });
 });
 

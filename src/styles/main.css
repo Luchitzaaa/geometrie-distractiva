@@ -1038,23 +1038,21 @@ figcaption {
 /* Pe telefon: un singur rând care se derulează cu degetul, ca foaia să rămână sus pe ecran. */
 .at-tools {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.35rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding-bottom: 4px;
-  margin-right: calc(-1 * var(--gutter));
-  padding-right: var(--gutter);
-  scrollbar-width: thin;
 }
 .at-tools .tool {
-  flex: 0 0 auto;
-  scroll-snap-align: start;
+  flex: 1 0 auto;
 }
 @media (min-width: 700px) {
-  .at-tools {
-    flex-wrap: wrap;
-    overflow: visible;
-    margin-right: 0;
+  .at-tools .tool {
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 480px) {
+  .at-tools .tool {
+    padding: 0 0.3rem;
+    font-size: 0.85rem;
   }
 }
 .tool {
@@ -2327,4 +2325,22 @@ math {
 .at-row select {
   max-width: 100%;
   min-width: 0;
+}
+
+/* ——— ținte de atins de cel puțin 44px ——— */
+.brand {
+  display: inline-block;
+  min-height: 44px;
+}
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+}
+.replay {
+  min-width: 44px;
+}
+.tool {
+  min-width: 44px;
 }

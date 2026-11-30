@@ -256,7 +256,7 @@ export const problemeLesson: LessonDef = {
         const ten = rng.int(2, 12);
         const n = five + ten;
         const sum = 5 * five + 10 * ten;
-        return { ...expr(`<p>Ana are ${n} bancnote, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = ${n} − y.'] };
+        return { ...expr(`<p>Ana are ${cuNumar(n, 'bancnote')}, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = ${n} − y.'] };
       },
     },
     {

@@ -118,7 +118,7 @@ const multiPr: QuestionGen = {
     const legs = 2 * chickens + 4 * rabbits;
     return {
       type: 'multi',
-      prompt: `<p>Într-o curte sunt găini și iepuri: ${heads} capete și ${legs} de picioare.</p>`,
+      prompt: `<p>Într-o curte sunt găini și iepuri: ${cuNumar(heads, 'capete')} și ${cuNumar(legs, 'picioare')}.</p>`,
       parts: [
         { label: 'a)', prompt: 'Câte picioare ar fi dacă toate ar fi găini?', answer: 2 * heads, unit: '', explain: `2 · ${heads}.`, mistakes: [{ value: 4 * heads, msg: 'O găină are două picioare.' }] },
         { label: 'b)', prompt: 'Câți iepuri sunt?', answer: rabbits, unit: '', explain: `(${legs} − ${2 * heads}) : 2.`, mistakes: [chickens, legs - 2 * heads].filter((v) => v !== rabbits).map((value) => ({ value, msg: 'Fiecare iepure aduce două picioare în plus față de o găină.' })) },

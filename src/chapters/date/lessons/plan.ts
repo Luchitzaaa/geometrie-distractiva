@@ -1,3 +1,4 @@
+import { cuNumar } from '../../../core/format';
 // Produsul cartezian, sistemul de axe și distanța dintre două puncte.
 import type { LessonDef, LifeScene, ProofDef } from '../../../core/types';
 import { Scene } from '../../../core/scene';
@@ -135,7 +136,7 @@ export const produsLesson: LessonDef = {
   ],
   exercises: [
     { id: 'pc-card', make: (rng) => { const m = rng.int(2, 9); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> are ${m} elemente, iar <i>B</i> are ${n}. Câte elemente are <i>A</i> × <i>B</i>?</p>`, m * n, `<p>${m} · ${n} = ${m * n}.</p>`, [[m + n, 'Se înmulțesc, nu se adună.']]), hints: ['Fiecare element din A face pereche cu toate din B.', `Pentru un element din A sunt ${n} perechi.`, `${m} · ${n}.`] }; } },
-    { id: 'pc-invers', make: (rng) => { const m = rng.int(2, 8); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> × <i>B</i> are ${m * n} elemente, iar <i>A</i> are ${m}. Câte elemente are <i>B</i>?</p>`, n, `<p>${m * n} : ${m} = ${n}.</p>`, [[m * n - m, 'Operația inversă înmulțirii este împărțirea.']]), hints: ['card(A × B) = card A · card B.', `${m * n} = ${m} · card B.`, 'Împarte.'] }; } },
+    { id: 'pc-invers', make: (rng) => { const m = rng.int(2, 8); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> × <i>B</i> are ${cuNumar(m * n, 'elemente')}, iar <i>A</i> are ${m}. Câte elemente are <i>B</i>?</p>`, n, `<p>${m * n} : ${m} = ${n}.</p>`, [[m * n - m, 'Operația inversă înmulțirii este împărțirea.']]), hints: ['card(A × B) = card A · card B.', `${m * n} = ${m} · card B.`, 'Împarte.'] }; } },
     { id: 'pc-interval', make: (rng) => { const a = rng.int(3, 8); const b = rng.int(4, 8); return { ...number(`<p>Fie <i>A</i> mulțimea numerelor naturale mai mici decât ${a} și <i>B</i> = {1; 2; …; ${b}}. Câte perechi are <i>A</i> × <i>B</i>?</p>`, a * b, `<p><i>A</i> = {0; …; ${a - 1}} are ${a} elemente: ${a} · ${b} = ${a * b}.</p>`, [[(a - 1) * b, 'Zero este și el număr natural: numără-l.']]), hints: ['Scrie întâi elementele lui A.', 'Nu uita pe 0.', 'Înmulțește numerele de elemente.'] }; } },
   ],
   quiz: [

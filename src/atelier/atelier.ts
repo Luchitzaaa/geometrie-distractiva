@@ -3,7 +3,7 @@ import { h, rich, clear } from '../core/dom';
 import { board } from '../core/board';
 import { s, line, text, arcPath, bisectorPoint, toSvgPoint, unitsPerPx, draggable, setS } from '../core/svg';
 import { type Pt, pt, add, sub, scale, dot, dist, mid, snap } from '../core/geometry';
-import { num, SQUARE, UNIT_PER_CM } from '../core/format';
+import { num, SQUARE, UNIT_PER_CM, cuNumar } from '../core/format';
 import {
   type Drawing, type Id, type Resolved, emptyDrawing, resolve, addPoint, addSegment, addLine, addMidpoint, addAngle,
   remove, movePoint, isMovable, nearestPoint, nearestSegment, nearestLine, nearestAngle, angleValue, History,
@@ -166,7 +166,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
       if (o.kind === 'point') counts.p++;
       if (o.kind === 'segment') counts.s++;
     }
-    status.textContent = dr.objs.length ? `${counts.p} puncte, ${counts.s} segmente` : 'Foaia e goală.';
+    status.textContent = dr.objs.length ? `${cuNumar(counts.p, 'puncte')}, ${cuNumar(counts.s, 'segmente')}` : 'Foaia e goală.';
     renderDetect(dr, r);
   }
 

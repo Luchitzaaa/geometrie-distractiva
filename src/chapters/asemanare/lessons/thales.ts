@@ -56,7 +56,8 @@ const photo: LifeScene = {
       grid: false,
       controls: [slider('lățimea (cm)', 4, 12, w, (v) => ((w = v), draw()), num, 4)],
       render(bd, info) {
-        const k = 24;
+        // la 12 cm poza are 216 × 162 unități și încape în desenul de 230
+        const k = 18;
         const ht = (w * 3) / 4;
         bd.layer('main').appendChild(s('rect', { x: 200 - (w * k) / 2, y: 200 - ht * k, width: w * k, height: ht * k, class: 'box' }));
         bd.layer('labels').append(text(pt(200, 218), `${w} cm`, 'lbl val'), text(pt(200 + (w * k) / 2 + 24, 200 - (ht * k) / 2), `${num(ht)} cm`, 'lbl val'));

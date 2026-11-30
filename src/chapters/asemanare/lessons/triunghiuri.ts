@@ -54,8 +54,8 @@ const shadow: LifeScene = {
       render(bd, info) {
         const tree = 12; // umbra copacului, în metri
         const ht = tree / shade; // înălțimea copacului
-        const k = 17;
-        const base = 220;
+        const k = 15;
+        const base = 208;
         const tri = (x: number, len: number, h: number, cls: string) => bd.layer('fill').appendChild(polygon([pt(x, base), pt(x, base - h * k), pt(x + len * k, base)], cls));
         tri(30, shade, 1, 'fill-piece blue');
         tri(150, tree, ht, 'fill-piece');

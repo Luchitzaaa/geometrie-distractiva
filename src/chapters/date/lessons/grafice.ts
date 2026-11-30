@@ -11,6 +11,9 @@ import { explainable } from '../../../core/explain';
 import { g } from '../../../core/glossary';
 import { mm, num, calc, number, choice, slider, visual } from '../../numere-reale/kit';
 
+/** „o dată”, „de 3 ori”. */
+export const deOri = (n: number): string => (n === 1 ? 'o dată' : `de ${n} ori`);
+
 /** Cât de des apare fiecare valoare, în ordinea valorilor date. */
 export const frequencies = (data: number[], values: number[]): number[] => values.map((v) => data.filter((d) => d === v).length);
 
@@ -146,7 +149,7 @@ export const dependenteLesson: LessonDef = {
           const ys = xs.map((n) => n * p);
           drawChart(bd, xs, ys, 30, { xName: 'caiete', yName: 'lei' });
           tbl.innerHTML = table('caiete', 'lei', xs, ys);
-          info.innerHTML = `Cinci caiete costă ${5 * p} lei. Punctele stau pe o dreaptă, pentru că fiecare caiet adaugă același preț. Nu le unim: nu cumperi jumătăți de caiet.`;
+          info.innerHTML = `Cinci caiete costă ${cuNumar(5 * p, 'lei')}. Punctele stau pe o dreaptă, pentru că fiecare caiet adaugă același preț. Nu le unim: nu cumperi jumătăți de caiet.`;
         },
       });
       host.appendChild(tbl);
@@ -197,8 +200,8 @@ const dice: LifeScene = {
       controls: [],
       render(bd, info) {
         const f = frequencies(data, faces);
-        drawChart(bd, faces, f, Math.max(6, ...f), { join: true, xName: 'fața', yName: 'de câte ori' }, (i) => `fața ${i + 1} a ieșit de ${f[i]} ori`);
-        info.innerHTML = data.length ? `${data.length} aruncări. Cu cât arunci mai mult, cu atât fețele tind să iasă cam la fel de des.` : 'Încă n-ai aruncat.';
+        drawChart(bd, faces, f, Math.max(6, ...f), { join: true, xName: 'fața', yName: 'de câte ori' }, (i) => `fața ${i + 1} a ieșit ${deOri(f[i])}`);
+        info.innerHTML = data.length ? `${cuNumar(data.length, 'aruncări')}. Cu cât arunci mai mult, cu atât fețele tind să iasă cam la fel de des.` : 'Încă n-ai aruncat.';
       },
     });
     const row = h('div', { class: 'kind-switch balance-ops', role: 'group', 'aria-label': 'aruncări' });
@@ -243,9 +246,9 @@ export const poligonLesson: LessonDef = {
         controls: [],
         render(bd, info) {
           const f = frequencies(data, NOTES);
-          drawChart(bd, NOTES, f, Math.max(8, ...f), { join: true, xName: 'nota', yName: 'de câte ori' }, (i) => `nota ${NOTES[i]} apare de ${f[i]} ori`);
+          drawChart(bd, NOTES, f, Math.max(8, ...f), { join: true, xName: 'nota', yName: 'de câte ori' }, (i) => `nota ${NOTES[i]} apare ${deOri(f[i])}`);
           list.textContent = `note: ${data.join(', ')}`;
-          info.innerHTML = `${data.length} note. Suma frecvențelor: ${mm(`${f.join('+')} = ${data.length}`)}.`;
+          info.innerHTML = `${cuNumar(data.length, 'note')}. Suma frecvențelor: ${mm(`${f.join('+')} = ${data.length}`)}.`;
         },
       });
       const row = h('div', { class: 'kind-switch balance-ops', role: 'group', 'aria-label': 'adaugă o notă' });

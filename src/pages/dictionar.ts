@@ -1,3 +1,4 @@
+import { cuNumar } from '../core/format';
 // Dicționarul: toți termenii din glosar, căutabili (și fără diacritice), cu legături spre lecții.
 import { h } from '../core/dom';
 import { allGlossary, type GlossEntry } from '../core/glossary';
@@ -41,7 +42,7 @@ export function dictionarPage(): HTMLElement {
         return h('li', {}, term, short, where.length ? h('p', { class: 'dict-where' }, ...where.flatMap((a, i) => (i ? [' · ', a] : [a]))) : null);
       }),
     );
-    count.textContent = shown.length === all.length ? `${all.length} termeni` : shown.length ? `${shown.length} din ${all.length} termeni` : 'Niciun termen nu se potrivește.';
+    count.textContent = shown.length === all.length ? cuNumar(all.length, 'termeni') : shown.length ? `${shown.length} din ${cuNumar(all.length, 'termeni')}` : 'Niciun termen nu se potrivește.';
   };
   const search = h('input', { type: 'search', class: 'dict-search', placeholder: 'caută un termen', 'aria-label': 'caută un termen în dicționar' });
   search.addEventListener('input', () => render(search.value));

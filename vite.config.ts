@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { swSource } from './src/pwa/sw-source.ts';
 import type { Plugin } from 'vite';
 
 /**
@@ -53,29 +54,8 @@ function serviceWorker(): Plugin {
       const files = [...PUBLIC, ...built];
       // numele fișierelor au hash în ele, deci o listă nouă înseamnă o versiune nouă
       let hash = 0;
-      for (const ch of built.sort().join('|')) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-      const source = `// Generat la build: lista fișierelor aplicației, pentru mers offline.
-const CACHE = 'caiet-${hash.toString(36)}';
-const FILES = ${JSON.stringify(files)};
-self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
-  );
-});
-self.addEventListener('fetch', (e) => {
-  const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // navigarea primește mereu index.html din cache: aplicația pornește și fără internet
-  if (req.mode === 'navigate') {
-    e.respondWith(caches.match('index.html').then((r) => r || fetch(req)));
-    return;
-  }
-  e.respondWith(caches.match(req).then((r) => r || fetch(req)));
-});
-`;
+      for (const ch of built.sort().join('|') + swSource('', [])) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+      const source = swSource(hash.toString(36), files);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source });
     },
   };

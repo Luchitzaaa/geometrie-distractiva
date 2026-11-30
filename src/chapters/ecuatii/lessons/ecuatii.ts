@@ -1,3 +1,4 @@
+import { cuNumar } from '../../../core/format';
 // Egalități echivalente și identități; ecuația de forma ax + b = 0.
 import type { LessonDef, ProofDef, LifeScene } from '../../../core/types';
 import { text } from '../../../core/svg';
@@ -117,8 +118,8 @@ const abScene: LifeScene = {
         const A = 20 + h;
         const B = 8 + 3 * h;
         const X = axis(bd, 0, 48, 70, { every: 8 });
-        axisPoint(bd, X(A), 70, `A: ${A} lei`, 'lbl val', 34);
-        axisPoint(bd, X(B), 70, `B: ${B} lei`, 'lbl val em', 14);
+        axisPoint(bd, X(A), 70, `A: ${cuNumar(A, 'lei')}`, 'lbl val', 34);
+        axisPoint(bd, X(B), 70, `B: ${cuNumar(B, 'lei')}`, 'lbl val em', 14);
         info.innerHTML = `Sunt egale când ${mm('20 + x = 8 + 3x')}, adică ${mm('x = 6')}. Acum ${A === B ? 'costă la fel' : A < B ? 'primul (A) e mai ieftin' : 'al doilea (B) e mai ieftin'}.`;
       },
     });

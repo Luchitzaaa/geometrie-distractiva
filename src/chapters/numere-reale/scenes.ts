@@ -1,3 +1,4 @@
+import { cuNumar } from '../../core/format';
 // „Unde apare asta”: scenele interactive ale lecțiilor care au o aplicație firească.
 // Raționalizarea și operațiile nu au una; lecțiile lor spun asta în text.
 import type { LifeScene } from '../../core/types';
@@ -21,7 +22,7 @@ const gresie: LifeScene = {
         const c = 208 / n;
         square(bd, 96, 232, 208);
         for (let i = 1; i < n; i++) bd.layer('aux').append(line(pt(96 + i * c, 232), pt(96 + i * c, 24), 'aux'), line(pt(96, 232 - i * c), pt(304, 232 - i * c), 'aux'));
-        info.innerHTML = `Ai folosit ${n * n} plăci. Pe o latură: ${mm(`√${n * n} = ${n}`)}. Cu plăci de 40 cm, camera are latura de ${num((n * 40) / 100)} m.`;
+        info.innerHTML = `Ai folosit ${cuNumar(n * n, 'plăci')}. Pe o latură: ${mm(`√${n * n} = ${n}`)}. Cu plăci de 40 cm, camera are latura de ${num((n * 40) / 100)} m.`;
       },
     });
   },
@@ -88,7 +89,7 @@ const termometru: LifeScene = {
         if (a !== b) bd.layer('main').appendChild(line(pt(X(a), 70), pt(X(b), 70), 'em-line'));
         axisPoint(bd, X(a), 70, `${a}°`, 'lbl val', 34);
         axisPoint(bd, X(b), 70, `${b}°`, 'lbl val em', 14);
-        info.innerHTML = `Diferența: ${mm(`|${a} − ${b < 0 ? `(${b})` : b}|`)} = <b>${Math.abs(a - b)} grade</b>.`;
+        info.innerHTML = `Diferența: ${mm(`|${a} − ${b < 0 ? `(${b})` : b}|`)} = <b>${cuNumar(Math.abs(a - b), 'grade')}</b>.`;
       },
     });
   },
