@@ -254,9 +254,21 @@ export const ariaParLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'aria = AB · AD', right: 'aria = AB · h', why: 'AB · AD ar fi aria doar la dreptunghi, unde AD e chiar înălțimea.' },
-    { wrong: 'aria = AB · h : 2', right: 'aria = AB · h', why: 'Împărțirea la 2 e de la triunghi. Paralelogramul e format din două astfel de triunghiuri.' },
-    { wrong: 'AB · h₂ (h₂ dusă pe AD)', right: 'AB · h₁ sau AD · h₂', why: 'Baza și înălțimea trebuie să fie perpendiculare una pe alta.' },
+    {
+      wrong: 'AB = 9 cm, AD = 6 cm, deci aria = 9 · 6 = 54 cm².',
+      why: 'AD este oblică, deci nu este înălțimea pe AB. Produsul AB · AD dă aria doar la dreptunghi.',
+      right: 'Cu înălțimea pe AB de 4 cm: aria = 9 · 4 = 36 cm².',
+    },
+    {
+      wrong: 'Baza 9 cm și înălțimea 4 cm, deci aria = 9 · 4 : 2 = 18 cm².',
+      why: 'Împărțirea la 2 este de la triunghi. Paralelogramul este format din două astfel de triunghiuri.',
+      right: 'Aria = 9 · 4 = 36 cm².',
+    },
+    {
+      wrong: 'AB = 9 cm, AD = 6 cm, înălțimea pe AD are 6 cm, deci aria = 9 · 6 = 54 cm².',
+      why: 'Înălțimea se înmulțește cu latura pe care e dusă. Aici ea este dusă pe AD.',
+      right: 'Cu AD ca bază: aria = 6 · 6 = 36 cm².',
+    },
   ],
   exercises,
   quiz,

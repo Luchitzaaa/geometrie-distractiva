@@ -24,11 +24,11 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   paralelogram: {
     'centrul-de-greutate': '<p>Un triunghi de carton, la fel de gros peste tot, stă în echilibru pe un vârf de creion pus sub centrul de greutate.</p>',
-    'ce-este-paralelogramul': `<p>Împinge lateral o cutie de chibrituri sau o carte de pe raft: dreptunghiul se „culcă”, dar marginile opuse rămân paralele. Așa obții un paralelogram. Îl vezi și la grilajul unui gard sau la treptele unei scări rulante, văzute din lateral.</p>`,
+    'ce-este-paralelogramul': `<p>Ia manșonul unei cutii de chibrituri și apasă-l ușor din lateral: dreptunghiul de la capăt se „culcă”, dar marginile opuse rămân paralele. Așa obții un paralelogram. Îl vezi și la balustrada unei scări: doi stâlpi verticali și două bare oblice, paralele.</p>`,
     'laturile-si-unghiurile': `<p>O lampă de birou cu braț articulat sau un mecanism de foarfecă: barele opuse sunt la fel de lungi, așa că oricum ai mișca brațul, figura rămâne paralelogram.</p>`,
     'diagonalele-paralelogramului': `<p>La o poartă dreptunghiulară întărită cu două diagonale de lemn prinse cu un șurub, șurubul stă la mijlocul fiecărei diagonale.</p>`,
-    'linia-mijlocie-in-triunghi': `<p>Un acoperiș în formă de triunghi cu o grindă pusă la jumătatea înălțimii: grinda e paralelă cu podeaua și are exact jumătate din lățimea casei.</p>`,
-    'aria-paralelogramului': `<p>O parcare cu locuri trase oblic: fiecare loc e un paralelogram. Spațiul pe care îl ocupă e cât al unui dreptunghi cu aceeași lățime și aceeași adâncime, pentru că triunghiul tăiat dintr-o parte se mută în cealaltă.</p>`,
+    'linia-mijlocie-in-triunghi': `<p>Un acoperiș în formă de triunghi, cu o grindă care unește mijloacele celor două pante: grinda e paralelă cu podeaua și are jumătate din lățimea casei. La o casă lată de 8 m, grinda are 8 : 2 = 4 m.</p>`,
+    'aria-paralelogramului': `<p>O parcare cu locuri trase oblic: fiecare loc e un paralelogram. Spațiul pe care îl ocupă e cât al unui dreptunghi cu aceeași lățime și aceeași adâncime, pentru că triunghiul tăiat dintr-o parte se mută în cealaltă. Un loc lat de 2,5 m și adânc de 5 m are 2,5 · 5 = 12,5 m².</p>`,
   },
   'dreptunghi-patrat': {
     'ce-sunt-dreptunghiul-si-patratul': `<p>Ușile, foile de caiet, ecranele și cărămizile sunt dreptunghiuri. Pătrățelele din caiet, plăcile de faianță și tabla de șah sunt pătrate.</p>`,

@@ -124,6 +124,12 @@ export const lenCm = (a: Pt, b: Pt): number => dist(a, b) / (2 * SQUARE);
 /** „6 cm” sau „≈ 6,32 cm”. */
 export const cmText = (v: number): string => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? `${num(v)} cm` : `≈ ${num(v)} cm`);
 
+/** „= 5 cm” sau „≈ 6,32 cm”, ca să nu scriem „= ≈”. */
+export const eqCm = (v: number): string => {
+  const t = cmText(v);
+  return t.startsWith('≈') ? t : `= ${t}`;
+};
+
 /** Problemele cu numere „curate”: alege un triplet și îl înmulțește cu k. */
 export function scaledTriple(rng: Rng, maxSide = 30): [number, number, number] {
   const list: [number, number, number][] = [];

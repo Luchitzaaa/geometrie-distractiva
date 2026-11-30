@@ -253,9 +253,21 @@ export const diagonaleLesson: LessonDef = {
   ],
   example: ex,
   pitfalls: [
-    { wrong: 'AC = BD', right: 'AO = OC și BO = OD', why: 'Diagonalele paralelogramului se înjumătățesc. Egale sunt doar la dreptunghi.' },
-    { wrong: 'AO = AC', right: 'AO = AC : 2', why: 'O e la mijlocul diagonalei.' },
-    { wrong: 'P(AOB) = AB + AC + BD', right: 'P(AOB) = AB + AC : 2 + BD : 2', why: 'Laturile triunghiului AOB sunt jumătăți de diagonale.' },
+    {
+      wrong: 'AC = 12 cm, deci și BD = 12 cm.',
+      why: 'Diagonalele paralelogramului nu sunt neapărat egale. Egale sunt la dreptunghi.',
+      right: 'Din AC = 12 cm aflăm doar jumătățile ei: AO = 12 : 2 = 6 cm.',
+    },
+    {
+      wrong: 'AC = 12 cm, deci AO = 12 cm.',
+      why: 'O este mijlocul diagonalei, nu capătul ei.',
+      right: 'AO = 12 : 2 = 6 cm.',
+    },
+    {
+      wrong: 'AB = 7 cm, AC = 12 cm, BD = 8 cm, deci perimetrul lui AOB este 7 + 12 + 8 = 27 cm.',
+      why: 'Laturile triunghiului AOB sunt jumătăți de diagonale.',
+      right: 'P = 7 + 6 + 4 = 17 cm.',
+    },
   ],
   exercises,
   quiz,

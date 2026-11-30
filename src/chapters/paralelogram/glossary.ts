@@ -1,0 +1,69 @@
+// Termenii capitolului Paralelogramul. Cei comuni (mijloc, paralele, diagonală, arie, mediană,
+// linia mijlocie în triunghi, unghiuri suplementare...) sunt definiți în alte capitole.
+import type { GlossEntry } from '../../core/glossary';
+
+const at = (lesson: string, chapter = 'paralelogram') => ({ chapter, lesson });
+
+export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
+  {
+    id: 'paralelogram',
+    title: 'paralelogram',
+    aliases: ['paralelogramul'],
+    short: 'Un patrulater cu laturile opuse paralele, două câte două.',
+    long: 'Patrulaterul ABCD cu AB ∥ CD și AD ∥ BC, de exemplu cu AB = 8 cm și AD = 5 cm, este un paralelogram.',
+    alt: 'Două șine paralele tăiate de alte două șine paralele: bucata închisă între ele are patru laturi și este un paralelogram.',
+    see: [at('ce-este-paralelogramul')],
+  },
+  {
+    id: 'laturi-opuse',
+    title: 'laturi opuse',
+    short: 'Într-un patrulater, două laturi care nu au niciun vârf comun.',
+    long: 'În patrulaterul ABCD, perechile de laturi opuse sunt AB cu CD și BC cu AD. La paralelogram, AB = 8 cm înseamnă și CD = 8 cm.',
+    alt: 'Marginea de sus și marginea de jos a unei foi stau față în față, fără să se atingă.',
+    see: [at('laturile-si-unghiurile')],
+  },
+  {
+    id: 'unghiuri-opuse',
+    title: 'unghiuri opuse',
+    short: 'Într-un patrulater, unghiurile din vârfurile care nu sunt capetele aceleiași laturi.',
+    long: 'În ABCD, ∢A este opus lui ∢C, iar ∢B lui ∢D. La paralelogram, dacă ∢A = 70°, atunci și ∢C = 70°.',
+    alt: 'Sunt colțurile aflate pe diagonală unul față de celălalt, ca stânga-jos și dreapta-sus.',
+    see: [at('laturile-si-unghiurile')],
+  },
+  {
+    id: 'inaltime-paralelogram',
+    title: 'înălțimea paralelogramului',
+    short: 'Distanța dintre două laturi opuse, măsurată perpendicular pe ele.',
+    long: 'Dacă baza AB are 9 cm și înălțimea pe ea are 4 cm, aria este 9 · 4 = 36 cm².',
+    alt: 'Măsoară cât de sus este latura de sus față de cea de jos, drept, nu pe latura înclinată.',
+    see: [at('aria-paralelogramului')],
+  },
+  {
+    id: 'dreptunghi',
+    title: 'dreptunghi',
+    aliases: ['dreptunghiul'],
+    short: 'Un patrulater cu toate cele patru unghiuri drepte. Este un paralelogram special.',
+    long: 'Un dreptunghi cu laturile de 6 cm și 4 cm are perimetrul 20 cm și aria 24 cm².',
+    why: 'Două laturi perpendiculare pe aceeași dreaptă sunt paralele, deci laturile opuse ale dreptunghiului sunt paralele.',
+    alt: 'Foaia de caiet, ușa, ecranul: toate colțurile sunt ca un colț de foaie.',
+    see: [at('ce-este-paralelogramul'), at('dreptunghiul', 'dreptunghi-patrat')],
+  },
+  {
+    id: 'romb',
+    title: 'romb',
+    aliases: ['rombul'],
+    short: 'Un paralelogram cu toate cele patru laturi egale.',
+    long: 'Un romb cu latura de 5 cm are perimetrul 4 · 5 = 20 cm.',
+    alt: 'Un pătrat din bețe prinse la colțuri, împins într-o parte: laturile rămân egale, colțurile se strâmbă.',
+    see: [at('ce-este-rombul', 'romb')],
+  },
+  {
+    id: 'centru-de-greutate',
+    title: 'centrul de greutate',
+    short: 'Punctul în care se taie cele trei mediane ale unui triunghi. Se notează cu G.',
+    long: 'Pe mediana AD de 12 cm, punctul G stă la AG = 8 cm de vârf și GD = 4 cm de mijlocul laturii.',
+    why: 'Demonstrația din lecție găsește un paralelogram cu diagonalele care se taie în G, de unde ies cele trei părți egale ale medianei.',
+    alt: 'Aici pui degetul, pe dedesubt, ca un triunghi de carton, la fel de gros peste tot, să stea în echilibru.',
+    see: [at('centrul-de-greutate')],
+  },
+];

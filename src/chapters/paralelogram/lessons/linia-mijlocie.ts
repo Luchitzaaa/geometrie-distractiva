@@ -256,9 +256,21 @@ export const liniaMijlocieTriLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'MN = BC', right: 'MN = BC : 2', why: 'Linia mijlocie e paralelă cu latura, dar de două ori mai scurtă.' },
-    { wrong: 'MN ∥ AB (cu M pe AB)', right: 'MN ∥ latura care nu conține pe M și pe N', why: 'Un segment cu un capăt pe AB nu poate fi paralel cu AB.' },
-    { wrong: 'linia mijlocie din triunghi = (B + b) : 2', right: 'linia mijlocie = latura : 2', why: 'Formula cu două baze e a liniei mijlocii din trapez.' },
+    {
+      wrong: 'BC = 14 cm, deci linia mijlocie MN = 14 cm.',
+      why: 'Linia mijlocie este paralelă cu latura, dar de două ori mai scurtă.',
+      right: 'MN = 14 : 2 = 7 cm.',
+    },
+    {
+      wrong: 'M este mijlocul lui AB și N al lui AC, deci MN ∥ AB.',
+      why: 'M stă chiar pe AB. Segmentul MN taie această dreaptă, nu merge alături de ea.',
+      right: 'MN ∥ BC, latura pe care nu stau M și N.',
+    },
+    {
+      wrong: 'M este mijlocul lui AB, N este pe AC cu AN = 3 cm și NC = 9 cm, deci MN = BC : 2.',
+      why: 'N nu este mijlocul lui AC, deci MN nu este linie mijlocie.',
+      right: 'Cu AC = 12 cm, linia mijlocie cere AN = 12 : 2 = 6 cm.',
+    },
   ],
   exercises,
   quiz,

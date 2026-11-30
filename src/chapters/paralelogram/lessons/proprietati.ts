@@ -246,9 +246,21 @@ export const proprietatiLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: '∢A = ∢B', right: '∢A + ∢B = 180°', why: '∢A și ∢B sunt alăturate laturii AB. Egale sunt unghiurile opuse, ∢A și ∢C.' },
-    { wrong: 'P = AB + AD', right: 'P = 2 · (AB + AD)', why: 'AB + AD e doar jumătate din perimetru.' },
-    { wrong: 'laturile alăturate sunt egale', right: 'laturile opuse sunt egale', why: 'Laturile alăturate sunt egale doar la romb.' },
+    {
+      wrong: '∢A = 70°, deci și ∢B = 70°.',
+      why: '∢A și ∢B sunt alăturate laturii AB. Egale sunt unghiurile opuse.',
+      right: '∢B = 180° − 70° = 110°, iar ∢C = 70°.',
+    },
+    {
+      wrong: 'AB = 8 cm și AD = 5 cm, deci P = 8 + 5 = 13 cm.',
+      why: 'Fiecare latură are o pereche la fel de lungă. Suma 8 + 5 este doar jumătate din contur.',
+      right: 'P = 2 · (8 + 5) = 26 cm.',
+    },
+    {
+      wrong: 'AB = 8 cm, deci și BC = 8 cm.',
+      why: 'AB și BC sunt laturi alăturate. Egale sunt laturile opuse.',
+      right: 'CD = 8 cm. Laturile alăturate sunt egale doar la romb.',
+    },
   ],
   exercises,
   quiz,

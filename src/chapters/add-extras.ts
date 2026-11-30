@@ -12,6 +12,8 @@ export interface Extra {
   next?: LessonLink[];
   /** Ținte apăsabile pe desenul interactiv al lecției. */
   figure?: () => Ov[];
+  /** Ce să apese elevul; implicit „pe o latură”. */
+  figureHint?: string;
   scene?: LifeScene;
 }
 
@@ -25,6 +27,7 @@ export function addExtras(lessons: LessonDef[], map: Record<string, Extra>): Les
     if (x.scene) out.lifeScene = x.scene;
     if (x.exampleWhy && l.example) out.example = { ...l.example, why: x.exampleWhy };
     const { proofWhy, figure } = x;
+    const hint = x.figureHint ?? 'Apasă pe o latură ca să afli ce e și cât are acum.';
     if (proofWhy && l.proof) {
       const proof = l.proof;
       out.proof = {
@@ -39,7 +42,7 @@ export function addExtras(lessons: LessonDef[], map: Record<string, Extra>): Les
       const explore = l.explore;
       out.explore = {
         ...explore,
-        intro: `${explore.intro} Apasă pe o latură ca să afli ce e și cât are acum.`,
+        intro: `${explore.intro} ${hint}`,
         mount(host) {
           // desenul se construiește sincron în mount; țintele lecției îi sunt date doar pe durata asta
           setDragExtras(figure());

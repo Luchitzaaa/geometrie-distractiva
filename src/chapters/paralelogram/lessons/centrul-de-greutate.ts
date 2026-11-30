@@ -169,8 +169,21 @@ export const centrulDeGreutateLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">BG = 8 cm, GM = 4 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'G e la mijlocul medianei', right: 'G e la două treimi de vârf', why: 'Bucata dinspre vârf e dublă față de cealaltă.' },
-    { wrong: 'centrul de greutate e intersecția înălțimilor', right: 'este intersecția medianelor', why: 'Înălțimile se taie în alt punct, în general.' },
+    {
+      wrong: 'Mediana AD = 12 cm, iar G e la mijlocul ei, deci AG = 12 : 2 = 6 cm.',
+      why: 'G nu e la mijlocul medianei: bucata dinspre vârf e dublă față de cealaltă.',
+      right: 'AG = 2 · 12 : 3 = 8 cm, iar GD = 4 cm.',
+    },
+    {
+      wrong: 'GD = 4 cm, deci AG = 4 : 2 = 2 cm.',
+      why: 'AG este bucata lungă, dinspre vârf.',
+      right: 'AG = 2 · 4 = 8 cm.',
+    },
+    {
+      wrong: 'Centrul de greutate este punctul unde se taie înălțimile.',
+      why: 'În general, înălțimile se taie în alt punct.',
+      right: 'Centrul de greutate este punctul unde se taie medianele.',
+    },
   ],
   exercises: [
     {
