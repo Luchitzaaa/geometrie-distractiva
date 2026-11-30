@@ -1,5 +1,5 @@
 import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
-import { distinct } from '../mistakes';
+import { distinct } from '../../mistakes';
 import { dragFig, segOv, dotOv, pathOv, rightOv, ticksOv } from '../../../core/dragfig';
 import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig, type SideLabel } from '../../../core/sketchfig';

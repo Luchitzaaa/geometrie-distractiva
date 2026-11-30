@@ -37,8 +37,8 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   romb: {
     'ce-este-rombul': `<p>Romburile apar pe zmeie, pe gardurile din plasă de sârmă și pe semnul de „drum cu prioritate”.</p>`,
-    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două.</p>`,
-    'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2.</p>`,
+    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două. Cu bețe de 80 cm și 60 cm, o latură are 50 cm, pentru că 30² + 40² = 50², iar sfoara din jur are 4 · 50 = 200 cm.</p>`,
+    'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul format de cele două bețe: d₁ · d₂ : 2. Pentru bețe de 80 cm și 60 cm îți trebuie 80 · 60 : 2 = 2400 cm² de hârtie.</p>`,
   },
   date: {
     'produsul-cartezian': '<p>La o cantină cu 3 feluri întâi și 4 feluri doi poți alcătui 3 · 4 = 12 meniuri diferite.</p>',

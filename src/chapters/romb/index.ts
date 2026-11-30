@@ -1,45 +1,12 @@
 import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types';
 import { attachPractice, calc, reasons, scaledTriple } from '../common';
 import { withLife } from '../life';
-import { dragFig, ticksOv } from '../../core/dragfig';
 import { num } from '../../core/format';
-import { lenCm, cmText } from '../common';
-import { dragRhomb, RHOMB_START } from './kit';
+import { introRomb } from './lessons/intro';
+import { addExtras } from '../add-extras';
+import { ROMB_EXTRAS } from './extras';
 import { diagonaleRombLesson } from './lessons/diagonale';
 import { ariaRombLesson } from './lessons/aria';
-
-const introRomb: LessonDef = {
-  id: 'ce-este-rombul',
-  title: 'Ce este un romb',
-  short: 'paralelogram cu toate laturile egale',
-  kind: 'intro',
-  statement: `
-    <p>Un <b>romb</b> e un paralelogram care are <b>două laturi alăturate egale</b>. Cum laturile opuse sunt și ele egale, rezultă că <b>toate cele patru laturi sunt egale</b>.</p>
-    <p>Rombul are tot ce are un paralelogram: laturile opuse paralele, unghiurile opuse egale, diagonalele care se înjumătățesc.</p>
-    <p>Un romb cu un unghi drept e un pătrat.</p>`,
-  margin: { statement: 'Perimetrul rombului: P = 4 · l.', explore: 'Oricum ai trage, cele patru laturi rămân egale.' },
-  explore: {
-    title: 'Încearcă pe orice romb',
-    intro: 'Trage de <i>A</i> sau de <i>D</i>.',
-    mount(host) {
-      const fig = dragFig({
-        start: RHOMB_START,
-        movable: ['A', 'D'],
-        drag: dragRhomb,
-        shape: ['A', 'B', 'C', 'D'],
-        noLabel: ['O'],
-        overlays: [ticksOv('A', 'B'), ticksOv('B', 'C'), ticksOv('C', 'D'), ticksOv('D', 'A')],
-        readout: (p) => [
-          { label: 'AB = BC = CD = DA', value: cmText(lenCm(p.A, p.B)), em: true },
-          { label: 'perimetrul', value: `≈ ${num(4 * lenCm(p.A, p.B))} cm` },
-        ],
-        check: (p) =>
-          Math.abs(p.O.x - p.A.x - (p.O.y - p.D.y)) < 1e-9 ? 'Diagonalele sunt acum egale: rombul tău e <b>pătrat</b>.' : 'Un <b>romb</b>: laturi egale, dar unghiurile nu sunt drepte.',
-      });
-      host.appendChild(fig.el);
-    },
-  },
-};
 
 const feArie: QuestionGen = {
   id: 'romb-fe-aria',
@@ -144,7 +111,7 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'aria-rombului': { findError: [feArie], exam: [enRomb] },
 };
 
-const lessons = withLife('romb', attachPractice([introRomb, diagonaleRombLesson, ariaRombLesson], PRACTICE));
+const lessons = addExtras(withLife('romb', attachPractice([introRomb, diagonaleRombLesson, ariaRombLesson], PRACTICE)), ROMB_EXTRAS);
 
 export const romb: Chapter = {
   id: 'romb',

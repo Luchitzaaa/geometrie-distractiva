@@ -1,4 +1,5 @@
 import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { distinct } from '../../mistakes';
 import { dragFig, segOv, pathOv, ticksOv, rightOv, angleOv, dotOv } from '../../../core/dragfig';
 import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
@@ -123,11 +124,11 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Rombul <i>ABCD</i> are ∢<i>BAD</i> = ${A}°. Diagonalele se taie în <i>O</i>. Cât are ∢<i>BAO</i>?</p>`,
         answer: unghiDiagLatura(A),
         unit: '°',
-        mistakes: [
+        mistakes: distinct(unghiDiagLatura(A), [
           { value: A, msg: 'Diagonala AC împarte unghiul A în două unghiuri egale.' },
           { value: 90 - A / 2, msg: 'Acesta e ∢ABO, unghiul din B al triunghiului AOB.' },
           { value: 90, msg: '90° are unghiul din O, dintre diagonale.' },
-        ],
+        ]),
         hints: ['Diagonala rombului e bisectoarea unghiului din care pleacă.', `∢BAO = ∢BAD : 2.`, `${A}° : 2.`],
         explain: `<p>${calc(`∢BAO = ${A}° : 2 = ${A / 2}°`)}</p>`,
       };
@@ -142,10 +143,10 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Rombul <i>ABCD</i> are ∢<i>BAD</i> = ${A}°, iar <i>O</i> e punctul în care se taie diagonalele. Cât are ∢<i>ABO</i>?</p>`,
         answer: unghiABO(A),
         unit: '°',
-        mistakes: [
+        mistakes: distinct(unghiABO(A), [
           { value: A / 2, msg: 'Acesta e ∢BAO. Tu cauți unghiul din B.' },
           { value: 180 - A, msg: 'Acesta e tot unghiul B. Diagonala BD îl împarte în două.' },
-        ],
+        ]),
         hints: [
           'Δ AOB are un unghi drept în O.',
           `∢BAO = ${A}° : 2 = ${A / 2}°.`,
@@ -270,9 +271,21 @@ export const diagonaleRombLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'AB² = AC² + BD²', right: 'AB² = (AC : 2)² + (BD : 2)²', why: 'Triunghiul dreptunghic e AOB, iar catetele lui sunt jumătăți de diagonale.' },
-    { wrong: 'AC = BD', right: 'AC ⊥ BD', why: 'Diagonalele rombului sunt perpendiculare, dar de obicei au lungimi diferite.' },
-    { wrong: '∢BAO = ∢BAD', right: '∢BAO = ∢BAD : 2', why: 'Diagonala împarte unghiul în două.' },
+    {
+      wrong: 'AC = 16 cm și BD = 12 cm, deci AB² = 16² + 12² = 400, adică AB = 20 cm.',
+      why: 'Triunghiul dreptunghic este AOB, iar catetele lui sunt jumătăți de diagonale.',
+      right: 'AB² = 8² + 6² = 100, deci AB = 10 cm.',
+    },
+    {
+      wrong: 'AC = 16 cm, deci și BD = 16 cm.',
+      why: 'Diagonalele rombului sunt perpendiculare, dar de obicei au lungimi diferite.',
+      right: 'Din AC nu putem afla BD. Egale sunt doar dacă rombul este pătrat.',
+    },
+    {
+      wrong: '∢BAD = 70°, deci ∢BAO = 70°.',
+      why: 'Diagonala AC împarte unghiul A în două unghiuri egale.',
+      right: '∢BAO = 70° : 2 = 35°.',
+    },
   ],
   exercises,
   quiz,

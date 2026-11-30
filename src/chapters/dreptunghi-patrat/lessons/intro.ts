@@ -6,7 +6,7 @@ import { pt } from '../../../core/geometry';
 import { num } from '../../../core/format';
 import { calc, lenCm } from '../../common';
 import { dragRect, RECT_START, rectPoints } from '../kit';
-import { distinct } from '../mistakes';
+import { distinct } from '../../mistakes';
 
 // ——— De ce un paralelogram cu un unghi drept le are pe toate drepte ———
 

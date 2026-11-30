@@ -260,9 +260,21 @@ export const ariaRombLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'aria = d₁ · d₂', right: 'aria = d₁ · d₂ : 2', why: 'd₁ · d₂ e aria dreptunghiului din jurul rombului.' },
-    { wrong: 'aria = l²', right: 'aria = l · h', why: 'l² e aria unui pătrat cu aceeași latură. Rombul „culcat” are mai puțin.' },
-    { wrong: 'aria = d₁ · d₂ : 2 la orice paralelogram', right: 'doar când diagonalele sunt perpendiculare', why: 'Demonstrația folosește unghiul drept dintre diagonale.' },
+    {
+      wrong: 'Diagonale de 10 cm și 6 cm, deci aria = 10 · 6 = 60 cm².',
+      why: '10 · 6 este aria dreptunghiului din jurul rombului.',
+      right: 'Aria = 10 · 6 : 2 = 30 cm².',
+    },
+    {
+      wrong: 'Latura rombului este 5 cm, deci aria = 5 · 5 = 25 cm².',
+      why: '5 · 5 este aria unui pătrat cu aceeași latură. Un romb înclinat are mai puțin.',
+      right: 'Cu înălțimea de 4 cm: aria = 5 · 4 = 20 cm².',
+    },
+    {
+      wrong: 'Un paralelogram cu diagonale de 10 cm și 6 cm are aria 10 · 6 : 2 = 30 cm².',
+      why: 'Formula cu diagonale cere ca ele să fie perpendiculare, iar la un paralelogram oarecare nu sunt.',
+      right: 'Formula merge la romb și la pătrat. La alt paralelogram folosește o latură și înălțimea dusă pe ea.',
+    },
   ],
   exercises,
   quiz,
