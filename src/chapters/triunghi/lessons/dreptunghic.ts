@@ -301,13 +301,21 @@ export const dreptunghicLesson: LessonDef = {
   ],
   example: ex,
   pitfalls: [
-    { wrong: '∢B + ∢C = 180°', right: '∢B + ∢C = 90°', why: 'Din cele 180° ale triunghiului, 90° sunt deja ale unghiului drept.' },
     {
-      wrong: '∢C = 30° ⇒ AC = BC : 2',
-      right: '∢C = 30° ⇒ AB = BC : 2',
-      why: 'Jumătate din ipotenuză e cateta opusă unghiului de 30°, adică cea care nu atinge vârful C.',
+      wrong: '∢A = 90° și ∢B = 35°, deci ∢C = 180° − 35° = 145°.',
+      why: 'Unghiul drept ia și el 90° din cele 180°.',
+      right: '∢C = 90° − 35° = 55°.',
     },
-    { wrong: 'orice mediană = jumătate din latura pe care cade', right: 'doar mediana din unghiul drept, pe ipotenuză', why: 'Proprietatea vine din unghiul de 90°. Celelalte mediane nu o au.' },
+    {
+      wrong: '∢A = 90°, ∢C = 30° și BC = 10 cm, deci AC = 5 cm.',
+      why: 'Jumătate din ipotenuză e cateta din fața unghiului de 30°. AC pornește chiar din C.',
+      right: 'AB = 10 : 2 = 5 cm.',
+    },
+    {
+      wrong: 'BM e mediană pe cateta AC = 8 cm, deci BM = 4 cm.',
+      why: 'Proprietatea e doar a medianei din unghiul drept, dusă pe ipotenuză.',
+      right: 'Dacă BC = 10 cm, mediana AM = 10 : 2 = 5 cm.',
+    },
   ],
   exercises,
   quiz,

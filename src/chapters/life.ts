@@ -20,7 +20,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'triunghiul-isoscel': `<p>Un leagăn sau un umeraș de haine: din punctul de sus pornesc două brațe egale. Pentru că brațele sunt egale, unghiurile de jos ies egale și umerașul stă drept.</p>`,
     'triunghiul-dreptunghic': `<p>O scară sprijinită de perete formează cu peretele și podeaua un triunghi dreptunghic. Mijlocul scării e mereu la aceeași distanță de colțul camerei ca și capetele scării față de mijloc.</p>`,
     'teorema-lui-pitagora': `<p>Diagonala unui ecran de televizor: un ecran de 80 cm lățime și 60 cm înălțime are diagonala de 100 cm. Tot așa verifică meseriașii dacă un colț e drept: măsoară 3 pe o latură, 4 pe cealaltă și se uită să iasă 5 pe diagonală.</p>`,
-    'aria-triunghiului': `<p>O velă de barcă sau o felie de pizza tăiată drept: câtă pânză îți trebuie e baza ori înălțimea, împărțit la 2. E exact jumătate din dreptunghiul în care încape.</p>`,
+    'aria-triunghiului': `<p>O velă în formă de triunghi cu baza de 3 m și înălțimea de 5 m are 3 · 5 : 2 = 7,5 m² de pânză, cât jumătate din dreptunghiul cu aceeași bază și înălțime.</p>`,
   },
   paralelogram: {
     'centrul-de-greutate': '<p>Un triunghi de carton, la fel de gros peste tot, stă în echilibru pe un vârf de creion pus sub centrul de greutate.</p>',

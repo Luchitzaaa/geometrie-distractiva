@@ -6,24 +6,13 @@ import { TRAPEZ_GLOSSARY } from './glossary';
 import * as popups from './popups';
 import { measure } from './model';
 import { INTRO_STEPS } from './lessons/intro';
+import { chains } from '../text-math';
 import { makeRng } from '../../core/rng';
 import { wordCount, SHORT_MAX_WORDS } from '../../core/glossary';
 import '../registry';
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
-/** Calculele de forma „(10 + 4) : 2 = 7” dintr-un text, cu rezultatul fiecărui membru. */
-function chains(html: string): { text: string; values: number[] }[] {
-  const part = String.raw`[\d(](?:[\d\s+−·:()²°]|,(?=\d))*`;
-  const re = new RegExp(`${part}(?:=\\s*${part})+`, 'g');
-  return [...plain(html).matchAll(re)].map(([text]) => ({
-    text,
-    values: text.split('=').map((side) => {
-      const js = side.replace(/°/g, '').replace(/,/g, '.').replace(/²/g, '**2').replace(/−/g, '-').replace(/·/g, '*').replace(/:/g, '/');
-      return Function(`"use strict"; return (${js});`)() as number;
-    }),
-  }));
-}
 
 describe('trapez: cele 9 elemente la fiecare lecție', () => {
   for (const l of trapez.lessons) {

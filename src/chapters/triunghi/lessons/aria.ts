@@ -287,9 +287,21 @@ export const ariaTriLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'aria = baza · înălțimea', right: 'aria = baza · înălțimea : 2', why: 'Fără împărțire ai aria dreptunghiului, care e de două ori mai mare.' },
-    { wrong: 'aria = AB · BC : 2 la orice triunghi', right: 'doar dacă ∢B = 90°', why: 'Două laturi oarecare nu sunt perpendiculare. Ai nevoie de înălțime.' },
-    { wrong: 'la triunghiul dreptunghic: catetă · ipotenuză : 2', right: 'catetă · catetă : 2', why: 'Ipotenuza nu e perpendiculară pe nicio catetă.' },
+    {
+      wrong: 'Baza 10 cm și înălțimea 6 cm, deci aria = 10 · 6 = 60 cm².',
+      why: '60 cm² e aria dreptunghiului cu aceeași bază și înălțime. Triunghiul e jumătate.',
+      right: 'Aria = 10 · 6 : 2 = 30 cm².',
+    },
+    {
+      wrong: 'AB = 5 cm și BC = 8 cm, deci aria = 5 · 8 : 2 = 20 cm².',
+      why: 'Două laturi oarecare nu sunt perpendiculare. Formula merge așa doar dacă ∢B = 90°.',
+      right: 'Ai nevoie de înălțime: dacă AH ⊥ BC și AH = 4 cm, aria = 8 · 4 : 2 = 16 cm².',
+    },
+    {
+      wrong: 'Catete de 6 cm și 8 cm, ipotenuză de 10 cm: aria = 6 · 10 : 2 = 30 cm².',
+      why: 'Ipotenuza nu e perpendiculară pe nicio catetă, deci nu e pereche cu ea în formulă.',
+      right: 'Aria = 6 · 8 : 2 = 24 cm².',
+    },
   ],
   exercises,
   quiz,

@@ -279,9 +279,21 @@ export const isoscelLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'AB = AC ⇒ ∢A = ∢B', right: 'AB = AC ⇒ ∢B = ∢C', why: 'Egale sunt unghiurile opuse laturilor egale, adică cele de la bază.' },
-    { wrong: '∢B = 180° − ∢A', right: '∢B = (180° − ∢A) : 2', why: 'Din 180° rămân două unghiuri egale. Fiecare are jumătate.' },
-    { wrong: 'orice mediană e și înălțime', right: 'doar mediana dusă din vârf pe bază', why: 'Medianele duse din B sau din C nu sunt, în general, perpendiculare pe laturi.' },
+    {
+      wrong: 'AB = AC și ∢B = 70°, deci ∢A = 70°.',
+      why: 'Egale sunt unghiurile opuse laturilor egale, adică ∢B și ∢C.',
+      right: '∢C = 70°, iar ∢A = 180° − 70° − 70° = 40°.',
+    },
+    {
+      wrong: 'AB = AC și ∢A = 40°, deci ∢B = 180° − 40° = 140°.',
+      why: '140° au împreună cele două unghiuri de la bază. Fiecare are jumătate.',
+      right: '∢B = (180° − 40°) : 2 = 70°.',
+    },
+    {
+      wrong: 'AB = AC, iar BM e mediană, deci BM ⊥ AC.',
+      why: 'Numai mediana din vârf, cea care cade pe bază, e sigur și înălțime.',
+      right: 'Mediana AM, cu M mijlocul bazei BC, e perpendiculară pe BC.',
+    },
   ],
   exercises,
   quiz,

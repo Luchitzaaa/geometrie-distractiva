@@ -317,16 +317,20 @@ export const sumaLesson: LessonDef = {
   ],
   example: ex,
   pitfalls: [
-    { wrong: '∢C = 360° − ∢A − ∢B', right: '∢C = 180° − ∢A − ∢B', why: '360° e suma unghiurilor unui patrulater. La triunghi suma e 180°.' },
     {
-      wrong: 'unghiul exterior din C = ∢C',
-      right: 'unghiul exterior din C = 180° − ∢C = ∢A + ∢B',
-      why: 'Unghiul exterior stă lângă ∢C, pe aceeași dreaptă. Împreună fac 180°.',
+      wrong: '∢A = 50° și ∢B = 60°, deci ∢C = 360° − 50° − 60° = 250°.',
+      why: '360° e suma unghiurilor unui patrulater. La triunghi suma e 180°.',
+      right: '∢C = 180° − 50° − 60° = 70°.',
     },
     {
-      wrong: 'unghiuri proporționale cu 2, 3, 4: cel mare = 4 · 180° : 4',
-      right: 'o parte = 180° : (2 + 3 + 4) = 20°, cel mare = 80°',
-      why: 'Împarți la numărul total de părți, nu la cel mai mare număr.',
+      wrong: '∢C = 70°, deci și unghiul exterior din C are 70°.',
+      why: 'Unghiul exterior stă lângă ∢C, pe aceeași dreaptă, deci împreună fac 180°.',
+      right: 'Unghiul exterior = 180° − 70° = 110°.',
+    },
+    {
+      wrong: 'Unghiuri proporționale cu 2, 3 și 4: cel mare = 180° : 4 = 45°.',
+      why: 'Se împarte la numărul total de părți, nu la cel mai mare număr.',
+      right: 'O parte = 180° : (2 + 3 + 4) = 20°, deci cel mare = 4 · 20° = 80°.',
     },
   ],
   exercises,

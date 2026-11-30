@@ -313,9 +313,21 @@ export const pitagoraLesson: LessonDef = {
   ],
   example: ex,
   pitfalls: [
-    { wrong: 'BC = AB + AC', right: 'BC² = AB² + AC²', why: 'Ipotenuza e mai scurtă decât suma catetelor. Se adună pătratele.' },
-    { wrong: 'BC² = 100 ⇒ BC = 100', right: 'BC = √100 = 10', why: 'Ai aflat pătratul. Ultimul pas e radicalul.' },
-    { wrong: 'cateta² = ipotenuza² + cateta²', right: 'cateta² = ipotenuza² − cateta²', why: 'Cateta e mai scurtă decât ipotenuza, deci aici se scade.' },
+    {
+      wrong: 'AB = 3 cm și AC = 4 cm, deci BC = 3 + 4 = 7 cm.',
+      why: 'Se adună pătratele catetelor, nu catetele. Ipotenuza e mai scurtă decât suma lor.',
+      right: 'BC² = 3² + 4² = 25, deci BC = 5 cm.',
+    },
+    {
+      wrong: 'BC² = 6² + 8² = 100, deci BC = 100 cm.',
+      why: 'Ai aflat pătratul ipotenuzei. Mai trebuie radicalul.',
+      right: 'BC = √100 = 10 cm.',
+    },
+    {
+      wrong: 'BC = 13 cm și AB = 5 cm, deci AC² = 13² + 5² = 194.',
+      why: 'Se caută o catetă, iar ea e mai scurtă decât ipotenuza: aici se scade.',
+      right: 'AC² = 13² − 5² = 144, deci AC = 12 cm.',
+    },
   ],
   exercises,
   quiz,

@@ -7,6 +7,8 @@ import { whenVisible } from './motion';
 import { introFigure, prepareIntro, replayButton, type Playback } from './choreo';
 import { type Pt, pt, mid, snap, clamp, dist, angleDeg } from './geometry';
 import { SQUARE, UNIT_PER_CM, num } from './format';
+import { explainable } from './explain';
+import type { Explanation } from './glossary';
 
 export type Points = Record<string, Pt>;
 
@@ -65,7 +67,31 @@ export interface DragFig {
   layers: Layers;
 }
 
+let extraOvs: Ov[] = [];
+/** Piese în plus (de exemplu ținte apăsabile) pentru desenele construite până la următorul apel. */
+export function setDragExtras(list: Ov[]): void {
+  extraOvs = list;
+}
+
+/** O linie groasă și invizibilă peste un segment: ținta pe care o apeși ca să afli ce e. */
+export function hitSegOv(get: (p: Points) => [Pt, Pt], label: string, explain: (p: Points) => Explanation): Ov {
+  let el: SVGLineElement;
+  let last: Points | null = null;
+  return {
+    create(L) {
+      el = line(pt(0, 0), pt(0, 0), 'hitline');
+      L.labels.appendChild(el);
+      explainable(el, label, () => explain(last!));
+    },
+    update(p) {
+      last = p;
+      setLine(el, ...get(p));
+    },
+  };
+}
+
 export function dragFig(o: DragFigOpts): DragFig {
+  const overlays = [...(o.overlays ?? []), ...extraOvs];
   const W = o.w ?? 400;
   const H = o.h ?? 280;
   let pts: Points = { ...o.start };
@@ -75,7 +101,7 @@ export function dragFig(o: DragFigOpts): DragFig {
   if (shape) L.main.appendChild(shape);
   const circ = o.circle ? s('circle', { class: 'trap' }) : null;
   if (circ) L.main.appendChild(circ);
-  for (const ov of o.overlays ?? []) ov.create(L);
+  for (const ov of overlays) ov.create(L);
 
   const names = Object.keys(pts).filter((n) => !(o.noLabel ?? []).includes(n));
   const labels = new Map(names.map((n) => [n, text(pt(0, 0), n, 'lbl vlbl')] as const));
@@ -106,7 +132,7 @@ export function dragFig(o: DragFigOpts): DragFig {
       setS(hd.hit, { cx: pts[n].x, cy: pts[n].y });
       setS(hd.dot, { cx: pts[n].x, cy: pts[n].y });
     });
-    for (const ov of o.overlays ?? []) ov.update(pts);
+    for (const ov of overlays) ov.update(pts);
     if (o.readout) readout.replaceChildren(...o.readout(pts).flatMap((r) => [h('dt', { class: r.em ? 'em' : '' }, r.label), h('dd', { class: r.em ? 'em' : '' }, r.value)]));
     if (o.check) check.innerHTML = o.check(pts);
   };
