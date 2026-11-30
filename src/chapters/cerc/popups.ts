@@ -3,7 +3,7 @@ import type { Explanation } from '../../core/glossary';
 import type { Points } from '../../core/dragfig';
 import { mid } from '../../core/geometry';
 import { num } from '../../core/format';
-import { lenCm, eqCm } from '../common';
+import { lenCm, cmText, eqCm } from '../common';
 
 /** Raza OX. */
 export const popRaza = (p: Points, x: string): Explanation => {
@@ -24,7 +24,10 @@ export const popCoarda = (p: Points): Explanation => {
     title: 'coarda AB',
     live: `Acum: AB ${eqCm(l)}`,
     short: 'Unește două puncte de pe cerc. Cea mai lungă coardă este diametrul.',
-    long: `AB ${eqCm(l)}, față de diametrul ${eqCm(2 * lenCm(p.O, p.A))}.`,
+    long:
+      l > 2 * lenCm(p.O, p.A) - 1e-6
+        ? `AB ${eqCm(l)}: trece prin centru, deci este chiar diametrul.`
+        : `AB ${eqCm(l)}, mai scurtă decât diametrul de ${cmText(2 * lenCm(p.O, p.A))}.`,
     alt: 'O sfoară întinsă drept între două puncte de pe marginea unei farfurii rotunde.',
   };
 };

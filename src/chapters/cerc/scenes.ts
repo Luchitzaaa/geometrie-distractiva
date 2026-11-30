@@ -60,7 +60,7 @@ export const goal: LifeScene = {
         bd.layer('marks').append(s('path', { d: arcPath(P, A, B, 30), class: 'arc em' }), s('path', { d: arcPath(O, A, B, 20), class: 'arc' }), ...[P, O].map((q) => s('circle', { cx: q.x, cy: q.y, r: 4, class: 'pt' })));
         const out = onCircle(O, 106, where);
         bd.layer('labels').append(text(pt(out.x, out.y + 5), 'P', 'lbl vlbl'), text(pt(200, 234), 'poarta', 'lbl val'), text(bisectorPoint(O, A, B, 40), '60°', 'lbl val small'));
-        info.innerHTML = `De aici poarta se vede sub <b>${viewAngle(60)}°</b>, jumătate din unghiul de 60° din centru. Nu se schimbă oriunde ai sta pe arcul mare.`;
+        info.innerHTML = `De aici poarta se vede sub <b>${viewAngle(60)}°</b>, jumătate din unghiul de 60° din centru. Unghiul rămâne ${viewAngle(60)}° oriunde ai sta pe arcul mare.`;
       },
     });
   },
@@ -93,7 +93,7 @@ export const wheel: LifeScene = {
         for (let i = 0; i <= turns; i++) bd.layer('marks').appendChild(line(pt(30 + one * i, y - 7), pt(30 + one * i, y + 7), 'ink-line'));
         bd.layer('labels').append(text(pt(200, 200), `${turns === 1 ? 'o tură' : `${turns} ture`}`, 'lbl val'));
         const total = wheelDistance(r, turns);
-        info.innerHTML = `O tură: 2 · π · ${r} ≈ ${num(wheelDistance(r, 1))} cm. În total: <b>≈ ${num(total / 100)} m</b>.`;
+        info.innerHTML = `O tură: 2 · π · ${r} ≈ ${num(wheelDistance(r, 1))} cm. ${turns === 1 ? 'Într-o tură' : `În ${turns} ture`}: <b>≈ ${num(total / 100)} m</b>.`;
       },
     });
   },

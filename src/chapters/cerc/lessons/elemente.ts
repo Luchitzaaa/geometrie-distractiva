@@ -281,7 +281,7 @@ export const elementeLesson: LessonDef = {
     },
     {
       wrong: 'Unghiul la centru AOB cuprinde un arc de 80°, deci ∢AOB = 80° : 2 = 40°.',
-      why: 'Jumătate din arc are unghiul înscris, cu vârful pe cerc. Aici vârful e în centru.',
+      why: 'Doar unghiul înscris, cu vârful pe cerc, are jumătate din arc. Aici vârful e în centru.',
       right: '∢AOB = 80°.',
     },
   ],

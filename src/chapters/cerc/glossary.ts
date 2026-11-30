@@ -64,7 +64,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     short: 'Unghi cu vârful pe cerc și laturile tăind cercul. Are jumătate din măsura arcului cuprins între laturi.',
     long: 'Dacă arcul AB cuprins între laturi are 100°, unghiul înscris APB are 50°.',
     why: 'Cu diametrul dus prin vârf apar triunghiuri isoscele, iar unghiul la centru iese dublu față de cel înscris.',
-    alt: 'Te uiți la o poartă stând pe un cerc care trece prin stâlpii ei: vârful privirii e pe cerc.',
+    alt: 'Te uiți la o poartă stând pe un cerc care trece prin stâlpii ei: ochii tăi sunt vârful unghiului, iar el e pe cerc.',
     see: [at('unghiul-inscris')],
   },
   {

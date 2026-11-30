@@ -258,7 +258,7 @@ export const coardeLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'r = 10 cm și coarda are 16 cm, deci d² = 10² − 16².',
-      why: 'Triunghiul dreptunghic are ca latură doar jumătate din coardă.',
+      why: 'În triunghiul dreptunghic intră doar jumătate din coardă, adică 8 cm.',
       right: 'd² = 10² − 8² = 36, deci d = 6 cm.',
     },
     {

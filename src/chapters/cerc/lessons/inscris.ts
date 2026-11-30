@@ -260,7 +260,7 @@ export const inscrisLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'Arcul AB cuprins între laturi are 100°, deci ∢APB = 100°.',
-      why: 'Egal cu arcul este unghiul la centru. Cel înscris are jumătate.',
+      why: 'Unghiul la centru e egal cu arcul. Cel înscris are jumătate din el.',
       right: '∢APB = 100° : 2 = 50°.',
     },
     {
