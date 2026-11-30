@@ -48,11 +48,11 @@ const LIFE: Record<string, Record<string, string>> = {
     'poligonul-frecventelor': '<p>După o lucrare, profesorul numără câți elevi au luat fiecare notă și vede unde s-au adunat cele mai multe.</p>',
   },
   asemanare: {
-    'segmente-proportionale': '<p>Pe o hartă la scara 1 : 100 000, un centimetru înseamnă un kilometru. Toate distanțele sunt micșorate în același raport.</p>',
-    'teorema-lui-thales': '<p>Cu liniile paralele și egal depărtate ale caietului poți împărți un băț în părți egale, fără riglă.</p>',
-    'reciproca-lui-thales': '<p>Ca să prinzi drept o poliță sub o scară, poți măsura cât cobori pe perete și cât pe scară: rapoartele trebuie să fie egale.</p>',
-    'teorema-fundamentala': '<p>Înălțimea unui copac se poate afla din umbra lui și umbra unui băț, măsurate în același moment.</p>',
-    'criterii-de-asemanare': '<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport.</p>',
+    'segmente-proportionale': `<p>Pe o hartă la scara 1 : 100 000, un centimetru înseamnă un kilometru. Un drum de 3,5 cm pe hartă are 3,5 km: toate distanțele sunt micșorate în același raport.</p>`,
+    'teorema-lui-thales': `<p>Cu liniile paralele și egal depărtate ale caietului poți împărți un bețișor în părți egale, fără riglă: așază-l oblic peste cinci spații și însemnează unde taie liniile.</p>`,
+    'reciproca-lui-thales': `<p>Ca să prinzi sub o scară o poliță paralelă cu podeaua, măsori de sus pe perete și pe scară: rapoartele trebuie să fie egale. La un perete de 200 cm și o scară de 300 cm, celor 80 cm de pe perete le corespund 80 · 300 : 200 = 120 cm pe scară.</p>`,
+    'teorema-fundamentala': `<p>Înălțimea unui copac se poate afla din umbra lui și umbra unui băț, măsurate în același moment. Dacă un băț de 1 m are umbra de 2 m, iar copacul are umbra de 12 m, copacul are 12 : 2 = 6 m.</p>`,
+    'criterii-de-asemanare': `<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport. La scara 1 : 50, un perete desenat de 6 cm are în realitate 6 · 50 = 300 cm.</p>`,
   },
   'relatii-metrice': {
     'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos.</p>',

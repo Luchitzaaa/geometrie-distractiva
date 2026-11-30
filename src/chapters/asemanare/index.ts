@@ -5,13 +5,15 @@ import { withLife } from '../life';
 import { calc, cutSketch, side, ratioText } from './kit';
 import { segmenteLesson, thalesLesson, reciprocaLesson } from './lessons/thales';
 import { fundamentalaLesson, criteriiLesson } from './lessons/triunghiuri';
+import { addExtras } from '../add-extras';
+import { ASEMANARE_EXTRAS } from './extras';
 
 const term = (id: string, title: string, lesson: string, short: string, long: string, alt: string, aliases: string[]): GlossEntry => ({ id, title, aliases, short, long, alt, see: [{ chapter: 'asemanare', lesson }] });
 
 export const ASEMANARE_GLOSSARY: GlossEntry[] = [
   term('raport-segmente', 'raportul a două segmente', 'segmente-proportionale', 'Câtul lungimilor celor două segmente, măsurate cu aceeași unitate. Nu are unitate de măsură.', 'Pentru 6 cm și 9 cm, raportul este 2/3.', 'Arată de câte ori intră unul în celălalt.', ['raport', 'rapoarte']),
   term('segmente-proportionale', 'segmente proporționale', 'segmente-proportionale', 'Două perechi de segmente care au același raport.', '2 și 3 cm sunt proporționale cu 10 și 15 cm.', 'Aceeași rețetă în cantitate mai mare: proporțiile nu se schimbă.', ['proportionale', 'proportie']),
-  term('paralele-echidistante', 'paralele echidistante', 'teorema-lui-thales', 'Drepte paralele aflate, două câte două vecine, la aceeași distanță. Ele taie pe orice secantă segmente egale.', 'Liniile unui caiet sunt echidistante.', 'Treptele unei scări desenate din profil, toate la fel de depărtate.', ['echidistante']),
+  term('paralele-echidistante', 'paralele echidistante', 'teorema-lui-thales', 'Drepte paralele aflate, două câte două vecine, la aceeași distanță. Ele taie pe orice secantă segmente egale.', 'Dacă între două linii vecine ale caietului sunt 8 mm, între prima și a patra linie sunt 24 mm.', 'Treptele unei scări desenate din profil, toate la fel de depărtate.', ['echidistante']),
   term('teorema-thales', 'teorema lui Thales', 'teorema-lui-thales', 'O paralelă la o latură a unui triunghi taie celelalte două laturi în segmente proporționale.', 'Dacă AM/MB = 2/3 și MN ∥ BC, atunci AN/NC = 2/3.', 'Paralela împarte cele două laturi în același fel.', ['thales']),
   term('reciproca-thales', 'reciproca teoremei lui Thales', 'reciproca-lui-thales', 'Dacă un segment taie două laturi în părți proporționale, atunci este paralel cu a treia latură.', 'AM/MB = AN/NC = 1 arată că MN ∥ BC.', 'Aceeași teoremă citită invers: de la rapoarte la paralele.', ['reciproca']),
   term('triunghiuri-asemenea', 'triunghiuri asemenea', 'teorema-fundamentala', 'Triunghiuri cu unghiurile respectiv egale și laturile corespunzătoare proporționale.', 'Laturile 3, 4, 5 și 6, 8, 10 dau triunghiuri asemenea.', 'Aceeași poză, mică și mărită.', ['asemenea', 'asemanare', '∼']),
@@ -165,7 +167,7 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'criterii-de-asemanare': { findError: [feCriterii], exam: [enLul] },
 };
 
-const lessons = withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson], PRACTICE));
+const lessons = addExtras(withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson], PRACTICE)), ASEMANARE_EXTRAS);
 
 export const asemanare: Chapter = {
   id: 'asemanare',

@@ -107,8 +107,21 @@ export const segmenteLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">PQ = 12 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'AB = 2 dm, CD = 5 cm, deci AB/CD = 2/5', right: 'AB/CD = 20/5 = 4', why: 'Lungimile trebuie puse în aceeași unitate.' },
-    { wrong: '6/9 = 8/PQ ⇒ PQ = 8 + 3 = 11', right: 'PQ = 12', why: 'Proporționalitatea înseamnă înmulțire, nu adunarea aceleiași diferențe.' },
+    {
+      wrong: 'AB = 2 dm și CD = 5 cm, deci AB/CD = 2/5.',
+      why: 'Lungimile trebuie puse în aceeași unitate înainte de a face raportul.',
+      right: 'AB are 20 cm, deci raportul este 20 : 5 = 4.',
+    },
+    {
+      wrong: 'Din 6/9 = 8/PQ rezultă PQ = 8 + 3 = 11 cm.',
+      why: 'Într-o proporție se înmulțește în cruce. Aceeași diferență nu păstrează raportul.',
+      right: '6 · PQ = 9 · 8, iar 9 · 8 = 72, deci PQ = 72 : 6 = 12 cm.',
+    },
+    {
+      wrong: 'AM = 6 cm și MB = 4 cm, deci AM/AB = 6/4.',
+      why: 'AB este tot segmentul, nu bucata MB.',
+      right: 'AB = 6 + 4 = 10 cm, deci AM : AB este 6 : 10, adică 3 : 5.',
+    },
   ],
   exercises: [
     { id: 'sp-proportie', make: (rng) => { const m = rng.int(2, 6); let n = rng.int(2, 9); if (n === m) n++; const u = rng.int(2, 5); const v = u + rng.int(1, 4); return ex(numQ(`<p><i>AB</i>/<i>CD</i> = <i>MN</i>/<i>PQ</i>, cu <i>AB</i> = ${m * u} cm, <i>CD</i> = ${n * u} cm, <i>MN</i> = ${m * v} cm. Cât are <i>PQ</i>?</p>`, n * v, `<p>${calc(`PQ = ${n * u} · ${m * v} : ${m * u} = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Se înmulțește, nu se adună diferența.']]), 'Scrie proporția.', 'Produsul extremilor = produsul mezilor.', 'Împarte la AB.'); } },
@@ -235,8 +248,21 @@ export const thalesLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">NC = 9 cm, AC = 15 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'AM/MB = NC/AN', right: 'AM/MB = AN/NC', why: 'Pe ambele laturi mergi în aceeași ordine, de la A spre bază.' },
-    { wrong: 'AM/MB = MN/BC', right: 'MN/BC = AM/AB', why: 'Segmentul paralel se compară cu tot AB, nu cu bucata MB.' },
+    {
+      wrong: 'AM = 4, MB = 6, AN = 6, deci 4/6 = NC/6.',
+      why: 'Pe ambele laturi mergi în aceeași ordine: întâi bucata de lângă A.',
+      right: 'AM/MB = AN/NC, deci 4 · NC = 36, iar NC = 36 : 4 = 9.',
+    },
+    {
+      wrong: 'AM = 4, AB = 10, BC = 15 și MN/BC = AM/MB, deci MN = 15 · 4 : 6 = 10.',
+      why: 'Segmentul paralel se compară cu toată latura AB, nu cu bucata MB.',
+      right: 'MN = 15 · 4 : 10 = 6.',
+    },
+    {
+      wrong: 'AM = 4, MB = 6, AN = 6, deci NC = 6 + 2 = 8.',
+      why: 'MB este cu 2 mai mare decât AM, dar proporția cere același raport, nu aceeași diferență.',
+      right: 'NC = 6 · 6 : 4 = 9.',
+    },
   ],
   exercises: [
     { id: 'th-nc', make: (rng) => { const m = rng.int(2, 5); let n = rng.int(2, 7); if (n === m) n++; const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>AN</i> = ${m * v} cm. Cât are <i>NC</i>?</p>`, n * v, `<p>${calc(`${m * u}/${n * u} = ${m * v}/NC ⇒ NC = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Nu aduna diferența: lucrează cu rapoarte.']], 'cm', () => cutSketch([side('A', 'M', m * u), side('M', 'B', n * u), side('A', 'N', m * v), side('N', 'C', '?', true)])), 'Scrie teorema lui Thales.', 'AM/MB = AN/NC.', 'Înmulțește în cruce.'); } },
@@ -273,7 +299,7 @@ const reciprocalProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Știm că <i>AM</i>/<i>MB</i> = <i>AN</i>/<i>NC</i>. Vrem să arătăm că <i>MN</i> ∥ <i>BC</i>.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
+        { text: 'Știm că <i>AM</i>/<i>MB</i> = <i>AN</i>/<i>NC</i>. Vrem să arătăm că <i>MN</i> ∥ <i>BC</i>.', why: 'Scriem ce știm și ce vrem să obținem.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
         { text: "Ducem prin <i>M</i> paralela la <i>BC</i>; ea taie <i>AC</i> în <i>N'</i>. În desen o punem, de probă, în alt loc, ca să vedem de ce asta nu se poate.", why: 'Prin M trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(['MQ', 'Q-dot', 'Q-lbl'], a) },
         { text: "Thales pentru <i>MN'</i>: <i>AM</i>/<i>MB</i> = <i>AN'</i>/<i>N'C</i>. Deci <i>AN'</i>/<i>N'C</i> = <i>AN</i>/<i>NC</i>.", why: 'Ambele rapoarte sunt egale cu AM/MB.', apply: () => undefined },
         { text: "Pe segmentul <i>AC</i> un singur punct îl împarte într-un raport dat, deci <i>N'</i> = <i>N</i> și <b><i>MN</i> ∥ <i>BC</i></b>.", why: "Dacă mergi de la A spre C, raportul AN'/N'C crește mereu, deci nu ia de două ori aceeași valoare.", apply: async (s2, a) => { s2.hide(['MQ', 'Q-dot', 'Q-lbl', 'MN']); await s2.show(['ok'], a); } },
@@ -346,8 +372,16 @@ export const reciprocaLesson: LessonDef = {
     answer: 'Răspuns: da, <i>MN</i> ∥ <i>BC</i>.',
   },
   pitfalls: [
-    { wrong: 'MB − AM = NC − AN, deci MN ∥ BC', right: 'se compară rapoartele', why: 'Diferențe egale nu garantează paralelismul.' },
-    { wrong: 'scriu direct AM/MB = AN/NC fără să verific', right: 'calculez fiecare raport separat', why: 'Egalitatea e ceea ce trebuie verificat.' },
+    {
+      wrong: 'AM = 3, MB = 5, AN = 4, NC = 6. Diferențele sunt egale cu 2, deci MN ∥ BC.',
+      why: 'Paralelismul cere rapoarte egale, nu diferențe egale.',
+      right: 'Primul raport este 3 : 5 = 0,6, al doilea este 4 : 6, cam 0,67. Diferă, deci MN nu e paralelă cu BC.',
+    },
+    {
+      wrong: 'Scriu direct AM/MB = AN/NC și trag concluzia că MN ∥ BC.',
+      why: 'Egalitatea rapoartelor este tocmai ce trebuie verificat.',
+      right: 'Calculez separat: 6 : 9 și 8 : 12 dau amândouă 2/3, deci MN ∥ BC.',
+    },
   ],
   exercises: [
     { id: 'rt-nc', make: (rng) => { const m = rng.int(2, 5); let n = rng.int(2, 7); if (n === m) n++; const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>AN</i> = ${m * v} cm. Cât trebuie să aibă <i>NC</i> ca <i>MN</i> ∥ <i>BC</i>?</p>`, n * v, `<p>${calc(`${m * u}/${n * u} = ${m * v}/NC ⇒ NC = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Rapoartele trebuie să fie egale, nu diferențele.']]), 'Pune condiția de egalitate a rapoartelor.', 'AM/MB = AN/NC.', 'Înmulțește în cruce.'); } },

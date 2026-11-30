@@ -108,8 +108,16 @@ export const fundamentalaLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">MN = 9 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'MN/BC = AM/MB', right: 'MN/BC = AM/AB', why: 'MB nu este latură a niciunuia dintre cele două triunghiuri.' },
-    { wrong: 'ΔAMN ∼ ΔACB', right: 'ΔAMN ∼ ΔABC', why: 'M îi corespunde lui B, iar N lui C.' },
+    {
+      wrong: 'MN ∥ BC, AM = 6, MB = 4, BC = 15, deci MN = 15 · 6 : 4 = 22,5.',
+      why: 'MB nu este latură a niciunuia dintre cele două triunghiuri. Latura corespunzătoare lui AM este AB.',
+      right: 'AB = 6 + 4 = 10, deci MN = 15 · 6 : 10 = 9.',
+    },
+    {
+      wrong: 'Cu MN ∥ BC scriu ΔAMN ∼ ΔACB.',
+      why: 'Ordinea vârfurilor arată ce corespunde cu ce.',
+      right: 'ΔAMN ∼ ΔABC: M corespunde lui B, iar N lui C.',
+    },
   ],
   exercises: [
     { id: 'tf-mn', make: (rng) => { const m = rng.int(2, 5); const t = m + rng.int(1, 5); const u = rng.int(1, 4); const w = rng.int(2, 5); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>AB</i> = ${t * u} cm, <i>BC</i> = ${t * w} cm. Cât are <i>MN</i>?</p>`, m * w, `<p>${calc(`MN = ${t * w} · ${m * u} : ${t * u} = ${m * w} cm`)}</p>`, [[t * w - (t - m) * u, 'Nu scădea rapoartele: înmulțește cu raportul AM/AB.']], 'cm', () => cutSketch([side('A', 'M', m * u), side('M', 'N', '?', true), side('B', 'C', t * w)], m / t)), 'Triunghiurile AMN și ABC sunt asemenea.', 'AM/AB = MN/BC.', 'Înmulțește în cruce.'); } },
@@ -148,7 +156,7 @@ const critProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Știm: ∢<i>A</i> = ∢<i>D</i> și ∢<i>B</i> = ∢<i>E</i>, iar <i>DE</i> &lt; <i>AB</i>.', apply: (s2, a) => s2.show(['def', 'D-dot', 'D-lbl', 'E-dot', 'E-lbl', 'F-dot', 'F-lbl', 'aA', 'aD', 'aB', 'aE'], a) },
+        { text: 'Știm: ∢<i>A</i> = ∢<i>D</i> și ∢<i>B</i> = ∢<i>E</i>, iar <i>DE</i> &lt; <i>AB</i>.', why: 'Notăm datele, ca să știm ce putem folosi.', apply: (s2, a) => s2.show(['def', 'D-dot', 'D-lbl', 'E-dot', 'E-lbl', 'F-dot', 'F-lbl', 'aA', 'aD', 'aB', 'aE'], a) },
         { text: 'Luăm <i>M</i> pe <i>AB</i> cu <i>AM</i> = <i>DE</i> și ducem <i>MN</i> ∥ <i>BC</i>.', why: 'Așa construim în triunghiul mare un triunghi despre care știm că e asemenea cu el.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
         { text: 'Δ<i>AMN</i> ∼ Δ<i>ABC</i>.', why: 'Teorema fundamentală a asemănării.', apply: (s2, a) => s2.show(['t'], a) },
         { text: 'Δ<i>AMN</i> ≡ Δ<i>DEF</i> (cazul ULU).', why: '∢A = ∢D, AM = DE și ∢AMN = ∢B = ∢E, ca unghiuri corespondente.', apply: () => undefined },
@@ -242,8 +250,21 @@ export const criteriiLesson: LessonDef = {
     answer: 'Răspuns: da, cu raportul de asemănare 3/2.',
   },
   pitfalls: [
-    { wrong: 'două laturi proporționale și un unghi oarecare egal ⇒ asemenea', right: 'unghiul trebuie să fie cel dintre laturi', why: 'Altfel pot ieși două forme diferite.' },
-    { wrong: 'laturile diferă cu 2 cm fiecare ⇒ asemenea', right: 'raportul trebuie să fie același', why: 'Asemănarea cere înmulțire cu același număr.' },
+    {
+      wrong: 'AB = 4, AC = 6, DE = 8, DF = 12 și ∢B = ∢E, deci triunghiurile sunt asemenea.',
+      why: 'La LUL unghiul egal trebuie să fie cel dintre cele două laturi.',
+      right: 'Ar ajunge ∢A = ∢D: 8 : 4 = 12 : 6 = 2, cu unghiul dintre laturi egal.',
+    },
+    {
+      wrong: 'Laturile 3, 4, 5 și 5, 6, 7 diferă cu câte 2, deci triunghiurile sunt asemenea.',
+      why: 'Asemănarea cere înmulțire cu același număr, nu adunare.',
+      right: '5 : 3, 6 : 4 și 7 : 5 sunt diferite. Asemenea cu 3, 4, 5 este, de exemplu, 6, 8, 10.',
+    },
+    {
+      wrong: 'Un triunghi cu 50° și 60° nu poate fi asemenea cu unul cu 60° și 70°.',
+      why: 'Mai întâi calculezi al treilea unghi.',
+      right: 'Al treilea unghi este 180° − 50° − 60° = 70°, deci au aceleași unghiuri: UU.',
+    },
   ],
   exercises: [
     { id: 'cr-lll', make: (rng) => { const k = rng.int(2, 5); const a = rng.int(3, 6); const b = a + 1; const c = a + 2; return ex(numQ(`<p>Triunghiuri asemenea: unul cu laturile ${a}, ${b}, ${c} cm, celălalt cu cea mai mică latură ${k * a} cm. Cât are cea mai mare latură a lui?</p>`, k * c, `<p>Raportul este ${k}: ${k} · ${c} = ${k * c} cm.</p>`, [[c + (k - 1) * a, 'Laturile se înmulțesc cu același număr.']]), 'Află raportul din laturile mici.', `Raportul este ${k}.`, 'Înmulțește latura mare.'); } },
