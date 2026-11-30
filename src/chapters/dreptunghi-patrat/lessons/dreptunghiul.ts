@@ -1,4 +1,5 @@
 import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { distinct } from '../mistakes';
 import { dragFig, segOv, dotOv, pathOv, rightOv } from '../../../core/dragfig';
 import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
@@ -92,11 +93,11 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Un dreptunghi are lungimea de ${L} cm și lățimea de ${l} cm. Cât e aria lui?</p>`,
         answer: ariaDreptunghi(L, l),
         unit: 'cm²',
-        mistakes: [
+        mistakes: distinct(ariaDreptunghi(L, l), [
           { value: perimetruDreptunghi(L, l), msg: 'Acesta e perimetrul. Aria e lungimea ori lățimea.' },
           { value: L + l, msg: 'Aria e un produs, nu o sumă.' },
           { value: (L * l) / 2, msg: 'Fără împărțire la 2: aceea e aria unui triunghi, jumătate din dreptunghi.' },
-        ],
+        ]),
         hints: ['Aria dreptunghiului = lungimea · lățimea.', `${L} · ${l}.`],
         explain: `<p>${calc(`${L} · ${l} = ${L * l} cm²`)}</p>`,
       };
@@ -113,10 +114,10 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Un dreptunghi are aria de ${S} cm² și lungimea de ${L} cm. Cât e lățimea?</p>`,
         answer: l,
         unit: 'cm',
-        mistakes: [
+        mistakes: distinct(l, [
           { value: S - L, msg: 'Aria e lungimea ori lățimea, deci lățimea = aria : lungime.' },
           { value: (2 * S) / L, msg: 'Nu se dublează aria: la dreptunghi nu există împărțire la 2.' },
-        ],
+        ]),
         hints: ['Aria = L · l.', `${S} = ${L} · l.`, `l = ${S} : ${L}.`],
         explain: `<p>${calc(`l = ${S} : ${L} = ${l} cm`)}</p>`,
       };
@@ -133,11 +134,11 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Un dreptunghi are perimetrul de ${P} cm și lungimea de ${L} cm. Cât e lățimea?</p>`,
         answer: l,
         unit: 'cm',
-        mistakes: [
+        mistakes: distinct(l, [
           { value: P - L, msg: 'Lungimea apare de două ori în perimetru.' },
           { value: P - 2 * L, msg: 'Ai scăzut corect lungimile, dar rămân două lățimi. Mai împarți la 2.' },
           { value: P / 2, msg: 'Acesta e semiperimetrul, adică L + l. Mai scazi lungimea.' },
-        ],
+        ]),
         hints: ['P = 2 · (L + l).', `L + l = ${P} : 2 = ${P / 2}.`, `l = ${P / 2} − ${L}.`],
         explain: `<p>${calc(`${P} : 2 = ${P / 2}`)}${calc(`l = ${P / 2} − ${L} = ${l} cm`)}</p>`,
       };
@@ -157,7 +158,7 @@ const quiz: QuestionGen[] = [
         figure: () => rectSketch(L, l, [{ a: 'A', b: 'B', t: `${L} cm` }, { a: 'A', b: 'D', t: `${l} cm` }]),
         answer: L * l,
         unit: 'cm²',
-        mistakes: [{ value: 2 * (L + l), msg: 'Acesta e perimetrul.' }],
+        mistakes: distinct(L * l, [{ value: 2 * (L + l), msg: 'Acesta e perimetrul.' }]),
         explain: `<p>${calc(`${L} · ${l} = ${L * l} cm²`)}</p>`,
       };
     },
@@ -172,10 +173,10 @@ const quiz: QuestionGen[] = [
         prompt: `<p>Un dreptunghi are laturile de ${L} cm și ${l} cm. Cât e perimetrul?</p>`,
         answer: 2 * (L + l),
         unit: 'cm',
-        mistakes: [
+        mistakes: distinct(2 * (L + l), [
           { value: L + l, msg: 'Fiecare latură apare de două ori.' },
           { value: L * l, msg: 'Aceasta e aria.' },
-        ],
+        ]),
         explain: `<p>${calc(`2 · (${L} + ${l}) = ${2 * (L + l)} cm`)}</p>`,
       };
     },
@@ -261,9 +262,21 @@ export const dreptunghiLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'aria = 2 · (L + l)', right: 'aria = L · l', why: '2 · (L + l) e perimetrul: lungimea gardului, nu suprafața.' },
-    { wrong: 'OA = AC', right: 'OA = AC : 2', why: 'O e mijlocul diagonalei.' },
-    { wrong: 'diagonalele sunt perpendiculare', right: 'diagonalele sunt egale', why: 'Perpendiculare sunt doar dacă dreptunghiul e pătrat.' },
+    {
+      wrong: 'Dreptunghi cu laturile de 8 cm și 6 cm: aria = 2 · (8 + 6) = 28 cm².',
+      why: '2 · (8 + 6) este perimetrul: lungimea gardului, nu suprafața.',
+      right: 'Aria = 8 · 6 = 48 cm².',
+    },
+    {
+      wrong: 'Diagonala AC = 10 cm, deci OA = 10 cm.',
+      why: 'O este mijlocul diagonalei, nu capătul ei.',
+      right: 'OA = 10 : 2 = 5 cm.',
+    },
+    {
+      wrong: 'Dreptunghiul de 8 cm și 6 cm are diagonalele perpendiculare.',
+      why: 'La dreptunghi diagonalele sunt perpendiculare numai dacă el este pătrat.',
+      right: 'Știm sigur că AC = BD = 10 cm. Perpendiculare ar fi dacă laturile ar fi egale.',
+    },
   ],
   exercises,
   quiz,

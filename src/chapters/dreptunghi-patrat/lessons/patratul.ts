@@ -1,4 +1,5 @@
 import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { distinct } from '../mistakes';
 import { dragFig, segOv, dotOv, pathOv, rightOv, ticksOv } from '../../../core/dragfig';
 import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig, type SideLabel } from '../../../core/sketchfig';
@@ -106,10 +107,10 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Un pătrat are latura de ${l} cm. Cât e aria lui?</p>`,
         answer: ariaPatrat(l),
         unit: 'cm²',
-        mistakes: [
+        mistakes: distinct(ariaPatrat(l), [
           { value: 4 * l, msg: 'Acesta e perimetrul. Aria e latura înmulțită cu ea însăși.' },
           { value: 2 * l, msg: 'l² înseamnă l · l, nu 2 · l.' },
-        ],
+        ]),
         hints: ['Aria pătratului = latura · latura.', `${l} · ${l}.`],
         explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
       };
@@ -125,11 +126,11 @@ const exercises: ExerciseGen[] = [
         prompt: `<p>Un pătrat are perimetrul de ${P} cm. Cât e aria lui?</p>`,
         answer: l * l,
         unit: 'cm²',
-        mistakes: [
+        mistakes: distinct(l * l, [
           { value: P * P, msg: 'Întâi afli latura (perimetrul : 4), apoi o ridici la pătrat.' },
           { value: (P / 2) ** 2, msg: 'Pătratul are 4 laturi, deci latura = perimetrul : 4.' },
           { value: l, msg: `${l} cm e latura. Aria e latura la pătrat.` },
-        ],
+        ]),
         hints: ['Din perimetru afli latura.', `l = ${P} : 4 = ${l} cm.`, `aria = ${l}².`],
         explain: `<p>${calc(`l = ${P} : 4 = ${l} cm`)}${calc(`aria = ${l}² = ${l * l} cm²`)}</p>`,
       };
@@ -166,7 +167,7 @@ const quiz: QuestionGen[] = [
         figure: () => sqSketch(l, [{ a: 'A', b: 'B', t: `${l} cm` }]),
         answer: l * l,
         unit: 'cm²',
-        mistakes: [{ value: 4 * l, msg: 'Acesta e perimetrul.' }],
+        mistakes: distinct(l * l, [{ value: 4 * l, msg: 'Acesta e perimetrul.' }]),
         explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
       };
     },
@@ -180,10 +181,10 @@ const quiz: QuestionGen[] = [
         prompt: `<p>Un pătrat are aria de ${l * l} cm². Cât are latura?</p>`,
         answer: l,
         unit: 'cm',
-        mistakes: [
+        mistakes: distinct(l, [
           { value: (l * l) / 4, msg: 'Latura nu e aria împărțită la 4. Cauți numărul care, înmulțit cu el însuși, dă aria.' },
           { value: (l * l) / 2, msg: 'Cauți un număr care, înmulțit cu el însuși, dă aria.' },
-        ],
+        ]),
         explain: `<p>${calc(`${l} · ${l} = ${l * l}`)}, deci latura are ${l} cm.</p>`,
       };
     },
@@ -275,9 +276,21 @@ export const patratLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'aria = 4 · l', right: 'aria = l · l', why: '4 · l e perimetrul.' },
-    { wrong: 'aria = d²', right: 'aria = d² : 2', why: 'Pătratul construit pe diagonală e de două ori mai mare decât pătratul inițial.' },
-    { wrong: 'd = 2 · l', right: 'd = l√2 ≈ 1,41 · l', why: 'Diagonala e mai scurtă decât două laturi puse cap la cap.' },
+    {
+      wrong: 'Latura pătratului este 6 cm, deci aria = 4 · 6 = 24 cm².',
+      why: '4 · 6 este perimetrul. Aria este latura înmulțită cu ea însăși.',
+      right: 'Aria = 6 · 6 = 36 cm².',
+    },
+    {
+      wrong: 'Diagonala pătratului este 8 cm, deci aria = 8² = 64 cm².',
+      why: 'Pătratul construit pe diagonală este de două ori mai mare decât pătratul inițial.',
+      right: 'Aria = 8² : 2 = 32 cm².',
+    },
+    {
+      wrong: 'Latura este 5 cm, deci diagonala = 2 · 5 = 10 cm.',
+      why: 'Diagonala este mai scurtă decât două laturi puse cap la cap.',
+      right: 'd² = 5² + 5² = 50, deci d = 5√2 ≈ 7,07 cm.',
+    },
   ],
   exercises,
   quiz,

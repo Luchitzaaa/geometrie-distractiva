@@ -32,8 +32,8 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   'dreptunghi-patrat': {
     'ce-sunt-dreptunghiul-si-patratul': `<p>Ușile, foile de caiet, ecranele și cărămizile sunt dreptunghiuri. Pătrățelele din caiet, plăcile de faianță și tabla de șah sunt pătrate.</p>`,
-    dreptunghiul: `<p>Când montează o ramă sau toarnă fundația unei case, meseriașii măsoară cele două diagonale. Dacă ies egale, colțurile sunt drepte.</p>`,
-    patratul: `<p>Pliază o batistă pătrată pe diagonală: cele două jumătăți se suprapun exact, iar pliul taie colțul în două unghiuri de 45°.</p>`,
+    dreptunghiul: `<p>Cine montează o ramă verifică întâi că marginile opuse sunt egale, apoi măsoară cele două diagonale. Dacă și ele ies egale, colțurile sunt drepte. O ramă dreaptă de 60 cm pe 80 cm are diagonala de 100 cm, pentru că 60² + 80² = 100².</p>`,
+    patratul: `<p>Pliază o batistă pătrată pe diagonală: cele două jumătăți se suprapun exact, iar pliul taie colțul în două unghiuri de 45°. Printr-un teren pătrat cu latura de 10 m, drumul pe diagonală are 10√2 ≈ 14,14 m, iar pe două margini 10 + 10 = 20 m.</p>`,
   },
   romb: {
     'ce-este-rombul': `<p>Romburile apar pe zmeie, pe gardurile din plasă de sârmă și pe semnul de „drum cu prioritate”.</p>`,
