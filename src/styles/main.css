@@ -1855,7 +1855,7 @@ input[type='file'] {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1rem;
-  margin-top: 1rem;
+  margin: 0.5rem 0 1rem;
 }
 .example-box .hand-note {
   margin-top: 0;

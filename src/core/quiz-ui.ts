@@ -1,5 +1,5 @@
 // Interfața pentru întrebări, exerciții cu indicii și mini-quiz.
-import { h, rich, clear, nextId } from './dom';
+import { h, rich, clear, nextId, replaceInPlace } from './dom';
 import { checkNumeric } from './quiz';
 import { nudge, reducedMotion } from './motion';
 import { makeRng, freshSeed } from './rng';
@@ -293,7 +293,7 @@ export function renderQuiz(
         summary.hidden = false;
         summary.append(
           h('p', {}, `Din prima: ${good} din ${chosen.length}. `, verdictLine(score)),
-          h('button', { type: 'button', class: 'btn', onclick: run }, 'Încă o dată, cu alte numere'),
+          h('button', { type: 'button', class: 'btn', onclick: again }, 'Încă o dată, cu alte numere'),
         );
         opts.onScore?.(score);
       }
@@ -315,6 +315,10 @@ export function renderQuiz(
     updateStatus();
     root.append(status, ol, summary);
   };
+  const again = () => {
+    run();
+    root.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
   run();
   return root;
 }
@@ -330,7 +334,6 @@ function verdictLine(score: number): string {
 export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => void, onWrong?: (what: string) => void): HTMLElement {
   const root = h('div', { class: 'exercise' });
   const draw = () => {
-    clear(root);
     const ex: Exercise = gen.make(makeRng(freshSeed()));
     const head = h(
       'div',
@@ -363,7 +366,7 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
         if (q.querySelector('.q-feedback.ok')) onSolved?.();
       });
     });
-    root.append(head, q, hintsBox, hintBtn);
+    replaceInPlace(root, head, q, hintsBox, hintBtn);
   };
   draw();
   return root;
@@ -373,10 +376,10 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
 export function practiceItem(gen: QuestionGen, n: number, onFirst?: (firstTry: boolean, mistake?: string) => void): HTMLElement {
   const root = h('div', { class: 'exercise' });
   const draw = () => {
-    clear(root);
     const seed = freshSeed();
     const q = gen.make(makeRng(seed));
-    root.append(
+    replaceInPlace(
+      root,
       h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
       renderQuestion(q, seed + 1, (e) => onFirst?.(e.firstTry, e.mistake)),
     );

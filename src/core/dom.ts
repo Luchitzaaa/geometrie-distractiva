@@ -34,5 +34,17 @@ export function clear(el: Element): void {
   while (el.firstChild) el.removeChild(el.firstChild);
 }
 
+/**
+ * Schimbă conținutul unei cutii fără să mute pagina de sub ochii elevului. Conținutul nou se pune
+ * dintr-o singură mișcare (o cutie golită, chiar și o clipă, face browserul să deruleze), iar dacă
+ * browserul tot a mișcat pagina, o punem la loc.
+ */
+export function replaceInPlace(box: Element, ...nodes: (Node | string)[]): void {
+  const top = box.getBoundingClientRect().top;
+  box.replaceChildren(...nodes);
+  const moved = box.getBoundingClientRect().top - top;
+  if (Math.abs(moved) > 0.5) window.scrollBy({ top: moved, behavior: 'instant' });
+}
+
 let uid = 0;
 export const nextId = (prefix = 'id'): string => `${prefix}-${++uid}`;

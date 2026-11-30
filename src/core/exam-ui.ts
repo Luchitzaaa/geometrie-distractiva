@@ -1,6 +1,6 @@
 // Probleme ca la Evaluarea Națională: elevul rezolvă pe caiet, apoi deschide baremul și își bifează singur pașii.
 // Formatul urmează modelul oficial: la Subiectul al III-lea, a) are 2 puncte, b) are 3, câte 1 p pe pas.
-import { h, rich, clear } from './dom';
+import { h, rich, replaceInPlace } from './dom';
 import { makeRng, freshSeed } from './rng';
 import { withReplay } from './choreo';
 import type { ExamGen, SchoolProof } from './types';
@@ -8,16 +8,17 @@ import type { ExamGen, SchoolProof } from './types';
 export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, total: number) => void): HTMLElement {
   const root = h('div', { class: 'exam' });
   const draw = () => {
-    clear(root);
     const pb = gen.make(makeRng(freshSeed()));
     const total = pb.parts.reduce((s, p) => s + p.barem.reduce((t, b) => t + b.points, 0), 0);
-    root.append(
+    // problema nouă se construiește deoparte și intră în pagină dintr-o dată
+    const next = h('div', {});
+    next.append(
       h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('span', { class: 'exam-pts' }, `${total} puncte`), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
       rich('div', pb.prompt, 'q-prompt'),
     );
-    if (pb.figure) root.appendChild(h('div', { class: 'q-figure' }, withReplay(pb.figure())));
+    if (pb.figure) next.appendChild(h('div', { class: 'q-figure' }, withReplay(pb.figure())));
     // „a)” și „b)”, ca pe foaia de examen
-    root.appendChild(h('ul', { class: 'exam-tasks' }, ...pb.parts.map((p) => h('li', {}, h('b', { class: 'part-label' }, p.label), ' ', rich('span', p.task)))));
+    next.appendChild(h('ul', { class: 'exam-tasks' }, ...pb.parts.map((p) => h('li', {}, h('b', { class: 'part-label' }, p.label), ' ', rich('span', p.task)))));
     const sum = h('p', { class: 'exam-sum', 'aria-live': 'polite' });
     const barem = h('div', { class: 'exam-barem', hidden: true });
     const boxes: { el: HTMLInputElement; points: number }[] = [];
@@ -42,12 +43,13 @@ export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, t
       open.hidden = true;
       update();
     });
-    root.append(
+    next.append(
       h('p', { class: 'muted' }, 'Rezolvă pe caiet, cu toate justificările. Apoi deschide baremul și bifează doar pașii pe care i-ai scris și tu. Orice rezolvare corectă e bună, chiar dacă e alta decât cea din barem.'),
       open,
       barem,
       sum,
     );
+    replaceInPlace(root, ...next.childNodes);
   };
   draw();
   return root;

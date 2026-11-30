@@ -7,8 +7,8 @@ import type { Plugin } from 'vite';
  * iar fonturile folosite imediat sunt preîncărcate, ca textul să nu sară când se schimbă fontul.
  */
 function inlineCssAndPreloadFonts(): Plugin {
-  // toate trei: fără preîncărcare, textul sare când sosesc fonturile (măsurat: CLS 0,09 și scor mai mic)
-  const PRELOAD = [/literata-latin-400-normal.*\.woff2$/, /literata-latin-600-normal.*\.woff2$/, /caveat-latin-500-normal.*\.woff2$/];
+  // fără preîncărcare, textul sare când sosesc fonturile (măsurat: CLS până la 0,23, de la fontul cursiv)
+  const PRELOAD = [/literata-latin-400-normal.*\.woff2$/, /literata-latin-400-italic.*\.woff2$/,/literata-latin-600-normal.*\.woff2$/, /caveat-latin-500-normal.*\.woff2$/];
   return {
     name: 'caiet-inline-css',
     apply: 'build',

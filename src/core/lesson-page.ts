@@ -1,5 +1,5 @@
 // Pagina unei lecții, asamblată din definiția ei. Același șablon pentru orice capitol.
-import { h, rich } from './dom';
+import { h, rich, replaceInPlace } from './dom';
 import { renderProof } from './stepper';
 import { withReplay } from './choreo';
 import { renderQuiz, renderExercise, practiceItem } from './quiz-ui';
@@ -159,17 +159,17 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
         const solved = solvedFrom(pool, freshSeed());
         if (!solved) return;
         count++;
-        box.replaceChildren(h('p', { class: 'hand-note' }, `Problema ${count + 1}, cu alte numere`), ...solved);
+        replaceInPlace(box, h('p', { class: 'hand-note' }, `Problema ${count + 1}, cu alte numere`), ...solved);
         back.hidden = false;
-        box.scrollIntoView({ block: 'nearest' });
       });
       back.addEventListener('click', () => {
         count = 0;
-        box.replaceChildren(...original());
+        replaceInPlace(box, ...original());
         back.hidden = true;
       });
       if (solvedFrom(pool, 1)) controls.append(more, back);
-      return [box, controls];
+      // butoanele stau deasupra problemei: când ea se schimbă (mai lungă sau mai scurtă), ele nu se mișcă
+      return [controls, box];
     });
   }
 
