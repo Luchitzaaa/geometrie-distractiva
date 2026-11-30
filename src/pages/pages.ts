@@ -11,7 +11,7 @@ import { chapters, findChapter, findGen, lessonOfGen } from '../chapters/registr
 import type { Chapter, LessonDef } from '../core/types';
 
 function lessonPct(c: Chapter, l: LessonDef): number {
-  return progress.lessonScore(progress.getLesson(c.id, l.id), l.exercises?.length ?? 0, !!l.proof, l.kind === 'intro');
+  return progress.lessonScore(progress.getLesson(c.id, l.id), l.exercises?.length ?? 0, !!l.proof, l.kind === 'intro' && !l.quiz?.length);
 }
 
 /** Starea unei lecții, pentru nota de pe margine. */

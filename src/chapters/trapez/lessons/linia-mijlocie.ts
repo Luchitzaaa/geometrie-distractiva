@@ -12,6 +12,7 @@ import { sketch } from '../sketch';
 import { linieMijlocie, segmentDiagonale, bazaDinLm, perimetru } from '../formulas';
 import { g, sym } from '../../../core/glossary';
 import { hitSeg, hitPoint } from '../explain-figure';
+import { popBazaMare, popBazaMica, popLaturaAD, popLaturaBC } from '../popups';
 import { etajera } from '../scenes/etajera';
 
 // Literele din formulă sunt apăsabile: B, b și Lm se aprind și pe desen.
@@ -54,29 +55,29 @@ function exploreMount(host: HTMLElement): void {
       textOverlay((m) => ({ p: pt((m.M.x + m.N.x) / 2, m.M.y - 10), t: cmv(m.Lm) }), 'lbl val em mn-part'),
       // ținte de apăsat: fiecare spune ce e și cât are acum
       hitSeg((m) => [m.v.A, m.v.B], 'baza mare AB', (m) => ({
-        title: 'baza mare, AB',
-        live: `Acum: B = ${cmv(m.B)}`,
+        ...popBazaMare(m),
         short: 'Cea mai lungă dintre laturile paralele. În formula liniei mijlocii e B.',
         see: [{ chapter: 'trapez', lesson: 'ce-este-trapezul' }],
       }), 'B'),
       hitSeg((m) => [m.v.D, m.v.C], 'baza mică CD', (m) => ({
-        title: 'baza mică, CD',
-        live: `Acum: b = ${cmv(m.b)}`,
+        ...popBazaMica(m),
         short: 'Cea mai scurtă dintre laturile paralele. În formula liniei mijlocii e b.',
       }), 'b'),
       hitSeg((m) => [m.M, m.N], 'linia mijlocie MN', (m) => ({
         title: 'linia mijlocie, MN',
         live: `Acum: MN = ${cmv(m.Lm)} = (${num(m.B)} + ${num(m.b)}) : 2`,
         short: 'Unește mijloacele laturilor neparalele. E paralelă cu bazele și are cât media lor.',
+        long: `Bazele au ${cmv(m.B)} și ${cmv(m.b)}. Adunate dau ${cmv(m.B + m.b)}, iar jumătate din sumă este ${cmv(m.Lm)}.`,
         why: 'Pașii sunt mai jos, la „De ce e adevărat”: se prelungește DN până la baza mare și se folosește linia mijlocie dintr-un triunghi.',
+        alt: 'Imaginează-ți că baza mică alunecă spre baza mare și crește pe drum. La jumătatea drumului are exact cât MN.',
       }), 'Lm'),
       hitSeg((m) => [m.v.A, m.v.D], 'latura neparalelă AD', (m) => ({
-        title: 'latura neparalelă, AD',
+        ...popLaturaAD(m),
         live: `Acum: AD = ${cmv(m.AD)}, deci AM = MD = ${cmv(m.AD / 2)}`,
         short: 'Una dintre laturile care nu sunt baze. Pe ea stă M, chiar la mijloc. Lungimea ei nu intră în formula liniei mijlocii.',
       })),
       hitSeg((m) => [m.v.B, m.v.C], 'latura neparalelă BC', (m) => ({
-        title: 'latura neparalelă, BC',
+        ...popLaturaBC(m),
         live: `Acum: BC = ${cmv(m.BC)}, deci BN = NC = ${cmv(m.BC / 2)}`,
         short: 'Cealaltă latură care nu e bază. Pe ea stă N, chiar la mijloc.',
       })),
@@ -84,11 +85,15 @@ function exploreMount(host: HTMLElement): void {
         title: 'punctul M',
         live: `Acum: AM = MD = ${cmv(m.AD / 2)}`,
         short: 'Mijlocul laturii AD: o împarte în două bucăți egale. Liniuța simplă de pe desen arată bucățile egale.',
+        long: `AD are ${cmv(m.AD)}. Jumătate înseamnă ${cmv(m.AD / 2)}, deci M stă la această distanță și de A, și de D.`,
+        alt: 'Dacă ai îndoi o ață cât AD astfel încât capătul din A să ajungă peste D, îndoitura ar cădea în M.',
       })),
       hitPoint((m) => m.N, 'punctul N', (m) => ({
         title: 'punctul N',
         live: `Acum: BN = NC = ${cmv(m.BC / 2)}`,
         short: 'Mijlocul laturii BC. Liniuța dublă de pe desen arată cele două bucăți egale.',
+        long: `BC are ${cmv(m.BC)}. Jumătate înseamnă ${cmv(m.BC / 2)}, deci N stă la această distanță și de B, și de C.`,
+        alt: 'O furnică ce merge de la B la C a făcut jumătate din drum exact când ajunge în N.',
       })),
     ],
     // după ce s-a desenat trapezul, segmentul se plimbă singur între baze
@@ -477,19 +482,19 @@ export const liniaMijlocie: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'Lm = B + b',
-      right: 'Lm = (B + b) : 2',
-      why: 'Linia mijlocie e mai scurtă decât baza mare. B + b e mai lung decât ambele baze, deci clar ai uitat împărțirea la 2.',
+      wrong: 'B = 10, b = 4, deci Lm = 10 + 4 = 14 cm.',
+      why: 'Linia mijlocie nu poate fi mai lungă decât baza mare. Lipsește împărțirea la 2.',
+      right: 'Lm = (10 + 4) : 2 = 7 cm.',
     },
     {
-      wrong: 'linia mijlocie = înălțimea, pentru că e „la mijloc”',
-      right: 'Lm e paralelă cu bazele, iar h e perpendiculară pe ele',
-      why: `Sunt segmente diferite, cu direcții diferite. Când o problemă îți dă și ${g('inaltime-trapez', 'înălțimea')}, de multe ori e doar o dată în plus.`,
+      wrong: 'h = 5 cm, deci și linia mijlocie are 5 cm, că e „la mijloc”.',
+      why: 'Sunt segmente diferite: linia mijlocie e paralelă cu bazele, iar înălțimea e perpendiculară pe ele.',
+      right: 'Cu B = 10 și b = 4: Lm = (10 + 4) : 2 = 7 cm, oricât ar fi h.',
     },
     {
-      wrong: 'MN unește mijloacele bazelor',
-      right: 'MN unește mijloacele laturilor neparalele',
-      why: `Bazele sunt laturile paralele. Linia mijlocie le „ocolește”: pleacă de pe o ${g('latura-neparalela', 'latură neparalelă')} și ajunge pe cealaltă.`,
+      wrong: 'MN unește mijlocul lui AB cu mijlocul lui CD.',
+      why: 'AB și CD sunt bazele. Linia mijlocie nu pornește de pe ele.',
+      right: 'MN unește mijlocul lui AD cu mijlocul lui BC, adică mijloacele laturilor neparalele.',
     },
   ],
   exercises,

@@ -258,19 +258,19 @@ export const dreptunghic: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'unghiurile drepte sunt ∢A și ∢C',
-      right: 'unghiurile drepte sunt ∢A și ∢D',
-      why: 'Unghiurile drepte stau pe aceeași latură, cea perpendiculară pe baze. Dacă ∢A = 90°, din ∢A + ∢D = 180° iese și ∢D = 90°.',
+      wrong: 'Trapezul e dreptunghic, deci ∢A = ∢C = 90°.',
+      why: 'Unghiurile drepte stau pe aceeași latură neparalelă. Din ∢A = 90° iese ∢D = 180° − 90° = 90°.',
+      right: '∢A = ∢D = 90°.',
     },
     {
-      wrong: 'h = BC',
-      right: 'h = AD',
-      why: 'BC e latura oblică și e mai lungă decât înălțimea. Înălțimea e latura care face unghi drept cu bazele.',
+      wrong: 'B = 10, b = 7, AD = 4, BC = 5, deci h = BC = 5 cm.',
+      why: 'BC e latura oblică. Înălțimea e latura care face unghi drept cu bazele.',
+      right: 'h = AD = 4 cm.',
     },
     {
-      wrong: 'BC² = h² + ((B − b) : 2)²',
-      right: 'BC² = h² + (B − b)²',
-      why: 'Împărțirea la 2 merge la isoscel, unde diferența bazelor se împarte la două colțuri. La trapezul dreptunghic ea stă toată în colțul de lângă B.',
+      wrong: 'B = 10, b = 7, h = 4, deci BC² = 4² + ((10 − 7) : 2)².',
+      why: 'Împărțirea la 2 e de la trapezul isoscel. Aici toată diferența bazelor e în colțul de lângă B.',
+      right: 'BC² = 4² + (10 − 7)² = 25, deci BC = 5 cm.',
     },
   ],
   exercises,

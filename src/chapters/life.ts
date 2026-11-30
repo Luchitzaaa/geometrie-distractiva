@@ -4,15 +4,15 @@ import type { LessonDef } from '../core/types';
 
 const LIFE: Record<string, Record<string, string>> = {
   trapez: {
-    'ce-este-trapezul': `<p>Uită-te la o găleată din profil, la un abajur sau la acoperișul unei case: jos e mai lat, sus mai îngust, iar marginea de sus și cea de jos sunt paralele. Toate sunt trapeze.</p>`,
-    'linia-mijlocie': `<p>Un raft cu trei poliței, mai lat jos și mai îngust sus. Polița din mijloc are exact media celor două: dacă jos are 80 cm și sus 40 cm, la mijloc are 60 cm.</p>`,
-    'segmentul-dintre-diagonale': `<p>Segmentul acesta nu apare des în viața de zi cu zi. E mai degrabă o unealtă: te antrenează să folosești linia mijlocie în triunghi de două ori și te ajută la probleme unde afli o bază din linia mijlocie și din <i>PQ</i>.</p>`,
-    'aria-si-perimetrul': `<p>Un strat de flori în formă de trapez: aria îți spune câte flori încap (sau cât pământ de flori cumperi), iar perimetrul îți spune câți metri de gard îți trebuie în jurul lui.</p>`,
-    'unghiurile-alaturate': `<p>O scară sprijinită de un raft cu polițe paralele: cât de înclinată e scara față de o poliță, cu atât mai „deschisă” e față de cealaltă. Cele două unghiuri fac împreună mereu 180°.</p>`,
-    'isoscel-unghiurile': `<p>Un acoperiș simetric, văzut din față: cele două pante sunt la fel de înclinate. Dacă una ar fi mai abruptă, acoperișul n-ar mai fi simetric.</p>`,
-    'isoscel-diagonalele': `<p>La o masă în formă de trapez isoscel, cele două sfori întinse în cruce, de la un colț la cel opus, ies exact la fel de lungi. Asta e un mod rapid de a verifica dacă masa e simetrică.</p>`,
-    'isoscel-proiectia': `<p>Proiecția unei laturi pe bază e <b>umbra</b> ei atunci când soarele e chiar deasupra. Latura oblică e „bățul”, înălțimea e cât de sus ajunge, iar proiecția e umbra de pe jos. Cele trei formează un triunghi dreptunghic.</p>`,
-    'trapezul-dreptunghic': `<p>O rampă pentru biciclete lipită de un perete: peretele e vertical (unghi drept cu podeaua), iar rampa e latura oblică. Profilul rampei împreună cu peretele formează un trapez dreptunghic.</p>`,
+    'ce-este-trapezul': `<p>O găleată sau un abajur văzute din profil au formă de trapez: marginea de sus e paralelă cu cea de jos, iar lateralele sunt înclinate. La un acoperiș cu patru pante, unele dintre ele sunt tot trapeze.</p>`,
+    'linia-mijlocie': `<p>O etajeră mai lată jos decât sus, cu lateralele drepte. Dacă polița de jos are 80 cm, cea de sus 40 cm, iar a treia stă exact la jumătatea înălțimii, aceasta trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
+    'segmentul-dintre-diagonale': `<p>Pentru segmentul acesta nu avem un exemplu bun din viața de zi cu zi. E o unealtă: te antrenează să folosești de două ori linia mijlocie în triunghi și te ajută la problemele în care afli bazele din linia mijlocie și din <i>PQ</i>.</p>`,
+    'aria-si-perimetrul': `<p>La un strat de flori în formă de trapez, cu laturile paralele de 3 m și 2 m, aflate la 1 m una de alta, aria este (3 + 2) · 1 : 2 = 2,5 m². Aria îți spune cât pământ acoperi, iar perimetrul câți metri de bordură pui de jur împrejur.</p>`,
+    'unghiurile-alaturate': `<p>O scară sprijinită pe podea și pe marginea unui pod paralel cu podeaua: dacă la podea face un unghi de 70°, sus, de aceeași parte, face 180° − 70° = 110°.</p>`,
+    'isoscel-unghiurile': `<p>Fața unui acoperiș simetric cu vârful retezat: cele două margini înclinate au aceeași lungime, deci fac același unghi cu streașina. Dacă una ar fi mai abruptă, lungimile n-ar mai fi egale.</p>`,
+    'isoscel-diagonalele': `<p>Ai tăiat un blat în formă de trapez și vrei să vezi dacă e simetric. Măsori cele două diagonale: la un trapez, ele ies egale numai dacă laturile neparalele sunt egale.</p>`,
+    'isoscel-proiectia': `<p>Un cort văzut din față, cu acoperișul plat: jos are 3 m lățime, sus 1,6 m, iar pereții înclinați sunt la fel de lungi. Fiecare perete „iese” în lateral cu (3 − 1,6) : 2 = 0,7 m față de acoperiș.</p>`,
+    'trapezul-dreptunghic': `<p>O rampă de skate lipită de un perete, cu o platformă dreaptă sus. Din profil vezi podeaua, platforma paralelă cu ea, peretele care face unghi drept cu amândouă și partea înclinată pe care cobori.</p>`,
   },
   triunghi: {
     'ce-este-triunghiul': `<p>Triunghiul e figura care nu se deformează: de aceea îl vezi la stâlpii de înaltă tensiune, la macarale și la poduri. Un dreptunghi din bețe se strâmbă ușor, unul cu o diagonală (adică din două triunghiuri) rămâne fix.</p>`,

@@ -271,19 +271,19 @@ export const segmentDiag: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'Ls = (B + b) : 2',
-      right: 'Ls = (B − b) : 2',
-      why: 'Cu plus e linia mijlocie. Ls e doar bucata din mijlocul liniei mijlocii, deci trebuie să iasă mai mic.',
+      wrong: 'B = 12, b = 4, deci Ls = (12 + 4) : 2 = 8 cm.',
+      why: 'Cu plus ai calculat linia mijlocie. PQ e doar o bucată din ea, deci trebuie să iasă mai mic.',
+      right: 'Ls = (12 − 4) : 2 = 4 cm.',
     },
     {
-      wrong: 'Ls = B − b',
-      right: 'Ls = (B − b) : 2',
-      why: 'Ai uitat împărțirea. Gândește-te: B − b poate fi chiar mai lung decât linia mijlocie, iar Ls e o parte din ea.',
+      wrong: 'B = 12, b = 4, deci Ls = 12 − 4 = 8 cm.',
+      why: 'Lipsește împărțirea la 2. Aici 8 cm are toată linia mijlocie, iar PQ e numai o parte din ea.',
+      right: 'Ls = (12 − 4) : 2 = 4 cm.',
     },
     {
-      wrong: 'PQ unește mijloacele laturilor neparalele',
-      right: 'PQ unește mijloacele diagonalelor',
-      why: 'Ambele segmente stau pe aceeași dreaptă. Dar MN e linia mijlocie întreagă, iar PQ e doar bucata dintre diagonale.',
+      wrong: 'PQ unește mijlocul lui AD cu mijlocul lui BC.',
+      why: 'Acelea sunt M și N, iar MN e linia mijlocie întreagă.',
+      right: 'P și Q sunt mijloacele diagonalelor BD și AC.',
     },
   ],
   exercises,

@@ -247,19 +247,19 @@ export const unghiuriLesson: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: '∢A + ∢B = 180°',
-      right: '∢A + ∢D = 180°',
-      why: '∢A și ∢B stau pe aceeași bază. Perechea suplementară e de-a lungul unei laturi neparalele: A cu D, B cu C.',
+      wrong: '∢A = 70°, deci ∢B = 180° − 70° = 110°.',
+      why: '∢A și ∢B stau pe aceeași bază. Suma de 180° e pentru unghiurile de la capetele unei laturi neparalele.',
+      right: '∢D = 180° − 70° = 110°. Despre ∢B, doar din ∢A nu aflăm nimic.',
     },
     {
-      wrong: '∢A = ∢D',
-      right: '∢A + ∢D = 180°',
-      why: 'Sunt egale doar dacă fiecare are 90°, adică la trapezul dreptunghic. În rest, unul e ascuțit și celălalt obtuz.',
+      wrong: '∢A = 70°, deci și ∢D = 70°.',
+      why: 'Pe o latură neparalelă unghiurile se completează până la 180°. Sunt egale numai când amândouă au 90°.',
+      right: '∢D = 180° − 70° = 110°.',
     },
     {
-      wrong: 'suma unghiurilor trapezului = 180°',
-      right: 'suma = 360°',
-      why: 'Ca la orice patrulater. Ai două perechi, fiecare de 180°.',
+      wrong: '∢A + ∢B + ∢C + ∢D = 180°.',
+      why: '180° e suma unghiurilor într-un triunghi. Trapezul are două perechi care fac fiecare 180°.',
+      right: 'De exemplu: 70° + 60° + 120° + 110° = 360°.',
     },
   ],
   exercises,

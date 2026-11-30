@@ -261,19 +261,19 @@ export const isoUnghiuri: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'orice trapez are ∢A = ∢B',
-      right: 'doar trapezul isoscel are ∢A = ∢B',
-      why: 'E capcana numărul unu din capitol. Înainte să folosești proprietatea, verifică în enunț că scrie „isoscel” sau că AD = BC.',
+      wrong: 'ABCD e trapez și ∢A = 70°, deci ∢B = 70°.',
+      why: 'Egalitatea e adevărată la trapezul isoscel. Enunțul trebuie să spună „isoscel” sau AD = BC.',
+      right: 'Dacă AD = BC, atunci ∢B = 70°. Fără această informație nu știm cât e ∢B.',
     },
     {
-      wrong: '∢A = ∢C',
-      right: '∢A = ∢B',
-      why: '∢A și ∢C sunt opuse. Egalitatea e între unghiurile de lângă aceeași bază.',
+      wrong: 'Trapezul e isoscel și ∢A = 70°, deci ∢C = 70°.',
+      why: '∢A și ∢C sunt opuse. Egale sunt unghiurile de lângă aceeași bază.',
+      right: '∢B = 70°, iar ∢C = ∢D = 180° − 70° = 110°.',
     },
     {
-      wrong: '∢A = ∢D',
-      right: '∢A + ∢D = 180°',
-      why: 'Pe latura neparalelă unghiurile sunt suplementare, la orice trapez, inclusiv la isoscel.',
+      wrong: 'Trapezul e isoscel și ∢A = 70°, deci ∢D = 70°.',
+      why: 'Pe latura neparalelă unghiurile fac împreună 180°, la orice trapez, inclusiv la cel isoscel.',
+      right: '∢D = 180° − 70° = 110°.',
     },
   ],
   exercises,

@@ -714,17 +714,22 @@ figcaption {
 .pitfalls li {
   margin-bottom: 1.4rem;
 }
+.pit-label {
+  margin: 0.45rem 0 0;
+  font-family: var(--hand);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
 .pit-wrong {
   margin: 0;
-  font-family: var(--mono);
   color: var(--red);
 }
 .pit-wrong s {
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1px;
 }
 .pit-right {
   margin: 0.15rem 0 0.25rem;
-  font-family: var(--mono);
   color: var(--ink);
   font-weight: 600;
 }
@@ -1842,20 +1847,6 @@ input[type='file'] {
   stroke: none;
 }
 
-/* „Unde o vezi în jur”: o comparație din viața reală, scrisă ca o notiță lipită în caiet */
-.life {
-  margin: 1rem 0 0;
-  padding: 0.6rem 0.9rem 0.7rem;
-  border-left: 3px solid var(--ink);
-  background: var(--ink-wash);
-  max-width: 38rem;
-}
-.life-title {
-  margin: 0 0 0.2rem;
-  font-family: var(--hand);
-  font-size: 1.25rem;
-  color: var(--ink);
-}
 .life-body p {
   margin: 0.2rem 0;
 }

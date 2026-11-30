@@ -5,7 +5,7 @@ import { pt } from '../../../core/geometry';
 import { cmv, num } from '../../../core/format';
 import { TrapScene, shapeVerts, n, frac, calc, isoWithLeg, bases } from '../kit';
 import { sketch } from '../sketch';
-import { proiectieIsoscel, inaltimeIsoscel, aria, segmentDiagonale } from '../formulas';
+import { proiectieIsoscel, inaltimeIsoscel, aria } from '../formulas';
 import { ISO_DEF } from './isoscel-unghiuri';
 
 const proof: LessonDef['proof'] = {
@@ -268,24 +268,24 @@ export const isoProiectie: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'AE = B − b',
-      right: 'AE = (B − b) : 2',
-      why: 'Diferența B − b se împarte în două bucăți egale, câte una la fiecare capăt al bazei mari.',
+      wrong: 'B = 12, b = 6, deci AE = 12 − 6 = 6 cm.',
+      why: 'Diferența bazelor se împarte în două bucăți egale, câte una la fiecare capăt.',
+      right: 'AE = (12 − 6) : 2 = 3 cm.',
     },
     {
-      wrong: 'AE și Ls sunt același segment',
-      right: 'au aceeași lungime, dar sunt segmente diferite',
-      why: `AE stă pe baza mare, iar Ls stă pe linia mijlocie, între diagonale. Amândouă au (B − b) : 2, de exemplu ${num(proiectieIsoscel(12, 6))} = ${num(segmentDiagonale(12, 6))} pentru B = 12 și b = 6.`,
+      wrong: 'AE = 3 cm și PQ = 3 cm, deci AE și PQ sunt același segment.',
+      why: 'Au aceeași lungime, dar AE stă pe baza mare, iar PQ stă pe linia mijlocie, între diagonale.',
+      right: 'Pentru B = 12 și b = 6, amândouă au (12 − 6) : 2 = 3 cm și sunt segmente diferite.',
     },
     {
-      wrong: 'formula merge la orice trapez',
-      right: 'doar la trapezul isoscel',
-      why: 'La un trapez oarecare cele două proiecții nu sunt egale între ele, deci nu poți împărți diferența în două.',
+      wrong: 'ABCD e trapez oarecare, deci AE = (B − b) : 2.',
+      why: 'La un trapez oarecare, AE și FB pot fi diferite, deci nu poți împărți diferența în două.',
+      right: 'Formula se folosește numai dacă AD = BC.',
     },
     {
-      wrong: 'h = AD',
-      right: 'h² = AD² − AE²',
-      why: 'Latura oblică e ipotenuza triunghiului de la colț. Înălțimea e o catetă, deci mai scurtă.',
+      wrong: 'AD = 5 cm, AE = 3 cm, deci h = AD = 5 cm.',
+      why: 'AD e ipotenuza triunghiului de la colț, iar înălțimea e o catetă, deci mai scurtă.',
+      right: 'h² = 5² − 3² = 16, deci h = 4 cm.',
     },
   ],
   exercises,

@@ -7,7 +7,7 @@ import type { Overlay } from './figure';
 import { setFigureExtras } from './figure';
 import { hitSeg } from './explain-figure';
 import { pt } from '../../core/geometry';
-import { cmv, num } from '../../core/format';
+import { popBazaMare, popBazaMica, popLaturaAD, popLaturaBC, popInaltime, popDiagonalaAC, popDiagonalaBD, popProiectie, popLaturaDreapta } from './popups';
 import { scenes } from './scenes/trap-scenes';
 
 interface Extra {
@@ -25,46 +25,17 @@ const at = (lesson: string, why: string, chapter = 'trapez'): LessonLink => ({ c
 
 /** Laturile trapezului, apăsabile pe orice desen de lecție: ce sunt și cât au acum. */
 export const sideHits = (): Overlay[] => [
-  hitSeg((m) => [m.v.A, m.v.B], 'baza mare AB', (m) => ({
-    title: 'baza mare, AB',
-    live: `Acum: B = ${cmv(m.B)}`,
-    short: 'Cea mai lungă dintre laturile paralele.',
-  }), 'B'),
-  hitSeg((m) => [m.v.D, m.v.C], 'baza mică CD', (m) => ({
-    title: 'baza mică, CD',
-    live: `Acum: b = ${cmv(m.b)}`,
-    short: 'Cea mai scurtă dintre laturile paralele.',
-  }), 'b'),
-  hitSeg((m) => [m.v.A, m.v.D], 'latura neparalelă AD', (m) => ({
-    title: 'latura neparalelă, AD',
-    live: `Acum: AD = ${cmv(m.AD)}`,
-    short: 'Una dintre cele două laturi care nu sunt baze.',
-  })),
-  hitSeg((m) => [m.v.B, m.v.C], 'latura neparalelă BC', (m) => ({
-    title: 'latura neparalelă, BC',
-    live: `Acum: BC = ${cmv(m.BC)}`,
-    short: 'Cealaltă latură care nu e bază.',
-  })),
+  hitSeg((m) => [m.v.A, m.v.B], 'baza mare AB', popBazaMare, 'B'),
+  hitSeg((m) => [m.v.D, m.v.C], 'baza mică CD', popBazaMica, 'b'),
+  hitSeg((m) => [m.v.A, m.v.D], 'latura neparalelă AD', popLaturaAD),
+  hitSeg((m) => [m.v.B, m.v.C], 'latura neparalelă BC', popLaturaBC),
 ];
 
-const heightHit = () =>
-  hitSeg((m) => [m.v.D, pt(m.v.D.x, m.v.A.y)], 'înălțimea din D', (m) => ({
-    title: 'înălțimea, h',
-    live: `Acum: h = ${cmv(m.h)}`,
-    short: 'Perpendiculara dusă din D pe baza mare. Lungimea ei e distanța dintre baze.',
-  }), 'h');
+const heightHit = () => hitSeg((m) => [m.v.D, pt(m.v.D.x, m.v.A.y)], 'înălțimea din D', popInaltime, 'h');
 
 const diagHits = (): Overlay[] => [
-  hitSeg((m) => [m.v.A, m.v.C], 'diagonala AC', (m) => ({
-    title: 'diagonala AC',
-    live: `Acum: AC = ${cmv(m.AC)}, iar BD = ${cmv(m.BD)}`,
-    short: 'Segmentul care unește două vârfuri opuse, A și C.',
-  })),
-  hitSeg((m) => [m.v.B, m.v.D], 'diagonala BD', (m) => ({
-    title: 'diagonala BD',
-    live: `Acum: BD = ${cmv(m.BD)}, iar AC = ${cmv(m.AC)}`,
-    short: 'Segmentul care unește celelalte două vârfuri opuse, B și D.',
-  })),
+  hitSeg((m) => [m.v.A, m.v.C], 'diagonala AC', popDiagonalaAC),
+  hitSeg((m) => [m.v.B, m.v.D], 'diagonala BD', popDiagonalaBD),
 ];
 
 export const EXTRAS: Record<string, Extra> = {
@@ -77,6 +48,20 @@ export const EXTRAS: Record<string, Extra> = {
       ['laturile neparalele', 'latura-neparalela'],
       ['Înălțimea', 'inaltime-trapez'],
     ],
+    proofWhy: [
+      'Pornim de la ce știm: bazele sunt paralele. Vrem un rezultat care să meargă oriunde am duce înălțimea, nu doar într-un loc.',
+      'Înălțimea se duce perpendicular pe bază. Luăm două, în locuri diferite, ca să le putem compara.',
+      'Două drepte perpendiculare pe aceeași dreaptă sunt paralele. Așa legăm între ele cele două înălțimi.',
+      'Căutăm o figură despre care știm deja ceva. Cu laturile opuse paralele și un unghi drept, patrulaterul e dreptunghi.',
+      'Egalitatea laturilor opuse e proprietatea dreptunghiului. Punctele au fost alese oricum, deci concluzia e generală.',
+    ],
+    exampleWhy: [
+      'Bazele se recunosc după paralelism, scris în enunț cu semnul ∥. Fără el nu știm ce rol are fiecare latură.',
+      'Începem cu lungimile care se calculează direct din datele problemei.',
+      '„Cu 2 cm mai lungă” înseamnă că adunăm 2 la lungimea lui AD.',
+      'Abia acum știm toate cele patru laturi, deci le putem aduna.',
+    ],
+    needs: [at('dreptunghiul', 'demonstrația se sprijină pe laturile opuse egale ale dreptunghiului.', 'dreptunghi-patrat')],
     next: [at('linia-mijlocie', 'prima proprietate care leagă cele două baze.'), at('aria-si-perimetrul', 'cum afli câtă suprafață ocupă un trapez.')],
     scene: scenes.galeata,
   },
@@ -219,11 +204,7 @@ export const EXTRAS: Record<string, Extra> = {
     next: [at('trapezul-dreptunghic', 'acolo o singură proiecție ia toată diferența bazelor.')],
     figure: () => [
       heightHit(),
-      hitSeg((m) => [m.v.A, pt(m.v.D.x, m.v.A.y)], 'proiecția AE', (m) => ({
-        title: 'proiecția, AE',
-        live: `Acum: AE = ${cmv(Math.abs(m.projA))} = (${num(m.B)} − ${num(m.b)}) : 2`,
-        short: 'Umbra laturii AD pe baza mare, când lumina vine de sus. La trapezul isoscel e jumătate din diferența bazelor.',
-      })),
+      hitSeg((m) => [m.v.A, pt(m.v.D.x, m.v.A.y)], 'proiecția AE', popProiectie),
     ],
     scene: scenes.umbra,
   },
@@ -248,13 +229,7 @@ export const EXTRAS: Record<string, Extra> = {
     ],
     needs: [at('unghiurile-alaturate', 'regula de 180° pe o latură neparalelă.'), at('teorema-lui-pitagora', 'ca să afli latura oblică.', 'triunghi')],
     next: [at('aria-si-perimetrul', 'ai deja înălțimea, restul e formula.')],
-    figure: () => [
-      hitSeg((m) => [m.v.D, m.v.A], 'latura perpendiculară AD', (m) => ({
-        title: 'latura AD, cât înălțimea',
-        live: `Acum: AD = h = ${cmv(m.h)}`,
-        short: 'E perpendiculară pe ambele baze, deci lungimea ei e chiar înălțimea trapezului.',
-      }), 'h'),
-    ],
+    figure: () => [hitSeg((m) => [m.v.D, m.v.A], 'latura perpendiculară AD', popLaturaDreapta, 'h')],
     scene: scenes.rampa,
   },
 };

@@ -263,19 +263,19 @@ export const isoDiagonale: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'orice trapez are diagonalele egale',
-      right: 'doar trapezul isoscel',
-      why: 'Proprietățile isoscelului nu se aplică la orice trapez. Uită-te în enunț după cuvântul „isoscel”.',
+      wrong: 'ABCD e trapez și AC = 8 cm, deci BD = 8 cm.',
+      why: 'Diagonalele sunt sigur egale la trapezul isoscel. Aici enunțul nu spune că e isoscel.',
+      right: 'Dacă AD = BC, atunci BD = AC = 8 cm.',
     },
     {
-      wrong: 'diagonalele trapezului isoscel se înjumătățesc',
-      right: 'sunt doar egale',
-      why: 'Diagonalele care se înjumătățesc una pe alta sunt la paralelogram. La trapez punctul de intersecție e mai aproape de baza mică.',
+      wrong: 'Diagonalele se taie în O și AC = 8 cm, deci AO = OC = 4 cm.',
+      why: 'Diagonalele care se taie la mijloc sunt la paralelogram. La trapez, O e mai aproape de baza mică.',
+      right: 'AO și OC sunt diferite. La trapezul isoscel avem AO = BO și OC = OD.',
     },
     {
-      wrong: 'AC = AD',
-      right: 'AC = BD',
-      why: 'Egalitatea e între cele două diagonale. Latura neparalelă e alt segment.',
+      wrong: 'AC = BD = 8 cm, deci și AD = 8 cm.',
+      why: 'AD e latură, alt segment decât diagonalele.',
+      right: 'Egale sunt AC cu BD și, separat, AD cu BC.',
     },
   ],
   exercises,

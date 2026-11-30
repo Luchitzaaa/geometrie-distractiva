@@ -272,7 +272,7 @@ export const scenes = {
   }),
   rampa: trapScene({
     title: 'O rampă lângă un perete',
-    intro: 'Profilul unei rampe: peretele e vertical, podeaua și platforma de sus sunt paralele. Latura înclinată e rampa pe care urci. Cât de lungă trebuie să fie scândura?',
+    intro: 'Profilul unei rampe de skate lipite de un perete: podeaua și platforma de sus sunt paralele, iar peretele face unghi drept cu ele. Partea înclinată e o scândură. Cât de lungă trebuie să fie?',
     start: { B: 40, b: 10, h: 8, off: 0 },
     sliders: [
       ['B', 'lungimea jos', 15, 60],
@@ -281,12 +281,12 @@ export const scenes = {
     ],
     offset: () => 0,
     rows: (d) => [
-      ['pe jos', m(d.B - d.b)],
+      ['pe orizontală', m(d.B - d.b)],
       ['înălțimea', m(d.h)],
       ['scândura', approxM(slant(d)), true],
     ],
     check: (d) =>
-      `Cu teorema lui Pitagora: <span class="mono">${num((d.B - d.b) / 10)}² + ${num(d.h / 10)}² = scândura²</span>. Verificare de bun-simț: scândura e mai lungă decât distanța pe jos și decât înălțimea, dar mai scurtă decât cele două puse cap la cap.`,
+      `Cu teorema lui Pitagora: <span class="mono">${num((d.B - d.b) / 10)}² + ${num(d.h / 10)}² = scândura²</span>. Verificare de bun-simț: scândura e mai lungă decât distanța ei pe orizontală și decât înălțimea, dar mai scurtă decât cele două puse cap la cap.`,
     extras: ['h'],
   }),
 };

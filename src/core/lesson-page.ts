@@ -26,6 +26,8 @@ const TITLES: Record<SectionKey, string> = {
   links: 'Legături cu alte lecții',
 };
 
+const pitLabel = (text: string) => h('p', { class: 'pit-label' }, text);
+
 /** Butonul mic „de ce?” lângă un pas de rezolvare: deschide regula folosită. */
 export function whyButton(why: string, step: number): HTMLButtonElement {
   const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `de ce am făcut pasul ${step}?` }, 'de ce?');
@@ -87,8 +89,6 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 1. Enunț
   const statementBody: Node[] = [rich('div', lesson.statement, 'statement')];
   if (lesson.formula) statementBody.push(rich('div', lesson.formula, 'formula'));
-  // fără scenă reală, comparația scurtă stă lângă regulă; cu scenă, are secțiunea ei („Unde apare asta”)
-  if (lesson.life && !lesson.lifeScene) statementBody.push(h('div', { class: 'life' }, h('p', { class: 'life-title' }, 'Unde o vezi în jur'), rich('div', lesson.life, 'life-body')));
   section('statement', lesson.kind === 'intro' ? 'Pe scurt' : TITLES.statement, statementBody);
 
   // 2. Desen interactiv
@@ -192,9 +192,12 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
           h(
             'li',
             {},
+            pitLabel('ce scrie elevul'),
             h('p', { class: 'pit-wrong' }, rich('s', p.wrong)),
-            rich('p', p.right, 'pit-right'),
+            pitLabel('ce e greșit'),
             rich('p', p.why, 'pit-why'),
+            pitLabel('cum e corect'),
+            rich('p', p.right, 'pit-right'),
           ),
         ),
       ),
@@ -255,15 +258,17 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     ]);
   }
 
-  // 8. Unde apare asta: scena reală, interactivă
-  if (lesson.lifeScene) {
-    const sc = lesson.lifeScene;
+  // 8. Unde apare asta: exemplul din viața reală și, unde are sens, o scenă interactivă
+  const sc = lesson.lifeScene;
+  if (lesson.life || sc) {
     section('life', TITLES.life, () => {
-      const host = h('div', { class: 'life-scene' });
-      sc.mount(host);
       const out: Node[] = [];
       if (lesson.life) out.push(rich('div', lesson.life, 'life-body'));
-      out.push(h('h3', { class: 'life-scene-title' }, sc.title), rich('p', sc.intro), host);
+      if (sc) {
+        const host = h('div', { class: 'life-scene' });
+        sc.mount(host);
+        out.push(h('h3', { class: 'life-scene-title' }, sc.title), rich('p', sc.intro), host);
+      }
       return out;
     });
   }

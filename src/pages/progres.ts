@@ -70,7 +70,7 @@ export function reportView(f: ProgressFile): HTMLElement {
   for (const c of chapters.filter((x) => x.ready)) {
     const rows = c.lessons.map((l) => {
       const p = f.progress.lessons[`${c.id}/${l.id}`] ?? {};
-      const score = lessonScore(p, l.exercises?.length ?? 0, !!l.proof, l.kind === 'intro');
+      const score = lessonScore(p, l.exercises?.length ?? 0, !!l.proof, l.kind === 'intro' && !l.quiz?.length);
       const errs = items.filter((e) => e.chapter === c.id && e.lesson === l.id);
       const state = errs.some((e) => e.box === 1) ? 'de refăcut' : score >= 0.999 ? 'gata' : p.seen ? 'început' : '';
       return h(

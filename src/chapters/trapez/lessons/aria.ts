@@ -358,13 +358,14 @@ function perimeterMount(host: HTMLElement): void {
 export const ariaLesson: LessonDef = {
   id: 'aria-si-perimetrul',
   title: 'Aria și perimetrul',
-  short: 'aria = (B + b) · h : 2 = Lm · h',
+  short: 'aria = (B + b) · h : 2, perimetrul = suma laturilor',
   kind: 'full',
   scope: 'orice trapez',
   statement: `
     <p>Aria trapezului e <b>suma bazelor înmulțită cu înălțimea, totul împărțit la 2</b>.</p>
-    <p>Cum (<i>B</i> + <i>b</i>) : 2 e chiar linia mijlocie, aria se poate scrie mai scurt: <b>linia mijlocie ori înălțimea</b>.</p>`,
-  formula: `aria = ${frac('(B + b) · h', '2')} <span class="nw">= Lm · h</span>`,
+    <p>Cum (<i>B</i> + <i>b</i>) : 2 e chiar linia mijlocie, aria se poate scrie mai scurt: <b>linia mijlocie ori înălțimea</b>.</p>
+    <p><b>Perimetrul</b> trapezului e suma celor patru laturi. Se măsoară în cm, iar aria în cm².</p>`,
+  formula: `aria = ${frac('(B + b) · h', '2')} <span class="nw">= Lm · h</span><br><span class="nw">P = AB + BC + CD + DA</span>`,
   margin: {
     statement: 'Cele două formule dau același rezultat. Folosește-o pe cea pentru care ai datele.',
     explore: 'Schimbă tipul trapezului: formula merge la toate.',
@@ -401,24 +402,24 @@ export const ariaLesson: LessonDef = {
   extra: [{ title: 'Perimetrul', mount: perimeterMount }],
   pitfalls: [
     {
-      wrong: 'aria = (B + b) · h',
-      right: 'aria = (B + b) · h : 2',
-      why: 'Fără împărțire obții aria a două trapeze lipite. Două trapeze identice, unul întors, formează un paralelogram cu baza B + b.',
+      wrong: 'B = 10, b = 4, h = 4, deci aria = (10 + 4) · 4 = 56 cm².',
+      why: 'Fără împărțire obții aria a două trapeze. Două trapeze identice, unul întors, fac un paralelogram cu baza B + b.',
+      right: 'aria = (10 + 4) · 4 : 2 = 28 cm².',
     },
     {
-      wrong: 'aria = Lm · h : 2',
-      right: 'aria = Lm · h',
-      why: 'Lm = (B + b) : 2 are deja împărțirea în ea. Dacă mai împarți o dată, iese jumătate din arie.',
+      wrong: 'Lm = 7, h = 4, deci aria = 7 · 4 : 2 = 14 cm².',
+      why: 'Linia mijlocie are deja împărțirea la 2 în ea. Dacă mai împarți o dată, iese jumătate din arie.',
+      right: 'aria = 7 · 4 = 28 cm².',
     },
     {
-      wrong: 'h = latura AD',
-      right: 'h e perpendiculară pe baze',
-      why: 'La trapezul oarecare, latura AD e oblică, deci mai lungă decât înălțimea. Doar la trapezul dreptunghic AD chiar este h.',
+      wrong: 'AD = 5 cm e latura oblică, deci h = 5 cm.',
+      why: 'O latură oblică e mai lungă decât înălțimea. Doar când AD e perpendiculară pe baze ea chiar este h.',
+      right: 'h se măsoară pe perpendiculara din D pe AB. Dacă aceasta are 4 cm, atunci h = 4 cm.',
     },
     {
-      wrong: 'P = B + b + h',
-      right: 'P = AB + BC + CD + DA',
-      why: 'Înălțimea nu e latură. În perimetru intră doar laturile.',
+      wrong: 'B = 10, b = 4, h = 4, deci perimetrul e 10 + 4 + 4 = 18 cm.',
+      why: 'Înălțimea nu e latură, iar laturile neparalele lipsesc din sumă.',
+      right: 'Cu laturile neparalele de câte 5 cm: P = 10 + 5 + 4 + 5 = 24 cm.',
     },
   ],
   exercises,
