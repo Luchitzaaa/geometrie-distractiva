@@ -259,7 +259,7 @@ export const unghiuriLesson: LessonDef = {
     {
       wrong: '∢A + ∢B + ∢C + ∢D = 180°.',
       why: '180° e suma unghiurilor într-un triunghi. Trapezul are două perechi care fac fiecare 180°.',
-      right: 'De exemplu: 70° + 60° + 120° + 110° = 360°.',
+      right: 'Suma unghiurilor unui patrulater e 360°, deci și a unui trapez. De exemplu: 70° + 60° + 120° + 110° = 360°.',
     },
   ],
   exercises,

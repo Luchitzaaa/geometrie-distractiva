@@ -412,9 +412,9 @@ export const ariaLesson: LessonDef = {
       right: 'aria = 7 · 4 = 28 cm².',
     },
     {
-      wrong: 'AD = 5 cm e latura oblică, deci h = 5 cm.',
-      why: 'O latură oblică e mai lungă decât înălțimea. Doar când AD e perpendiculară pe baze ea chiar este h.',
-      right: 'h se măsoară pe perpendiculara din D pe AB. Dacă aceasta are 4 cm, atunci h = 4 cm.',
+      wrong: 'B = 10, b = 4, h = 4, deci aria = (10 + 4) · 4 : 2 = 28 cm.',
+      why: 'Aria se măsoară în cm², nu în cm. Centimetrii măsoară lungimi, iar aria spune câte pătrățele de 1 cm² încap în figură.',
+      right: 'aria = (10 + 4) · 4 : 2 = 28 cm².',
     },
     {
       wrong: 'B = 10, b = 4, h = 4, deci perimetrul e 10 + 4 + 4 = 18 cm.',

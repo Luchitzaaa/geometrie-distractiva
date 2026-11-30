@@ -205,7 +205,7 @@ export const introQuiz: QuestionGen[] = [
       const leg = Math.max(t.l1, t.l2);
       return {
         type: 'numeric',
-        prompt: `<p>Într-un trapez <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>), perpendiculara din <i>D</i> pe <i>AB</i> are ${n(t.h)} cm. Cât are perpendiculara din <i>C</i> pe <i>AB</i>?</p>`,
+        prompt: `<p>Într-un trapez <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>), perpendiculara din <i>D</i> pe <i>AB</i> are ${n(t.h)} cm, iar latura <i>BC</i> are ${n(leg)} cm. Cât are perpendiculara din <i>C</i> pe <i>AB</i>?</p>`,
         answer: t.h,
         unit: 'cm',
         mistakes: distinct(t.h, [
@@ -286,7 +286,7 @@ export const intro: LessonDef = {
     },
     {
       wrong: 'În MNPQ cu NP ∥ MQ, bazele sunt MN și PQ, că așa se notează de obicei.',
-      why: 'Literele și poziția din desen nu contează. Bază înseamnă latură paralelă cu cealaltă bază, chiar dacă în desen stă în picioare.',
+      why: 'Literele și poziția din desen nu contează. Bazele sunt cele două laturi paralele, oricum ar fi notate și oricum ar sta în desen.',
       right: 'Bazele sunt NP și MQ.',
     },
     {

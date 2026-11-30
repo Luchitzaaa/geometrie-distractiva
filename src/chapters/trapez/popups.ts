@@ -48,7 +48,7 @@ export const popDiagonalaAC = (m: Measures): Explanation => ({
   title: 'diagonala AC',
   live: `Acum: AC = ${cmv(m.AC)}, iar BD = ${cmv(m.BD)}`,
   short: 'Segmentul care unește două vârfuri opuse, A și C.',
-  long: `AC merge de la A la C și are ${cmv(m.AC)}. Cealaltă diagonală, BD, are ${cmv(m.BD)}.`,
+  long: `AC merge de la A la C și are ${cmv(m.AC)}, iar BD are ${cmv(m.BD)}. Sunt egale doar la trapezul isoscel.`,
   alt: 'E o scurtătură prin mijlocul figurii, de la un colț la colțul din fața lui.',
 });
 
@@ -56,7 +56,7 @@ export const popDiagonalaBD = (m: Measures): Explanation => ({
   title: 'diagonala BD',
   live: `Acum: BD = ${cmv(m.BD)}, iar AC = ${cmv(m.AC)}`,
   short: 'Segmentul care unește celelalte două vârfuri opuse, B și D.',
-  long: `BD merge de la B la D și are ${cmv(m.BD)}. Cealaltă diagonală, AC, are ${cmv(m.AC)}.`,
+  long: `BD merge de la B la D și are ${cmv(m.BD)}, iar AC are ${cmv(m.AC)}. Sunt egale doar la trapezul isoscel.`,
   alt: 'Dacă tai figura în linie dreaptă din colțul B în colțul D, tăietura este această diagonală.',
 });
 

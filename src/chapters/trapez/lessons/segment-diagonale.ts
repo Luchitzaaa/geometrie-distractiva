@@ -271,14 +271,14 @@ export const segmentDiag: LessonDef = {
   example: ex,
   pitfalls: [
     {
-      wrong: 'B = 12, b = 4, deci Ls = (12 + 4) : 2 = 8 cm.',
+      wrong: 'B = 14, b = 6, deci Ls = (14 + 6) : 2 = 10 cm.',
       why: 'Cu plus ai calculat linia mijlocie. PQ e doar o bucată din ea, deci trebuie să iasă mai mic.',
-      right: 'Ls = (12 − 4) : 2 = 4 cm.',
+      right: 'Ls = (14 − 6) : 2 = 4 cm.',
     },
     {
-      wrong: 'B = 12, b = 4, deci Ls = 12 − 4 = 8 cm.',
-      why: 'Lipsește împărțirea la 2. Aici 8 cm are toată linia mijlocie, iar PQ e numai o parte din ea.',
-      right: 'Ls = (12 − 4) : 2 = 4 cm.',
+      wrong: 'B = 14, b = 6, deci Ls = 14 − 6 = 8 cm.',
+      why: 'Lipsește împărțirea la 2. Diferența bazelor se înjumătățește: PQ e jumătate din ea, nu toată.',
+      right: 'Ls = (14 − 6) : 2 = 4 cm.',
     },
     {
       wrong: 'PQ unește mijlocul lui AD cu mijlocul lui BC.',
