@@ -24,7 +24,7 @@ export const popDiagonalaRomb = (p: Points, a: 'A' | 'B'): Explanation => {
     live: `Acum: ${a}${c} ${eqCm(d)}`,
     short: 'La romb diagonalele sunt perpendiculare, se înjumătățesc și împart unghiurile din care pleacă în două părți egale.',
     long: `${a}${c} ${eqCm(d)}, deci jumătatea ei ${eqCm(d / 2)}. Cu jumătățile diagonalelor calculezi latura.`,
-    why: 'Triunghiurile AOB și AOD sunt congruente (LLL), deci unghiurile din O sunt egale și au câte 90°.',
+    why: 'Triunghiurile AOB și AOD sunt congruente (LLL), deci ∢AOB = ∢AOD. Ele sunt alăturate pe BD și fac împreună 180°, deci au câte 90°.',
     alt: 'Cele două bețe ale unui zmeu stau în cruce, în unghi drept.',
   };
 };

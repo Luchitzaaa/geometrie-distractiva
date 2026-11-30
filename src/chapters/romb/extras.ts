@@ -33,11 +33,11 @@ export const ROMB_EXTRAS: Record<string, Extra> = {
     exampleWhy: [
       'Perimetrul este de patru ori latura.',
       '∢P stă în colțul de peste drum față de ∢M.',
-      '∢N și ∢Q sunt alăturate unei laturi care pleacă din M.',
+      '∢N e la celălalt capăt al laturii MN, iar ∢Q la celălalt capăt al laturii MQ. Fiecare face cu ∢M o pereche de unghiuri suplementare.',
       'Suma unghiurilor unui patrulater este 360°.',
     ],
     needs: [at('ce-este-paralelogramul', 'definiția de la care pornim.', 'paralelogram'), at('laturile-si-unghiurile', 'laturile opuse egale.', 'paralelogram')],
-    next: [at('diagonalele-rombului', 'ce au diagonalele în plus.'), at('aria-rombului', 'aria din diagonale.')],
+    next: [at('diagonalele-rombului', 'ele sunt și perpendiculare, și împart unghiurile în două părți egale.'), at('aria-rombului', 'aria din diagonale.')],
     figure: () => [side('A', 'B'), side('B', 'C'), side('C', 'D'), side('D', 'A')],
   },
   'diagonalele-rombului': {
@@ -50,10 +50,10 @@ export const ROMB_EXTRAS: Record<string, Extra> = {
       ['Ipotenuza', 'ipotenuza'],
     ],
     proofWhy: [
-      'Pornim de la ce moștenește rombul de la paralelogram.',
+      'Rombul este paralelogram, deci diagonalele lui se înjumătățesc în O.',
       'Trei perechi de laturi egale: cazul LLL.',
       'Oglindirea arată că cele două triunghiuri se suprapun.',
-      'Două unghiuri egale care fac împreună 180° au fiecare 90°.',
+      'Din congruență, ∢AOB = ∢AOD. Ele sunt alăturate pe dreapta BD, deci fac împreună 180° și au câte 90°.',
       'Unghiurile corespunzătoare din triunghiurile congruente sunt egale.',
     ],
     exampleWhy: ['Triunghiul AOB are nevoie de jumătățile diagonalelor.', 'AB este ipotenuza triunghiului AOB.', 'Rombul are patru laturi egale.'],
