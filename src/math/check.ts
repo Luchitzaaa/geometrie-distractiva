@@ -96,8 +96,10 @@ function checkSet(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>, raw: st
   return { status: 'wrong', msg: GENERIC };
 }
 
-export function checkExpr(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>, raw: string): ExprVerdict {
-  if (!raw.trim()) return { status: 'empty', msg: 'Scrie un răspuns, apoi apasă „Verifică”.' };
+export function checkExpr(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>, typed: string): ExprVerdict {
+  if (!typed.trim()) return { status: 'empty', msg: 'Scrie un răspuns, apoi apasă „Verifică”.' };
+  // elevul poate scrie unitatea de la lungimi și arii („2√3 cm”); în expresii nu există necunoscuta m
+  const raw = typed.replace(/\s*(?:cm²|cm2|cm\^2|cm|m²|m2|m)\.?\s*$/i, '');
   if (q.answer.startsWith('±')) return checkSet(q, raw);
   let read;
   try {

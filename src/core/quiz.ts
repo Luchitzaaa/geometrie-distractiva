@@ -9,10 +9,14 @@ export type Verdict =
 
 const close = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol;
 
-export function checkNumeric(q: Pick<NumericQuestion, 'answer' | 'tolerance' | 'mistakes'>, raw: string): Verdict {
+export function checkNumeric(q: Pick<NumericQuestion, 'answer' | 'tolerance' | 'mistakes'> & { unit?: string }, raw: string): Verdict {
   if (!raw.trim()) return { status: 'empty', msg: 'Scrie un număr mai întâi.' };
-  const v = parseAnswer(raw);
-  if (v === null) return { status: 'invalid', msg: 'Nu înțeleg numărul. Scrie-l așa: 7,5 sau 15/2.' };
+  const v = parseAnswer(raw, q.unit);
+  if (v === null) {
+    // un număr urmat de altă unitate decât cea cerută
+    if (q.unit && /^\s*-?\d+(?:[.,]\d+)?\s*[a-zăâîșț²°]+\.?\s*$/i.test(raw)) return { status: 'invalid', msg: `Răspunsul se cere în ${q.unit}. Poți scrie doar numărul.` };
+    return { status: 'invalid', msg: 'Nu înțeleg numărul. Scrie-l așa: 7,5 sau 15/2.' };
+  }
   const tol = q.tolerance ?? 0.01;
   if (close(v, q.answer, tol)) return { status: 'correct', msg: 'Corect.' };
   const m = diagnose(q.mistakes, q.answer, v, tol);

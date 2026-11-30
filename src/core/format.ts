@@ -27,15 +27,26 @@ export function isRound(v: number, dec = 2): boolean {
   return Math.abs(v * f - Math.round(v * f)) < 1e-7;
 }
 
+/** Cum poate scrie elevul unitatea cerută, la sfârșitul răspunsului. */
+const UNIT_FORMS: Record<string, string> = {
+  m: 'm|metri|metru',
+  'm²': 'm²|m2|m\\^2|mp|metri pătrați|metri patrati',
+  lei: 'lei|leu|ron',
+  ani: 'ani|an',
+};
+
 /**
  * Citește ce a scris elevul: acceptă virgulă sau punct, spații, fracții „7/2”
  * și unitatea scrisă din obișnuință („12 cm”, „30°”).
  */
-export function parseAnswer(raw: string): number | null {
+export function parseAnswer(raw: string, unit = ''): number | null {
   let s = raw.trim().toLowerCase();
   if (!s) return null;
+  const own = UNIT_FORMS[unit];
+  // la metri, lei și ani scoatem doar unitatea cerută: „21 cm” nu înseamnă „21 m”
+  if (own) s = s.replace(new RegExp(`\\s*(?:de\\s+)?(?:${own})\\.?$`), '');
+  else s = s.replace(/de grade|grade|cm²|cm2|cm\^2|cm|°|π|pi/g, '');
   s = s
-    .replace(/de grade|grade|cm²|cm2|cm|°|π|pi/g, '')
     .replace(/\s+/g, '')
     .replace(/−/g, '-');
   const frac = s.match(/^(-?\d+(?:[.,]\d+)?)\/(\d+(?:[.,]\d+)?)$/);

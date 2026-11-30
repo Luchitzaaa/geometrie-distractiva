@@ -12,7 +12,8 @@ const feEgal: QuestionGen = {
   id: 'eg-fe',
   make(rng) {
     const k = rng.int(2, 6);
-    const x = rng.int(2, 9);
+    // cu k = 2 și x = 2, kx − k = x: pasul greșit ar da chiar soluția
+    const x = rng.int(k === 2 ? 3 : 2, 9);
     const b = rng.int(1, 9);
     return {
       type: 'find-error',
@@ -70,7 +71,9 @@ const feSub: QuestionGen = {
 const feRed: QuestionGen = {
   id: 'red-fe',
   make(rng) {
-    const s = system(rng, 'reduction');
+    let s = system(rng, 'reduction');
+    // cu c₂ = 0, „uită membrii drepți” ar da același rezultat ca rezolvarea corectă
+    while (s.c2 === 0) s = system(rng, 'reduction');
     return {
       type: 'find-error',
       prompt: `<p>Daria adună ecuațiile sistemului ${sysHtml(s, mm)}</p>`,

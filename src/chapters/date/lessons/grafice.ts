@@ -25,10 +25,10 @@ export function chartParts(xs: number[], ys: number[], yMax: number, opts: { joi
   const axes: SVGElement[] = [line(pt(X0, Y0), pt(386, Y0), 'ink-line'), line(pt(X0, Y0), pt(X0, 14), 'ink-line')];
   const labels: SVGElement[] = [text(pt(386, Y0 + 34), opts.xName ?? '', 'lbl small end'), text(pt(X0 + 8, 18), opts.yName ?? '', 'lbl small start')];
   const every = yMax > 12 ? Math.ceil(yMax / 8) : 1;
-  for (let v = 0; v <= yMax; v += every) {
-    axes.push(line(pt(X0 - 4, Y(v)), pt(386, Y(v)), 'plane-grid'));
-    labels.push(text(pt(X0 - 14, Y(v) + 4), `${v}`, 'lbl val small'));
-  }
+  // pe graficele mici avem câte o linie la fiecare unitate, chiar dacă numerele sunt scrise mai rar
+  const lineStep = yMax <= 16 ? 1 : every;
+  for (let v = 0; v <= yMax; v += lineStep) axes.push(line(pt(X0 - 4, Y(v)), pt(386, Y(v)), 'plane-grid'));
+  for (let v = 0; v <= yMax; v += every) labels.push(text(pt(X0 - 14, Y(v) + 4), `${v}`, 'lbl val small'));
   xs.forEach((x, i) => labels.push(text(pt(X(i), Y0 + 18), `${x}`, 'lbl val small')));
   const bars = ys.map((v, i) => s('rect', { x: X(i) - stepX * 0.28, y: Y(v), width: stepX * 0.56, height: Y0 - Y(v), class: 'bar' }));
   const dots = ys.map((v, i) => s('circle', { cx: X(i), cy: Y(v), r: 5, class: 'pt' }));
@@ -36,7 +36,7 @@ export function chartParts(xs: number[], ys: number[], yMax: number, opts: { joi
   return { axes, labels, bars, dots, segs };
 }
 
-export function drawChart(bd: Board, xs: number[], ys: number[], yMax: number, opts: Parameters<typeof chartParts>[3] = {}, name: (i: number) => string = (i) => `${xs[i]}: ${ys[i]}`): void {
+export function drawChart(bd: Board, xs: number[], ys: number[], yMax: number, opts: Parameters<typeof chartParts>[3] = {}, name: (i: number) => string = (i) => `${xs[i]}: ${ys[i]}`, tappable = true): void {
   const p = chartParts(xs, ys, yMax, opts);
   bd.layer('aux').append(...p.axes);
   bd.layer('labels').append(...p.labels);
@@ -44,6 +44,7 @@ export function drawChart(bd: Board, xs: number[], ys: number[], yMax: number, o
   if (opts?.join) bd.layer('main').append(...p.segs);
   p.dots.forEach((d, i) => {
     bd.layer('marks').appendChild(d);
+    if (!tappable) return;
     d.classList.add('chart-dot');
     explainable(d, `punctul ${name(i)}`, () => ({ title: 'un punct din grafic', live: name(i), short: 'Pe orizontală citești prima mărime, pe verticală pe cea care depinde de ea.' }));
   });
@@ -51,7 +52,8 @@ export function drawChart(bd: Board, xs: number[], ys: number[], yMax: number, o
 
 export function chartSketch(xs: number[], ys: number[], yMax: number, opts: Parameters<typeof chartParts>[3] = {}): SVGSVGElement {
   const bd = board(400, 262, { label: 'grafic', cls: 'sketch', grid: false });
-  drawChart(bd, xs, ys, yMax, opts);
+  // într-o problemă, citirea de pe axe e chiar ce se cere: punctele nu sunt apăsabile
+  drawChart(bd, xs, ys, yMax, opts, undefined, false);
   return bd.svg;
 }
 
@@ -164,7 +166,7 @@ export const dependenteLesson: LessonDef = {
   ],
   exercises: [
     { id: 'tab-valoare', make: (rng) => { const k = rng.int(2, 7); const xs = [1, 2, 3, 4, 5]; const ys = xs.map((x) => x * k); const i = rng.int(3, 9); return { ...number(`<p>${table('kg', 'lei', xs, ys)} La același preț pe kilogram, cât costă ${i + 3} kg?</p>`, (i + 3) * k, `<p>Un kilogram costă ${k} lei: ${i + 3} · ${k}.</p>`, [[(i + 3) + k, 'Prețul se înmulțește cu cantitatea.']], 'lei'), hints: ['Cât costă un kilogram?', `Un kilogram: ${k} lei.`, 'Înmulțește.'] }; } },
-    { id: 'tab-diferenta', make: (rng) => { const ys = Array.from({ length: 5 }, () => rng.int(2, 15)); ys[1] = ys[0] + rng.int(3, 8); const d = Math.max(...ys) - Math.min(...ys); return { ...number('<p>Care este diferența dintre cea mai mare și cea mai mică valoare din grafic?</p>', d, `<p>${Math.max(...ys)} − ${Math.min(...ys)}.</p>`, [[Math.max(...ys), 'Scade și cea mai mică valoare.']]), figure: () => chartSketch([1, 2, 3, 4, 5], ys, 24, { join: true }), hints: ['Găsește punctul cel mai de sus.', 'Apoi pe cel mai de jos.', 'Scade.'] }; } },
+    { id: 'tab-diferenta', make: (rng) => { const ys = Array.from({ length: 5 }, () => rng.int(1, 12)); ys[0] = rng.int(1, 7); ys[1] = ys[0] + rng.int(3, 5); const d = Math.max(...ys) - Math.min(...ys); return { ...number('<p>Care este diferența dintre cea mai mare și cea mai mică valoare din grafic?</p>', d, `<p>${Math.max(...ys)} − ${Math.min(...ys)}.</p>`, [[Math.max(...ys), 'Scade și cea mai mică valoare.']]), figure: () => chartSketch([1, 2, 3, 4, 5], ys, 12, { join: true }), hints: ['Găsește punctul cel mai de sus.', 'Apoi pe cel mai de jos.', 'Scade.'] }; } },
     { id: 'tab-total', make: (rng) => { const ys = Array.from({ length: 5 }, () => rng.int(1, 9)); const t = ys.reduce((a, b) => a + b, 0); return { ...number(`<p>Diagrama arată câte cărți au citit elevii în cinci luni. Câte cărți în total?</p>`, t, `<p>${ys.join(' + ')} = ${t}.</p>`, [[Math.max(...ys), 'Se adună toate barele.']]), figure: () => chartSketch([1, 2, 3, 4, 5], ys, 10, { bars: true, xName: 'luna' }), hints: ['Citește înălțimea fiecărei bare.', 'Scrie cele cinci valori.', 'Adună-le.'] }; } },
   ],
   quiz: [
