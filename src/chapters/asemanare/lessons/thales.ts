@@ -255,7 +255,7 @@ export const thalesLesson: LessonDef = {
     },
     {
       wrong: 'AM = 4, AB = 10, BC = 15 și MN/BC = AM/MB, deci MN = 15 · 4 : 6 = 10.',
-      why: 'Segmentul paralel se compară cu toată latura AB, nu cu bucata MB.',
+      why: 'MN se raportează la BC cum se raportează AM la toată latura AB, nu la bucata MB.',
       right: 'MN = 15 · 4 : 10 = 6.',
     },
     {
@@ -380,7 +380,7 @@ export const reciprocaLesson: LessonDef = {
     {
       wrong: 'Scriu direct AM/MB = AN/NC și trag concluzia că MN ∥ BC.',
       why: 'Egalitatea rapoartelor este tocmai ce trebuie verificat.',
-      right: 'Calculez separat: 6 : 9 și 8 : 12 dau amândouă 2/3, deci MN ∥ BC.',
+      right: 'Cu AM = 6, MB = 9, AN = 8 și NC = 12, calculez separat: 6 : 9 și 8 : 12 dau amândouă 2/3, deci MN ∥ BC.',
     },
   ],
   exercises: [

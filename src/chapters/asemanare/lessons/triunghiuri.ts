@@ -115,7 +115,7 @@ export const fundamentalaLesson: LessonDef = {
     },
     {
       wrong: 'Cu MN ∥ BC scriu ΔAMN ∼ ΔACB.',
-      why: 'Ordinea vârfurilor arată ce corespunde cu ce.',
+      why: 'Ordinea vârfurilor arată ce corespunde cu ce. În ΔAMN ∼ ΔACB, lui M i-ar corespunde C, dar M stă pe AB, deci îi corespunde B.',
       right: 'ΔAMN ∼ ΔABC: M corespunde lui B, iar N lui C.',
     },
   ],
@@ -252,7 +252,7 @@ export const criteriiLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'AB = 4, AC = 6, DE = 8, DF = 12 și ∢B = ∢E, deci triunghiurile sunt asemenea.',
-      why: 'La LUL unghiul egal trebuie să fie cel dintre cele două laturi.',
+      why: 'La LUL unghiul egal trebuie să fie cel dintre cele două laturi, iar ∢B nu este cuprins între AB și AC.',
       right: 'Ar ajunge ∢A = ∢D: 8 : 4 = 12 : 6 = 2, cu unghiul dintre laturi egal.',
     },
     {
@@ -263,7 +263,7 @@ export const criteriiLesson: LessonDef = {
     {
       wrong: 'Un triunghi cu 50° și 60° nu poate fi asemenea cu unul cu 60° și 70°.',
       why: 'Mai întâi calculezi al treilea unghi.',
-      right: 'Al treilea unghi este 180° − 50° − 60° = 70°, deci au aceleași unghiuri: UU.',
+      right: 'Primul triunghi: 180° − 50° − 60° = 70°. Al doilea: 180° − 60° − 70° = 50°. Ambele au unghiurile de 50°, 60° și 70°: UU.',
     },
   ],
   exercises: [

@@ -26,10 +26,13 @@ export const popSegmentUnitati = (p: Points, a: 'A' | 'C'): Explanation => {
 /** O bucată dintr-o latură tăiată de MN: AM, MB, AN sau NC. */
 export const popBucata = (p: Points, a: string, b: string): Explanation => {
   const side = a === 'M' || b === 'M' ? 'AB' : 'AC';
+  // bucata de pe cealaltă latură care stă în același loc în proporție
+  const pair: Record<string, string> = { AM: 'AN', MB: 'NC', AN: 'AM', NC: 'MB' };
+  const near = a === 'A' ? 'A' : b;
   return {
     title: `segmentul ${a}${b}`,
     live: `Acum: ${a}${b} ${eqCm(lenCm(p[a], p[b]))}`,
-    short: `O bucată din latura ${side}. În proporția lui Thales ia locul ei, de sus în jos.`,
+    short: `O bucată din latura ${side}, cea de lângă ${near}. În proporția lui Thales îi corespunde bucata ${pair[a + b]} de pe cealaltă latură.`,
     long: `${a}${b} ${eqCm(lenCm(p[a], p[b]))}, din latura ${side} care are ${eqCm(lenCm(p[side[0]], p[side[1]])).replace(/^= /, '')}.`,
     alt: 'Taie o latură dintr-o singură mișcare: rămân o bucată de sus și una de jos.',
   };
@@ -44,8 +47,12 @@ export const popSegmentMN = (p: Points): Explanation => {
     live: `Acum: MN ${eqCm(lenCm(p.M, p.N))}`,
     short: parallel ? 'Taie două laturi în același raport, deci este paralel cu BC.' : 'Taie cele două laturi în rapoarte diferite, deci nu este paralel cu BC.',
     long: `AM : AB este ${ratio(t)}, iar AN : AC este ${ratio(u)}.`,
-    why: 'Teorema lui Thales și reciproca ei leagă paralelismul de egalitatea rapoartelor.',
-    alt: 'Închipuie-ți o poliță: stă paralelă cu podeaua doar dacă o prinzi „la aceeași fracțiune” pe ambele margini.',
+    why: parallel
+      ? 'Teorema lui Thales și reciproca ei leagă paralelismul de egalitatea rapoartelor.'
+      : 'Dacă MN ar fi paralelă cu BC, teorema lui Thales ar da rapoarte egale. Aici sunt diferite, deci nu e paralelă.',
+    alt: parallel
+      ? 'Închipuie-ți o poliță: stă paralelă cu podeaua doar dacă o prinzi „la aceeași fracțiune” pe ambele margini.'
+      : 'Închipuie-ți o poliță: dacă o prinzi la fracțiuni diferite pe cele două margini, ea se înclină.',
   };
 };
 
