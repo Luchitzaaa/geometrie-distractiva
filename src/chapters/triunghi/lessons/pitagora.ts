@@ -324,7 +324,7 @@ export const pitagoraLesson: LessonDef = {
       right: 'BC = √100 = 10 cm.',
     },
     {
-      wrong: 'BC = 13 cm și AB = 5 cm, deci AC² = 13² + 5² = 194.',
+      wrong: '∢A = 90°, BC = 13 cm și AB = 5 cm, deci AC² = 13² + 5² = 194.',
       why: 'Se caută o catetă, iar ea e mai scurtă decât ipotenuza: aici se scade.',
       right: 'AC² = 13² − 5² = 144, deci AC = 12 cm.',
     },

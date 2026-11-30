@@ -299,7 +299,7 @@ export const ariaTriLesson: LessonDef = {
     },
     {
       wrong: 'Catete de 6 cm și 8 cm, ipotenuză de 10 cm: aria = 6 · 10 : 2 = 30 cm².',
-      why: 'Ipotenuza nu e perpendiculară pe nicio catetă, deci nu e pereche cu ea în formulă.',
+      why: 'Formula cere o latură și înălțimea dusă pe ea. Cateta de 6 cm nu e înălțimea pe ipotenuză, pentru că nu e perpendiculară pe ea. Perpendiculare între ele sunt catetele.',
       right: 'Aria = 6 · 8 : 2 = 24 cm².',
     },
   ],

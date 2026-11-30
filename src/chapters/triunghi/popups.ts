@@ -3,6 +3,7 @@ import type { Explanation } from '../../core/glossary';
 import type { Points } from '../../core/dragfig';
 import { mid } from '../../core/geometry';
 import { lenCm, cmText } from '../common';
+import { num } from '../../core/format';
 
 /** O latură oarecare: ce este, cât are și între ce unghiuri stă. */
 export const popLatura = (p: Points, a: string, b: string, c: string): Explanation => ({
@@ -70,11 +71,16 @@ export const popBazaArie = (p: Points): Explanation => ({
 
 export const popInaltime = (p: Points): Explanation => {
   const h = lenCm(p.A, { x: p.A.x, y: p.B.y });
+  const base = lenCm(p.B, p.C);
+  const area = (base * h) / 2;
+  // calculul se scrie întreg doar când toate numerele ies exact cu două zecimale
+  const exact = [base, h, area].every((v) => !cmText(v).startsWith('≈'));
+  const areaText = exact ? `Aria este ${num(base)} · ${num(h)} : 2 = ${num(area)} cm².` : `Aria este baza ori înălțimea, împărțit la 2: ≈ ${num(area)} cm².`;
   return {
     title: 'înălțimea AH',
     live: `Acum: AH ${eq(h)}`,
     short: 'Perpendiculara dusă din A pe dreapta BC. Poate cădea și în afara triunghiului.',
-    long: `AH ${eq(h)}, iar BC ${eq(lenCm(p.B, p.C))}. Aria este baza ori această înălțime, împărțit la 2.`,
+    long: `AH ${eq(h)}, iar BC ${eq(base)}. ${areaText}`,
     alt: 'Cât de sus stă vârful A față de dreapta pe care e baza, măsurat drept în jos.',
   };
 };

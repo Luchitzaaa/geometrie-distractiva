@@ -48,7 +48,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     aliases: ['ascutitunghic'],
     short: 'Un triunghi cu toate cele trei unghiuri mai mici de 90°.',
     long: 'Unghiurile de 50°, 60° și 70° sunt toate sub 90°, deci triunghiul este ascuțitunghic.',
-    alt: 'Niciun colț al lui nu e la fel de deschis ca un colț de foaie.',
+    alt: 'Toate colțurile lui sunt mai ascuțite decât un colț de foaie.',
     see: [at('ce-este-triunghiul')],
   },
   {
@@ -67,7 +67,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     aliases: ['inaltime'],
     short: 'Segmentul dus dintr-un vârf perpendicular pe dreapta laturii opuse. Orice triunghi are trei înălțimi.',
     long: 'Dacă BC = 10 cm și înălțimea din A are 6 cm, aria triunghiului este 10 · 6 : 2 = 30 cm².',
-    alt: 'Agață o sfoară cu o greutate în vârful de sus: drumul ei drept în jos până la bază este înălțimea.',
+    alt: 'Agață o sfoară cu o greutate în vârful de sus, cu triunghiul așezat pe bază: drumul ei drept în jos, până la dreapta bazei, este înălțimea.',
     see: [at('ce-este-triunghiul'), at('aria-triunghiului')],
   },
   {

@@ -17,8 +17,8 @@ const LIFE: Record<string, Record<string, string>> = {
   triunghi: {
     'ce-este-triunghiul': `<p>Triunghiul e figura care nu se deformează: de aceea îl vezi la stâlpii de înaltă tensiune, la macarale și la poduri. Un dreptunghi din bețe se strâmbă ușor, unul cu o diagonală (adică din două triunghiuri) rămâne fix.</p>`,
     'suma-unghiurilor': `<p>Rupe cele trei colțuri ale unui triunghi de hârtie și pune-le unul lângă altul, cu vârfurile în același punct. Vor forma o linie dreaptă, adică 180°.</p>`,
-    'triunghiul-isoscel': `<p>Un leagăn sau un umeraș de haine: din punctul de sus pornesc două brațe egale. Pentru că brațele sunt egale, unghiurile de jos ies egale și umerașul stă drept.</p>`,
-    'triunghiul-dreptunghic': `<p>O scară sprijinită de perete formează cu peretele și podeaua un triunghi dreptunghic. Mijlocul scării e mereu la aceeași distanță de colțul camerei ca și capetele scării față de mijloc.</p>`,
+    'triunghiul-isoscel': `<p>Un umeraș de haine: din punctul de sus pornesc două brațe egale. Pentru că brațele sunt egale, unghiurile de jos ies egale și umerașul e simetric.</p>`,
+    'triunghiul-dreptunghic': `<p>O scară sprijinită de perete formează cu peretele și podeaua un triunghi dreptunghic. Mijlocul scării e la aceeași distanță de colțul camerei și de cele două capete ale scării.</p>`,
     'teorema-lui-pitagora': `<p>Diagonala unui ecran de televizor: un ecran de 80 cm lățime și 60 cm înălțime are diagonala de 100 cm. Tot așa verifică meseriașii dacă un colț e drept: măsoară 3 pe o latură, 4 pe cealaltă și se uită să iasă 5 pe diagonală.</p>`,
     'aria-triunghiului': `<p>O velă în formă de triunghi cu baza de 3 m și înălțimea de 5 m are 3 · 5 : 2 = 7,5 m² de pânză, cât jumătate din dreptunghiul cu aceeași bază și înălțime.</p>`,
   },

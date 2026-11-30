@@ -290,7 +290,7 @@ export const isoscelLesson: LessonDef = {
       right: '∢B = (180° − 40°) : 2 = 70°.',
     },
     {
-      wrong: 'AB = AC, iar BM e mediană, deci BM ⊥ AC.',
+      wrong: 'AB = AC, iar BN e mediană, deci BN ⊥ AC.',
       why: 'Numai mediana din vârf, cea care cade pe bază, e sigur și înălțime.',
       right: 'Mediana AM, cu M mijlocul bazei BC, e perpendiculară pe BC.',
     },

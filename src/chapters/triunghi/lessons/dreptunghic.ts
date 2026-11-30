@@ -308,11 +308,11 @@ export const dreptunghicLesson: LessonDef = {
     },
     {
       wrong: '∢A = 90°, ∢C = 30° și BC = 10 cm, deci AC = 5 cm.',
-      why: 'Jumătate din ipotenuză e cateta din fața unghiului de 30°. AC pornește chiar din C.',
+      why: 'Jumătate din ipotenuză e cateta din fața unghiului de 30°. AC e lângă unghiul din C, nu în fața lui.',
       right: 'AB = 10 : 2 = 5 cm.',
     },
     {
-      wrong: 'BM e mediană pe cateta AC = 8 cm, deci BM = 4 cm.',
+      wrong: 'BN e mediană pe cateta AC = 8 cm, deci BN = 4 cm.',
       why: 'Proprietatea e doar a medianei din unghiul drept, dusă pe ipotenuză.',
       right: 'Dacă BC = 10 cm, mediana AM = 10 : 2 = 5 cm.',
     },

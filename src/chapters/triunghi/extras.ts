@@ -40,7 +40,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
     exampleWhy: [
       'După laturi, ne uităm câte laturi sunt egale.',
       'După unghiuri, contează cel mai mare unghi.',
-      'Verificăm că latura cea mai mare e mai mică decât suma celorlalte două.',
+      'Verificăm că latura cea mai mare e mai mică decât suma celorlalte două. Pentru celelalte laturi nu mai e nevoie, pentru că ele sunt mai scurte decât cea mare.',
       'Perimetrul adună toate cele trei laturi.',
     ],
     next: [at('suma-unghiurilor', 'cât fac împreună cele trei unghiuri.'), at('triunghiul-isoscel', 'ce se întâmplă când două laturi sunt egale.')],
@@ -62,7 +62,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
     exampleWhy: [
       'Știm două unghiuri, iar suma tuturor este 180°.',
       'Unghiul exterior stă pe aceeași dreaptă cu ∢C.',
-      'Verificăm cu a doua regulă; dacă iese la fel, calculele sunt bune.',
+      'Verificăm cu regula unghiului exterior; dacă iese la fel, calculele sunt bune.',
     ],
     needs: [at('ce-este-triunghiul', 'ce sunt laturile și unghiurile unui triunghi.')],
     next: [at('triunghiul-isoscel', 'cu un unghi știut le afli pe celelalte două.'), at('triunghiul-dreptunghic', 'unghiurile ascuțite au împreună 90°.')],
@@ -90,7 +90,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
       'Restul se împarte în două părți egale.',
     ],
     needs: [at('suma-unghiurilor', 'suma de 180° dă unghiurile de la bază.')],
-    next: [at('triunghiul-dreptunghic', 'un triunghi isoscel cu un unghi de 60° ajută la cateta opusă lui 30°.'), at('isoscel-unghiurile', 'trapezul isoscel are o proprietate asemănătoare.', 'trapez')],
+    next: [at('triunghiul-dreptunghic', 'un triunghi isoscel cu un unghi de 60° e echilateral; tăiat în două, dă cateta opusă lui 30°.'), at('isoscel-unghiurile', 'și la trapezul isoscel unghiurile de la baze sunt egale.', 'trapez')],
     figure: () => [
       hitSegOv((p) => [p.A, p.B], 'latura AB', (p) => popLaturaEgala(p, 'A', 'B')),
       hitSegOv((p) => [p.A, p.C], 'latura AC', (p) => popLaturaEgala(p, 'A', 'C')),

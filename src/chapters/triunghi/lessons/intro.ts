@@ -22,7 +22,7 @@ export const INTRO_TRI_STEPS = [
   'Avem un triunghi <i>ABC</i>. Vrem să arătăm că <i>BC</i> este mai mic decât <i>AB</i> + <i>AC</i>.',
   'Din <i>B</i> în <i>C</i> poți merge drept, pe latura <i>BC</i>.',
   'Sau poți ocoli prin <i>A</i>: mergi întâi pe <i>BA</i>, apoi pe <i>AC</i>.',
-  'Întindem cele două drumuri unul sub altul: ocolul <i>BA</i> + <i>AC</i> iese mai lung decât <i>BC</i>.',
+  'Întindem cele două drumuri unul sub altul. Pe desen, ocolul <i>BA</i> + <i>AC</i> iese mai lung decât <i>BC</i>; mai trebuie să arătăm că așa e mereu.',
   'Segmentul este cel mai scurt drum între două puncte, iar <i>A</i> nu e pe el. Deci <b><i>BC</i> < <i>AB</i> + <i>AC</i></b>, și la fel pentru celelalte laturi.',
 ];
 
@@ -100,7 +100,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: keep(P, [
           { value: leg + base, msg: 'Laturile egale sunt două. Le aduni pe amândouă.' },
-          { value: 2 * base + leg, msg: 'Ai dublat baza. Se repetă latura egală.' },
+          { value: 2 * base + leg, msg: 'Ai luat baza de două ori. Doar latura egală se repetă.' },
           { value: 3 * leg, msg: 'Doar la triunghiul echilateral toate laturile sunt egale.' },
         ]),
         hints: ['Perimetrul e suma celor trei laturi.', `Laturile sunt ${leg}, ${leg} și ${base}.`, `2 · ${leg} + ${base} = ?`],
@@ -141,8 +141,8 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: keep(max, [
           { value: a + b, msg: `Cu ${a + b} cm cele două laturi s-ar întinde exact peste a treia și n-ar mai fi triunghi.` },
-          { value: a - b, msg: 'Aceasta e diferența laturilor. Se cere cea mai mare valoare posibilă.' },
-          { value: a, msg: 'A treia latură poate fi mai lungă decât celelalte două, dar nu cât suma lor.' },
+          { value: a - b, msg: 'Aceasta e diferența laturilor: a treia latură trebuie să fie mai mare decât ea. Se cere cea mai mare valoare posibilă, nu cea mai mică.' },
+          { value: a, msg: `A treia latură poate trece de ${a} cm. Se oprește abia sub ${a + b} cm, suma celorlalte două.` },
         ]),
         hints: ['A treia latură trebuie să fie mai mică decât suma celorlalte două.', `Suma lor este ${a} + ${b} = ${a + b}.`, 'Care e cel mai mare număr întreg mai mic decât suma?'],
         explain: `<p>Latura a treia e mai mică decât ${a} + ${b} = ${a + b}, deci cel mult ${calc(`${max} cm`)}.</p>`,
