@@ -39,7 +39,7 @@ const ratioProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Triunghiul <i>ABC</i> are unghi drept în <i>C</i> și unghiul ascuțit <i>A</i>.', apply: (s2, a) => s2.show(['rC', 'u'], a) },
+        { text: 'Triunghiul <i>ABC</i> are unghi drept în <i>C</i> și unghiul ascuțit <i>A</i>.', why: 'Alegem un unghi ascuțit, cel pentru care calculăm rapoartele.', apply: (s2, a) => s2.show(['rC', 'u'], a) },
         { text: 'Ducem <i>MN</i> ∥ <i>BC</i>. Apare un triunghi dreptunghic mai mic, cu același unghi <i>A</i>.', why: 'MN este perpendiculară pe AC, ca și BC.', apply: (s2, a) => s2.show(['small', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN', 'rN'], a) },
         { text: `Δ<i>AMN</i> ∼ Δ<i>ABC</i>, deci ${calc('MN/AM = BC/AB')}`, why: 'Teorema fundamentală a asemănării.', apply: () => undefined },
         { text: '<b>Raportul cateta opusă / ipotenuză este același.</b> Îl numim sinusul unghiului <i>A</i>.', why: 'La fel se întâmplă cu celelalte trei rapoarte.', apply: () => undefined },
@@ -115,8 +115,21 @@ export const functiiLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">sin B = 3/5, cos B = 4/5, tg B = 3/4</span>.',
   },
   pitfalls: [
-    { wrong: 'sin B = AB/BC când AB e lipită de B', right: 'sin B = AC/BC', why: 'La sinus intră cateta opusă unghiului.' },
-    { wrong: 'sin 60° = 2 · sin 30°', right: 'sin 60° = √3/2', why: 'Dublând unghiul nu se dublează raportul.' },
+    {
+      wrong: '∢A = 90°, AB = 8, AC = 6, BC = 10, deci sin B = 8/10.',
+      why: 'AB atinge unghiul B, deci este cateta alăturată. La sinus intră cea opusă.',
+      right: 'sin B folosește cateta opusă, AC: 6 : 10 = 0,6.',
+    },
+    {
+      wrong: 'AB = 8 și AC = 6, deci tg B = 8/6.',
+      why: 'Tangenta este cateta opusă împărțită la cea alăturată, în ordinea aceasta.',
+      right: 'tg B este AC împărțit la AB: 6 : 8 = 0,75.',
+    },
+    {
+      wrong: 'sin 60° = 2 · sin 30° = 1.',
+      why: 'Dublând unghiul nu se dublează raportul.',
+      right: 'sin 60° este √3/2, cam 0,87.',
+    },
   ],
   exercises: [
     { id: 'rm-t-tg', make: (rng) => { const [a, b] = rng.pick([[3, 4], [5, 12], [8, 15], [7, 24], [20, 21]]); const k = rng.int(2, 8); return ex(numQ(`<p>∢<i>A</i> = 90°, tg <i>B</i> = ${a}/${b} și <i>AB</i> = ${b * k} cm. Cât are <i>AC</i>?</p>`, a * k, `<p>${calc(`AC = ${b * k} · ${a}/${b} = ${a * k} cm`)}</p>`, [[(b * b * k) / a, 'Tangenta este opusă pe alăturată: AC = AB · tg B.']]), 'Care catetă e opusă lui B?', 'tg B = AC/AB.', 'AC = AB · tg B.'); } },
@@ -149,7 +162,7 @@ const halfProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Triunghiul echilateral are latura <i>l</i> și unghiurile de 60°.', apply: (s2, a) => s2.show(['aB', 'l'], a) },
+        { text: 'Triunghiul echilateral are latura <i>l</i> și unghiurile de 60°.', why: 'Din el scoatem unghiurile de 60° și, prin înjumătățire, de 30°.', apply: (s2, a) => s2.show(['aB', 'l'], a) },
         { text: 'Înălțimea <i>AD</i> e și mediană și bisectoare: <i>BD</i> = <i>l</i>/2, ∢<i>BAD</i> = 30°.', why: 'Proprietățile triunghiului echilateral.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'half', 'aA', 'bd'], a) },
         { text: `Pitagora: ${calc('AD² = l² − (l/2)² = 3l²/4')}, deci <i>AD</i> = <i>l</i>√3/2.`, why: 'Triunghiul ABD este dreptunghic în D.', apply: (s2, a) => s2.show(['ad'], a) },
         { text: `<b>sin 30° = ${calc('BD/AB = 1/2')}</b>, iar sin 60° = <i>AD</i>/<i>AB</i> = √3/2.`, why: 'În triunghiul ABD, unghiul din A are 30°, iar cel din B are 60°.', apply: () => undefined },
@@ -230,8 +243,21 @@ export const rezolvareLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">∢C = 60°, AC = 6 cm, AB = 6√3 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'sin 30° = √3/2', right: 'sin 30° = 1/2', why: 'Cateta opusă unghiului de 30° e jumătate din ipotenuză.' },
-    { wrong: 'cateta = ipotenuza : sin', right: 'cateta = ipotenuza · sin', why: 'Din sin = cateta/ipotenuză.' },
+    {
+      wrong: '∢A = 90°, ∢B = 30°, BC = 12 cm, deci AC = 12 · √3/2.',
+      why: '√3/2 este sinusul lui 60°. Pentru 30° sinusul este 1/2.',
+      right: 'AC este jumătate din ipotenuză: 12 : 2 = 6 cm.',
+    },
+    {
+      wrong: 'AC = BC : sin 30° = 24 cm.',
+      why: 'Cateta nu poate fi mai lungă decât ipotenuza. Din sin B = AC : BC rezultă o înmulțire.',
+      right: 'AC = BC · sin 30°, adică 12 : 2 = 6 cm.',
+    },
+    {
+      wrong: '∢A = 90° și ∢B = 30°, deci ∢C = 180° − 30° = 150°.',
+      why: 'Unghiul drept ia și el 90° din cele 180°.',
+      right: '∢C = 90° − 30° = 60°.',
+    },
   ],
   exercises: [
     { id: 'rm-r-30', make: (rng) => { const c = 2 * rng.int(2, 20); return ex(numQ(`<p>∢<i>A</i> = 90°, ∢<i>B</i> = 30°, <i>BC</i> = ${c} cm. Cât are <i>AC</i>?</p>`, c / 2, `<p>${calc(`AC = ${c} · 1/2 = ${c / 2} cm`)}</p>`, [[2 * c, 'Cateta e mai scurtă decât ipotenuza.']]), 'AC e opusă unghiului B.', 'AC = BC · sin 30°.', 'sin 30° = 1/2.'); } },
@@ -351,8 +377,21 @@ export const regulateLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">2√3 cm, 24√3 cm²</span>.',
   },
   pitfalls: [
-    { wrong: 'h = l/2', right: 'h = l√3/2', why: 'l/2 este jumătatea bazei, o catetă din triunghiul folosit.' },
-    { wrong: 'diagonala pătratului = 2l', right: 'd = l√2', why: 'Pitagora: d² = 2l².' },
+    {
+      wrong: 'Triunghiul echilateral cu latura 6 are înălțimea 6 : 2 = 3.',
+      why: '3 este jumătatea bazei, o catetă a triunghiului folosit la calcul.',
+      right: 'Înălțimea este jumătate din latură înmulțită cu √3, adică 3√3.',
+    },
+    {
+      wrong: 'Pătratul cu latura 5 are diagonala 2 · 5 = 10.',
+      why: 'Diagonala este ipotenuza, deci mai scurtă decât două laturi la un loc.',
+      right: 'd² = 5² + 5² = 50, deci d = 5√2.',
+    },
+    {
+      wrong: 'Hexagonul regulat cu latura 4 are aria 6 · 4² = 96.',
+      why: '4² este aria unui pătrat. Hexagonul e format din șase triunghiuri echilaterale.',
+      right: 'Fiecare triunghi are aria 4√3, deci hexagonul are 24√3.',
+    },
   ],
   exercises: [
     { id: 'rm-f-h', make: (rng) => { const k = rng.int(1, 12); return { ...expr(`<p>Un triunghi echilateral are latura ${2 * k} cm. Cât are înălțimea?</p>`, `${2 * k}·√3/2`, surd(k, 3), `<p>${calc(`h = ${2 * k}√3/2`)}</p>`, [[`${k}`, 'Mai lipsește √3.']]), hints: ['h = l√3/2.', `l = ${2 * k}.`, 'Simplifică.'] }; } },

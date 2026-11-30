@@ -6,6 +6,8 @@ import { calc } from '../asemanare/kit';
 import { sketchFig } from '../../core/sketchfig';
 import { pt } from '../../core/geometry';
 import { rtSketch, side } from './kit';
+import { addExtras } from '../add-extras';
+import { METRICE_EXTRAS } from './extras';
 import { inaltimeLesson, catetaLesson, pitagoraReciprocaLesson } from './lessons/inaltime-cateta';
 import { functiiLesson, rezolvareLesson, regulateLesson } from './lessons/trigonometrie';
 
@@ -162,7 +164,7 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'figuri-regulate': { findError: [feRegulate] },
 };
 
-const lessons = withLife('relatii-metrice', attachPractice([inaltimeLesson, catetaLesson, pitagoraReciprocaLesson, functiiLesson, rezolvareLesson, regulateLesson], PRACTICE));
+const lessons = addExtras(withLife('relatii-metrice', attachPractice([inaltimeLesson, catetaLesson, pitagoraReciprocaLesson, functiiLesson, rezolvareLesson, regulateLesson], PRACTICE)), METRICE_EXTRAS);
 
 export const relatiiMetrice: Chapter = {
   id: 'relatii-metrice',

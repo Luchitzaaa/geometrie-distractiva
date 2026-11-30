@@ -55,12 +55,12 @@ const LIFE: Record<string, Record<string, string>> = {
     'criterii-de-asemanare': `<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport. La scara 1 : 50, un perete desenat de 6 cm are în realitate 6 · 50 = 300 cm.</p>`,
   },
   'relatii-metrice': {
-    'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos.</p>',
+    'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos. Dacă bucățile au 2 m și 8 m, stâlpul are 4 m, pentru că 2 · 8 = 16 = 4².</p>',
     'teorema-catetei': '<p>Teorema catetei nu prea apare direct în viața de zi cu zi. E o unealtă de calcul: din ea iese teorema lui Pitagora, pe care o folosești mult mai des.</p>',
-    'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități.</p>',
-    'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează.</p>',
-    'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept.</p>',
-    'figuri-regulate': '<p>Plăcile hexagonale și piulițele au dimensiuni care se calculează cu apotema hexagonului regulat.</p>',
+    'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități, pentru că 3² + 4² = 5².</p>',
+    'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează. O rampă care urcă 0,5 m în timp ce înaintează 5 m are panta 0,5 : 5 = 0,1.</p>',
+    'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept. De pildă, dacă topograful vede acoperișul sub un unghi de 45° de la 20 m depărtare, clădirea are 20 m.</p>',
+    'figuri-regulate': '<p>Plăcile hexagonale și piulițele au dimensiuni care se calculează cu apotema hexagonului regulat. O placă cu latura de 10 cm are între două laturi opuse 10√3 cm, cam 17,3 cm.</p>',
   },
   ecuatii: {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',

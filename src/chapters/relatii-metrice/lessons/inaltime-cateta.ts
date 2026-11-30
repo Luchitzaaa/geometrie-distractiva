@@ -104,8 +104,21 @@ export const inaltimeLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">AD = 6 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'AD = BD · DC', right: 'AD² = BD · DC', why: 'Produsul dă pătratul înălțimii; mai trebuie radicalul.' },
-    { wrong: 'AD² = BD + DC', right: 'AD² = BD · DC', why: 'Suma proiecțiilor este chiar ipotenuza.' },
+    {
+      wrong: 'BD = 4 cm și DC = 9 cm, deci AD = 4 · 9 = 36 cm.',
+      why: 'Produsul proiecțiilor dă pătratul înălțimii. Mai trebuie radicalul.',
+      right: 'AD² = 4 · 9 = 36, deci AD = 6 cm.',
+    },
+    {
+      wrong: 'BD = 4 cm și DC = 9 cm, deci AD² = 4 + 9 = 13.',
+      why: 'Suma proiecțiilor este chiar ipotenuza. În teoremă proiecțiile se înmulțesc.',
+      right: 'AD² = 4 · 9 = 36.',
+    },
+    {
+      wrong: 'Scriu AD² = BD · DC într-un triunghi oarecare.',
+      why: 'Teorema cere unghi drept în A și înălțimea dusă din A.',
+      right: 'Folosești relația numai când ∢A = 90° și AD ⊥ BC.',
+    },
   ],
   exercises: [
     { id: 'rm-h-ad', make: (rng) => { const k = rng.int(1, 6); const p = rng.int(1, 3); const q = p + rng.int(1, 3); return ex(numQ(`<p><i>BD</i> = ${k * p * p} cm, <i>DC</i> = ${k * q * q} cm. Cât are înălțimea <i>AD</i>?</p>`, k * p * q, `<p>${calc(`AD² = ${k * p * p} · ${k * q * q} = ${(k * p * q) ** 2}`)}, deci <i>AD</i> = ${k * p * q} cm.</p>`, [[(k * p * q) ** 2, 'Mai trebuie radicalul.'], [(k * (p * p + q * q)) / 2, 'Nu e media aritmetică a proiecțiilor.']]), 'Teorema înălțimii.', 'AD² = BD · DC.', 'Extrage radicalul.'); } },
@@ -134,7 +147,7 @@ const legProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Ducem <i>AD</i> ⊥ <i>BC</i>. <i>BD</i> este proiecția catetei <i>AB</i> pe ipotenuză.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'AB'], a) },
+        { text: 'Ducem <i>AD</i> ⊥ <i>BC</i>. <i>BD</i> este proiecția catetei <i>AB</i> pe ipotenuză.', why: 'Proiecția ne dă segmentul care apare în teoremă.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'AB'], a) },
         { text: 'Triunghiurile <i>DBA</i> și <i>ABC</i> au unghiul <i>B</i> comun și câte un unghi drept.', why: 'Unghiul drept al unuia este în D, al celuilalt în A.', apply: (s2, a) => s2.show(['aB', 'big', 'small'], a) },
         { text: 'Δ<i>DBA</i> ∼ Δ<i>ABC</i> (cazul UU).', why: 'Două unghiuri respectiv egale ajung.', apply: () => undefined },
         { text: `${calc('BD/AB = AB/BC')}, deci <b>AB² = BD · BC</b>.`, why: 'AB apare în ambele rapoarte: e cateta în triunghiul mare și ipotenuza în cel mic.', apply: () => undefined },
@@ -182,8 +195,21 @@ export const catetaLesson: LessonDef = {
     answer: 'Răspuns: <span class="mono">AB = 15 cm, AC = 20 cm</span>.',
   },
   pitfalls: [
-    { wrong: 'AB² = BD · DC', right: 'AB² = BD · BC', why: 'BD · DC este pătratul înălțimii.' },
-    { wrong: 'AB² = DC · BC', right: 'AB² = BD · BC', why: 'Proiecția lui AB este BD, segmentul care pleacă din B.' },
+    {
+      wrong: 'BD = 9 cm și DC = 16 cm, deci AB² = 9 · 16.',
+      why: '9 · 16 este pătratul înălțimii. La catetă intră toată ipotenuza.',
+      right: 'BC = 9 + 16 = 25 cm, iar AB² = 9 · 25 = 225, deci AB = 15 cm.',
+    },
+    {
+      wrong: 'BD = 9 cm și BC = 25 cm, deci AB = 9 · 25 = 225 cm.',
+      why: 'Produsul dă pătratul catetei.',
+      right: 'AB² = 9 · 25 = 225, deci AB = 15 cm.',
+    },
+    {
+      wrong: 'DC = 16 cm și BC = 25 cm, deci AB² = 16 · 25.',
+      why: 'DC este proiecția catetei AC, nu a lui AB.',
+      right: 'Produsul 16 · 25 = 400 este AC², deci AC = 20 cm.',
+    },
   ],
   exercises: [
     { id: 'rm-c-ab', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p><i>BC</i> = ${25 * k} cm, <i>BD</i> = ${9 * k} cm. Cât are <i>AB</i>?</p>`, 15 * k, `<p>${calc(`AB² = ${9 * k} · ${25 * k} = ${(15 * k) ** 2}`)}</p>`, [[12 * k, 'Aceasta este înălțimea.'], [(15 * k) ** 2, 'Mai trebuie radicalul.']]), 'Teorema catetei.', 'AB² = BD · BC.', 'Extrage radicalul.'); } },
@@ -293,8 +319,21 @@ export const pitagoraReciprocaLesson: LessonDef = {
     answer: 'Răspuns: da, cu unghiul drept opus laturii de 41 cm.',
   },
   pitfalls: [
-    { wrong: '9 + 40 > 41, deci e dreptunghic', right: 'compari pătratele', why: 'Inegalitatea laturilor arată doar că triunghiul există.' },
-    { wrong: 'verific 9² = 40² + 41²', right: 'verific 41² = 9² + 40²', why: 'Ipotenuza e latura cea mai lungă.' },
+    {
+      wrong: 'Laturile 9, 40 și 41: 9 + 40 > 41, deci triunghiul este dreptunghic.',
+      why: 'Inegalitatea arată doar că triunghiul există. Reciproca lui Pitagora compară pătratele.',
+      right: '9² + 40² = 1681 = 41², deci este dreptunghic.',
+    },
+    {
+      wrong: 'Pentru laturile 9, 40 și 41 verific 9² = 40² + 41².',
+      why: 'Latura cea mai lungă trebuie să fie singură de o parte a egalității.',
+      right: 'Verific 41² = 9² + 40².',
+    },
+    {
+      wrong: 'Catetele au 6 cm și 8 cm, deci ipotenuza are 6 + 8 = 14 cm.',
+      why: 'Se adună pătratele catetelor, apoi se extrage radicalul.',
+      right: 'c² = 6² + 8² = 100, deci c = 10 cm.',
+    },
   ],
   exercises: [
     { id: 'rm-p-ip', make: (rng) => { const [a, b, c] = rng.pick([[9, 40, 41], [11, 60, 61], [20, 21, 29], [12, 35, 37], [5, 12, 13], [8, 15, 17]]); return ex(numQ(`<p>Catetele au ${a} cm și ${b} cm. Cât are ipotenuza?</p>`, c, `<p>${calc(`c² = ${a * a} + ${b * b} = ${c * c}`)}</p>`, [[a + b, 'Se adună pătratele, apoi se extrage radicalul.']]), 'Pitagora.', 'Adună pătratele catetelor.', 'Extrage radicalul.'); } },
