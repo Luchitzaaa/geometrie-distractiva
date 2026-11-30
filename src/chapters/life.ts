@@ -81,12 +81,12 @@ const LIFE: Record<string, Record<string, string>> = {
     'scoaterea-factorilor': '<p>Latura unei grădini pătrate de 50 m² este √50 m. Scrisă ca 5√2 m, vezi dintr-o privire că e de 5 ori latura unei grădini de 2 m².</p>',
   },
   cerc: {
-    'elementele-cercului': `<p>Roata de bicicletă: butucul e centrul, spițele sunt raze, iar o bară dusă prin butuc de la o margine la alta e un diametru. Acele unui ceas formează unghiuri la centru.</p>`,
-    'unghiul-inscris': `<p>Într-o sală de teatru rotundă, toți spectatorii de pe același arc văd scena sub același unghi. Cei din centru o văd sub un unghi de două ori mai mare.</p>`,
-    coardele: `<p>Tai o pizza cu o linie dreaptă care nu trece prin centru: tăietura e o coardă. Linia dusă din centru perpendicular pe tăietură o împarte exact în două.</p>`,
+    'elementele-cercului': `<p>Roata de bicicletă: butucul e centrul, spițele sunt raze, iar o bară dusă prin butuc de la o margine la alta e un diametru. La o roată cu 12 spițe așezate la distanțe egale, între două spițe vecine e un unghi de 360° : 12 = 30°.</p>`,
+    'unghiul-inscris': `<p>Imaginează-ți un cerc care trece prin cei doi stâlpi ai unei porți. Din orice punct al arcului mare vezi poarta sub același unghi, iar din centrul cercului ai vedea-o sub un unghi dublu. Dacă din centru ar fi 60°, de pe arc ar fi 60° : 2 = 30°.</p>`,
+    coardele: `<p>Tai o pizza cu o linie dreaptă care nu trece prin centru: tăietura e o coardă. Linia dusă din centru perpendicular pe tăietură o împarte exact în două. Într-o pizza cu raza de 15 cm, o tăietură de 24 cm trece la 9 cm de centru, pentru că 12² + 9² = 15².</p>`,
     'tangenta-la-cerc': `<p>O roată care merge pe asfalt: drumul e tangent la roată, iar spița care atinge drumul stă perpendicular pe el. Tot așa, o minge de pe masă atinge masa într-un singur punct, chiar sub centrul ei.</p>`,
-    'poligoane-regulate': `<p>Celulele unui fagure de miere sunt hexagoane regulate, iar piulițele au formă de hexagon. Semnul STOP e un octogon regulat. Cu celule hexagonale, albinele acoperă fagurele fără goluri și consumă puțină ceară.</p>`,
-    'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188 cm. Aria discului îți spune cât aluat întinzi pentru o pizza rotundă.</p>`,
+    'poligoane-regulate': `<p>Celulele unui fagure de miere sunt hexagoane, iar multe piulițe au formă de hexagon. Semnul STOP e un octogon regulat. Hexagoanele regulate acoperă un plan fără goluri, pentru că în fiecare colț se întâlnesc trei: 3 · 120° = 360°.</p>`,
+    'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188,5 cm. Aria discului îți spune cât aluat întinzi: o pizza cu raza de 16 cm are π · 16² ≈ 804 cm², de patru ori cât una cu raza de 8 cm.</p>`,
   },
 };
 

@@ -256,9 +256,21 @@ export const coardeLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'd² + l² = r²', right: 'd² + (l : 2)² = r²', why: 'Triunghiul dreptunghic are ca catetă doar jumătate din coardă.' },
-    { wrong: 'd = r − l : 2', right: 'd² = r² − (l : 2)²', why: 'Pitagora lucrează cu pătratele lungimilor.' },
-    { wrong: 'l : 2 la final, nu l', right: 'l = 2 · (l : 2)', why: 'Din Pitagora afli jumătatea coardei; mai trebuie dublată.' },
+    {
+      wrong: 'r = 10 cm și coarda are 16 cm, deci d² = 10² − 16².',
+      why: 'Triunghiul dreptunghic are ca latură doar jumătate din coardă.',
+      right: 'd² = 10² − 8² = 36, deci d = 6 cm.',
+    },
+    {
+      wrong: 'r = 10 cm și coarda are 16 cm, deci d = 10 − 8 = 2 cm.',
+      why: 'Teorema lui Pitagora leagă pătratele lungimilor, nu lungimile.',
+      right: 'd = 6 cm, pentru că 6² + 8² = 10².',
+    },
+    {
+      wrong: 'r = 10 cm și d = 6 cm, deci coarda are 8 cm.',
+      why: '8 cm este doar jumătatea coardei, de la mijloc până la un capăt.',
+      right: 'AM = 8 cm, deci AB = 2 · 8 = 16 cm.',
+    },
   ],
   exercises,
   quiz,

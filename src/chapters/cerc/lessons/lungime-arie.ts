@@ -255,9 +255,21 @@ export const lungimeArieLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'A = 2πr', right: 'A = πr²', why: '2πr e lungimea cercului (cm). Aria se măsoară în cm².' },
-    { wrong: 'cu d = 10: A = π · 10²', right: 'r = 5, A = π · 5² = 25π', why: 'În formulă intră raza.' },
-    { wrong: 'L = πr', right: 'L = 2πr = πd', why: 'π · r e doar jumătate din cerc.' },
+    {
+      wrong: 'Raza este de 5 cm, deci aria discului = 2 · π · 5 = 10π cm².',
+      why: '2 · π · r dă lungimea cercului, măsurată în cm. Aria folosește raza la pătrat.',
+      right: 'A = π · 5² = 25π cm².',
+    },
+    {
+      wrong: 'Diametrul este de 10 cm, deci A = π · 10² = 100π cm².',
+      why: 'În formulă intră raza, nu diametrul.',
+      right: 'r = 10 : 2 = 5 cm, deci A = 25π cm².',
+    },
+    {
+      wrong: 'Raza este de 5 cm, deci lungimea cercului este 5π cm.',
+      why: 'π · r este lungimea doar a unei jumătăți de cerc.',
+      right: 'Lungimea cercului este 10π cm, adică π ori diametrul.',
+    },
   ],
   exercises,
   quiz,

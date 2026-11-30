@@ -270,9 +270,21 @@ export const tangentaLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'PA² = OP² + r²', right: 'PA² = OP² − r²', why: 'OP e ipotenuza triunghiului OAP; PA e o catetă.' },
-    { wrong: 'PA = OP − r', right: 'PA² = OP² − r²', why: 'OP − r e distanța de la P până la cerc pe dreapta OP, nu lungimea tangentei.' },
-    { wrong: 'PA ≠ PB în general', right: 'PA = PB mereu', why: 'Cele două tangente dintr-un punct sunt egale, din congruența triunghiurilor OAP și OBP.' },
+    {
+      wrong: 'r = 5 cm și OP = 13 cm, deci PA² = 13² + 5².',
+      why: 'OP este ipotenuza triunghiului OAP, iar PA este o catetă.',
+      right: 'PA² = 13² − 5² = 144, deci PA = 12 cm.',
+    },
+    {
+      wrong: 'r = 5 cm și OP = 13 cm, deci PA = 13 − 5 = 8 cm.',
+      why: '8 cm este distanța de la P la cerc pe dreapta OP, nu lungimea tangentei.',
+      right: 'PA = 12 cm, pentru că 5² + 12² = 13².',
+    },
+    {
+      wrong: 'PA = 12 cm, dar cealaltă tangentă, PB, poate avea altă lungime.',
+      why: 'Triunghiurile OAP și OBP sunt congruente.',
+      right: 'PB = PA = 12 cm.',
+    },
   ],
   exercises,
   quiz,

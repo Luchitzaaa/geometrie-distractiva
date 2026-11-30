@@ -1,3 +1,5 @@
+import { explainable } from '../../../core/explain';
+import { popLaturaPoligon } from '../popups';
 import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
 import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
@@ -242,7 +244,7 @@ export const poligoaneLesson: LessonDef = {
   },
   explore: {
     title: 'Alege câte laturi',
-    intro: 'Alege numărul de laturi. Poligonul e înscris în același cerc, cu raza de 2,5 cm.',
+    intro: 'Alege numărul de laturi. Poligonul e înscris în același cerc, cu raza de 2,5 cm. Apasă pe latura dintre cele două raze ca să afli ce e.',
     mount(host) {
       const O = pt(200, 140);
       const r = 100;
@@ -265,6 +267,9 @@ export const poligoaneLesson: LessonDef = {
             ['latura', `${n === 6 ? '' : '≈ '}${num(l)} cm`],
           ].flatMap(([a, b]) => [h('dt', {}, a), h('dd', {}, b)]),
         );
+        const hit = line(V[0], V[1], 'hitline');
+        bd.layer('labels').appendChild(hit);
+        explainable(hit, 'latura poligonului', () => popLaturaPoligon(n, l, r / UNIT_PER_CM));
         introFigure(bd.svg);
       };
       [3, 4, 5, 6, 8, 12].forEach((n, i) => {
@@ -284,9 +289,21 @@ export const poligoaneLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'unghiul hexagonului = 60°', right: 'unghiul hexagonului = 120°', why: '60° e unghiul la centru. Unghiul din vârf e 180° − 60°.' },
-    { wrong: 'l₆ = 2R', right: 'l₆ = R', why: '2R e diametrul; triunghiurile din hexagon sunt echilaterale cu latura R.' },
-    { wrong: 'suma unghiurilor = 180° · n', right: 'suma = 180° · (n − 2)', why: 'Un poligon cu n laturi se împarte în n − 2 triunghiuri.' },
+    {
+      wrong: 'Unghiul hexagonului regulat este de 60°.',
+      why: '60° are unghiul la centru. La vârful hexagonului se alătură două unghiuri de 60°.',
+      right: '180° · (6 − 2) : 6 = 120°.',
+    },
+    {
+      wrong: 'Hexagonul regulat înscris într-un cerc cu raza de 4 cm are latura 2 · 4 = 8 cm.',
+      why: '8 cm este diametrul. Triunghiurile din hexagon sunt echilaterale, cu latura cât raza.',
+      right: 'Latura este egală cu raza: 4 cm.',
+    },
+    {
+      wrong: 'Suma unghiurilor unui pentagon este 180° · 5 = 900°.',
+      why: 'Un poligon cu n laturi se împarte în n − 2 triunghiuri.',
+      right: '180° · (5 − 2) = 540°.',
+    },
   ],
   exercises,
   quiz,

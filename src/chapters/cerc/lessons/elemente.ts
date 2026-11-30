@@ -269,9 +269,21 @@ export const elementeLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: 'd = r : 2', right: 'd = 2r', why: 'Diametrul e format din două raze.' },
-    { wrong: 'arcul mare = 180° − arcul mic', right: 'arcul mare = 360° − arcul mic', why: 'Cele două arce formează tot cercul, care are 360°.' },
-    { wrong: 'unghiul la centru = arcul : 2', right: 'unghiul la centru = arcul', why: 'Jumătate din arc e unghiul înscris, cu vârful pe cerc.' },
+    {
+      wrong: 'Raza este de 5 cm, deci diametrul = 5 : 2 = 2,5 cm.',
+      why: 'Diametrul e format din două raze, deci este mai lung decât raza.',
+      right: 'd = 2 · 5 = 10 cm.',
+    },
+    {
+      wrong: 'Arcul mic AB are 70°, deci arcul mare AB = 180° − 70° = 110°.',
+      why: 'Cele două arce formează tot cercul, care are 360°.',
+      right: 'Arcul mare = 360° − 70° = 290°.',
+    },
+    {
+      wrong: 'Unghiul la centru AOB cuprinde un arc de 80°, deci ∢AOB = 80° : 2 = 40°.',
+      why: 'Jumătate din arc are unghiul înscris, cu vârful pe cerc. Aici vârful e în centru.',
+      right: '∢AOB = 80°.',
+    },
   ],
   exercises,
   quiz,

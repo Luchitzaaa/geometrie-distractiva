@@ -258,9 +258,21 @@ export const inscrisLesson: LessonDef = {
   proof,
   example: ex,
   pitfalls: [
-    { wrong: '∢APB = arcul AB', right: '∢APB = arcul AB : 2', why: 'Egal cu arcul e unghiul la centru. Cel înscris e jumătate.' },
-    { wrong: 'arcul pe care stă vârful P', right: 'arcul dintre laturile unghiului', why: 'Arcul pe care stă P nu e cuprins între laturi.' },
-    { wrong: 'unghiul înscris în semicerc = 180°', right: '= 90°', why: '180° e semicercul. Unghiul e jumătate.' },
+    {
+      wrong: 'Arcul AB cuprins între laturi are 100°, deci ∢APB = 100°.',
+      why: 'Egal cu arcul este unghiul la centru. Cel înscris are jumătate.',
+      right: '∢APB = 100° : 2 = 50°.',
+    },
+    {
+      wrong: 'P este pe arcul AB de 260°, deci ∢APB = 260° : 2 = 130°.',
+      why: 'Contează arcul dintre laturile unghiului, adică cel pe care nu stă P.',
+      right: 'Arcul cuprins are 360° − 260° = 100°, deci ∢APB = 50°.',
+    },
+    {
+      wrong: 'AB este diametru, deci ∢APB = 180°.',
+      why: '180° are semicercul. Unghiul înscris are jumătate din el.',
+      right: '∢APB = 180° : 2 = 90°.',
+    },
   ],
   exercises,
   quiz,
