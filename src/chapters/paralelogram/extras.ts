@@ -73,7 +73,7 @@ export const PARALELOGRAM_EXTRAS: Record<string, Extra> = {
       'Dăm un nume punctului de intersecție și spunem ce vrem să arătăm despre el.',
       'Laturile opuse egale le-am demonstrat în lecția trecută.',
       'Laturile paralele, tăiate de diagonale, dau unghiuri alterne interne egale.',
-      'O latură și unghiurile de la capetele ei sunt egale: cazul ULU.',
+      'Triunghiurile AOB și COD au laturile AB și CD egale și unghiurile de la capetele lor egale: cazul ULU.',
       'Citim din congruență perechile de laturi egale.',
     ],
     exampleWhy: ['O este mijlocul lui AC.', 'O este și mijlocul lui BD.', 'Adunăm cele trei laturi ale triunghiului AOB.'],
@@ -98,7 +98,7 @@ export const PARALELOGRAM_EXTRAS: Record<string, Extra> = {
     ],
     exampleWhy: ['MN unește mijloacele, deci e jumătate din BC.', 'Mijloacele înjumătățesc laturile pe care stau.', 'Adunăm laturile triunghiului mic.'],
     needs: [at('ce-este-paralelogramul', 'demonstrația construiește un paralelogram.')],
-    next: [at('centrul-de-greutate', 'două linii mijlocii arată unde se taie medianele.'), at('linia-mijlocie', 'linia mijlocie a trapezului pornește de aici.', 'trapez')],
+    next: [at('centrul-de-greutate', 'două linii mijlocii ajută la demonstrarea raportului 2 : 1 pe mediane.'), at('linia-mijlocie', 'linia mijlocie a trapezului pornește de aici.', 'trapez')],
     figure: () => [
       hitSegOv((p) => [mid(p.A, p.B), mid(p.A, p.C)], 'linia mijlocie MN', popLiniaMijlocie),
       hitSegOv((p) => [p.B, p.C], 'latura BC', popAtreiaLatura),

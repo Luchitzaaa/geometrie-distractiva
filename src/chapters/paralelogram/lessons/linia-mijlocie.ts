@@ -97,7 +97,7 @@ const ex = {
   steps: [
     `<i>MN</i> e linie mijlocie, paralelă cu <i>BC</i>: ${calc(`MN = 14 : 2 = ${linieMijlocieTri(14)} cm`)}`,
     `<i>M</i> și <i>N</i> sunt mijloace: ${calc('AM = 10 : 2 = 5 cm, AN = 12 : 2 = 6 cm')}`,
-    `${calc('P(AMN) = 5 + 6 + 7 = 18 cm')} Adică exact jumătate din perimetrul lui <i>ABC</i> (36 cm).`,
+    `${calc('P(AMN) = 5 + 6 + 7 = 18 cm')}. Adică exact jumătate din perimetrul lui <i>ABC</i> (36 cm).`,
   ],
   answer: 'Răspuns: <span class="mono">MN = 7 cm, P(AMN) = 18 cm</span>.',
 };

@@ -63,7 +63,7 @@ export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
     short: 'Punctul în care se taie cele trei mediane ale unui triunghi. Se notează cu G.',
     long: 'Pe mediana AD de 12 cm, punctul G stă la AG = 8 cm de vârf și GD = 4 cm de mijlocul laturii.',
     why: 'Demonstrația din lecție găsește un paralelogram cu diagonalele care se taie în G, de unde ies cele trei părți egale ale medianei.',
-    alt: 'Aici pui degetul, pe dedesubt, ca un triunghi de carton, la fel de gros peste tot, să stea în echilibru.',
+    alt: 'Ține un triunghi de carton, la fel de gros peste tot, pe vârful degetului: ca să stea în echilibru, degetul trebuie pus sub G.',
     see: [at('centrul-de-greutate')],
   },
 ];

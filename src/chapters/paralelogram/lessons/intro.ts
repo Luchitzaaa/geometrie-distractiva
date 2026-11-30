@@ -75,8 +75,8 @@ const ex = (() => {
         ],
       }),
     steps: [
-      `${calc(`∢A + ∢B = ${a}° + ${b}° = 180°`)} Sunt unghiuri interne de aceeași parte a secantei <i>AB</i>, deci <i>AD</i> ∥ <i>BC</i>.`,
-      `${calc(`∢B + ∢C = ${b}° + ${a}° = 180°`)} Cu secanta <i>BC</i> obținem <i>AB</i> ∥ <i>CD</i>.`,
+      `${calc(`∢A + ∢B = ${a}° + ${b}° = 180°`)}. Sunt unghiuri interne de aceeași parte a secantei <i>AB</i>, deci <i>AD</i> ∥ <i>BC</i>.`,
+      `${calc(`∢B + ∢C = ${b}° + ${a}° = 180°`)}. Cu secanta <i>BC</i> obținem <i>AB</i> ∥ <i>CD</i>.`,
       'Ambele perechi de laturi opuse sunt paralele, deci <i>ABCD</i> este paralelogram.',
       `Suma unghiurilor unui patrulater este 360°: ${calc(`∢D = 360° − ${a}° − ${b}° − ${a}° = ${b}°`)}`,
     ],

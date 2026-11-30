@@ -265,7 +265,7 @@ export const diagonaleLesson: LessonDef = {
     },
     {
       wrong: 'AB = 7 cm, AC = 12 cm, BD = 8 cm, deci perimetrul lui AOB este 7 + 12 + 8 = 27 cm.',
-      why: 'Laturile triunghiului AOB sunt jumătăți de diagonale.',
+      why: 'Triunghiul AOB are laturile AB, AO și BO, iar AO și BO sunt jumătăți de diagonale, nu diagonalele întregi.',
       right: 'P = 7 + 6 + 4 = 17 cm.',
     },
   ],
