@@ -299,7 +299,8 @@ export const radQuiz: QuestionGen[] = [
         mistakes: [
           { value: (k * k) / 2, msg: 'Radicalul nu e jumătatea. Caută numărul care ridicat la pătrat dă numărul de sub radical.' },
           { value: k * k, msg: 'Ai lăsat numărul de sub radical.' },
-        ],
+          // la √4, jumătatea este chiar răspunsul corect
+        ].filter((m) => m.value !== k),
         explain: `<p>${k} · ${k} = ${k * k}, deci √${k * k} = ${k}.</p>`,
       };
     },
