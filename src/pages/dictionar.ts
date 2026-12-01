@@ -6,6 +6,12 @@ import { openExplain } from '../core/explain';
 import { href } from '../core/router';
 import { findMeta as findChapter } from '../chapters/catalog';
 
+/**
+ * Eticheta unei legături spre lecție. Când titlul lecției începe cu numele capitolului
+ * („Trapezul isoscel: diagonalele” în capitolul „Trapezul”), capitolul nu se mai repetă în față.
+ */
+export const sourceLabel = (chapter: string, lesson: string): string => (lesson.startsWith(`${chapter} `) || lesson.startsWith(`${chapter}:`) ? lesson : `${chapter}: ${lesson}`);
+
 /** Pentru căutare: litere mici, fără diacritice („baza mica” găsește „baza mică”). */
 export const fold = (s: string): string =>
   s
@@ -34,7 +40,7 @@ export function dictionarPage(): HTMLElement {
           .map((s) => {
             const c = findChapter(s.chapter);
             const l = c?.lessons.find((x) => x.id === s.lesson);
-            return c && l ? h('a', { href: href.lesson(c.id, l.id) }, `${c.title}: ${l.title}`) : null;
+            return c && l ? h('a', { href: href.lesson(c.id, l.id) }, sourceLabel(c.title, l.title)) : null;
           })
           .filter((x): x is HTMLAnchorElement => !!x);
         const short = h('p', { class: 'dict-short' });

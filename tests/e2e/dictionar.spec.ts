@@ -24,6 +24,10 @@ test('lista e alfabetică și fiecare termen are o legătură spre o lecție', a
   expect(new Set(titles).size).toBe(titles.length);
   const without = await page.locator('.dict li').evaluateAll((items) => items.filter((li) => !li.querySelector('.dict-where a')).map((li) => li.querySelector('.dict-term')!.textContent));
   expect(without).toEqual([]);
+  // numele capitolului nu apare de două ori într-o etichetă („Triunghiul: Triunghiul: …”)
+  const labels = await page.locator('.dict-where a').allTextContents();
+  expect(labels.filter((l) => /^([^:]+): \1(?=[ :]|$)/.test(l))).toEqual([]);
+  expect(labels).toContain('Triunghiul: elemente și clasificare');
 });
 
 test('fiecare legătură din Dicționar duce la o lecție în care termenul apare', async ({ page }) => {

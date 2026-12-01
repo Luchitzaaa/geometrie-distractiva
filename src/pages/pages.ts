@@ -65,7 +65,7 @@ export function homePage(): HTMLElement {
       subjectToc(geo),
       h('h2', { class: 'toc-head' }, 'Algebră'),
       alg.length ? subjectToc(alg) : h('p', { class: 'hand-note' }, 'Clasa a VII-a: numerele reale, ecuațiile și sistemele, organizarea datelor. În lucru.'),
-      h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoar-o.'),
+      h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și măsoară-o.'),
       h(
         'p',
         {},
