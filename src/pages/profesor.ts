@@ -1,5 +1,6 @@
 // Pagina profesorului: fișele de lucru, tabloul grupei și personalizarea pentru centru.
 import { h, clear } from '../core/dom';
+import { cuNumar } from '../core/format';
 import { href } from '../core/router';
 import { doneMark } from '../core/marks';
 import { parseProgressFile, type ProgressFile } from './progres-file';
@@ -9,7 +10,7 @@ import { currentCenter, localCenter, saveCenter, isEmpty, NAME_MAX, type Center 
 
 const percent = (v: number) => `${Math.round(v * 100)}%`;
 const students = (n: number) => (n === 1 ? '1 elev' : `${n} elevi`);
-const times = (n: number) => (n === 1 ? 'o dată' : `de ${n} ori`);
+const times = (n: number) => (n === 1 ? 'o dată' : `de ${cuNumar(n, 'ori')}`);
 
 function table(head: string[], rows: (Node | string)[][], numeric: number[]): HTMLElement {
   const cell = (tag: 'td' | 'th', v: Node | string, i: number) => h(tag, numeric.includes(i) ? { class: 'num' } : {}, v);

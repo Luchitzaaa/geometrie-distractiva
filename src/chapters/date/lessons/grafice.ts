@@ -12,7 +12,7 @@ import { g } from '../../../core/glossary';
 import { mm, num, calc, number, choice, slider, visual } from '../../numere-reale/kit';
 
 /** „o dată”, „de 3 ori”. */
-export const deOri = (n: number): string => (n === 1 ? 'o dată' : `de ${n} ori`);
+export const deOri = (n: number): string => (n === 1 ? 'o dată' : `de ${cuNumar(n, 'ori')}`);
 
 /** Cât de des apare fiecare valoare, în ordinea valorilor date. */
 export const frequencies = (data: number[], values: number[]): number[] => values.map((v) => data.filter((d) => d === v).length);

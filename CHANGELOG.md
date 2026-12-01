@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Corectat acordul „de 64 de ori” (numere de la 20 în sus).
 - Corecturile autorului la lecția „Raportul ariilor a două triunghiuri asemenea”; raportul din desen ia valorile 2, 3 și 4.
 - Pe prima pagină: „construiește singur o figură și vezi mărimile”.
 - Butonul spre ChatGPT revine la lecția „Triunghiul: elemente și clasificare”; „Confidențialitate” spune unde este.

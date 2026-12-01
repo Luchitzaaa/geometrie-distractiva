@@ -4,7 +4,7 @@ import { PolyScene } from '../../../core/polyscene';
 import { line, polygon } from '../../../core/svg';
 import { pt, lerp } from '../../../core/geometry';
 import { sketchFig } from '../../../core/sketchfig';
-import { num } from '../../../core/format';
+import { num, cuNumar } from '../../../core/format';
 import { g } from '../../../core/glossary';
 import { slider, visual } from '../../numere-reale/kit';
 import { calc, numQ, ex, choiceQ, link, ratioText, gcd } from '../kit';
@@ -192,7 +192,7 @@ const quiz: QuestionGen[] = [
     make(rng) {
       const n = rng.int(3, 8);
       return numQ(
-        `<p>Un triunghi are aria de ${n * n} ori mai mare decât un triunghi asemenea cu el. De câte ori sunt mai lungi laturile lui?</p>`,
+        `<p>Un triunghi are aria de ${cuNumar(n * n, 'ori')} mai mare decât un triunghi asemenea cu el. De câte ori sunt mai lungi laturile lui?</p>`,
         n,
         `<p>${calc(`k² = ${n * n}, deci k = ${n}`)}</p>`,
         [[n * n, 'De atâtea ori e mai mare aria. Pentru laturi ia radicalul.']],
