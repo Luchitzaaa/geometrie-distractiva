@@ -1,22 +1,15 @@
 // Progresul ca fișier: elevul îl salvează și i-l trimite profesorului; profesorul îl deschide
 // și vede progresul fără cont și fără să-și piardă datele lui. Tot de aici se mută progresul pe alt telefon.
 import { h, clear } from '../core/dom';
-import { lessonScore, type LessonProgress } from '../core/progress';
+import { lessonScore } from '../core/progress';
 import { doneMark } from '../core/marks';
 import { chapters } from '../chapters/loader';
-import type { MistakeEntry } from '../core/mistakes';
+import { parseProgressFile, type ProgressFile } from './progres-file';
+
+export { parseProgressFile, type ProgressFile };
 
 const KEY_PROGRESS = 'caiet-geometrie.v1';
 const KEY_MISTAKES = 'caiet-geometrie.greseli.v1';
-
-export interface ProgressFile {
-  app: 'caiet-geometrie';
-  v: 1;
-  exported: string;
-  name?: string;
-  progress: { v: 1; lessons: Record<string, LessonProgress>; tests: Record<string, number> };
-  mistakes: { v: 1; items: Record<string, MistakeEntry>; learned: number };
-}
 
 const read = <T>(key: string, empty: T): T => {
   try {
@@ -35,27 +28,6 @@ export function exportData(name?: string): ProgressFile {
     name: name?.trim() || undefined,
     progress: read(KEY_PROGRESS, { v: 1, lessons: {}, tests: {} }),
     mistakes: read(KEY_MISTAKES, { v: 1, items: {}, learned: 0 }),
-  };
-}
-
-/** Verifică un fișier primit. Întoarce datele sau motivul pentru care nu e bun. */
-export function parseProgressFile(text: string): ProgressFile | string {
-  let d: unknown;
-  try {
-    d = JSON.parse(text);
-  } catch {
-    return 'Fișierul nu e un fișier de progres (nu se poate citi).';
-  }
-  const f = d as Partial<ProgressFile>;
-  if (f?.app !== 'caiet-geometrie' || f.v !== 1) return 'Fișierul nu vine din această aplicație.';
-  if (!f.progress || typeof f.progress.lessons !== 'object') return 'Fișierul nu are progresul pe lecții.';
-  return {
-    app: 'caiet-geometrie',
-    v: 1,
-    exported: String(f.exported ?? ''),
-    name: typeof f.name === 'string' ? f.name.slice(0, 60) : undefined,
-    progress: { v: 1, lessons: f.progress.lessons, tests: f.progress.tests ?? {} },
-    mistakes: f.mistakes && typeof f.mistakes.items === 'object' ? { v: 1, items: f.mistakes.items, learned: Number(f.mistakes.learned) || 0 } : { v: 1, items: {}, learned: 0 },
   };
 }
 
@@ -154,6 +126,6 @@ export function progresPage(): HTMLElement {
     { class: 'progres' },
     h('header', { class: 'chapter-head' }, h('h1', {}, 'Progresul, ca fișier'), h('p', {}, 'Fără cont: progresul stă pe telefon. Dacă vrei să i-l arăți profesorului sau să-l muți pe alt telefon, salvează-l ca fișier.')),
     h('section', { class: 'sec' }, h('h2', {}, 'Pentru elev'), h('label', { class: 'field' }, 'Numele tău (opțional, apare doar în fișier)', name), save),
-    h('section', { class: 'sec' }, h('h2', {}, 'Pentru profesor'), h('p', {}, 'Deschide fișierul primit de la elev. Vezi lecțiile terminate, quiz-urile și greșelile lui, fără să-ți schimbi datele.'), file, out),
+    h('section', { class: 'sec' }, h('h2', {}, 'Pentru profesor'), h('p', {}, 'Deschide fișierul primit de la elev. Vezi lecțiile terminate, quiz-urile și greșelile lui, fără să-ți schimbi datele.'), h('p', {}, 'Pentru mai mulți elevi odată, folosește ', h('a', { href: '#/profesor' }, 'tabloul grupei'), '.'), file, out),
   );
 }

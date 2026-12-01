@@ -1223,6 +1223,9 @@ figcaption {
 .intro-wait .layer-handles {
   opacity: 0;
 }
+.sheet .intro-wait * {
+  opacity: 1 !important;
+}
 @media print {
   .intro-wait * {
     opacity: 1 !important;
@@ -1763,6 +1766,30 @@ figcaption {
 .report-table .num {
   font-family: var(--mono);
   white-space: nowrap;
+}
+/* capul de tabel se rupe pe rânduri, ca să încapă pe telefon */
+.report-table th.num {
+  font-family: inherit;
+  white-space: normal;
+}
+.report-table th {
+  vertical-align: bottom;
+}
+@media (max-width: 420px) {
+  .profesor .report-table th {
+    font-size: 0.74rem;
+  }
+  .profesor .report-table td:first-child {
+    hyphens: auto;
+    overflow-wrap: anywhere;
+  }
+  .profesor .report-table .num {
+    font-size: 0.8rem;
+  }
+  /* „2 elevi” rămâne pe un rând */
+  .profesor .report-table td.num {
+    white-space: nowrap;
+  }
 }
 .report-mistakes {
   list-style: none;
@@ -2380,4 +2407,52 @@ a.ai-open {
   border: 1px solid currentColor;
   border-radius: 3px;
   padding: 0.6rem;
+}
+
+/* ——— Pentru profesor: centrul, tabloul grupei, modul demo ——— */
+.center-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+.center-badge[hidden] {
+  display: none;
+}
+.center-badge img {
+  max-height: 3.2rem;
+  max-width: 9rem;
+  object-fit: contain;
+}
+.center-preview {
+  min-height: 3.2rem;
+}
+.demo-banner {
+  border: 2px dashed var(--red);
+  color: var(--red);
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+}
+.class-report h3 {
+  margin: 1.4rem 0 0.4rem;
+}
+.profesor input[type='file'] {
+  max-width: 100%;
+}
+a.btn {
+  text-decoration: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .demo-banner {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .class-report tr {
+    break-inside: avoid;
+  }
 }

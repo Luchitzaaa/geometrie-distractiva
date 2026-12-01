@@ -93,7 +93,8 @@ function wrap(anims: (Animation | null)[]): Playback {
  */
 export function introFigure(svg: SVGSVGElement, opts: { pace?: number } = {}): Playback {
   svg.classList.remove('intro-wait');
-  if (reducedMotion()) return noop;
+  // pe fișa de printat desenul trebuie să fie întreg din prima clipă
+  if (reducedMotion() || svg.closest('.sheet')) return noop;
   const pace = opts.pace ?? 1;
   const q = (sel: string) => Array.from(svg.querySelectorAll<SVGGeometryElement>(sel)).filter((el) => !isHidden(el));
   const shape = q('.layer-main .trap');

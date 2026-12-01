@@ -7,6 +7,7 @@ import { makeRng, freshSeed } from '../core/rng';
 import * as progress from '../core/progress';
 import { mistakes, type MistakeEntry } from '../core/mistakes';
 import { doneMark, circled } from '../core/marks';
+import { centerBadge } from '../core/center';
 import { findGen, lessonOfGen } from '../chapters/loader';
 import { CATALOG, lessonTitle as titleOf, toLessonMeta, type ChapterMeta, type LessonMeta } from '../chapters/catalog';
 import type { Chapter, LessonDef } from '../core/types';
@@ -57,6 +58,7 @@ export function homePage(): HTMLElement {
     h(
       'section',
       {},
+      centerBadge(),
       h('h1', {}, 'Matematică distractivă'),
       h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
       h('h2', { class: 'toc-head' }, 'Geometrie'),

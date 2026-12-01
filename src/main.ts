@@ -28,9 +28,13 @@ type Page = { el: HTMLElement; title: string; nav: string };
 /** Aduce doar codul de care are nevoie pagina: un capitol, toate capitolele sau doar glosarul. */
 async function needs(r: Route): Promise<void> {
   if (r.name === 'chapter' || r.name === 'lesson' || r.name === 'test') await loadChapter(r.chapter);
+  else if (r.name === 'profesor') teacher = await import('./pages/profesor');
   else if (r.name === 'fisa' || r.name === 'progres' || r.name === 'greseli') await loadAll();
   else if (r.name === 'dictionar') await loadGlossaries();
 }
+
+/** Pagina profesorului e folosită rar: codul ei se descarcă doar când e deschisă. */
+let teacher: typeof import('./pages/profesor') | undefined;
 
 /** Când codul paginii nu se poate descărca (fără internet, sau o versiune nouă pe server). */
 function offlinePage(): Page {
@@ -50,6 +54,8 @@ function page(r: Route): Page {
       return { el: atelierPage(), title: `Atelier · ${APP}`, nav: 'atelier' };
     case 'fisa':
       return { el: fisaPage(r), title: `Fișă de lucru · ${APP}`, nav: '' };
+    case 'profesor':
+      return { el: teacher!.profesorPage(), title: `Pentru profesor · ${APP}`, nav: '' };
     case 'progres':
       return { el: progresPage(), title: `Progresul · ${APP}`, nav: '' };
     case 'greseli':
@@ -74,6 +80,26 @@ function page(r: Route): Page {
   return { el: notFoundPage(), title: `Nu există · ${APP}`, nav: '' };
 }
 
+// Instalarea ca aplicație: browserul ne anunță când se poate; până atunci nu arătăm nimic.
+type InstallEvent = Event & { prompt: () => Promise<unknown> };
+let install: InstallEvent | undefined;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  install = e as InstallEvent;
+  document.querySelectorAll<HTMLElement>('.install').forEach((x) => (x.hidden = false));
+});
+
+function installButton(): HTMLElement {
+  const b = h('button', { type: 'button', class: 'linkish' }, 'instalează aplicația pe acest dispozitiv');
+  const box = h('span', { class: 'install', hidden: !install }, ' · ', b);
+  b.addEventListener('click', () => {
+    void install?.prompt();
+    install = undefined;
+    box.hidden = true;
+  });
+  return box;
+}
+
 function footer(): HTMLElement {
   const btn = h('button', { type: 'button', class: 'linkish' }, 'șterge progresul');
   btn.addEventListener('click', () => {
@@ -88,9 +114,10 @@ function footer(): HTMLElement {
     'Progresul se păstrează doar în acest browser. ',
     h('a', { href: '#/progres' }, 'salvează-l ca fișier'),
     ' · ',
-    h('a', { href: '#/fisa' }, 'fișe de lucru pentru profesori'),
+    h('a', { href: '#/profesor' }, 'pentru profesori'),
     ' · ',
     btn,
+    installButton(),
   );
 }
 

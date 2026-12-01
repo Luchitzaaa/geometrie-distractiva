@@ -82,7 +82,7 @@ function preloadChapter(): Plugin {
  * (lista exactă, generată la build), apoi le servește din cache. O versiune nouă înlocuiește cache-ul vechi.
  */
 function serviceWorker(): Plugin {
-  const PUBLIC = ['./', 'index.html', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+  const PUBLIC = ['./', 'index.html', 'centru.json', 'manifest.webmanifest', 'favicon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
   return {
     name: 'caiet-sw',
     apply: 'build',

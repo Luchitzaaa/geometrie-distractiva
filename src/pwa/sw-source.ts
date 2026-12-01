@@ -29,6 +29,20 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(Promise.race([network, slow]).catch(() => saved()));
     return;
   }
+  // datele centrului pot fi schimbate fără o versiune nouă: întâi de pe rețea, apoi copia salvată
+  if (new URL(req.url).pathname.endsWith('/centru.json')) {
+    e.respondWith(
+      fetch(req.url, { cache: 'no-cache' })
+        .then((r) => {
+          if (!r.ok) return caches.match('centru.json').then((s) => s || r);
+          const copy = r.clone();
+          caches.open(CACHE).then((c) => c.put('centru.json', copy));
+          return r;
+        })
+        .catch(() => caches.match('centru.json')),
+    );
+    return;
+  }
   // restul fișierelor au amprenta în nume, deci copia salvată e mereu cea bună;
   // ignoreVary: unele servere pun „Vary: Origin” și atunci copia salvată n-ar mai fi găsită fără internet
   e.respondWith(caches.match(req, { ignoreVary: true }).then((r) => r || fetch(req)));

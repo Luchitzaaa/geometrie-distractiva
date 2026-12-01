@@ -2,10 +2,11 @@
 // și baremul pe o pagină separată. Același link (același seed) dă exact aceeași fișă.
 import { h, rich } from '../core/dom';
 import { makeRng, freshSeed } from '../core/rng';
-import { href } from '../core/router';
+import { href, type SheetLevel } from '../core/router';
+import { centerBadge } from '../core/center';
 import { chapters, findChapter } from '../chapters/loader';
 import { shareLinkButton } from './pages';
-import type { Chapter, Question, ExamProblem, QuestionGen } from '../core/types';
+import type { Chapter, Question, ExamProblem, QuestionGen, LessonDef } from '../core/types';
 import { num } from '../core/format';
 import { mm } from '../math/mathml';
 
@@ -19,13 +20,36 @@ export interface Sheet {
   exam?: { n: number; p: ExamProblem };
 }
 
-/** Construiește fișa: același capitol, N și seed dau mereu aceleași probleme, cu aceleași numere. */
-export function buildSheet(c: Chapter, n: number, seed: number, withExam: boolean): Sheet {
+/** Merge pe hârtie: are un răspuns de scris, nu variante de apăsat. */
+const onPaper = (g: QuestionGen): boolean => ['numeric', 'expr', 'multi'].includes(g.make(makeRng(1)).type);
+
+/**
+ * Problemele unei lecții pentru o dificultate. Dificultatea e felul problemei, nu o notă dată de cineva:
+ * ușor = aplicare directă (exerciții și întrebări din quiz), mediu = exerciții și probleme în mai mulți
+ * pași, greu = probleme în mai mulți pași și fără desen dat. Fără dificultate, fișa e cea de dinainte.
+ */
+export function lessonPool(l: LessonDef, level?: SheetLevel): QuestionGen[] {
+  const ex = l.exercises ?? [];
+  const multi = l.practice?.multi ?? [];
+  const draw = l.practice?.draw ?? [];
+  if (level === 'usor') return [...ex, ...(l.quiz ?? []).filter(onPaper)];
+  if (level === 'mediu') return [...ex, ...multi];
+  if (level === 'greu') return [...multi, ...draw];
+  return [...ex, ...multi, ...draw] as QuestionGen[];
+}
+
+/** Dificultatea folosită de fapt: un capitol fără probleme grele le primește pe cele medii. */
+export function usedLevel(c: Chapter, level?: SheetLevel): SheetLevel | undefined {
+  return level === 'greu' && !c.lessons.some((l) => lessonPool(l, 'greu').length) ? 'mediu' : level;
+}
+
+/** Construiește fișa: același capitol, N, seed și dificultate dau mereu aceleași probleme, cu aceleași numere. */
+export function buildSheet(c: Chapter, n: number, seed: number, withExam: boolean, level?: SheetLevel): Sheet {
   const rng = makeRng(seed);
   // Pe rând din lecții diferite, ca fișa să acopere capitolul, nu doar lecția cu cele mai multe probleme.
   const byLesson = rng
     .shuffle(c.lessons)
-    .map((l) => rng.shuffle([...(l.exercises ?? []), ...(l.practice?.multi ?? []), ...(l.practice?.draw ?? [])] as QuestionGen[]))
+    .map((l) => rng.shuffle(lessonPool(l, usedLevel(c, level))))
     .filter((list) => list.length);
   const picked: QuestionGen[] = [];
   for (let round = 0; picked.length < n; round++) {
@@ -57,14 +81,16 @@ function problemBlock(n: number, q: Question): HTMLElement {
   return box;
 }
 
-export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en?: boolean }): HTMLElement {
+export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en?: boolean; level?: SheetLevel }): HTMLElement {
   const ready = chapters.filter((c) => c.ready);
   const c = findChapter(opts.chapter ?? '') ?? ready[0];
   const n = opts.n ?? 6;
   const seed = opts.seed ?? freshSeed();
   const en = opts.en ?? true;
-  const go = (patch: Partial<{ c: string; n: number; seed: number; en: boolean }>) => {
-    location.hash = href.fisa(patch.c ?? c.id, patch.n ?? n, patch.seed ?? seed, patch.en ?? en);
+  const level = opts.level;
+  const go = (patch: Partial<{ c: string; n: number; seed: number; en: boolean; level: SheetLevel | '' }>) => {
+    const next = patch.level === undefined ? level : patch.level || undefined;
+    location.hash = href.fisa(patch.c ?? c.id, patch.n ?? n, patch.seed ?? seed, patch.en ?? en, next);
   };
 
   // controalele (nu apar la print)
@@ -72,28 +98,34 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
   chSel.addEventListener('change', () => go({ c: chSel.value }));
   const nSel = h('select', { 'aria-label': 'câte probleme' }, ...[4, 6, 8, 10, 12].map((k) => h('option', { value: String(k), selected: k === n }, `${k} probleme`)));
   nSel.addEventListener('change', () => go({ n: Number(nSel.value) }));
+  const levels: [SheetLevel | '', string][] = [['', 'dificultate amestecată'], ['usor', 'ușoară'], ['mediu', 'medie'], ['greu', 'grea']];
+  const dSel = h('select', { 'aria-label': 'dificultatea' }, ...levels.map(([v, t]) => h('option', { value: v, selected: v === (level ?? '') }, t)));
+  dSel.addEventListener('change', () => go({ level: dSel.value as SheetLevel | '' }));
   const enBox = h('input', { type: 'checkbox', checked: en });
   enBox.addEventListener('change', () => go({ en: enBox.checked }));
   const controls = h(
     'div',
     { class: 'sheet-controls no-print' },
     h('p', {}, 'Alege capitolul și numărul de probleme. Fiecare fișă are alte numere; linkul de mai jos dă exact fișa asta.'),
-    h('div', { class: 'at-row' }, chSel, nSel, h('label', { class: 'chk' }, enBox, ' plus o problemă ca la Evaluarea Națională')),
+    h('div', { class: 'at-row' }, chSel, nSel, dSel, h('label', { class: 'chk' }, enBox, ' plus o problemă ca la Evaluarea Națională')),
     h(
       'div',
       { class: 'at-row' },
       h('button', { type: 'button', class: 'btn', onclick: () => go({ seed: freshSeed() }) }, 'Altă fișă'),
       h('button', { type: 'button', class: 'btn btn-main', onclick: () => window.print() }, 'Printează'),
     ),
-    h('p', {}, shareLinkButton(href.fisa(c.id, n, seed, en), 'Copiază linkul fișei')),
+    h('p', { class: 'muted' }, 'Ușoară: aplicare directă. Medie: exerciții și probleme în mai mulți pași. Grea: probleme în mai mulți pași și fără desen dat.'),
+    usedLevel(c, level) !== level ? h('p', { class: 'hand-note red' }, 'Capitolul ăsta n-are încă probleme grele: fișa le folosește pe cele medii.') : null,
+    h('p', {}, shareLinkButton(href.fisa(c.id, n, seed, en, level), 'Copiază linkul fișei')),
   );
 
-  const sheet = buildSheet(c, n, seed, en);
+  const sheet = buildSheet(c, n, seed, en, level);
   const page = h('article', { class: 'sheet' });
   page.append(
     h(
       'header',
       { class: 'sheet-head' },
+      centerBadge(),
       h('p', { class: 'sheet-meta' }, h('span', {}, 'Nume: ______________________'), h('span', {}, `Fișa nr. ${seed}`)),
       h('h1', {}, `Fișă de lucru: ${c.title}`),
       h('p', { class: 'muted' }, 'Scrie rezolvarea completă, cu desen și justificări. Un pătrățel are 0,5 cm.'),
@@ -118,10 +150,10 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
 
   // baremul, pe pagină nouă
   const barem = h('article', { class: 'sheet sheet-barem' });
-  barem.appendChild(h('header', { class: 'sheet-head' }, h('p', { class: 'sheet-meta' }, h('span', {}, `Barem · fișa nr. ${seed}`)), h('h1', {}, 'Răspunsuri și rezolvări')));
+  barem.appendChild(h('header', { class: 'sheet-head' }, centerBadge(), h('p', { class: 'sheet-meta' }, h('span', {}, `Barem · fișa nr. ${seed}`)), h('h1', {}, 'Răspunsuri și rezolvări')));
   for (const it of sheet.items) {
     const q = it.q;
-    const sol = q.type === 'multi' ? q.parts.map((p) => `<p><b>${p.label}</b> ${p.explain}</p>`).join('') : q.type === 'numeric' ? q.explain : '';
+    const sol = q.type === 'multi' ? q.parts.map((p) => `<p><b>${p.label}</b> ${p.explain}</p>`).join('') : q.type === 'numeric' || q.type === 'expr' ? q.explain : '';
     barem.appendChild(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, rich('span', ` ${answerOf(q)}`, 'barem-answer')), rich('div', sol, 'barem-sol')));
   }
   if (sheet.exam) {
