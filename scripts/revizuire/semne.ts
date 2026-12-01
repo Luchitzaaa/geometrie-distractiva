@@ -25,7 +25,6 @@ export const SEMNE: Record<string, Semn[]> = {
   'trapez/aria-si-perimetrul': [{ text: 'Perpendiculara prin M taie din trapez un triunghi mic', de: 'Decuparea e arătată pentru trapezul în care triunghiurile mici cad în interior. La un trapez cu unghi obtuz la baza mare figura se schimbă; demonstrația ca în caiet, cu diagonala, merge în toate cazurile.' }],
 
   // ——— Cercul ———
-  cerc: [{ text: 'Lecția 0 e din clasa a VI-a', de: 'GREȘEALĂ: lecțiile cercului sunt numerotate de la 1, deci „lecția 0” nu există. Probabil se referă la lecția 1.' }],
   'cerc/unghiul-inscris': [{ text: 'El împarte unghiul în', de: 'Demonstrația acoperă doar cazul în care centrul e în interiorul unghiului. Cazurile cu centrul pe o latură sau în afară nu apar.' }],
 
   // ——— Asemănarea ———
@@ -37,17 +36,14 @@ export const SEMNE: Record<string, Semn[]> = {
   ],
 
   // ——— Relații metrice ———
-  'relatii-metrice/teorema-inaltimii': [{ text: 'deci are ≈ 4 m', de: 'Când rezultatul e exact (4 m), semnul ≈ nu e potrivit.' }],
-  'relatii-metrice/functii-trigonometrice': [{ text: 'Valorile dintre 30°, 45° și 60° se iau din calculator', de: 'FORMULARE GREȘITĂ: sensul este „pentru alte unghiuri decât 30°, 45° și 60°, valorile se iau din calculator”.' }],
   'relatii-metrice/pitagora-si-reciproca': [{ text: '4² = 16, iar 3² + 4² = 25', de: 'În scenă apar două laturi diferite de 4 m (o catetă și a treia latură), iar textul poate încurca.' }],
 
   // ——— Numere reale ———
   'numere-reale/compararea-numerelor': [{ text: 'după ce introduci factorii', de: 'Lecția folosește introducerea factorilor sub radical, predată abia în lecția despre scoaterea factorilor, două lecții mai încolo.' }],
-  'numere-reale/scoaterea-factorilor': [{ text: 'e numărul care ridicat la pătrat dă n', de: 'DEFINIȚIE INCOMPLETĂ: lipsește „pozitiv sau zero”. Și −√n ridicat la pătrat dă n. Dicționarul o spune corect.' }, { text: 'Orice numitor ai alege, pătratul fracției nu iese exact', de: 'Afirmația e adevărată pentru √2, dar e dată fără demonstrație.' }],
+  'numere-reale/scoaterea-factorilor': [{ text: 'Orice numitor ai alege, pătratul fracției nu iese exact', de: 'Afirmația e adevărată pentru √2, dar e dată fără demonstrație.' }],
   'numere-reale/operatii-numere-reale': [{ text: 'Puterea cu exponent negativ', de: 'Nu sunt sigur că puterea cu exponent negativ aparține acestui capitol în programa de clasa a VII-a.' }],
 
   // ——— Date ———
-  'date/distanta-dintre-puncte': [{ text: 'adică ≈ 500 m', de: 'Când distanța e exact 500 m, semnul ≈ nu e potrivit.' }],
   'date/tabele-si-grafice': [{ text: 'De la tabel la grafic', de: 'Aici (și la poligonul frecvențelor) secțiunea de demonstrație arată o construcție pas cu pas, nu o demonstrație, deși în aplicație stă sub „De ce e adevărat”.' }],
 };
 

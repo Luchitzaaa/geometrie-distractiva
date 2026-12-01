@@ -3,7 +3,7 @@ import type { LessonDef, ProofDef, LifeScene } from '../../../core/types';
 import { PolyScene } from '../../../core/polyscene';
 import { s, line, text, polygon, rightAnglePath } from '../../../core/svg';
 import { type Pt, pt, angleDeg } from '../../../core/geometry';
-import { num } from '../../../core/format';
+import { num, approx } from '../../../core/format';
 import { g } from '../../../core/glossary';
 import { slider, visual, expr } from '../../numere-reale/kit';
 import { calc, numQ, ex, choiceQ } from '../../asemanare/kit';
@@ -59,8 +59,8 @@ const roof: LifeScene = {
         const A = pt(D.x, 200 - ht * k);
         bd.layer('main').append(polygon([A, B, C], 'trap'), line(A, D, 'em-line'));
         bd.layer('marks').appendChild(s('path', { d: rightAnglePath(A, B, C, 10), class: 'mark' }));
-        bd.layer('labels').append(text(pt((B.x + D.x) / 2, 218), `${p} m`, 'lbl val'), text(pt((D.x + C.x) / 2, 218), `${10 - p} m`, 'lbl val'), text(pt(D.x + 30, (A.y + D.y) / 2 + 8), `≈ ${num(ht)}`, 'lbl val em'));
-        info.innerHTML = `Stâlpul² = ${p} · ${10 - p} = ${p * (10 - p)}, deci are ≈ <b>${num(ht)} m</b>. Cel mai înalt iese la mijloc.`;
+        bd.layer('labels').append(text(pt((B.x + D.x) / 2, 218), `${p} m`, 'lbl val'), text(pt((D.x + C.x) / 2, 218), `${10 - p} m`, 'lbl val'), text(pt(D.x + 30, (A.y + D.y) / 2 + 8), approx(ht), 'lbl val em'));
+        info.innerHTML = `Stâlpul² = ${p} · ${10 - p} = ${p * (10 - p)}, deci are <b>${approx(ht)} m</b>. Cel mai înalt iese la mijloc.`;
       },
     });
   },

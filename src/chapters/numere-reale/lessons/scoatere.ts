@@ -51,7 +51,7 @@ const proof: ProofDef = {
       steps: [
         {
           text: `Luăm un pătrat cu aria ${n}. Latura lui este ${mm(`√${n}`)}, pentru că latura înmulțită cu latura trebuie să dea aria.`,
-          why: 'Aceasta e chiar definiția radicalului: √n e numărul care ridicat la pătrat dă n.',
+          why: 'Aceasta e chiar definiția radicalului: √n e numărul pozitiv sau zero care ridicat la pătrat dă n.',
           apply: (s, a) => s.show(['side', 'sideL'], a),
         },
         {
@@ -314,7 +314,7 @@ export const scoatereLesson: LessonDef = {
   kind: 'full',
   scope: 'a ≥ 0, b ≥ 0',
   statement: `
-    <p>${g('radical', 'Radicalul')} din <i>n</i>, scris ${mm('√n')}, e numărul care ridicat la pătrat dă <i>n</i>.</p>
+    <p>${g('radical', 'Radicalul')} din <i>n</i>, scris ${mm('√n')}, e numărul pozitiv sau zero care ridicat la pătrat dă <i>n</i>.</p>
     <p>Dacă ${g('radicand', 'numărul de sub radical')} are un ${g('patrat-perfect', 'pătrat perfect')} ca ${g('factor', 'factor')}, îl poți scoate afară: aceasta e ${g('scoatere-factor', 'scoaterea factorilor de sub radical')}. Drumul înapoi e ${g('introducere-factor', 'introducerea factorilor sub radical')}.</p>
     <p>Apasă pe <i>a</i> și <i>b</i> din formulă ca să le vezi pe pătratul de mai jos.</p>`,
   formula: `${mm('√(a²·b) = a√b')}<br><small>${sym('a', 'a', 'factor')} iese din radical, ${sym('b', 'b', 'radicand')} rămâne sub el; ambele pozitive sau zero</small>`,

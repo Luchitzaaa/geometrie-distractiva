@@ -6,6 +6,11 @@ Aplicație statică: fără server, fără conturi, fără colectare de date. Ce
 
 © 2026 Luca Matei Cristian. Toate drepturile rezervate (`LICENSE`). Licențele fonturilor și ale uneltelor: `LICENSES`.
 
+## Cine a făcut ce
+
+- **Codul** (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude, un asistent AI făcut de Anthropic, la cererea și după indicațiile lui Luca Matei Cristian.
+- **Textele lecțiilor** au avut prima variantă scrisă tot de Claude. Luca Matei Cristian le-a citit și le-a corectat.
+
 ## Rulare
 
 Ai nevoie de Node.js 22 sau mai nou.

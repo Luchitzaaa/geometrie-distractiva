@@ -3,7 +3,7 @@ import type { LessonDef, ProofDef, LifeScene } from '../../../core/types';
 import { PolyScene } from '../../../core/polyscene';
 import { s, line, text, polygon, rightAnglePath, arcPath } from '../../../core/svg';
 import { type Pt, pt, lerp, mid, angleDeg } from '../../../core/geometry';
-import { num } from '../../../core/format';
+import { num, approx, isExact } from '../../../core/format';
 import { g } from '../../../core/glossary';
 import { slider, visual, expr } from '../../numere-reale/kit';
 import { calc, numQ, ex, choiceQ } from '../../asemanare/kit';
@@ -66,8 +66,9 @@ const ramp: LifeScene = {
         const B = pt(C.x, 190 - (C.x - A.x) * Math.tan((u * Math.PI) / 180));
         bd.layer('main').appendChild(polygon([A, B, C], 'trap'));
         bd.layer('marks').append(s('path', { d: rightAnglePath(C, A, B, 10), class: 'mark' }), s('path', { d: arcPath(A, C, B, 34), class: 'arc em' }));
-        bd.layer('labels').append(text(pt(A.x + 56, A.y - 6), `${u}°`, 'lbl val em'), text(pt((A.x + C.x) / 2, 208), '4 m', 'lbl val'), text(pt(C.x + 36, (B.y + C.y) / 2 + 4), `≈ ${num(4 * Math.tan((u * Math.PI) / 180))} m`, 'lbl val'));
-        info.innerHTML = `tg ${u}° ≈ ${num(Math.tan((u * Math.PI) / 180))}: la fiecare metru urci cam atâția metri. Valorile dintre 30°, 45° și 60° se iau din calculator.`;
+        bd.layer('labels').append(text(pt(A.x + 56, A.y - 6), `${u}°`, 'lbl val em'), text(pt((A.x + C.x) / 2, 208), '4 m', 'lbl val'), text(pt(C.x + 36, (B.y + C.y) / 2 + 4), `${approx(4 * Math.tan((u * Math.PI) / 180))} m`, 'lbl val'));
+        const tg = Math.tan((u * Math.PI) / 180);
+        info.innerHTML = `tg ${u}° ${isExact(tg) ? '=' : '≈'} ${num(tg)}: la fiecare metru urci cam atâția metri. Pentru alte unghiuri decât 30°, 45° și 60°, valorile se iau din calculator.`;
       },
     });
   },

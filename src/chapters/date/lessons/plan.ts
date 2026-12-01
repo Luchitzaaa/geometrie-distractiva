@@ -1,4 +1,4 @@
-import { cuNumar } from '../../../core/format';
+import { cuNumar, approx } from '../../../core/format';
 // Produsul cartezian, sistemul de axe și distanța dintre două puncte.
 import type { LessonDef, LifeScene, ProofDef } from '../../../core/types';
 import { Scene } from '../../../core/scene';
@@ -405,7 +405,7 @@ const park: LifeScene = {
           bd.layer('labels').appendChild(text(pt(q.x, q.y + (name === 'tu' ? 20 : -10)), name, 'lbl val'));
         }
         const d2 = e * e + n * n;
-        info.innerHTML = `Pe străzi: ${(e + n) * 100} m. Prin parc: ${rootText(d2)} pătrate, adică ≈ <b>${Math.round(Math.sqrt(d2) * 100)} m</b>.`;
+        info.innerHTML = `Pe străzi: ${(e + n) * 100} m. Prin parc: ${rootText(d2)} pătrate, adică <b>${approx(Math.sqrt(d2) * 100, 0)} m</b>.`;
       },
     });
   },

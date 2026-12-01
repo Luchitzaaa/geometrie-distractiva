@@ -6,8 +6,8 @@ Făcut la 1 decembrie 2026.
 
 | Ce | De unde vine | Licență |
 |---|---|---|
-| Codul aplicației | scris pentru acest proiect | `LICENSE` (toate drepturile rezervate) |
-| Lecții, probleme, glosar, comparații din viața reală | scrise pentru acest proiect, cu ajutorul unui asistent AI, apoi corectate de autor | `LICENSE` |
+| Codul aplicației | scris de Claude (asistent AI, Anthropic) pentru acest proiect, după indicațiile autorului | `LICENSE` (toate drepturile rezervate) |
+| Lecții, probleme, glosar, comparații din viața reală | prima variantă scrisă de Claude pentru acest proiect, apoi citite și corectate de autor | `LICENSE` |
 | Desenele și scenele | desenate din cod (SVG) | `LICENSE` |
 | Iconițele | `public/favicon.svg`; imaginile PNG sunt făcute din el cu `scripts/icons.mjs` | `LICENSE` |
 | Literata, Caveat, JetBrains Mono | pachetele `@fontsource` | SIL OFL 1.1, în `LICENSES` |

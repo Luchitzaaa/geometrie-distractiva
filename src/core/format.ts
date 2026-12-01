@@ -3,6 +3,11 @@
 export const UNIT_PER_CM = 40; // în desene: 1 cm = 40 unități SVG, deci 1 pătrățel (0,5 cm) = 20
 export const SQUARE = UNIT_PER_CM / 2;
 
+/** Numărul se scrie întreg cu atâtea zecimale, fără rotunjire. */
+export const isExact = (v: number, maxDecimals = 2): boolean => Math.abs(v - Math.round(v * 10 ** maxDecimals) / 10 ** maxDecimals) < 1e-9;
+/** Numărul, cu „≈” în față numai când a fost rotunjit. */
+export const approx = (v: number, maxDecimals = 2): string => `${isExact(v, maxDecimals) ? '' : '≈ '}${num(v, maxDecimals)}`;
+
 export function num(v: number, maxDecimals = 2): string {
   if (!Number.isFinite(v)) return '?';
   const f = 10 ** maxDecimals;
