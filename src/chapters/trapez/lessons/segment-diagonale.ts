@@ -164,18 +164,18 @@ export const lsQuiz: QuestionGen[] = [
     id: 'ls-calc',
     make(rng) {
       const { B, b } = bases(rng);
-      const Ls = segmentDiagonale(B, b);
       return {
         type: 'numeric',
-        prompt: `<p>Un trapez are bazele de ${n(B)} cm și ${n(b)} cm. Află lungimea segmentului dintre mijloacele diagonalelor.</p>`,
-        figure: () => sketch({ kind: 'oarecare', B, b, h: Math.max(3, B / 3), Ls: true, unknown: 'Ls', labels: { AB: `${n(B)} cm`, CD: `${n(b)} cm`, Ls: '?' } }),
-        answer: Ls,
+        prompt: `<p>Trapezul <i>ABCD</i> are <i>AB</i> = ${n(B)} cm și <i>CD</i> = ${n(b)} cm. <i>M</i> este mijlocul lui <i>AD</i>, iar <i>Q</i> mijlocul diagonalei <i>AC</i>. Cât are <i>MQ</i>?</p>`,
+        figure: () => sketch({ kind: 'oarecare', B, b, h: Math.max(3, B / 3), Ls: true, labels: { AB: `${n(B)} cm`, CD: `${n(b)} cm` } }),
+        answer: b / 2,
         unit: 'cm',
         mistakes: [
-          { value: B - b, msg: 'Ai scăzut bazele, dar ai uitat să împarți la 2.' },
-          { value: linieMijlocie(B, b), msg: 'Asta e linia mijlocie, (B + b) : 2. Pentru Ls bazele se scad.' },
+          { value: B / 2, msg: 'Atât are MP, în triunghiul ABD. MQ stă în triunghiul ACD, unde latura paralelă cu el e CD.' },
+          { value: segmentDiagonale(B, b), msg: 'Acesta e PQ, segmentul dintre mijloacele diagonalelor. MQ e linie mijlocie în triunghiul ACD.' },
+          { value: b, msg: 'MQ e linie mijlocie în triunghiul ACD: are jumătate din CD.' },
         ],
-        explain: `<p>${calc(`(${n(B)} − ${n(b)}) : 2 = ${n(Ls)} cm`)}</p>`,
+        explain: `<p>În triunghiul <i>ACD</i>, <i>MQ</i> este linie mijlocie.${calc(`MQ = ${n(b)} : 2 = ${n(b / 2)} cm`)}</p>`,
       };
     },
   },

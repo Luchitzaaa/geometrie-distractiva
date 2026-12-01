@@ -84,7 +84,6 @@ const exercises: ExerciseGen[] = [
     make(rng) {
       const { B, b } = bases(rng, { maxB: 16 });
       const hh = rng.int(3, 10);
-      const c = rng.int(1, 3) + Math.ceil(Math.hypot(B - b, hh));
       const A = aria(B, b, hh);
       return {
         type: 'numeric',
@@ -93,7 +92,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: (B + b) * hh, msg: 'Ai uitat împărțirea la 2 din formula ariei.' },
-          { value: aria(B, b, c), msg: 'Ai folosit altă latură ca înălțime. La trapezul dreptunghic înălțimea e AD.' },
+          { value: B * hh, msg: 'Ai folosit doar baza mare. În formulă intră suma bazelor, împărțită la 2.' },
         ],
         hints: ['Care latură e perpendiculară pe baze?', `AD e chiar înălțimea, deci h = ${n(hh)}.`, `(${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ?`],
         explain: `<p>${calc(`h = AD = ${n(hh)}`)}${calc(`aria = (${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ${n(A)} cm²`)}</p>`,

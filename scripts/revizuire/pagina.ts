@@ -348,6 +348,7 @@ function startDoc(root: HTMLElement): void {
     return `${c?.title ?? id}${l ? ` · ${c?.lessons.find((x) => x.id === l)?.title ?? l}` : key.includes('#') ? ' · dicționar' : ''}`;
   };
   const count = chapters.reduce((s, c) => s + c.lessons.length, 0);
+  const double = overlaps();
   root.append(
     h('h1', {}, 'Revizuirea conținutului'),
     h('p', {}, `Aplicația „Matematică distractivă”: ${chapters.length} capitole, ${count} lecții. Câte un fișier pentru fiecare capitol.`),
@@ -368,9 +369,13 @@ function startDoc(root: HTMLElement): void {
     ...INTREBARI.map((q, i) => h('section', { class: 'rv-problem' }, h('p', {}, h('b', {}, `${i + 1}. ${q.titlu}`)), h('p', {}, q.ce), h('p', { class: 'rv-ask' }, q.intreb), h('div', { class: 'rv-lines rv-short' }))),
     h('h2', { class: 'rv-newpage' }, 'Toate locurile marcate „Nu sunt sigur”'),
     h('ol', {}, ...Object.entries(SEMNE).flatMap(([key, list]) => list.map((s) => h('li', {}, h('b', {}, where(key)), ': ', s.text ? h('q', {}, s.text) : '', s.text ? ' ' : '', s.de)))),
-    h('h2', { class: 'rv-newpage' }, 'Aceeași greșeală, două explicații'),
-    h('p', {}, 'La problemele de mai jos, la unele numere, același răspuns greșit se poate obține din două greșeli diferite. Aplicația arată prima explicație. Bifați-o pe cea mai potrivită, sau scrieți una care să le cuprindă pe amândouă.'),
-    ...overlaps(),
+    ...(double.length
+      ? [
+          h('h2', { class: 'rv-newpage' }, 'Aceeași greșeală, două explicații'),
+          h('p', {}, 'La problemele de mai jos, la unele numere, același răspuns greșit se poate obține din două greșeli diferite. Aplicația arată prima explicație. Bifați-o pe cea mai potrivită, sau scrieți una care să le cuprindă pe amândouă.'),
+          ...double,
+        ]
+      : []),
     h('h2', {}, 'Verificat de'),
     h('p', {}, 'Numele: ______________________   Data: ______________'),
   );

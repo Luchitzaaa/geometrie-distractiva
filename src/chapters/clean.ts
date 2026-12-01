@@ -1,15 +1,51 @@
-// La unele numere, o greșeală prevăzută iese chiar cât răspunsul (la unghiul de 90°, de pildă) sau
-// iese zero ori negativă. O scoatem aici, într-un singur loc, pentru toate problemele din toate capitolele.
+// Coincidențe între numere: două greșeli diferite dau același rezultat, sau o greșeală iese chiar cât
+// răspunsul (la unghiul de 90°, de pildă). Atunci cerem alte numere. Dacă tot nu scăpăm, scoatem
+// greșelile care coincid cu răspunsul. Greșelile cu valoare zero sau negativă se scot mereu.
+// Totul se întâmplă aici, într-un singur loc, pentru problemele din toate capitolele.
 import type { Chapter, ExprQuestion, Mistake, Question, QuestionGen } from '../core/types';
 import { checkExpr } from '../math/check';
+import { valueOf } from '../math/parse';
+import { equals } from '../math/exact';
+
+/** De câte ori cerem alte numere înainte să ne mulțumim cu ce avem. */
+export const TRIES = 40;
 
 /** Unitățile la care un număr zero sau negativ nu poate fi scris de nimeni ca răspuns. */
 const POSITIVE = /^(°|grade|mm|cm|dm|m|km|cm²|dm²|m²|cm³|lei|ani|elevi|bucăți|plăci|perechi|note|π cm|π cm²)$/;
 
 type Part = { answer: number; unit: string; tolerance?: number; mistakes: Mistake[] };
 
+const tolerance = (p: Part) => p.tolerance ?? 0.01;
+
+function partClashes(p: Part): boolean {
+  const tol = tolerance(p);
+  return p.mistakes.some((m, i) => Math.abs(m.value - p.answer) <= tol || p.mistakes.slice(0, i).some((o) => o.msg !== m.msg && Math.abs(o.value - m.value) <= tol));
+}
+
+/** Aceeași valoare, chiar scrisă altfel („√4” și „2”). La soluțiile cu ± comparăm textul. */
+function sameValue(a: string, b: string): boolean {
+  if (a === b) return true;
+  try {
+    return equals(valueOf(a), valueOf(b));
+  } catch {
+    return false;
+  }
+}
+
+function exprClashes(q: ExprQuestion): boolean {
+  return q.mistakes.some((m, i) => checkExpr(q, m.expr).status === 'correct' || q.mistakes.slice(0, i).some((o) => o.msg !== m.msg && sameValue(o.expr, m.expr)));
+}
+
+/** Numerele alese fac ca un răspuns greșit să poată însemna două lucruri, sau să fie chiar cel bun. */
+export function clashes(q: Question): boolean {
+  if (q.type === 'numeric') return partClashes(q);
+  if (q.type === 'multi') return q.parts.some(partClashes);
+  if (q.type === 'expr') return exprClashes(q);
+  return false;
+}
+
 function cleanPart<T extends Part>(p: T): T {
-  const tol = p.tolerance ?? 0.01;
+  const tol = tolerance(p);
   const positive = POSITIVE.test(p.unit.trim());
   return { ...p, mistakes: p.mistakes.filter((m) => Math.abs(m.value - p.answer) > tol && !(positive && m.value <= 0)) };
 }
@@ -25,7 +61,7 @@ export function cleanQuestion<Q extends Question>(q: Q): Q {
 
 const done = new WeakSet<QuestionGen>();
 
-/** Aceeași problemă apare în lecție și în testul capitolului: o curățăm pe loc, o singură dată. */
+/** Aceeași problemă apare în lecție și în testul capitolului: o pregătim pe loc, o singură dată. */
 export function cleanChapter(c: Chapter): Chapter {
   const gens: QuestionGen[] = [...(c.test ?? [])];
   for (const l of c.lessons) {
@@ -36,7 +72,12 @@ export function cleanChapter(c: Chapter): Chapter {
     if (done.has(gen)) continue;
     done.add(gen);
     const make = gen.make.bind(gen);
-    gen.make = (rng) => cleanQuestion(make(rng));
+    // același seed trece prin aceiași pași, deci un link cu număr dă mereu aceeași problemă
+    gen.make = (rng) => {
+      let q = make(rng);
+      for (let i = 1; i < TRIES && clashes(q); i++) q = make(rng);
+      return cleanQuestion(q);
+    };
   }
   return c;
 }

@@ -156,16 +156,18 @@ export const isoProjQuiz: QuestionGen[] = [
     id: 'proj-calc',
     make(rng) {
       const { B, b } = bases(rng, { even: true });
+      const p = proiectieIsoscel(B, b);
       return {
         type: 'numeric',
-        prompt: `<p>Un trapez isoscel are baza mare de ${n(B)} cm și baza mică de ${n(b)} cm. Cât are proiecția unei laturi neparalele pe baza mare?</p>`,
-        answer: proiectieIsoscel(B, b),
+        prompt: `<p>În trapezul isoscel <i>ABCD</i> ducem <i>DE</i> ⊥ <i>AB</i> și <i>CF</i> ⊥ <i>AB</i>. Știm <i>AB</i> = ${n(B)} cm și <i>CD</i> = ${n(b)} cm. Cât are <i>AF</i>?</p>`,
+        answer: p + b,
         unit: 'cm',
         mistakes: [
-          { value: B - b, msg: 'Ai uitat împărțirea la 2: diferența se împarte la cele două capete.' },
-          { value: (B + b) / 2, msg: 'Asta e linia mijlocie.' },
+          { value: p, msg: 'Atât are AE. Până în F mai este și EF, egal cu baza mică.' },
+          { value: B - b, msg: 'Acestea sunt cele două proiecții la un loc. AF are o proiecție și segmentul EF.' },
+          { value: b, msg: 'Atât are EF. Mai adaugă proiecția AE.' },
         ],
-        explain: `<p>${calc(`(${n(B)} − ${n(b)}) : 2 = ${n(proiectieIsoscel(B, b))} cm`)}</p>`,
+        explain: `<p>${calc(`AE = (${n(B)} − ${n(b)}) : 2 = ${n(p)} cm`)}${calc(`AF = AE + EF = ${n(p)} + ${n(b)} = ${n(p + b)} cm`)}</p>`,
       };
     },
   },

@@ -2,6 +2,8 @@
 
 ## 1 decembrie 2026
 
+- Generatoarele aleg alte numere când două greșeli ar da același rezultat sau când o greșeală ar ieși cât răspunsul.
+- Patru perechi de probleme aproape identice au devenit întrebări diferite; scoasă o greșeală despre o latură care nu apărea în enunț.
 - Nicio greșeală prevăzută nu mai coincide cu răspunsul și nu mai iese zero sau negativă.
 - Toate legăturile spre lecții anterioare stau la „Vezi și”.
 - Verificări de matematică separate (npm run test:math).

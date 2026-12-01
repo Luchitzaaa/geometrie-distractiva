@@ -166,16 +166,17 @@ const quiz: QuestionGen[] = [
     id: 'tr-iso-q-baza',
     make(rng) {
       const v = 2 * rng.int(12, 65);
+      const baza = unghiBaza(v);
       return {
         type: 'numeric',
-        prompt: `<p>Δ<i>ABC</i>: <i>AB</i> = <i>AC</i> și ∢<i>A</i> = ${v}°. Cât e ∢<i>C</i>?</p>`,
-        answer: unghiBaza(v),
+        prompt: `<p>Δ<i>ABC</i>: <i>AB</i> = <i>AC</i> și ∢<i>A</i> = ${v}°. Cât are un unghi exterior din <i>C</i>?</p>`,
+        answer: 180 - baza,
         unit: '°',
         mistakes: [
-          { value: 180 - v, msg: 'Ai uitat să împarți la 2: ∢B și ∢C au împreună ' + (180 - v) + '°.' },
-          { value: v, msg: 'Egale sunt unghiurile de la bază, ∢B și ∢C, nu ∢A și ∢C.' },
+          { value: baza, msg: `${baza}° are ∢C, unghiul din interior. Cel exterior îl completează până la 180°.` },
+          { value: 180 - v, msg: `${180 - v}° au împreună ∢B și ∢C. Află întâi ∢C, apoi scade-l din 180°.` },
         ],
-        explain: `<p>${calc(`(180° − ${v}°) : 2 = ${unghiBaza(v)}°`)}</p>`,
+        explain: `<p>${calc(`∢C = (180° − ${v}°) : 2 = ${baza}°`)}${calc(`180° − ${baza}° = ${180 - baza}°`)}</p>`,
       };
     },
   },

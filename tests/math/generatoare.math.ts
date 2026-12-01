@@ -60,7 +60,7 @@ class Report {
 const unique = new Report(); // răspunsul corect e unic și acceptat
 const distractor = new Report(); // nicio greșeală egală cu răspunsul
 const sense = new Report(); // numere fără sens
-const twins = new Report(); // aceeași greșeală de două ori, cu explicații diferite
+const twins = new Report(); // același număr greșit cu două explicații diferite
 const broken = new Report(); // generatorul crapă sau scrie NaN
 
 function numeric(where: string, seed: number, chapter: Chapter, q: { answer: number; unit: string; tolerance?: number; mistakes: Mistake[] }) {
@@ -187,8 +187,5 @@ describe(`generatoarele de probleme (${entries.length}, câte ${SEEDS} de seed-u
   it('există un singur răspuns corect, iar aplicația îl acceptă', () => expect(unique.lines()).toEqual([]));
   it('nicio variantă sau greșeală nu e egală cu răspunsul corect', () => expect(distractor.lines()).toEqual([]));
   it('nu apar numere negative sau zero unde nu au sens', () => expect(sense.lines()).toEqual([]));
-  it('informativ: unde aceeași greșeală are două explicații (elevul o vede pe prima)', () => {
-    const lines = twins.lines();
-    if (lines.length) console.log([`${lines.length} generatoare cu explicații care se suprapun:`, ...lines.map((l) => l.split(':')[0])].join('\n  '));
-  });
+  it('aceeași greșeală nu are două explicații diferite', () => expect(twins.lines()).toEqual([]));
 });

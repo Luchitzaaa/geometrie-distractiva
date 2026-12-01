@@ -144,18 +144,18 @@ export const unghiQuiz: QuestionGen[] = [
   {
     id: 'unghi-supl',
     make(rng) {
-      const A = rng.int(30, 150);
+      const d = 2 * rng.int(5, 60);
+      const A = (180 - d) / 2;
       return {
         type: 'numeric',
-        prompt: `<p>Trapezul <i>ABCD</i> are <i>AB</i> ∥ <i>CD</i> și ∢<i>A</i> = ${A}°. Cât e ∢<i>D</i>?</p>`,
-        answer: 180 - A,
+        prompt: `<p>În trapezul <i>ABCD</i> cu <i>AB</i> ∥ <i>CD</i>, ∢<i>D</i> este cu ${d}° mai mare decât ∢<i>A</i>. Cât e ∢<i>A</i>?</p>`,
+        answer: A,
         unit: '°',
         mistakes: [
-          { value: A, msg: 'Nu sunt egale: ∢A + ∢D = 180°.' },
-          { value: 90 - A, msg: 'Aici suma e 180°, nu 90°.' },
-          { value: 360 - A, msg: '360° e suma tuturor celor patru unghiuri. ∢A și ∢D au împreună doar 180°.' },
+          { value: 180 - d, msg: 'Atât fac două unghiuri cât ∢A. Mai împarte la 2.' },
+          { value: A + d, msg: 'Acesta e ∢D, cel mai mare. Se cere ∢A.' },
         ],
-        explain: `<p>${calc(`180° − ${A}° = ${180 - A}°`)}</p>`,
+        explain: `<p>∢<i>A</i> + ∢<i>D</i> = 180°.${calc(`∢A = (180° − ${d}°) : 2 = ${A}°`)}</p>`,
       };
     },
   },
