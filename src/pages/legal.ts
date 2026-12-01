@@ -76,7 +76,10 @@ export function aboutPage(): HTMLElement {
     `„Matematică distractivă” (caietul de matematică) este aplicația lui ${AUTHOR}.`,
     section(
       'Cine a făcut ce',
-      p(b('Codul'), ` (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude, la cererea și după indicațiile lui ${AUTHOR}.`),
+      list(
+        [b('Codul'), ` (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude (AI), la cererea și după indicațiile lui ${AUTHOR}.`],
+        [b('Textele lecțiilor'), `: ${AUTHOR} le-a citit, le-a corectat și a refăcut ce nu se potrivea.`],
+      ),
     ),
     section(
       'Ce este',

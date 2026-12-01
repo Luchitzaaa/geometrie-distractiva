@@ -8,8 +8,9 @@ Aplicație statică: fără server, fără conturi, fără colectare de date. Ce
 
 ## Cine a făcut ce
 
-- **Codul** (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude, un asistent AI făcut de Anthropic, la cererea și după indicațiile lui Luchitzaaa.
-- **Textele lecțiilor** au avut prima variantă scrisă tot de Claude. Luchitzaaa le-a citit și le-a corectat.
+- **Codul** (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude (AI), la cererea și după indicațiile lui Luchitzaaa.
+- **Textele lecțiilor**: Luchitzaaa le-a citit, le-a corectat și a refăcut ce nu se potrivea.
+- Textele și problemele nu au fost verificate de un profesor.
 
 ## Rulare
 

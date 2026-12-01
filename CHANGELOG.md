@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- „Despre | Termeni și condiții” și README spun la fel cine a scris codul și cine a corectat textele.
 - Pagina „Despre și termeni” se numește acum „Despre | Termeni și condiții”.
 - „Despre și termeni”: mențiunea despre autori vorbește acum numai despre cod.
 - Corectat „măsoară-o” pe prima pagină; în Dicționar, numele capitolului nu se mai repetă în etichete.
