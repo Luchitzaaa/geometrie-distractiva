@@ -23,7 +23,7 @@ for (const size of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
       await page.screenshot({ path: `test-results/${file}-${size.width}.png`, fullPage: true });
     }
-    await expect(page.locator('main')).toContainText('Luca Matei Cristian');
+    await expect(page.locator('main')).toContainText('Luchitzaaa');
     await expect(page.locator('main')).toContainText('a fost scris de Claude, un asistent AI');
     await expect(page.locator('main')).toContainText('prima variantă scrisă tot de Claude');
     await page.locator('.licenses summary').click();

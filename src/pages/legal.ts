@@ -4,7 +4,7 @@
 import { h } from '../core/dom';
 import licenses from '../../LICENSES?raw';
 
-export const AUTHOR = 'Luca Matei Cristian';
+export const AUTHOR = 'Luchitzaaa';
 export const UPDATED = '1 decembrie 2026';
 
 const section = (title: string, ...children: (Node | string)[]) => h('section', { class: 'sec' }, h('h2', {}, title), ...children);

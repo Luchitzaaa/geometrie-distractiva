@@ -43,9 +43,9 @@ describe('licențele', () => {
     expect(licenses).toContain('MIT License');
   });
   it('autorul e același peste tot', () => {
-    expect(appLicense).toContain('Luca Matei Cristian');
+    expect(appLicense).toContain('Luchitzaaa');
     expect(appLicense).toContain('Toate drepturile rezervate');
-    expect(pkg.author).toBe('Luca Matei Cristian');
+    expect(pkg.author).toBe('Luchitzaaa');
   });
 });
 
