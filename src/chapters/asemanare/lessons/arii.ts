@@ -102,7 +102,7 @@ const exercises: ExerciseGen[] = [
           ...numQ(
             `<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = ${p * u} cm, <i>DE</i> = ${q * u} cm, iar aria triunghiului <i>DEF</i> este ${q * q * m} cm². Cât este aria triunghiului <i>ABC</i>?</p>`,
             big,
-            `<p>${calc(`k = ${p * u}/${q * u} = ${p}/${q}`)}${calc(`Aria = ${q * q * m} · ${p * p}/${q * q} = ${big} cm²`)}</p>`,
+            `<p>${calc(`k = ${u > 1 ? `${p * u}/${q * u} = ` : ''}${p}/${q}`)}${calc(`Aria = ${q * q * m} · ${p * p}/${q * q} = ${big} cm²`)}</p>`,
             [[p * q * m, 'Ai înmulțit cu raportul laturilor. Aria se înmulțește cu pătratul lui.']],
             'cm²',
             () => twins(`${p * u} cm`, `${q * u} cm`),
@@ -124,7 +124,7 @@ const exercises: ExerciseGen[] = [
         numQ(
           `<p>Două triunghiuri asemenea au ariile ${p * p * m} cm² și ${q * q * m} cm². O latură a celui mic are ${q * u} cm. Cât are latura corespunzătoare din cel mare?</p>`,
           p * u,
-          `<p>${calc(`k² = ${p * p * m}/${q * q * m} = ${p * p}/${q * q}, deci k = ${p}/${q}`)}${calc(`${q * u} · ${p}/${q} = ${p * u} cm`)}</p>`,
+          `<p>${calc(`k² = ${m > 1 ? `${p * p * m}/${q * q * m} = ` : ''}${p * p}/${q * q}, deci k = ${p}/${q}`)}${calc(`${q * u} · ${p}/${q} = ${p * u} cm`)}</p>`,
           [[(q * u * p * p) / (q * q), 'Raportul ariilor este k². Pentru laturi îți trebuie k, adică radicalul lui.']],
         ),
         'Simplifică raportul ariilor.',

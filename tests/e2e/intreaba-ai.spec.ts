@@ -1,36 +1,34 @@
-// „Întreabă un AI”. Cât timp butonul e oprit, nu apare nicăieri. Când e pornit: există la fiecare lecție,
+// „Întreabă un AI” apare numai unde spune core/flags (sau peste tot, cu comutatorul pornit). Acolo unde e:
 // textul iese citibil, nivelul schimbă întrebarea, nimic nu pleacă singur.
 import { test, expect } from '@playwright/test';
 import { chapters } from '../../src/chapters/registry';
-import { ENABLE_AI_HELP } from '../../src/core/flags';
+import { ENABLE_AI_HELP, hasAiHelp } from '../../src/core/flags';
 import { ASSISTANTS } from '../../src/core/ai-prompt';
 
-test.describe('butonul oprit', () => {
-  test.skip(ENABLE_AI_HELP, 'butonul e pornit');
+const ALL = chapters.flatMap((c) => c.lessons.map((l) => ({ path: `${c.id}/${l.id}`, ai: hasAiHelp(c.id, l.id) })));
+const SAMPLE = ['trapez/aria-si-perimetrul', 'triunghi/ce-este-triunghiul', 'numere-reale/scoaterea-factorilor', 'numere-reale/ecuatia-x-patrat', 'relatii-metrice/rezolvarea-triunghiului', 'date/distanta-dintre-puncte'];
+const LESSONS = SAMPLE.filter((path) => ALL.some((x) => x.path === path && x.ai));
 
-  test('nicio lecție și nicio pagină de test nu trimite spre un asistent AI', async ({ page }) => {
-    test.setTimeout(240_000);
-    await page.goto('/');
-    for (const c of chapters)
-      for (const path of [...c.lessons.map((l) => `${c.id}/${l.id}`), `${c.id}/test`]) {
-        await page.goto(`/#/${path}`);
-        await expect(page.locator('main h1'), path).toBeVisible();
-        await expect(page.locator('#ai, .ai-jump'), path).toHaveCount(0);
-        await expect(page.locator('a[href*="chatgpt"], a[href*="claude.ai"]'), path).toHaveCount(0);
-      }
-  });
-
-  test('pagina de confidențialitate nu vorbește despre ChatGPT sau Claude', async ({ page }) => {
-    await page.goto('/#/confidentialitate');
-    await expect(page.locator('main')).toContainText('Când deschizi site-ul.');
-    await expect(page.locator('main')).not.toContainText(/ChatGPT|Claude|Întreabă un AI/);
-  });
+test('butonul apare exact la lecțiile care îl au; testele de capitol nu îl au', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.goto('/');
+  const pages = [...ALL, ...chapters.map((c) => ({ path: `${c.id}/test`, ai: false }))];
+  for (const { path, ai } of pages) {
+    await page.goto(`/#/${path}`);
+    await expect(page.locator('main h1'), path).toBeVisible();
+    await expect(page.locator('.ai-jump'), path).toHaveCount(ai ? 1 : 0);
+    await expect(page.locator('#ai'), path).toHaveCount(ai ? 1 : 0);
+    if (!ai) await expect(page.locator('a[href*="chatgpt"]'), path).toHaveCount(0);
+    await expect(page.locator('a[href*="claude.ai"]'), path).toHaveCount(0);
+  }
 });
 
-test.describe('butonul pornit', () => {
-test.skip(!ENABLE_AI_HELP, 'butonul e oprit (core/flags)');
-
-const LESSONS = ['trapez/aria-si-perimetrul', 'triunghi/ce-este-triunghiul', 'numere-reale/scoaterea-factorilor', 'numere-reale/ecuatia-x-patrat', 'relatii-metrice/rezolvarea-triunghiului', 'date/distanta-dintre-puncte'];
+test('confidențialitatea spune unde e butonul și nu pomenește de Claude', async ({ page }) => {
+  await page.goto('/#/confidentialitate');
+  await expect(page.locator('main')).toContainText(ENABLE_AI_HELP ? 'Butonul este la fiecare lecție.' : 'Butonul este numai la lecția „Triunghiul: elemente și clasificare”.');
+  await expect(page.locator('main')).toContainText('ChatGPT');
+  await expect(page.locator('main')).not.toContainText('Claude');
+});
 
 for (const path of LESSONS) {
   test(path, async ({ page }) => {
@@ -70,6 +68,7 @@ for (const path of LESSONS) {
 }
 
 test('formulele cu radicali, puteri și tabele ajung citibile în întrebare', async ({ page }) => {
+  test.skip(!ENABLE_AI_HELP, 'lecțiile acestea au butonul numai cu comutatorul pornit');
   const read = async (path: string) => {
     await page.goto('about:blank');
     await page.goto(`/#/${path}`);
@@ -80,15 +79,4 @@ test('formulele cu radicali, puteri și tabele ajung citibile în întrebare', a
   expect(await read('numere-reale/scoaterea-factorilor')).toContain('√(a² · b) = a√b');
   expect(await read('numere-reale/ecuatia-x-patrat')).toMatch(/x²/);
   expect(await read('relatii-metrice/rezolvarea-triunghiului')).toMatch(/sin 1\/2/);
-});
-
-test('fiecare lecție are secțiunea', async ({ page }) => {
-  test.setTimeout(240_000);
-  await page.goto('/');
-  for (const c of chapters)
-    for (const l of c.lessons) {
-      await page.goto(`/#/${c.id}/${l.id}`);
-      await expect(page.locator('#ai h2'), l.id).toContainText('Întreabă un AI');
-    }
-});
 });

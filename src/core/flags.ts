@@ -1,7 +1,12 @@
-// Comutatoare pentru părți ale aplicației care există în cod, dar nu sunt active.
+// Comutatoare pentru părți ale aplicației care există în cod, dar nu sunt active peste tot.
 
 /**
- * Butonul spre ChatGPT de la fiecare lecție. Oprit: aplicația nu trimite elevii spre niciun asistent AI.
- * Când e pornit, apare secțiunea „Întreabă un AI” și paragraful despre ea din „Confidențialitate”.
+ * Butonul spre ChatGPT la toate lecțiile. Oprit: apare numai la lecțiile din lista de mai jos.
+ * Când e pornit, apare peste tot.
  */
 export const ENABLE_AI_HELP: boolean = false;
+
+/** Lecțiile („capitol/lecție”) care au butonul și când comutatorul de mai sus e oprit. */
+export const AI_HELP_LESSONS: readonly string[] = ['triunghi/ce-este-triunghiul'];
+
+export const hasAiHelp = (chapter: string, lesson: string): boolean => ENABLE_AI_HELP || AI_HELP_LESSONS.includes(`${chapter}/${lesson}`);

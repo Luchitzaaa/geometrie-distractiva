@@ -12,7 +12,7 @@ import { mistakes } from './mistakes';
 import type { Chapter, LessonDef, SectionKey, QuestionGen, LessonLink } from './types';
 import { openExplain } from './explain';
 import { aiHelp } from './ai-help';
-import { ENABLE_AI_HELP } from './flags';
+import { hasAiHelp } from './flags';
 import { mm } from '../math/mathml';
 import { findMeta } from '../chapters/catalog';
 
@@ -92,7 +92,8 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   const statementBody: Node[] = [rich('div', lesson.statement, 'statement')];
   if (lesson.formula) statementBody.push(rich('div', lesson.formula, 'formula'));
   // scurtătură pentru cine se blochează de la început
-  if (ENABLE_AI_HELP) {
+  const withAi = hasAiHelp(chapter.id, lesson.id);
+  if (withAi) {
     const toAi = h('button', { type: 'button', class: 'linkish ai-jump' }, 'N-ai înțeles? Întreabă un AI');
     toAi.addEventListener('click', () => {
       const target = art.querySelector('#ai');
@@ -270,7 +271,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   }
 
   // Ajutor din afara caietului: explicații și întrebări în plus, cu un asistent AI
-  if (ENABLE_AI_HELP) {
+  if (withAi) {
     const ai = section(null, 'Întreabă un AI', () => aiHelp(chapter, lesson));
     ai.id = 'ai';
     ai.classList.replace('sec-extra', 'sec-ai');
