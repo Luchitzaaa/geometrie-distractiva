@@ -1,0 +1,337 @@
+// Coarde egal depărtate de centru și arcele cuprinse între coarde paralele.
+import type { LessonDef, QuestionGen, ExerciseGen, ProofDef } from '../../../core/types';
+import { dragFig, segOv, dotOv } from '../../../core/dragfig';
+import { PolyScene } from '../../../core/polyscene';
+import { sketchFig } from '../../../core/sketchfig';
+import { pt, mid, dist } from '../../../core/geometry';
+import { g } from '../../../core/glossary';
+import { calc, lenCm, cmText, scaledTriple, reasons } from '../../common';
+import { CO, CR, at, degOf, dragOnCircle } from '../kit';
+
+const HALF = [45, 55, 35];
+
+const proof: ProofDef = {
+  intro: 'Două coarde la aceeași distanță de centru: comparăm triunghiurile dreptunghice de lângă ele.',
+  otherLabel: 'cu alte coarde',
+  build(variant) {
+    const w = HALF[variant % HALF.length];
+    const O = CO;
+    const A = at(200 - w);
+    const B = at(200 + w);
+    const C = at(340 + w);
+    const D = at(340 - w);
+    const M = mid(A, B);
+    const N = mid(C, D);
+    const P = new PolyScene({ O, A, B, C, D }, { circle: { c: 'O', r: CR }, label: 'două coarde la aceeași distanță de centru', center: O });
+    P.seg('AB', A, B, 'ink-line').seg('CD', C, D, 'ink-line');
+    for (const [n, q] of [['A', A], ['B', B], ['C', C], ['D', D]] as const) P.point(n, q, n, O, 16);
+    P.point('O', O, 'O', pt(O.x, O.y + 40), 15);
+    P.seg('OM', O, M, 'aux dashed', 'aux').seg('ON', O, N, 'aux dashed', 'aux');
+    P.point('M', M, 'M', O, 15).point('N', N, 'N', O, 15);
+    P.right('rM', M, O, A).right('rN', N, O, C);
+    P.ticks('tOM', O, M, 1).ticks('tON', O, N, 1);
+    P.seg('OA', O, A, 'ink-line').seg('OC', O, C, 'ink-line');
+    P.ticks('tOA', O, A, 2).ticks('tOC', O, C, 2);
+    P.fill('f1', [O, M, A], 'fill-piece blue').fill('f2', [O, N, C], 'fill-piece blue');
+    P.ticks('tAM', A, M, 3, 'mark em').ticks('tCN', C, N, 3, 'mark em');
+    P.label('form', pt(200, 272), 'OM = ON ⇒ AB = CD', 'lbl hand-lbl em');
+    return {
+      scene: P.sc,
+      steps: [
+        {
+          text: 'Avem coardele <i>AB</i> și <i>CD</i> la aceeași distanță de centru: <i>OM</i> ⊥ <i>AB</i>, <i>ON</i> ⊥ <i>CD</i> și <i>OM</i> = <i>ON</i>.',
+          apply: (s, a) => s.show(['AB', 'CD', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'C-dot', 'C-lbl', 'D-dot', 'D-lbl', 'O-dot', 'O-lbl', 'OM', 'ON', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rM', 'rN', 'tOM', 'tON'], a),
+        },
+        {
+          text: 'Ducem razele <i>OA</i> și <i>OC</i>. Sunt egale.',
+          apply: (s, a) => s.show(['OA', 'OC', 'tOA', 'tOC'], a),
+        },
+        {
+          text: 'Δ<i>OMA</i> și Δ<i>ONC</i> sunt dreptunghice în <i>M</i> și <i>N</i>, au ipotenuzele egale și câte o catetă egală: sunt congruente.',
+          apply: (s, a) => s.show(['f1', 'f2'], a),
+        },
+        {
+          text: 'Din congruență, <i>AM</i> = <i>CN</i>.',
+          apply: (s, a) => s.show(['tAM', 'tCN'], a),
+        },
+        {
+          text: '<i>M</i> și <i>N</i> sunt mijloacele coardelor, deci <b><i>AB</i> = 2 · <i>AM</i> = 2 · <i>CN</i> = <i>CD</i></b>.',
+          apply: (s, a) => s.show(['form'], a),
+        },
+      ],
+    };
+  },
+};
+
+/** Două coarde paralele, orizontale. `up` și `down`: jumătatea arcului de sus și a celui de jos, în grade. */
+function parallelSketch(up: number, down: number, notes: { AB?: string; CD?: string; AC?: string; BD?: string }, diagonal = false): SVGSVGElement {
+  const R = 5;
+  const on = (deg: number) => pt(R * Math.cos((deg * Math.PI) / 180), R * Math.sin((deg * Math.PI) / 180));
+  const A = on(90 + up);
+  const B = on(90 - up);
+  const C = on(270 - down);
+  const D = on(270 + down);
+  const side = (a: typeof A, b: typeof A, k: number) => {
+    const m = mid(a, b);
+    const len = Math.hypot(m.x, m.y) || 1;
+    return pt((m.x / len) * R * k, (m.y / len) * R * k);
+  };
+  return sketchFig({
+    // T și U nu se văd: fac loc în desen pentru măsurile scrise deasupra și dedesubtul cercului
+    pts: { O: pt(0, 0), A, B, C, D, T: pt(0, 1.3 * R), U: pt(0, -1.3 * R) },
+    hide: ['T', 'U'],
+    circle: { c: 'O', r: R },
+    segs: [
+      { a: 'A', b: 'B', cls: 'ink-line' },
+      { a: 'C', b: 'D', cls: 'ink-line' },
+      ...(diagonal ? [{ a: 'A', b: 'D', cls: 'aux' }] : []),
+    ],
+    dots: ['O'],
+    notes: [
+      ...(notes.AB ? [{ at: pt(0, 1.17 * R), t: notes.AB }] : []),
+      ...(notes.CD ? [{ at: pt(0, -1.17 * R), t: notes.CD }] : []),
+      ...(notes.AC ? [{ at: side(A, C, 0.7), t: notes.AC, cls: notes.AC === '?' ? 'lbl val em' : 'lbl val' }] : []),
+      ...(notes.BD ? [{ at: side(B, D, 0.7), t: notes.BD, cls: notes.BD === '?' ? 'lbl val em' : 'lbl val' }] : []),
+    ],
+    w: 260,
+    h: 270,
+  });
+}
+
+/** Arcele AB și CD (fără celelalte două puncte), din 10 în 10 grade, cu restul cercului împărțit în două arce egale. */
+function arcs(rng: Parameters<QuestionGen['make']>[0]): { x: number; y: number; side: number } {
+  const x = 10 * rng.int(4, 14);
+  let y = 10 * rng.int(4, 14);
+  if (((x + y) / 10) % 2) y += 10;
+  return { x, y, side: (360 - x - y) / 2 };
+}
+
+const exercises: ExerciseGen[] = [
+  {
+    id: 'cp-egale',
+    make(rng) {
+      const [x, y, r] = scaledTriple(rng, 25);
+      const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
+      return {
+        type: 'numeric',
+        prompt: `<p>Într-un cerc cu raza de ${r} cm, coardele <i>AB</i> și <i>CD</i> sunt la câte ${d} cm de centru. Cât are <i>CD</i>?</p>`,
+        answer: 2 * h,
+        unit: 'cm',
+        mistakes: [
+          { value: h, msg: `${h} cm este jumătatea coardei.` },
+          { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
+        ],
+        hints: ['Ce știi despre coardele egal depărtate de centru?', `Află jumătatea coardei: ${r}² − ${d}².`, `Jumătatea este ${h} cm.`],
+        explain: `<p>${calc(`(CD : 2)² = ${r * r} − ${d * d} = ${h * h}`)}${calc(`CD = ${2 * h} cm`)} La fel are și <i>AB</i>.</p>`,
+      };
+    },
+  },
+  {
+    id: 'cp-intre',
+    make(rng) {
+      const [x, y, r] = scaledTriple(rng, 25);
+      const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
+      return {
+        type: 'numeric',
+        prompt: `<p>Într-un cerc cu raza de ${r} cm, două coarde paralele de câte ${2 * h} cm stau de o parte și de alta a centrului. Ce distanță este între ele?</p>`,
+        answer: 2 * d,
+        unit: 'cm',
+        mistakes: [
+          { value: d, msg: 'Aceasta este distanța de la centru la o singură coardă.' },
+          { value: 2 * (r - h), msg: 'Se scad pătratele, nu lungimile.' },
+        ],
+        hints: ['Coardele egale sunt la aceeași distanță de centru.', `Distanța la o coardă: d² = ${r}² − ${h}².`, `d = ${d} cm. Mai sunt două coarde.`],
+        explain: `<p>${calc(`d² = ${r * r} − ${h * h} = ${d * d}, d = ${d} cm`)} Între coarde: ${calc(`2 · ${d} = ${2 * d} cm`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'cp-arc',
+    make(rng) {
+      const { x, y, side } = arcs(rng);
+      return {
+        type: 'numeric',
+        prompt: `<p>Coardele <i>AB</i> și <i>CD</i> sunt paralele. Arcul <i>AB</i> (fără <i>C</i> și <i>D</i>) are ${x}°, iar arcul <i>CD</i> (fără <i>A</i> și <i>B</i>) are ${y}°. Cât are arcul <i>AC</i>?</p>`,
+        figure: () => parallelSketch(x / 2, y / 2, { AB: `${x}°`, CD: `${y}°`, AC: '?' }),
+        answer: side,
+        unit: '°',
+        mistakes: [
+          { value: 360 - x - y, msg: 'Atât au arcele AC și BD la un loc. Sunt egale, deci împarte la 2.' },
+          { value: (x + y) / 2, msg: 'Întâi scade arcele AB și CD din 360°.' },
+        ],
+        hints: ['Tot cercul are 360°.', `Pentru AC și BD rămân 360° − ${x}° − ${y}°.`, 'Cele două arce dintre coarde sunt egale.'],
+        explain: `<p>${calc(`AC = BD = (360° − ${x}° − ${y}°) : 2 = ${side}°`)}</p>`,
+      };
+    },
+  },
+];
+
+const quiz: QuestionGen[] = [
+  {
+    id: 'cp-q-arc',
+    make(rng) {
+      const u = 2 * rng.int(20, 60);
+      return {
+        type: 'numeric',
+        prompt: `<p>În cerc, <i>AB</i> ∥ <i>CD</i>, iar arcul <i>AC</i> are ${u}°. Cât are arcul <i>BD</i>?</p>`,
+        figure: () => parallelSketch(50, 40, { AC: `${u}°`, BD: '?' }),
+        answer: u,
+        unit: '°',
+        mistakes: [
+          { value: 360 - u, msg: 'Acesta este restul cercului. BD este arcul dintre coarde, egal cu AC.' },
+          { value: u / 2, msg: 'Arcele dintre coarde sunt egale, nu unul jumătate din celălalt.' },
+        ],
+        explain: '<p>Arcele cuprinse între coarde paralele sunt egale.</p>',
+      };
+    },
+  },
+  {
+    id: 'cp-q-unghi',
+    make(rng) {
+      const u = 2 * rng.int(20, 60);
+      return {
+        type: 'numeric',
+        prompt: `<p>În cerc, <i>AB</i> ∥ <i>CD</i>, iar arcul <i>BD</i> are ${u}°. Cât are unghiul <i>ADC</i>?</p>`,
+        figure: () => parallelSketch(50, 40, { BD: `${u}°` }, true),
+        answer: u / 2,
+        unit: '°',
+        mistakes: [{ value: u, msg: 'Unghiul ADC are vârful pe cerc: este jumătate din arcul AC, egal cu BD.' }],
+        explain: `<p>Arcul <i>AC</i> = arcul <i>BD</i> = ${u}°, iar unghiul înscris este jumătate: ${calc(`${u}° : 2 = ${u / 2}°`)}</p>`,
+      };
+    },
+  },
+  {
+    id: 'cp-q-lungime',
+    make(rng) {
+      const near = rng.int(1, 5);
+      const far = near + rng.int(1, 4);
+      return {
+        type: 'choice',
+        prompt: `<p>În același cerc, coarda <i>AB</i> este la ${near} cm de centru, iar coarda <i>CD</i> la ${far} cm. Care este mai lungă?</p>`,
+        options: reasons('AB', ['CD', 'Cu cât coarda e mai departe de centru, cu atât e mai scurtă.'], ['sunt egale', 'Egale ar fi dacă ar fi la aceeași distanță de centru.']),
+        explain: 'Din d² + (l : 2)² = r²: distanța mai mică lasă o coardă mai lungă.',
+      };
+    },
+  },
+];
+
+/** A și C se trag pe jumătatea stângă a cercului; B și D le oglindesc, deci coardele rămân paralele. */
+const mirror = (q: { x: number; y: number }) => pt(2 * CO.x - q.x, q.y);
+
+export const coardeEgaleLesson: LessonDef = {
+  id: 'coarde-egale-paralele',
+  title: 'Coarde egale și coarde paralele',
+  short: 'OM = ON ⇒ AB = CD',
+  kind: 'full',
+  scope: 'în același cerc',
+  statement: `
+    <p>${g('coarde-egal-departate', 'Coarde egal depărtate de centru')}: dacă două coarde ale unui cerc sunt la aceeași distanță de centru, atunci <b>sunt egale</b>.</p>
+    <p>${g('arce-intre-paralele', 'Arcele cuprinse între coarde paralele')} <b>sunt egale</b>: dacă <i>AB</i> ∥ <i>CD</i>, cu <i>C</i> de aceeași parte cu <i>A</i>, atunci arcul <i>AC</i> = arcul <i>BD</i>.</p>
+    <p><b>În plus:</b> și invers, coardele egale sunt la aceeași distanță de centru.</p>`,
+  formula: 'OM = ON ⇒ AB = CD',
+  margin: {
+    statement: 'Amândouă proprietățile se aplică în același cerc.',
+    explore: 'Coardele rămân paralele oricum ai trage.',
+    pitfalls: 'Arcele „dintre” coarde sunt cele din lateral, nu cele de deasupra și de dedesubt.',
+  },
+  explore: {
+    title: 'Două coarde paralele',
+    intro: 'Trage de <i>A</i> sau de <i>C</i>. Urmărește arcele din lateral și distanțele de la centru.',
+    mount(host) {
+      const arc = (a: { x: number; y: number }, c: { x: number; y: number }) => Math.abs(degOf(CO, a) - degOf(CO, c));
+      const M = (p: Record<string, { x: number; y: number }>) => mid(p.A, p.B);
+      const N = (p: Record<string, { x: number; y: number }>) => mid(p.C, p.D);
+      const fig = dragFig({
+        start: { O: CO, A: at(140), B: mirror(at(140)), C: at(230), D: mirror(at(230)) },
+        movable: ['A', 'C'],
+        drag: (p, name, to) => {
+          // punctul rămâne în stânga, ca perechea lui din dreapta să nu se încalece cu el
+          const q = dragOnCircle({ O: p.O, A: p.A, C: p.C }, name, pt(Math.min(to.x, CO.x - 30), to.y))[name];
+          if (q.x >= CO.x - 5) return p;
+          return { ...p, [name]: q, [name === 'A' ? 'B' : 'D']: mirror(q) };
+        },
+        circle: ['O', 'A'],
+        overlays: [
+          segOv((p) => [p.A, p.B], 'ink-line'),
+          segOv((p) => [p.C, p.D], 'ink-line'),
+          segOv((p) => [p.O, M(p)], 'aux dashed', 'aux'),
+          segOv((p) => [p.O, N(p)], 'aux dashed', 'aux'),
+          dotOv(M, 'M', pt(14, -8)),
+          dotOv(N, 'N', pt(14, 12)),
+        ],
+        readout: (p) => [
+          { label: 'arcul AC', value: `${arc(p.A, p.C)}°`, em: true },
+          { label: 'arcul BD', value: `${arc(p.A, p.C)}°`, em: true },
+          { label: 'distanța OM', value: cmText(lenCm(p.O, M(p))) },
+          { label: 'coarda AB', value: cmText(lenCm(p.A, p.B)) },
+          { label: 'distanța ON', value: cmText(lenCm(p.O, N(p))) },
+          { label: 'coarda CD', value: cmText(lenCm(p.C, p.D)) },
+        ],
+        check: (p) =>
+          Math.abs(dist(p.O, M(p)) - dist(p.O, N(p))) < 0.5
+            ? '<b>OM = ON</b>, deci și <b>AB = CD</b>.'
+            : 'Coarda mai apropiată de centru este mai lungă. Valorile cu ≈ sunt rotunjite.',
+      });
+      host.appendChild(fig.el);
+    },
+  },
+  proof,
+  schoolProofs: [
+    {
+      title: 'Arcele cuprinse între coarde paralele',
+      ipoteza: '<i>AB</i> și <i>CD</i> coarde, <i>AB</i> ∥ <i>CD</i>, punctele fiind pe cerc în ordinea <i>A</i>, <i>B</i>, <i>D</i>, <i>C</i>.',
+      concluzie: 'arcul <i>AC</i> = arcul <i>BD</i>.',
+      pasi: [
+        'Ducem coarda <i>AD</i>.',
+        '∢<i>BAD</i> = ∢<i>ADC</i> (unghiuri alterne interne: <i>AB</i> ∥ <i>CD</i>, secanta <i>AD</i>).',
+        '∢<i>BAD</i> este unghi înscris, deci este jumătate din arcul <i>BD</i>.',
+        '∢<i>ADC</i> este unghi înscris, deci este jumătate din arcul <i>AC</i>.',
+        'Unghiurile fiind egale, arcul <i>AC</i> = arcul <i>BD</i>.',
+      ],
+    },
+    {
+      title: 'Coardele egale sunt egal depărtate de centru',
+      tag: 'în plus: reciproca',
+      ipoteza: '<i>AB</i> = <i>CD</i>, <i>OM</i> ⊥ <i>AB</i>, <i>ON</i> ⊥ <i>CD</i>.',
+      concluzie: '<i>OM</i> = <i>ON</i>.',
+      pasi: [
+        '<i>M</i> și <i>N</i> sunt mijloacele coardelor, deci <i>AM</i> = <i>AB</i> : 2 = <i>CD</i> : 2 = <i>CN</i>.',
+        '<i>OA</i> = <i>OC</i> (raze).',
+        'Δ<i>OMA</i> ≡ Δ<i>ONC</i> (cazul ipotenuză-catetă).',
+        'Deci <i>OM</i> = <i>ON</i>.',
+      ],
+    },
+  ],
+  example: {
+    problem: '<p>Coardele <i>AB</i> și <i>CD</i> sunt paralele. Arcul <i>AB</i> (fără <i>C</i> și <i>D</i>) are 80°, iar arcul <i>CD</i> (fără <i>A</i> și <i>B</i>) are 120°. Află arcul <i>AC</i> și unghiul <i>ADC</i>.</p>',
+    figure: () => parallelSketch(40, 60, { AB: '80°', CD: '120°', AC: '?' }, true),
+    steps: [`Pentru arcele din lateral rămân: ${calc('360° − 80° − 120° = 160°')}`, `Ele sunt egale: ${calc('AC = BD = 160° : 2 = 80°')}`, `Unghiul <i>ADC</i> este înscris și cuprinde arcul <i>AC</i>: ${calc('∢ADC = 80° : 2 = 40°')}`],
+    answer: 'Răspuns: <span class="mono">arcul AC = 80°, ∢ADC = 40°</span>.',
+  },
+  pitfalls: [
+    {
+      wrong: 'AB ∥ CD, deci arcul AB = arcul CD.',
+      why: 'Egale sunt arcele cuprinse între coarde, nu arcele tăiate de fiecare coardă.',
+      right: 'Arcul AC = arcul BD.',
+    },
+    {
+      wrong: 'Într-un cerc cu raza 5 cm și în altul cu raza 10 cm, două coarde sunt la 3 cm de centru, deci sunt egale.',
+      why: 'Proprietatea cere același cerc (sau cercuri cu raze egale).',
+      right: 'Prima coardă are 8 cm, a doua 2√91 cm, adică aproximativ 19,08 cm.',
+    },
+    {
+      wrong: 'Coarda mai depărtată de centru este mai lungă.',
+      why: 'În d² + (l : 2)² = r², când d crește, l scade.',
+      right: 'Mai lungă este coarda mai apropiată de centru.',
+    },
+  ],
+  exercises,
+  quiz,
+  links: {
+    needs: [
+      { chapter: 'cerc', lesson: 'coardele', why: ': perpendiculara din centru taie coarda în două.' },
+      { chapter: 'cerc', lesson: 'unghiul-inscris', why: ': intră în demonstrația cu arcele.' },
+    ],
+    next: [{ chapter: 'cerc', lesson: 'tangenta-la-cerc', why: ': ce se întâmplă când dreapta doar atinge cercul.' }],
+  },
+};

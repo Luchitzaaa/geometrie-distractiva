@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Două lecții noi, cerute de programa clasei a VII-a: „Raportul ariilor a două triunghiuri asemenea” și „Coarde egale și coarde paralele”.
 - „Despre | Termeni și condiții” și README spun la fel cine a scris codul și cine a corectat textele.
 - Pagina „Despre și termeni” se numește acum „Despre | Termeni și condiții”.
 - „Despre și termeni”: mențiunea despre autori vorbește acum numai despre cod.

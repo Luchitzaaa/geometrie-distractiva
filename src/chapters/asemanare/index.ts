@@ -4,6 +4,7 @@ import { withLife } from '../life';
 import { calc, cutSketch, side, ratioText } from './kit';
 import { segmenteLesson, thalesLesson, reciprocaLesson } from './lessons/thales';
 import { fundamentalaLesson, criteriiLesson } from './lessons/triunghiuri';
+import { ariiLesson } from './lessons/arii';
 import { addExtras } from '../add-extras';
 import { ASEMANARE_EXTRAS } from './extras';
 import { ASEMANARE_GLOSSARY } from './glossary';
@@ -148,22 +149,43 @@ const enLul: ExamGen = {
   },
 };
 
+const feArii: QuestionGen = {
+  id: 'ar-fe',
+  make(rng) {
+    const k = rng.int(3, 6);
+    const aria = rng.int(2, 9);
+    return {
+      type: 'find-error',
+      prompt: `<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i>/<i>DE</i> = ${k}, iar aria triunghiului <i>DEF</i> este ${aria} cm². Ilinca caută aria triunghiului <i>ABC</i>.</p>`,
+      steps: [`Raportul de asemănare este ${k}.`, `Înmulțește aria cu raportul: ${calc(`Aria = ${k} · ${aria} = ${k * aria} cm²`)}`, `Răspunde: ${k * aria} cm².`],
+      wrongIndex: 1,
+      reasons: reasons(
+        'Aria se înmulțește cu pătratul raportului de asemănare.',
+        ['Raportul de asemănare este altul.', `Este ${k}, chiar cel dat.`],
+        ['Ariile nu se pot compara.', 'Se pot: triunghiurile sunt asemenea.'],
+      ),
+      explain: calc(`Aria = ${k}² · ${aria} = ${k * k * aria} cm²`),
+    };
+  },
+};
+
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'segmente-proportionale': { findError: [feSegmente] },
   'teorema-lui-thales': { findError: [feThales] },
   'reciproca-lui-thales': { findError: [feReciproca] },
   'teorema-fundamentala': { findError: [feFund], multi: [multiAsemanare], exam: [enAsemanare] },
   'criterii-de-asemanare': { findError: [feCriterii], exam: [enLul] },
+  'raportul-ariilor': { findError: [feArii] },
 };
 
-const lessons = addExtras(withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson], PRACTICE)), ASEMANARE_EXTRAS);
+const lessons = addExtras(withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson, ariiLesson], PRACTICE)), ASEMANARE_EXTRAS);
 
 export const asemanare: Chapter = {
   id: 'asemanare',
   title: 'Asemănarea triunghiurilor',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea și criteriile de asemănare.',
+  blurb: 'Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare și raportul ariilor.',
   lessons,
   glossary: ASEMANARE_GLOSSARY,
   notes: [{ text: 'Asemenea înseamnă aceeași formă, nu neapărat aceeași mărime.' }, { text: 'Rapoartele se scriu în aceeași ordine pe ambele părți.', red: true }],

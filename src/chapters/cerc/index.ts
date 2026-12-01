@@ -6,6 +6,7 @@ import { withLife } from '../life';
 import { elementeLesson } from './lessons/elemente';
 import { inscrisLesson } from './lessons/inscris';
 import { coardeLesson } from './lessons/coarde';
+import { coardeEgaleLesson } from './lessons/coarde-egale';
 import { lungimeArieLesson } from './lessons/lungime-arie';
 import { tangentaLesson } from './lessons/tangenta';
 import { poligoaneLesson } from './lessons/poligoane';
@@ -51,6 +52,26 @@ const feArie: QuestionGen = {
         ['A ridicat greșit la pătrat.', `${2 * r}² = ${4 * r * r} e corect; doar că nu trebuia ${2 * r}.`],
       ),
       explain: `${calc(`r = ${r} cm, A = π · ${r}² = ${r * r}π cm²`)}`,
+    };
+  },
+};
+
+const feParalele: QuestionGen = {
+  id: 'cp-fe',
+  make(rng) {
+    const ac = 10 * rng.int(4, 9);
+    const ab = ac + 10 * rng.int(1, 5);
+    return {
+      type: 'find-error',
+      prompt: `<p>În cerc, <i>AB</i> ∥ <i>CD</i>, arcul <i>AB</i> are ${ab}°, iar arcul <i>AC</i> are ${ac}°. Matei caută arcul <i>BD</i>.</p>`,
+      steps: ['Coardele <i>AB</i> și <i>CD</i> sunt paralele.', `Arcele sunt egale, deci arcul <i>BD</i> = arcul <i>AB</i> = ${ab}°.`, `Răspunde: ${ab}°.`],
+      wrongIndex: 1,
+      reasons: reasons(
+        'Egale sunt arcele cuprinse între coarde: BD este egal cu AC.',
+        ['Coardele nu sunt paralele.', 'Sunt: scrie în enunț.'],
+        ['Arcul BD nu se poate afla.', 'Se poate, din arcul AC.'],
+      ),
+      explain: calc(`arcul BD = arcul AC = ${ac}°`),
     };
   },
 };
@@ -120,10 +141,11 @@ const enCerc: ExamGen = {
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'unghiul-inscris': { findError: [feInscris] },
   coardele: { multi: [multiCoarda], exam: [enCerc] },
+  'coarde-egale-paralele': { findError: [feParalele] },
   'lungimea-si-aria-cercului': { findError: [feArie] },
 };
 
-const lessons = addExtras(withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, tangentaLesson, poligoaneLesson, lungimeArieLesson], PRACTICE)), CERC_EXTRAS);
+const lessons = addExtras(withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, coardeEgaleLesson, tangentaLesson, poligoaneLesson, lungimeArieLesson], PRACTICE)), CERC_EXTRAS);
 
 export const cerc: Chapter = {
   id: 'cerc',

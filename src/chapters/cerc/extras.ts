@@ -80,9 +80,23 @@ export const CERC_EXTRAS: Record<string, Extra> = {
     ],
     exampleWhy: ['Perpendiculara din centru înjumătățește coarda.', 'Raza este latura din fața unghiului drept.', 'Știm ipotenuza și o catetă, deci scădem pătratele.'],
     needs: [at('elementele-cercului', 'ce sunt coarda și raza.'), at('teorema-lui-pitagora', 'legătura dintre rază, distanță și coardă.', 'triunghi')],
-    next: [at('tangenta-la-cerc', 'ce se întâmplă când dreapta doar atinge cercul.')],
+    next: [at('coarde-egale-paralele', 'ce au în comun două coarde.'), at('tangenta-la-cerc', 'ce se întâmplă când dreapta doar atinge cercul.')],
     figure: () => [chord(), radius('A'), hitSegOv((p) => [p.O, mid(p.A, p.B)], 'distanța OM', popDistanta)],
     figureHint: 'Apasă pe coardă, pe rază sau pe linia punctată ca să afli ce e.',
+  },
+  'coarde-egale-paralele': {
+    terms: [
+      ['cerc', 'cerc'],
+      ['coarde', 'coarda'],
+    ],
+    proofWhy: [
+      'Distanța de la centru la o coardă se măsoară pe perpendiculară.',
+      'Toate razele unui cerc au aceeași lungime.',
+      'Cazul ipotenuză-catetă.',
+      'Laturile corespunzătoare ale triunghiurilor congruente sunt egale.',
+      'Perpendiculara din centru pe o coardă trece prin mijlocul ei.',
+    ],
+    exampleWhy: ['Cele patru arce alcătuiesc tot cercul.', 'Arcele cuprinse între coarde paralele sunt egale.', 'Unghiul înscris este jumătate din arcul cuprins.'],
   },
   'tangenta-la-cerc': {
     terms: [

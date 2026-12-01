@@ -17,6 +17,12 @@ export const ASEMANARE_EXTRAS: Record<string, Extra> = {
   },
   'teorema-lui-thales': { figure: pieces, figureHint: 'Apasă pe un segment ca să afli ce e și cât are acum.' },
   'reciproca-lui-thales': { figure: pieces, figureHint: 'Apasă pe un segment ca să afli ce e și cât are acum.' },
+  'raportul-ariilor': {
+    terms: [
+      ['raportul de asemănare', 'raport-asemanare'],
+      ['asemenea', 'triunghiuri-asemenea'],
+    ],
+  },
   'teorema-fundamentala': {
     figure: () => [mn(), hitSegOv((p) => [p.B, p.C], 'latura BC', popLaturaBC)],
     figureHint: 'Apasă pe MN sau pe BC ca să afli ce e fiecare.',

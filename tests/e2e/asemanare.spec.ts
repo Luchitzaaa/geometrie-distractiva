@@ -46,7 +46,7 @@ test('reciproca: potrivind N se ajunge la MN ∥ BC', async ({ page }) => {
   await expect(box.locator('.check')).toContainText('Rapoarte egale');
 });
 
-const LESSONS = ['paralelogram/centrul-de-greutate', ...['segmente-proportionale', 'teorema-lui-thales', 'reciproca-lui-thales', 'teorema-fundamentala', 'criterii-de-asemanare'].map((l) => `asemanare/${l}`)];
+const LESSONS = ['paralelogram/centrul-de-greutate', ...['segmente-proportionale', 'teorema-lui-thales', 'reciproca-lui-thales', 'teorema-fundamentala', 'criterii-de-asemanare', 'raportul-ariilor'].map((l) => `asemanare/${l}`), 'cerc/coarde-egale-paralele'];
 
 for (const id of LESSONS) {
   test(`lecția ${id}`, async ({ page }) => {

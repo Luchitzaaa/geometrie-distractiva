@@ -289,6 +289,14 @@ export const CATALOG_DATA: ChapterMeta[] = [
     "quiz": true
    },
    {
+    "id": "coarde-egale-paralele",
+    "title": "Coarde egale și coarde paralele",
+    "kind": "full",
+    "exercises": 3,
+    "proof": true,
+    "quiz": true
+   },
+   {
     "id": "tangenta-la-cerc",
     "title": "Tangenta la cerc",
     "kind": "full",
@@ -317,7 +325,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "asemanare",
   "title": "Asemănarea triunghiurilor",
-  "blurb": "Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea și criteriile de asemănare.",
+  "blurb": "Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare și raportul ariilor.",
   "ready": true,
   "lessons": [
    {
@@ -355,6 +363,14 @@ export const CATALOG_DATA: ChapterMeta[] = [
    {
     "id": "criterii-de-asemanare",
     "title": "Criteriile de asemănare",
+    "kind": "full",
+    "exercises": 3,
+    "proof": true,
+    "quiz": true
+   },
+   {
+    "id": "raportul-ariilor",
+    "title": "Raportul ariilor a două triunghiuri asemenea",
     "kind": "full",
     "exercises": 3,
     "proof": true,
