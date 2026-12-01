@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Problemele generate nu mai au răspunsul scris deja în enunț, în afară de cele unde asta e chiar regula învățată.
 - Două lecții noi, cerute de programa clasei a VII-a: „Raportul ariilor a două triunghiuri asemenea” și „Coarde egale și coarde paralele”.
 - „Despre | Termeni și condiții” și README spun la fel cine a scris codul și cine a corectat textele.
 - Pagina „Despre și termeni” se numește acum „Despre | Termeni și condiții”.

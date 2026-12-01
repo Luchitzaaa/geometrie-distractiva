@@ -6,6 +6,7 @@ import { makeRng } from '../../src/core/rng';
 import { checkNumeric } from '../../src/core/quiz';
 import { num } from '../../src/core/format';
 import { checkExpr } from '../../src/math/check';
+import { echoes } from '../../src/chapters/clean';
 import { valueOf } from '../../src/math/parse';
 import { equals, toNumber } from '../../src/math/exact';
 import type { Chapter, ChoiceOption, ExamGen, Mistake, Question, QuestionGen } from '../../src/core/types';
@@ -125,6 +126,9 @@ function texts(where: string, seed: number, chapter: Chapter, all: string[]) {
   }
 }
 
+const copied = new Report(); // răspuns scris în enunț, doar la unele numere
+const echoed = new Map<string, number>();
+
 for (const { where, chapter, gen, kind } of entries) {
   for (let seed = 1; seed <= SEEDS; seed++) {
     try {
@@ -140,6 +144,7 @@ for (const { where, chapter, gen, kind } of entries) {
         continue;
       }
       const q = (gen as QuestionGen).make(makeRng(seed)) as Question;
+      if (echoes(q)) echoed.set(where, (echoed.get(where) ?? 0) + 1);
       const shown = [q.prompt];
       if (q.type === 'numeric') {
         numeric(where, seed, chapter, q);
@@ -176,6 +181,8 @@ for (const { where, chapter, gen, kind } of entries) {
       broken.add(where, 'generatorul dă eroare', seed, String(e).slice(0, 120));
     }
   }
+  const n = echoed.get(where) ?? 0;
+  if (n > 0 && n < SEEDS) copied.add(where, `răspunsul e în enunț la ${n} seed-uri, deși se poate altfel`, 1);
 }
 
 describe(`generatoarele de probleme (${entries.length}, câte ${SEEDS} de seed-uri)`, () => {
@@ -188,4 +195,5 @@ describe(`generatoarele de probleme (${entries.length}, câte ${SEEDS} de seed-u
   it('nicio variantă sau greșeală nu e egală cu răspunsul corect', () => expect(distractor.lines()).toEqual([]));
   it('nu apar numere negative sau zero unde nu au sens', () => expect(sense.lines()).toEqual([]));
   it('aceeași greșeală nu are două explicații diferite', () => expect(twins.lines()).toEqual([]));
+  it('răspunsul apare în enunț numai la problemele unde apare mereu', () => expect(copied.lines()).toEqual([]));
 });

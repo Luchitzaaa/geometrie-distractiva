@@ -1,6 +1,8 @@
 // Coincidențe între numere: două greșeli diferite dau același rezultat, sau o greșeală iese chiar cât
 // răspunsul (la unghiul de 90°, de pildă). Atunci cerem alte numere. Dacă tot nu scăpăm, scoatem
 // greșelile care coincid cu răspunsul. Greșelile cu valoare zero sau negativă se scot mereu.
+// Cerem alte numere și când răspunsul e chiar un număr din enunț (elevul l-ar putea copia fără să
+// calculeze). Unde asta e chiar ideea lecției („unghiurile opuse sunt egale”), rămâne așa.
 // Totul se întâmplă aici, într-un singur loc, pentru problemele din toate capitolele.
 import type { Chapter, ExprQuestion, Mistake, Question, QuestionGen } from '../core/types';
 import { checkExpr } from '../math/check';
@@ -44,6 +46,23 @@ export function clashes(q: Question): boolean {
   return false;
 }
 
+/** Numerele scrise în enunț, cu semnul lipit de ele. */
+function dataIn(html: string): number[] {
+  const text = html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#?\w+;/g, ' ')
+    .replace(/(\d)[ \u00a0\u202f](?=\d{3}(?!\d))/g, '$1'); // „100 000” e un singur număr
+  return [...text.matchAll(/(−?)(\d+(?:,\d+)?)/g)].map((m) => (m[1] ? -1 : 1) * Number(m[2].replace(',', '.')));
+}
+
+/** Răspunsul (sau al unei cerințe) e deja scris în enunț. */
+export function echoes(q: Question): boolean {
+  const parts: Part[] = q.type === 'numeric' ? [q] : q.type === 'multi' ? q.parts : [];
+  if (!parts.length) return false;
+  const data = dataIn(q.prompt);
+  return parts.some((p) => data.some((d) => Math.abs(d - p.answer) <= tolerance(p)));
+}
+
 function cleanPart<T extends Part>(p: T): T {
   const tol = tolerance(p);
   const positive = POSITIVE.test(p.unit.trim());
@@ -75,8 +94,16 @@ export function cleanChapter(c: Chapter): Chapter {
     // același seed trece prin aceiași pași, deci un link cu număr dă mereu aceeași problemă
     gen.make = (rng) => {
       let q = make(rng);
-      for (let i = 1; i < TRIES && clashes(q); i++) q = make(rng);
-      return cleanQuestion(q);
+      // prima alegere fără coincidențe între greșeli: o păstrăm dacă răspunsul din enunț nu se poate ocoli
+      let spare: Question | undefined;
+      for (let i = 1; i <= TRIES; i++) {
+        if (!clashes(q)) {
+          if (!echoes(q)) return cleanQuestion(q);
+          spare ??= q;
+        }
+        if (i < TRIES) q = make(rng);
+      }
+      return cleanQuestion(spare ?? q);
     };
   }
   return c;
