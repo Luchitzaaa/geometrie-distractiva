@@ -7,8 +7,9 @@ import { type Pt, pt, add, sub, scale, dot, dist, mid, snap } from '../core/geom
 import { num, SQUARE, UNIT_PER_CM, cuNumar } from '../core/format';
 import {
   type Drawing, type Id, type Resolved, emptyDrawing, resolve, addPoint, addSegment, addLine, addMidpoint, addAngle,
-  remove, movePoint, isMovable, nearestPoint, nearestSegment, nearestLine, nearestAngle, angleValue, History,
+  remove, movePoint, isMovable, nearestPoint, nearestSegment, nearestLine, nearestAngle, angleValue, nextName, History,
 } from './model';
+import { type Spot, MIN_DRAG_PX, snapRadius, spotAt, placeSpot, tooClose, lineDirection, isExisting } from './gesture';
 import { exportPng } from './export';
 import { findQuads } from './detect';
 import { CHALLENGES, type Challenge } from './challenges';
@@ -25,6 +26,41 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
   { id: 'angle', label: 'Unghi', hint: 'Atinge trei puncte: unul de pe o latură, vârful, apoi unul de pe cealaltă latură.' },
   { id: 'delete', label: 'Șterge', hint: 'Atinge ce vrei să ștergi. Se șterge și tot ce era construit pe el.' },
 ];
+
+/** Ce spun uneltele când desenezi prin tragere (altfel se citește textul din TOOLS). */
+const DRAG_HINTS: Partial<Record<Tool, string>> = {
+  segment: 'Pune degetul unde începe segmentul și trage până unde se termină. Lungimea apare cât tragi.',
+  parallel: 'Pune degetul pe un segment și trage până la punctul prin care trece paralela. Poți și să atingi segmentul, apoi punctul.',
+  perp: 'Pune degetul pe un segment și trage până la punctul prin care trece perpendiculara. Poți și să atingi segmentul, apoi punctul.',
+};
+
+/** Un gest de tragere în curs: de unde a pornit, unde e acum și unde ar ajunge capătul dacă ridici degetul. */
+interface Gesture {
+  kind: 'segment' | 'line';
+  mode: 'parallel' | 'perp';
+  /** La Paralelă și Perpendiculară: segmentul de pe care a început gestul. */
+  ref: Id | null;
+  pointer: number;
+  downPx: Pt;
+  startSpot: Spot | null;
+  curSpot: Spot;
+  snapPx: number;
+  moved: boolean;
+}
+
+/** Eticheta cu lungimea unui segment, la mijlocul lui, de partea de sus. */
+function lengthLabel(a: Pt, b: Pt): SVGTextElement {
+  const m = mid(a, b);
+  const n = pt(-(b.y - a.y), b.x - a.x);
+  const k = 13 / (Math.hypot(n.x, n.y) || 1);
+  const p = n.y > 0 ? pt(m.x - n.x * k, m.y - n.y * k) : pt(m.x + n.x * k, m.y + n.y * k);
+  return text(p, `${num(dist(a, b) / UNIT_PER_CM)} cm`, 'lbl val small');
+}
+
+const nameOf = (dr: Drawing, id: Id): string => {
+  const o = dr.objs.find((x) => x.id === id);
+  return o && o.kind === 'point' ? o.name : '';
+};
 
 const STORE = STUDENT_KEYS.drawing;
 const WORLD = 2400; // foaia e mai mare decât ecranul; vedem doar colțul din stânga sus
@@ -61,6 +97,10 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   let showLengths = true;
   let snapGrid = true;
   let preview: Pt | null = null;
+  // segmentele se desenează implicit prin tragere; „Două atingeri” păstrează felul vechi
+  let inputMode: 'drag' | 'taps' = 'drag';
+  let gesture: Gesture | null = null;
+  const hintFor = (t: Tool): string => (inputMode === 'drag' ? DRAG_HINTS[t] : undefined) ?? TOOLS.find((x) => x.id === t)!.hint;
 
   const bd = board(WORLD, WORLD, { label: 'foaia atelierului', cls: 'atelier-board' });
   const svg = bd.svg;
@@ -127,13 +167,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
         if (!a || !b) continue;
         const sel = pending.includes(o.id);
         L.segs.appendChild(line(a, b, sel ? 'at-seg sel' : 'at-seg'));
-        if (showLengths) {
-          const m = mid(a, b);
-          const n = pt(-(b.y - a.y), b.x - a.x);
-          const k = 13 / (Math.hypot(n.x, n.y) || 1);
-          const p = n.y > 0 ? pt(m.x - n.x * k, m.y - n.y * k) : pt(m.x + n.x * k, m.y + n.y * k);
-          L.labels.appendChild(text(p, `${num(dist(a, b) / UNIT_PER_CM)} cm`, 'lbl val small'));
-        }
+        if (showLengths) L.labels.appendChild(lengthLabel(a, b));
       } else if (o.kind === 'angle') {
         const a = r.points.get(o.a);
         const v = r.points.get(o.v);
@@ -159,6 +193,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
       setS(previewLine, { x1: first.x, y1: first.y, x2: preview.x, y2: preview.y });
       previewLine.style.visibility = 'visible';
     } else previewLine.style.visibility = 'hidden';
+    if (gesture) drawGesture(dr, r, gesture);
 
     undoBtn.disabled = !hist.canUndo;
     redoBtn.disabled = !hist.canRedo;
@@ -169,6 +204,34 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
     }
     status.textContent = dr.objs.length ? `${cuNumar(counts.p, 'puncte')}, ${cuNumar(counts.s, 'segmente')}` : 'Foaia e goală.';
     renderDetect(dr, r);
+  }
+
+  /** Ce se vede cât ții degetul pe foaie: capetele, linia care te urmărește și, la segment, lungimea. */
+  function drawGesture(dr: Drawing, r: Resolved, g: Gesture): void {
+    const mark = (p: Pt, name: string) => {
+      L.pts.appendChild(s('circle', { cx: p.x, cy: p.y, r: 5, class: 'at-pt free sel' }));
+      L.labels.appendChild(text(pt(p.x + 11, p.y - 11), name, 'lbl vlbl'));
+    };
+    if (g.kind === 'segment') {
+      const a = g.startSpot!;
+      const b = g.curSpot;
+      mark(a.pos, isExisting(a) ? nameOf(dr, a.id) : nextName(dr));
+      if (!g.moved || dist(a.pos, b.pos) < 1) return;
+      L.segs.appendChild(line(a.pos, b.pos, 'at-seg sel'));
+      mark(b.pos, isExisting(b) ? nameOf(dr, b.id) : nextName(isExisting(a) ? dr : placeSpot(dr, a).dr));
+      L.labels.appendChild(lengthLabel(a.pos, b.pos));
+      return;
+    }
+    const seg = dr.objs.find((o) => o.id === g.ref);
+    const d = lineDirection(dr, r, g.ref!, g.mode);
+    if (!seg || seg.kind !== 'segment' || !d) return;
+    const sa = r.points.get(seg.a);
+    const sb = r.points.get(seg.b);
+    if (sa && sb) L.segs.appendChild(line(sa, sb, 'at-seg sel'));
+    if (!g.moved) return;
+    const far = scale(d, WORLD * 2);
+    L.lines.appendChild(line(sub(g.curSpot.pos, far), add(g.curSpot.pos, far), `at-line ${g.mode}`));
+    mark(g.curSpot.pos, isExisting(g.curSpot) ? nameOf(dr, g.curSpot.id) : nextName(dr));
   }
 
   /** În modul liber: ce patrulatere ai desenat și de ce sunt ce sunt. */
@@ -199,6 +262,67 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   let drag: { id: Id; before: Drawing; pointer: number } | null = null;
   let downAt: Pt | null = null;
 
+  const capture = (e: PointerEvent) => {
+    try {
+      svg.setPointerCapture(e.pointerId);
+    } catch {
+      /* gestul merge și fără captură */
+    }
+  };
+  const gridStep = () => (snapGrid ? SQUARE : null);
+
+  /** Gest de tragere: începe unde pui degetul. La Segment, capetele se prind de puncte sau de pătrățele. */
+  function beginGesture(e: PointerEvent, p: Pt): void {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    const dr = hist.current;
+    const r = resolve(dr);
+    const snapPx = snapRadius(e.pointerType);
+    const spot = spotAt(dr, r, p, snapPx * unitsPerPx(svg), gridStep());
+    const base = { pointer: e.pointerId, downPx: pt(e.clientX, e.clientY), curSpot: spot, snapPx, moved: false };
+    if (tool === 'segment') {
+      gesture = { ...base, kind: 'segment', mode: 'parallel', ref: null, startSpot: spot };
+    } else {
+      // la Paralelă și Perpendiculară gestul începe pe un segment; fără segment sub deget rămâne atingerea
+      const sg = nearestSegment(dr, r, p, tol());
+      if (!sg) return;
+      gesture = { ...base, kind: 'line', mode: tool === 'perp' ? 'perp' : 'parallel', ref: sg.id, startSpot: null };
+    }
+    capture(e);
+    e.preventDefault();
+    render();
+  }
+
+  /** Gata gestul. Întoarce adevărat dacă el a fost tot ce s-a întâmplat (altfel urmează atingerea obișnuită). */
+  function endGesture(e: PointerEvent, cancelled = false): boolean {
+    const g = gesture;
+    if (!g || e.pointerId !== g.pointer) return false;
+    gesture = null;
+    const dr = hist.current;
+    if (!cancelled && g.moved && g.kind === 'segment') {
+      const a = g.startSpot!;
+      const b = g.curSpot;
+      if (tooClose(a, b, MIN_DRAG_PX * unitsPerPx(svg))) {
+        render();
+        return true;
+      }
+      // cele două puncte și segmentul intră în istoric ca un singur pas
+      const first = placeSpot(dr, a);
+      const second = placeSpot(first.dr, b);
+      commit(addSegment(second.dr, first.id, second.id));
+      say(hintFor(tool));
+      return true;
+    }
+    if (!cancelled && g.moved && g.kind === 'line') {
+      const placed = placeSpot(dr, g.curSpot);
+      commit(addLine(placed.dr, g.mode, g.ref!, placed.id));
+      say(hintFor(tool));
+      return true;
+    }
+    render();
+    // o atingere scurtă la Paralelă și Perpendiculară merge ca înainte; la Segment se ignoră
+    return cancelled || g.kind === 'segment';
+  }
+
   svg.addEventListener('pointerdown', (e) => {
     if ((e.target as Element).closest('.instruments')) return;
     const p = toSvgPoint(svg, e.clientX, e.clientY);
@@ -208,14 +332,23 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
       const near = nearestPoint(hist.current, r, p, tol());
       if (near && isMovable(near)) {
         drag = { id: near.id, before: hist.current, pointer: e.pointerId };
-        svg.setPointerCapture(e.pointerId);
+        capture(e);
         e.preventDefault();
       }
+    } else if (inputMode === 'drag' && (tool === 'segment' || tool === 'parallel' || tool === 'perp')) {
+      beginGesture(e, p);
     }
   });
 
   svg.addEventListener('pointermove', (e) => {
     const p = toSvgPoint(svg, e.clientX, e.clientY);
+    if (gesture && e.pointerId === gesture.pointer) {
+      const g = gesture;
+      g.moved = g.moved || Math.hypot(e.clientX - g.downPx.x, e.clientY - g.downPx.y) >= MIN_DRAG_PX;
+      g.curSpot = spotAt(hist.current, resolve(hist.current), p, g.snapPx * unitsPerPx(svg), gridStep());
+      render();
+      return;
+    }
     if (drag && e.pointerId === drag.pointer) {
       hist.replace(movePoint(hist.current, drag.id, snapped(p)));
       render();
@@ -237,10 +370,12 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   };
   svg.addEventListener('pointercancel', (e) => {
     endDrag(e);
+    endGesture(e, true);
   });
 
   svg.addEventListener('pointerup', (e) => {
     if (endDrag(e)) return;
+    if (endGesture(e)) return;
     if ((e.target as Element).closest('.instruments')) return;
     const p = toSvgPoint(svg, e.clientX, e.clientY);
     // dacă degetul a alunecat mult, a fost derulare, nu atingere
@@ -272,7 +407,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
         preview = null;
         if (a === got.id) return render();
         commit(addSegment(dr, a, got.id));
-        return say(TOOLS.find((t) => t.id === tool)!.hint);
+        return say(hintFor(tool));
       }
       case 'parallel':
       case 'perp': {
@@ -287,7 +422,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
         const ref = pending[0];
         pending = [];
         commit(addLine(got.dr, tool === 'parallel' ? 'parallel' : 'perp', ref, got.id));
-        return say(TOOLS.find((t) => t.id === tool)!.hint);
+        return say(hintFor(tool));
       }
       case 'mid': {
         const sg = nearestSegment(dr, r, p, tol());
@@ -308,7 +443,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
         pending = [];
         preview = null;
         commit(addAngle(dr, a, v, b));
-        return say(TOOLS.find((t) => t.id === tool)!.hint);
+        return say(hintFor(tool));
       }
       case 'delete': {
         const t = tol();
@@ -331,10 +466,11 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   const toolBtns = new Map<Tool, HTMLButtonElement>();
   const setTool = (t: Tool) => {
     tool = t;
+    gesture = null;
     pending = [];
     preview = null;
     toolBtns.forEach((b, id) => b.setAttribute('aria-pressed', String(id === t)));
-    say(TOOLS.find((x) => x.id === t)!.hint);
+    say(hintFor(t));
     render();
   };
   for (const t of TOOLS) {
@@ -342,6 +478,22 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
     b.addEventListener('click', () => setTool(t.id));
     toolBtns.set(t.id, b);
     toolbar.appendChild(b);
+  }
+
+  // ——— cum desenezi: prin tragere (implicit) sau cu două atingeri ———
+  const inputBar = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'cum desenezi segmentele' });
+  for (const [m, label] of [['drag', 'Tragere'], ['taps', 'Două atingeri']] as const) {
+    const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(m === inputMode) }, label);
+    b.addEventListener('click', () => {
+      inputMode = m;
+      gesture = null;
+      pending = [];
+      preview = null;
+      inputBar.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      say(hintFor(tool));
+      render();
+    });
+    inputBar.appendChild(b);
   }
 
   // ——— acțiuni ———
@@ -506,6 +658,7 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
         ),
     opts.task ? null : modeBar,
     opts.task ? null : challengeBox,
+    h('div', { class: 'at-row at-input' }, h('span', { class: 'muted' }, 'Cum desenezi:'), inputBar),
     toolbar,
     hint,
     stage,
@@ -517,9 +670,9 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
       'aside',
       `<p class="hand-title">Un trapez, pas cu pas</p>
       <ol>
-        <li>Cu <b>Segment</b>, trage baza mare <i>AB</i>.</li>
+        <li>Cu <b>Segment</b>, trage baza mare <i>AB</i>: începi într-un capăt și tragi până în celălalt.</li>
         <li>Cu <b>Punct</b>, pune <i>C</i> undeva deasupra.</li>
-        <li>Cu <b>Paralelă</b>, atinge <i>AB</i>, apoi <i>C</i>.</li>
+        <li>Cu <b>Paralelă</b>, pune degetul pe <i>AB</i> și trage până la <i>C</i>.</li>
         <li>Pune <i>D</i> pe paralelă și unește <i>A</i>, <i>D</i>, <i>C</i>, <i>B</i>.</li>
         <li>Cu <b>Unghi</b>, măsoară ∢<i>A</i> și ∢<i>D</i>. Adună-le.</li>
       </ol>`,

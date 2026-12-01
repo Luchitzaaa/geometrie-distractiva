@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Atelier: segmentul se desenează prin tragere (capetele se prind de puncte și de pătrățele, lungimea se vede cât tragi, un singur pas la Anulează); la Paralelă și Perpendiculară tragi de pe segment până la punct. „Două atingeri” păstrează felul vechi.
 - Corectat acordul „de 64 de ori” (numere de la 20 în sus).
 - Corecturile autorului la lecția „Raportul ariilor a două triunghiuri asemenea”; raportul din desen ia valorile 2, 3 și 4.
 - Pe prima pagină: „construiește singur o figură și vezi mărimile”.

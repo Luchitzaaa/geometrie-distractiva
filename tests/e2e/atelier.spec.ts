@@ -19,6 +19,8 @@ test('trapez construit în atelier: paralelă, unghiuri, anulează, export', asy
   await page.locator('.atelier-board').scrollIntoViewIfNeeded();
   await page.waitForTimeout(400);
 
+  // acest test construiește cu atingeri, ca înainte; desenul prin tragere are testele lui
+  await page.getByRole('button', { name: 'Două atingeri' }).click();
   const tool = (name: string) => page.getByRole('button', { name, exact: true }).click();
 
   // AB
