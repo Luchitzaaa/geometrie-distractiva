@@ -1,6 +1,34 @@
-// „Întreabă un AI”: există la fiecare lecție, textul iese citibil, nivelul schimbă întrebarea, nimic nu pleacă singur.
+// „Întreabă un AI”. Cât timp butonul e oprit, nu apare nicăieri. Când e pornit: există la fiecare lecție,
+// textul iese citibil, nivelul schimbă întrebarea, nimic nu pleacă singur.
 import { test, expect } from '@playwright/test';
 import { chapters } from '../../src/chapters/registry';
+import { ENABLE_AI_HELP } from '../../src/core/flags';
+import { ASSISTANTS } from '../../src/core/ai-prompt';
+
+test.describe('butonul oprit', () => {
+  test.skip(ENABLE_AI_HELP, 'butonul e pornit');
+
+  test('nicio lecție și nicio pagină de test nu trimite spre un asistent AI', async ({ page }) => {
+    test.setTimeout(240_000);
+    await page.goto('/');
+    for (const c of chapters)
+      for (const path of [...c.lessons.map((l) => `${c.id}/${l.id}`), `${c.id}/test`]) {
+        await page.goto(`/#/${path}`);
+        await expect(page.locator('main h1'), path).toBeVisible();
+        await expect(page.locator('#ai, .ai-jump'), path).toHaveCount(0);
+        await expect(page.locator('a[href*="chatgpt"], a[href*="claude.ai"]'), path).toHaveCount(0);
+      }
+  });
+
+  test('pagina de confidențialitate nu vorbește despre ChatGPT sau Claude', async ({ page }) => {
+    await page.goto('/#/confidentialitate');
+    await expect(page.locator('main')).toContainText('Când deschizi site-ul.');
+    await expect(page.locator('main')).not.toContainText(/ChatGPT|Claude|Întreabă un AI/);
+  });
+});
+
+test.describe('butonul pornit', () => {
+test.skip(!ENABLE_AI_HELP, 'butonul e oprit (core/flags)');
 
 const LESSONS = ['trapez/aria-si-perimetrul', 'triunghi/ce-este-triunghiul', 'numere-reale/scoaterea-factorilor', 'numere-reale/ecuatia-x-patrat', 'relatii-metrice/rezolvarea-triunghiului', 'date/distanta-dintre-puncte'];
 
@@ -14,7 +42,7 @@ for (const path of LESSONS) {
     await page.goto(`/#/${path}`);
     await page.getByRole('button', { name: 'N-ai înțeles? Întreabă un AI' }).click();
     const sec = page.locator('#ai');
-    await expect(sec.locator('.ai-explain a.ai-open')).toHaveCount(2);
+    await expect(sec.locator('.ai-explain a.ai-open')).toHaveCount(ASSISTANTS.length);
     const query = async (selector: string) => new URL((await sec.locator(selector).first().getAttribute('href'))!).searchParams.get('q')!;
 
     await sec.locator('#ai-unclear').fill('pasul al doilea');
@@ -62,4 +90,5 @@ test('fiecare lecție are secțiunea', async ({ page }) => {
       await page.goto(`/#/${c.id}/${l.id}`);
       await expect(page.locator('#ai h2'), l.id).toContainText('Întreabă un AI');
     }
+});
 });

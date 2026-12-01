@@ -45,5 +45,4 @@ export const INTREBARI: { titlu: string; ce: string; intreb: string }[] = [
   { titlu: 'Barem și punctaj', ce: 'Problemele „ca la Evaluarea Națională” au barem scris pentru aplicație: a) 2 puncte, b) 3 puncte.', intreb: 'Pașii și punctele sunt împărțite cum ați face la corectare?' },
   { titlu: 'Exemplele din viața reală', ce: 'Sunt scrise pentru aplicație. Unele sunt modele simplificate; la câteva lecții textul spune că nu există un exemplu firesc.', intreb: 'Care exemple sună fals sau forțat?' },
   { titlu: 'Aruncarea zarului', ce: 'La poligonul frecvențelor, o scenă simulează aruncările unui zar. Ideea atinge probabilitățile.', intreb: 'E potrivită aici?' },
-  { titlu: 'Întreabă un AI', ce: 'Fiecare lecție are butoane care deschid ChatGPT sau Claude cu întrebarea scrisă. Răspunsurile acelor servicii nu pot fi controlate de aplicație.', intreb: 'Le păstrați pentru elevii centrului?' },
 ];

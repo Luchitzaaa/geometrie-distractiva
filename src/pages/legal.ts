@@ -2,6 +2,7 @@
 // Ce scrie aici trebuie să rămână adevărat: dacă aplicația începe să salveze sau să trimită altceva,
 // se schimbă și textul, împreună cu data de mai jos.
 import { h } from '../core/dom';
+import { ENABLE_AI_HELP } from '../core/flags';
 import licenses from '../../LICENSES?raw';
 
 export const AUTHOR = 'Luchitzaaa';
@@ -15,6 +16,19 @@ const out = (url: string, text: string) => h('a', { href: url, target: '_blank',
 
 const page = (title: string, lead: string, ...sections: Node[]) =>
   h('div', { class: 'progres legal' }, h('header', { class: 'chapter-head' }, h('h1', {}, title), p(lead)), ...sections, h('p', { class: 'muted' }, `Actualizată la ${UPDATED}.`));
+
+/** Apare numai cât timp butonul spre ChatGPT e pornit. */
+const aiPrivacy = () => [
+  p(
+    b('Când apeși butonul din „Întreabă un AI”.'),
+    ' Se deschide ChatGPT, un serviciu din afara aplicației. Întrebarea pleacă în adresa paginii deschise și e copiată, ca să poată fi lipită. Ea conține clasa, numele capitolului și al lecției, textul regulii, nivelul ales și ce a scris copilul în căsuța „Ce anume?”. Progresul și greșelile nu intră în ea.',
+  ),
+  p(
+    'De acolo încolo se aplică regulile acelui serviciu, care poate cere cont. ChatGPT se folosește de la 13 ani, cu acordul unui părinte până la 18 ani. Vezi ',
+    out('https://openai.com/policies/privacy-policy', 'confidențialitatea la OpenAI'),
+    '.',
+  ),
+];
 
 export function privacyPage(): HTMLElement {
   return page(
@@ -44,17 +58,7 @@ export function privacyPage(): HTMLElement {
     section(
       'Când pleacă ceva de pe dispozitiv',
       p(b('Când deschizi site-ul.'), ' Fișierele vin de pe serverul care găzduiește aplicația, acum GitHub Pages. Ca orice server, el vede adresa IP și date tehnice despre browser, iar GitHub spune că păstrează adresa IP pentru securitate. Vezi ', out('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'declarația de confidențialitate GitHub'), ' (în engleză).'),
-      p(
-        b('Când apeși un buton „Întreabă un AI”.'),
-        ' Se deschide ChatGPT sau Claude, un serviciu din afara aplicației. Întrebarea pleacă în adresa paginii deschise și e copiată, ca să poată fi lipită. Ea conține clasa, numele capitolului și al lecției, textul regulii, nivelul ales și ce a scris copilul în căsuța „Ce anume?”. Progresul și greșelile nu intră în ea.',
-      ),
-      p(
-        'De acolo încolo se aplică regulile acelui serviciu, care poate cere cont. ChatGPT se folosește de la 13 ani, cu acordul unui părinte până la 18 ani. Claude se folosește numai de la 18 ani. Vezi ',
-        out('https://openai.com/policies/privacy-policy', 'confidențialitatea la OpenAI'),
-        ' și ',
-        out('https://www.anthropic.com/legal/privacy', 'confidențialitatea la Anthropic'),
-        '.',
-      ),
+      ...(ENABLE_AI_HELP ? aiPrivacy() : []),
       p(b('Când salvezi progresul ca fișier.'), ' Fișierul se face numai la apăsare și rămâne pe dispozitiv. Conține data, progresul, greșelile și numele, doar dacă a fost scris. Ajunge la profesor numai dacă îl trimite cineva. Din acel moment, de păstrarea lui răspunde cel care l-a primit.'),
       p(b('Pe pagina profesorului'), ' fișierele elevilor sunt citite în browser. Nu se salvează și nu se trimit; dispar când pagina e închisă sau reîncărcată. Un rezumat printat rămâne în grija profesorului.'),
     ),

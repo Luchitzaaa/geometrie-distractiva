@@ -30,9 +30,10 @@ describe('datele salvate în browser', () => {
   it('codul nu pune cookie-uri, nu cere locația sau camera și nu trimite date', () => {
     for (const [file, code] of sources) expect(code, file).not.toMatch(/document\.cookie|sendBeacon|XMLHttpRequest|WebSocket|geolocation|getUserMedia|sessionStorage|indexedDB/);
   });
+  // chatgpt.com și openai.com sunt în codul butonului oprit (vezi core/flags)
   it('singurele adrese din afară sunt cele despre care vorbește pagina de confidențialitate', () => {
     const hosts = new Set(sources.flatMap(([, code]) => [...code.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1])));
-    expect([...hosts].sort()).toEqual(['chatgpt.com', 'claude.ai', 'docs.github.com', 'openai.com', 'www.anthropic.com']);
+    expect([...hosts].sort()).toEqual(['chatgpt.com', 'docs.github.com', 'openai.com']);
   });
 });
 

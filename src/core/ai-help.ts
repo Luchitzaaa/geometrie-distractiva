@@ -114,7 +114,7 @@ export function aiHelp(chapter: Chapter, lesson: LessonDef): Node[] {
     h(
       'p',
       { class: 'ai-warning' },
-      'Butoanele deschid un site din afara caietului, cu întrebarea scrisă deja; îți trebuie internet. Întâi cere voie unui părinte: ChatGPT se folosește de la 13 ani, cu acordul lui până la 18 ani, iar Claude numai de la 18 ani, deci îl deschide un adult. Nu scrie numele tău sau alte date despre tine. Un AI poate greși: compară cu lecția.',
+      'Butoanele deschid un site din afara caietului, cu întrebarea scrisă deja; îți trebuie internet. Întâi cere voie unui părinte: ChatGPT se folosește de la 13 ani, cu acordul lui până la 18 ani. Nu scrie numele tău sau alte date despre tine. Un AI poate greși: compară cu lecția.',
     ),
     h('div', { class: 'ai-block ai-explain' }, h('h3', {}, 'N-ai înțeles ceva?'), h('label', { for: 'ai-unclear' }, 'Ce anume? (poți lăsa gol)'), unclear, ...explain.nodes),
     h('div', { class: 'ai-block ai-quiz' }, h('h3', {}, 'Mai vrei întrebări?'), h('p', {}, 'Alege cât de grele să fie.'), chips, ...quiz.nodes),

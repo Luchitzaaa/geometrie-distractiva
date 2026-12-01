@@ -50,5 +50,4 @@ export function fitForLink(i: LessonInfo, build: (i: LessonInfo) => string): str
 
 export const ASSISTANTS: { name: string; url: (q: string) => string }[] = [
   { name: 'ChatGPT', url: (q) => `https://chatgpt.com/?q=${encodeURIComponent(q)}` },
-  { name: 'Claude', url: (q) => `https://claude.ai/new?q=${encodeURIComponent(q)}` },
 ];

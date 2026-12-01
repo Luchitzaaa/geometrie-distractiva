@@ -43,8 +43,8 @@ describe('linkul', () => {
         expect(fitForLink(i, (x) => explainPrompt(x, 'o'.repeat(160)))).toContain('Nu am înțeles asta');
       }
   });
-  it('merge la cele două site-uri, cu textul întreg în adresă', () => {
-    expect(ASSISTANTS.map((a) => a.name)).toEqual(['ChatGPT', 'Claude']);
+  it('merge doar la ChatGPT, cu textul întreg în adresă', () => {
+    expect(ASSISTANTS.map((a) => a.name)).toEqual(['ChatGPT']);
     for (const a of ASSISTANTS) {
       const url = new URL(a.url('2 + 3 = 5 & „ghilimele”\nrând nou'));
       expect(url.protocol).toBe('https:');
