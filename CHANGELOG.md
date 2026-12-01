@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Corecturile autorului la lecția „Raportul ariilor a două triunghiuri asemenea”; raportul din desen ia valorile 2, 3 și 4.
 - Pe prima pagină: „construiește singur o figură și vezi mărimile”.
 - Butonul spre ChatGPT revine la lecția „Triunghiul: elemente și clasificare”; „Confidențialitate” spune unde este.
 - Problemele generate nu mai au răspunsul scris deja în enunț, în afară de cele unde asta e chiar regula învățată.

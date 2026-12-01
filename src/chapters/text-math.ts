@@ -2,7 +2,7 @@
 
 export function chains(html: string): { text: string; values: number[] }[] {
   const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  const part = String.raw`[\d(√](?:[\d\s+−·:()²°√]|,(?=\d))*`;
+  const part = String.raw`[\d(√](?:[\d\s+−·:/()²°√]|,(?=\d))*`;
   // „tg 45° = 20” nu spune că 45 = 20: sărim peste argumentul unei funcții
   const re = new RegExp(`(?<!(?:sin|cos|tg|ctg)\\s*\\d*)${part}(?:=\\s*${part})+`, 'g');
   return [...plain.matchAll(re)].map(([text]) => ({

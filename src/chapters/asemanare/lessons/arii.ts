@@ -47,8 +47,8 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['AM', 'DN', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rM', 'rN'], a),
         },
         {
-          text: 'Δ<i>ABM</i> ∼ Δ<i>DEN</i>, deci <i>AM</i>/<i>DN</i> = <i>AB</i>/<i>DE</i> = <i>k</i>. Și înălțimile au raportul <i>k</i>.',
-          why: 'Criteriul UU: ∢B = ∢E din asemănare, iar unghiurile din M și N sunt drepte.',
+          text: 'Δ<i>ABM</i> ∼ Δ<i>DEN</i>, deci <i>AM</i>/<i>DN</i> = <i>AB</i>/<i>DE</i> = <i>k</i>: și înălțimile au raportul <i>k</i>.',
+          why: 'Criteriul UU: unghiurile din M și N sunt drepte, iar ∢B = ∢E din asemănare. Dacă ∢B e obtuz, M cade pe prelungirea lui BC, dar unghiurile din B și E ale triunghiurilor mici rămân egale.',
           apply: (s, a) => s.show(['f1', 'f2', 'aB', 'aE'], a),
         },
         {
@@ -57,8 +57,8 @@ const proof: ProofDef = {
           apply: () => undefined,
         },
         {
-          text: 'Le împărțim; 2 se simplifică: (<i>BC</i>/<i>EF</i>) · (<i>AM</i>/<i>DN</i>) = <i>k</i> · <i>k</i>. Deci <b>raportul ariilor este <i>k</i>²</b>.',
-          why: 'Fiecare dintre cele două rapoarte este egal cu k.',
+          text: 'Împărțim cele două arii. Împărțirea la 2 se simplifică și rămâne (<i>BC</i>/<i>EF</i>) · (<i>AM</i>/<i>DN</i>) = <i>k</i> · <i>k</i>. Deci <b>raportul ariilor este <i>k</i>²</b>.',
+          why: 'BC/EF = k din pasul 1, iar AM/DN = k din pasul 3.',
           apply: (s, a) => s.show(['form'], a),
         },
       ],
@@ -219,7 +219,7 @@ export const ariiLesson: LessonDef = {
   },
   explore: {
     title: 'Câte triunghiuri mici încap',
-    intro: 'Schimbă raportul de asemănare. Triunghiul mare e împărțit în triunghiuri egale cu cel mic.',
+    intro: 'Schimbă raportul de asemănare: 2, 3 sau 4. Triunghiul mare se împarte în <i>k</i> · <i>k</i> triunghiuri egale cu cel mic; unele dintre ele stau întoarse.',
     mount(host) {
       let k = 3;
       const draw = visual(host, {
@@ -227,7 +227,7 @@ export const ariiLesson: LessonDef = {
         label: 'un triunghi mic și unul mare, împărțit în triunghiuri egale cu cel mic',
         hint: 'schimbă raportul',
         grid: false,
-        controls: [slider('raportul de asemănare', 1, 5, k, (v) => ((k = v), draw()), num, 1)],
+        controls: [slider('raportul de asemănare', 2, 4, k, (v) => ((k = v), draw()), num, 1)],
         render(bd, info) {
           const u = 48; // baza triunghiului mic
           const shift = pt(15, -44); // de la colțul din stânga jos până la vârf
@@ -242,7 +242,7 @@ export const ariiLesson: LessonDef = {
           const { A, B, C } = big;
           for (let i = 1; i < k; i++)
             for (const [o, x, y] of [[A, B, C], [B, A, C], [C, A, B]] as const) bd.layer('aux').appendChild(line(lerp(o, x, i / k), lerp(o, y, i / k), 'aux'));
-          info.innerHTML = `Laturile și perimetrul: de <b>${num(k)}</b> ${k === 1 ? 'dată' : 'ori'} cât la cel mic. Aria: de <b>${num(k * k)}</b> ${k === 1 ? 'dată' : 'ori'} cât la cel mic, pentru că încap ${num(k)} · ${num(k)} triunghiuri mici.`;
+          info.innerHTML = `Laturile și perimetrul: de <b>${num(k)}</b> ori cât la cel mic. Aria: de <b>${num(k * k)}</b> ori cât la cel mic, pentru că încap ${num(k)} · ${num(k)} triunghiuri mici.`;
         },
       });
     },
@@ -252,23 +252,23 @@ export const ariiLesson: LessonDef = {
     problem: '<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = 6 cm, <i>DE</i> = 4 cm, iar aria triunghiului <i>DEF</i> este 20 cm². Află aria triunghiului <i>ABC</i>.</p>',
     figure: () => twins('6 cm', '4 cm'),
     steps: [`${calc('k = AB/DE = 6/4 = 3/2')}`, `Raportul ariilor: ${calc('k² = 9/4')}`, `${calc('Aria(ABC) = 20 · 9 : 4 = 45 cm²')}`],
-    why: ['Raportul de asemănare se ia din două laturi corespunzătoare.', 'Raportul ariilor este pătratul raportului de asemănare.', 'Triunghiul ABC este cel mai mare, deci aria lui iese mai mare.'],
+    why: ['Raportul de asemănare se ia din două laturi corespunzătoare.', 'Raportul ariilor este pătratul raportului de asemănare.', 'Aria(ABC) : Aria(DEF) = 9/4 și Aria(DEF) = 20, deci Aria(ABC) = 20 · 9/4.'],
     answer: 'Răspuns: <span class="mono">45 cm²</span>.',
   },
   pitfalls: [
     {
       wrong: 'Raportul de asemănare este 3, deci și aria este de 3 ori mai mare.',
-      why: 'Cresc și baza, și înălțimea, fiecare de 3 ori.',
+      why: 'Aria se calculează cu baza și înălțimea, iar amândouă cresc de 3 ori.',
       right: 'Aria este de 3 · 3 = 9 ori mai mare.',
     },
     {
       wrong: 'Ariile au raportul 16/25, deci și laturile au raportul 16/25.',
       why: 'Raportul ariilor este pătratul raportului laturilor.',
-      right: 'Laturile au raportul 4/5, pentru că 4 · 4 = 16 și 5 · 5 = 25.',
+      right: 'Laturile au raportul 4/5, pentru că (4/5)² = 16/25.',
     },
     {
       wrong: 'Perimetrul celui mare este dublu, deci și aria lui este dublă.',
-      why: 'Perimetrul arată raportul de asemănare, k = 2. Aria are raportul k².',
+      why: 'Raportul perimetrelor este chiar raportul de asemănare, k = 2. Ariile au raportul k² = 2 · 2 = 4.',
       right: 'Aria este de 4 ori mai mare.',
     },
   ],
