@@ -112,7 +112,7 @@ function question(q: Question): Node[] {
     h('ul', {}, ...list.map((o) => html('li', `${o.correct ? '<b>[corect]</b> ' : ''}${o.text}${o.why ? ` <span class="rv-why">— ${o.why}</span>` : ''}`)));
   const explain = (text: string) => out.push(label('Rezolvare:'), html('div', text));
   if (q.type === 'numeric') {
-    out.push(html('p', `<b>Răspuns:</b> ${num(q.answer)} ${q.unit}`));
+    out.push(html('p', `<b>Răspuns:</b> ${num(q.answer)}${q.unit === '°' ? '' : ' '}${q.unit}`));
     explain(q.explain);
     out.push(...wrong(q.mistakes.map((m) => ({ value: num(m.value), msg: m.msg }))));
   } else if (q.type === 'expr') {
@@ -293,6 +293,51 @@ async function chapterDoc(c: Chapter, root: HTMLElement, work: HTMLElement): Pro
   root.querySelectorAll('button').forEach((b) => (b.closest('svg') ? b.remove() : b.replaceWith(...b.childNodes)));
 }
 
+/**
+ * Problemele la care același număr greșit are două explicații: elevul o vede numai pe prima.
+ * Pentru fiecare fel de problemă, un exemplu găsit în primele 200 de seturi de numere.
+ */
+function overlaps(): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  const seen = new Set<QuestionGen>();
+  for (const c of chapters)
+    for (const l of c.lessons) {
+      const p = l.practice ?? {};
+      for (const gen of [...(l.quiz ?? []), ...(l.exercises ?? []), ...(p.multi ?? []), ...(p.draw ?? [])]) {
+        if (seen.has(gen)) continue;
+        seen.add(gen);
+        for (let seed = 1; seed <= 200; seed++) {
+          const q = gen.make(makeRng(seed)) as Question;
+          const parts =
+            q.type === 'numeric'
+              ? [{ ask: q.prompt, unit: q.unit, answer: num(q.answer), list: q.mistakes.map((m) => [num(m.value), m.msg]) }]
+              : q.type === 'multi'
+                ? q.parts.map((x) => ({ ask: `${q.prompt} ${x.label} ${x.prompt}`, unit: x.unit, answer: num(x.answer), list: x.mistakes.map((m) => [num(m.value), m.msg]) }))
+                : q.type === 'expr'
+                  ? [{ ask: q.prompt, unit: '', answer: mm(q.answer), list: q.mistakes.map((m) => [mm(m.expr), m.msg]) }]
+                  : [];
+          const hit = parts
+            .flatMap((x) => x.list.map(([value, msg], i) => ({ ...x, value, first: x.list.slice(0, i).find(([v, other]) => v === value && other !== msg)?.[1], second: msg })))
+            .find((x) => x.first !== undefined);
+          if (!hit) continue;
+          out.push(
+            h(
+              'section',
+              { class: 'rv-problem' },
+              h('p', {}, h('b', {}, `${out.length + 1}. ${c.title} · ${l.title}`)),
+              html('div', hit.ask),
+              html('p', `Răspuns corect: ${hit.answer}${hit.unit === '°' ? '' : ' '}${hit.unit}. Elevul scrie: <b>${hit.value}</b>`),
+              html('p', `<span class="rv-box"></span> 1 (apare acum): ${hit.first}`),
+              html('p', `<span class="rv-box"></span> 2: ${hit.second}`),
+            ),
+          );
+          break;
+        }
+      }
+    }
+  return out;
+}
+
 function startDoc(root: HTMLElement): void {
   document.title = 'Revizuire · citește întâi';
   const known = new Set(chapters.flatMap((c) => [c.id, `${c.id}#dictionar`, ...c.lessons.map((l) => `${c.id}/${l.id}`)]));
@@ -323,6 +368,9 @@ function startDoc(root: HTMLElement): void {
     ...INTREBARI.map((q, i) => h('section', { class: 'rv-problem' }, h('p', {}, h('b', {}, `${i + 1}. ${q.titlu}`)), h('p', {}, q.ce), h('p', { class: 'rv-ask' }, q.intreb), h('div', { class: 'rv-lines rv-short' }))),
     h('h2', { class: 'rv-newpage' }, 'Toate locurile marcate „Nu sunt sigur”'),
     h('ol', {}, ...Object.entries(SEMNE).flatMap(([key, list]) => list.map((s) => h('li', {}, h('b', {}, where(key)), ': ', s.text ? h('q', {}, s.text) : '', s.text ? ' ' : '', s.de)))),
+    h('h2', { class: 'rv-newpage' }, 'Aceeași greșeală, două explicații'),
+    h('p', {}, 'La problemele de mai jos, la unele numere, același răspuns greșit se poate obține din două greșeli diferite. Aplicația arată prima explicație. Bifați-o pe cea mai potrivită, sau scrieți una care să le cuprindă pe amândouă.'),
+    ...overlaps(),
     h('h2', {}, 'Verificat de'),
     h('p', {}, 'Numele: ______________________   Data: ______________'),
   );
