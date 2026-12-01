@@ -12,7 +12,7 @@ import { mm } from '../../math/mathml';
 import { explainable } from '../../core/explain';
 
 export { mm, num };
-export const calc = (x: string) => `<span class="calc">${mm(x)}</span>`;
+export const calc = (x: string) => ` <span class="calc">${mm(x)}</span> `;
 
 // ——— întrebări ———
 

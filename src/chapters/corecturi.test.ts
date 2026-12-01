@@ -23,6 +23,18 @@ describe('corecturi de conținut', () => {
           }
     }
   });
+  it('calculele din problemele rezolvate nu se lipesc de textul din jur', () => {
+    for (const c of chapters)
+      for (const l of c.lessons)
+        for (const step of l.example?.steps ?? []) {
+          expect(step, `${c.id}/${l.id}`).not.toMatch(/[^\s>]<span class="calc"/);
+          // textul pur, fără etichete: după un calcul vine un spațiu sau un semn, nu direct alt cuvânt
+          const text = step.replace(/<span class="calc">/g, '\u0001').replace(/<[^>]+>/g, '');
+          expect(text, `${c.id}/${l.id}`).not.toMatch(/[^\s]\u0001/);
+        }
+    const hex = chapters.find((c) => c.id === 'cerc')!.lessons.find((l) => l.id === 'poligoane-regulate')!;
+    expect(hex.example!.steps[0].replace(/<[^>]+>/g, '')).toMatch(/cm\s+P/);
+  });
   it('„≈” apare numai la numere rotunjite', () => {
     expect(approx(4)).toBe('4');
     expect(approx(Math.sqrt(16))).toBe('4');

@@ -17,6 +17,7 @@ function mentions(text: string, names: string[]): boolean {
 
 test('lista e alfabetică și fiecare termen are o legătură spre o lecție', async ({ page }) => {
   await page.goto('/#/dictionar');
+  await page.locator('.dict-term').first().waitFor();
   const titles = await page.locator('.dict-term').allInnerTexts();
   expect(titles.length).toBeGreaterThan(100);
   expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b, 'ro')));

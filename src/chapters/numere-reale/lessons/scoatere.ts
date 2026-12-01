@@ -8,7 +8,7 @@ import { mm } from '../../../math/mathml';
 import { pickRoot, root, mistake, extractSteps, SQUAREFREE } from '../generators';
 import { squareAndAxis, gridSquare, gardenScene } from '../figures';
 
-const calc = (x: string) => `<span class="calc">${mm(x)}</span>`;
+const calc = (x: string) => ` <span class="calc">${mm(x)}</span> `;
 
 // ——— Demonstrația animată: pătratul de arie k²·b ———
 

@@ -2,6 +2,9 @@
 
 ## 1 decembrie 2026
 
+- Pagina Cercului nu mai are nota despre numerotarea lecțiilor.
+- Dicționar: legături verificate. Romb: „Pătratul” apare la „Vezi și”.
+- Calculele din rezolvări sunt despărțite de textul din jur și la copiere sau citire cu voce.
 - Corectate: definiția radicalului, nota capitolului Cercul, textul despre valorile din calculator și semnul „≈” la rezultate exacte.
 - README și pagina „Despre” spun cine a scris codul și textele.
 - Document de revizuire pentru un profesor (npm run revizuire).

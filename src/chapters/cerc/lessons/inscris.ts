@@ -96,7 +96,7 @@ const ex = {
   steps: [
     `Unghiul înscris e jumătate din arc: ${calc(`∢APC = 100° : 2 = ${unghiInscris(100)}°`)}`,
     'Un semicerc are 180°.',
-    `Unghiul înscris în semicerc: ${calc('180° : 2 = 90°')} E mereu drept.`,
+    `Unghiul înscris în semicerc e mereu drept: ${calc('180° : 2 = 90°')}`,
   ],
   answer: 'Răspuns: <span class="mono">50° și 90°</span>.',
 };

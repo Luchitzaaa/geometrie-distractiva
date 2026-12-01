@@ -209,4 +209,4 @@ export const n = (v: number): string => num(v);
 export const frac = (top: string, bottom: string): string =>
   `<span class="frac"><span>${top}</span><span>${bottom}</span></span>`;
 
-export const calc = (html: string): string => `<span class="calc">${html}</span>`;
+export const calc = (html: string): string => ` <span class="calc">${html}</span> `;

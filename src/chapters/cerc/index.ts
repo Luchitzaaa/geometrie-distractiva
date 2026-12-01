@@ -134,7 +134,6 @@ export const cerc: Chapter = {
   lessons,
   glossary: CERC_GLOSSARY,
   notes: [
-    { text: 'Lecția 1 e din clasa a VI-a; celelalte sunt din clasa a VII-a.' },
     { text: 'Rezultatele cu π le scrii ca „număr · π”: 10π, nu 31,4.', red: true },
   ],
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
