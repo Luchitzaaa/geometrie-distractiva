@@ -190,7 +190,12 @@ export interface LessonDef {
   /** Scena reală interactivă (de exemplu trapezul devine o etajeră în metri). */
   lifeScene?: LifeScene;
   /** „Legături cu alte lecții”: ce lecții folosește aceasta și unde îți va trebui. */
-  links?: { needs?: LessonLink[]; next?: LessonLink[] };
+  links?: {
+    needs?: LessonLink[];
+    next?: LessonLink[];
+    /** Lecții înrudite aflate mai devreme în cuprins: nu sunt „mai departe”. */
+    related?: LessonLink[];
+  };
   /** Note scrise de mână pe marginea caietului, puse lângă secțiunea potrivită. */
   margin?: Partial<Record<SectionKey, string>>;
   explore?: ExploreDef;

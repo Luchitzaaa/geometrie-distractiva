@@ -10,6 +10,7 @@ export interface Extra {
   exampleWhy?: string[];
   needs?: LessonLink[];
   next?: LessonLink[];
+  related?: LessonLink[];
   /** Ținte apăsabile pe desenul interactiv al lecției. */
   figure?: () => Ov[];
   /** Ce să apese elevul; implicit „pe o latură”. */
@@ -40,7 +41,7 @@ export function addExtras(lessons: LessonDef[], map: Record<string, Extra>): Les
     if (l.exercises) out.exercises = l.exercises.map(withoutFalseMistakes);
     if (l.quiz) out.quiz = l.quiz.map(withoutFalseMistakes);
     if (x.terms) out.statement = markTerms(l.statement, x.terms);
-    if (x.needs || x.next) out.links = { needs: x.needs, next: x.next };
+    if (x.needs || x.next || x.related) out.links = { needs: x.needs, next: x.next, related: x.related };
     if (x.scene) out.lifeScene = x.scene;
     if (x.exampleWhy && l.example) out.example = { ...l.example, why: x.exampleWhy };
     const { proofWhy, figure } = x;

@@ -287,7 +287,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   }
 
   // 9. Legături cu alte lecții
-  if (lesson.links && (lesson.links.needs?.length || lesson.links.next?.length)) {
+  if (lesson.links && (lesson.links.needs?.length || lesson.links.next?.length || lesson.links.related?.length)) {
     const list = (title: string, items: LessonLink[] = []) =>
       items.length
         ? [
@@ -304,7 +304,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
             ),
           ]
         : [];
-    section('links', TITLES.links, [...list('Folosește:', lesson.links.needs), ...list('Îți trebuie mai departe la:', lesson.links.next)]);
+    section('links', TITLES.links, [...list('Folosește:', lesson.links.needs), ...list('Îți trebuie mai departe la:', lesson.links.next), ...list('Vezi și:', lesson.links.related)]);
   }
 
   // Navigare între lecții

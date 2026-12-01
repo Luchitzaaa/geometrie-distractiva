@@ -245,7 +245,7 @@ async function lesson(c: Chapter, l: LessonDef, n: number, work: HTMLElement): P
     add('Unde apare în viața reală', ...nodes, ...note('life'));
   }
 
-  const links = [...(l.links?.needs ?? []).map((k) => ['folosește', k] as const), ...(l.links?.next ?? []).map((k) => ['pregătește', k] as const)];
+  const links = [...(l.links?.needs ?? []).map((k) => ['folosește', k] as const), ...(l.links?.next ?? []).map((k) => ['pregătește', k] as const), ...(l.links?.related ?? []).map((k) => ['vezi și', k] as const)];
   if (links.length) add('Legături', h('ul', {}, ...links.map(([how, k]) => html('li', `${how}: ${findMeta(k.chapter)?.lessons.find((x) => x.id === k.lesson)?.title ?? k.lesson}${k.why}`))), ...note('links'));
   for (const k of ['exercises', 'quiz'] as const) art.append(...note(k));
 
