@@ -59,7 +59,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     long: 'Cu unghiurile 120°, 35° și 25°, triunghiul este obtuzunghic, pentru că 120° > 90°.',
     why: 'Două unghiuri mai mari de 90° ar aduna peste 180°, mai mult decât suma tuturor unghiurilor.',
     alt: 'Unul dintre colțuri e mai larg decât colțul unei foi.',
-    see: [at('ce-este-triunghiul'), at('suma-unghiurilor')],
+    see: [at('ce-este-triunghiul')],
   },
   {
     id: 'inaltime-triunghi',

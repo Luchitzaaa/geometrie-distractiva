@@ -124,7 +124,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     long: 'Formează un fel de Z. Dacă cele două drepte sunt paralele și colțul de sus al lui Z are 40°, colțul de jos are tot 40°.',
     why: 'Un unghi este egal cu corespondentul lui, fiindcă dreptele sunt paralele. Corespondentul este opus la vârf cu unghiul alternat intern.',
     alt: 'Desenează litera Z apăsat: linia de sus și cea de jos sunt paralele, iar cele două colțuri ascuțite sunt la fel de ascuțite.',
-    see: [at('linia-mijlocie'), at('unghiurile-alaturate')],
+    see: [at('linia-mijlocie')],
   },
   {
     id: 'linia-mijlocie-triunghi',
