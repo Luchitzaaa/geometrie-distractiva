@@ -24,6 +24,8 @@ for (const size of [
       await page.screenshot({ path: `test-results/${file}-${size.width}.png`, fullPage: true });
     }
     await expect(page.locator('main')).toContainText('Luca Matei Cristian');
+    await expect(page.locator('main')).toContainText('a fost scris de Claude, un asistent AI');
+    await expect(page.locator('main')).toContainText('prima variantă scrisă tot de Claude');
     await page.locator('.licenses summary').click();
     await expect(page.locator('.licenses pre')).toContainText('SIL OPEN FONT LICENSE');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

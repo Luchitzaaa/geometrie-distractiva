@@ -3,7 +3,7 @@
 ## 1 decembrie 2026
 
 - Corectate: definiția radicalului, nota capitolului Cercul, textul despre valorile din calculator și semnul „≈” la rezultate exacte.
-- README spune cine a scris codul și textele.
+- README și pagina „Despre” spun cine a scris codul și textele.
 - Document de revizuire pentru un profesor (npm run revizuire).
 - Paginile „Confidențialitate” și „Despre și termeni”, licența și lista licențelor.
 - „Șterge progresul” scoate și caietul de greșeli și desenul din atelier.

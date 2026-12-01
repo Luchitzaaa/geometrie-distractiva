@@ -69,7 +69,14 @@ export function privacyPage(): HTMLElement {
 export function aboutPage(): HTMLElement {
   return page(
     'Despre și termeni',
-    `„Matematică distractivă” (caietul de matematică) este făcută de ${AUTHOR}.`,
+    `„Matematică distractivă” (caietul de matematică) este aplicația lui ${AUTHOR}.`,
+    section(
+      'Cine a făcut ce',
+      list(
+        [b('Codul'), ` (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude, un asistent AI făcut de Anthropic, la cererea și după indicațiile lui ${AUTHOR}.`],
+        [b('Textele lecțiilor'), ` au avut prima variantă scrisă tot de Claude. ${AUTHOR} le-a citit și le-a corectat.`],
+      ),
+    ),
     section(
       'Ce este',
       p('Material de exercițiu pentru gimnaziu, clasele a VI-a și a VII-a: lecții de geometrie și algebră, desene pe care le tragi cu degetul, probleme cu numere noi, un caiet de greșeli și fișe pentru profesor.'),
