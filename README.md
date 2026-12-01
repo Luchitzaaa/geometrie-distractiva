@@ -27,6 +27,14 @@ npm run shots                     # testele din browser, pe telefon și desktop
 
 După un build, `node tests/e2e/offline-check.mjs` verifică instalarea și mersul fără internet.
 
+## Revizuire de către un profesor
+
+```
+npm run revizuire
+```
+
+Scrie în `share/revizuire/` câte un PDF pe capitol, cu textele lecțiilor, cinci probleme generate pe lecție cu răspunsurile și loc de observații, plus `00-citeste-intai.pdf` cu întrebările de hotărât. Locurile nesigure sunt trecute în `scripts/revizuire/semne.ts`; comanda se oprește dacă un citat de acolo nu mai există în conținut.
+
 ## Publicare
 
 ```

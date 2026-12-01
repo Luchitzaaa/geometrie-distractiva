@@ -6,3 +6,4 @@ tests/e2e/shots
 *.log
 dist-single
 share/test-offline.png
+share/revizuire/

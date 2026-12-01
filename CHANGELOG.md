@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Document de revizuire pentru un profesor (npm run revizuire).
 - Paginile „Confidențialitate” și „Despre și termeni”, licența și lista licențelor.
 - „Șterge progresul” scoate și caietul de greșeli și desenul din atelier.
 - Pagina profesorului: tabloul grupei din fișierele de progres, exemplu cu date inventate, numele și sigla centrului.
