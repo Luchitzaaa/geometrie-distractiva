@@ -9,7 +9,7 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     title: 'membrul unei egalități',
     aliases: ['membri', 'membru'],
     short: 'Ce stă de o parte a semnului egal. În 2x + 1 = 7, membrul stâng este 2x + 1, iar cel drept este 7.',
-    long: 'În 3x + 4 = 19 membrii sunt 3x + 4 și 19. Dacă scazi 4 dintr-unul, scazi 4 și din celălalt.',
+    long: 'În 3x + 4 = 19, membrul stâng este 3x + 4, iar cel drept este 19. Dacă scazi 4 dintr-unul, scazi 4 și din celălalt: obții 3x = 15.',
     alt: 'Cei doi membri sunt cele două talere ale unei balanțe.',
     see: [at('egalitati-echivalente')],
   },

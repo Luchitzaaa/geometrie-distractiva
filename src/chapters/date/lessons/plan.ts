@@ -132,7 +132,7 @@ export const produsLesson: LessonDef = {
   },
   pitfalls: [
     { wrong: '(1; 3) este același lucru cu (3; 1)', right: 'sunt perechi diferite', why: 'Într-o pereche ordonată, locul fiecărui număr contează.' },
-    { wrong: 'A are 3 elemente și B are 4, deci A × B are 3 + 4 = 7 elemente.', right: 'A × B are 3 · 4 = 12 elemente.', why: 'Fiecare element din A se combină cu fiecare element din B.' },
+    { wrong: 'A are 3 elemente și B are 4, deci A × B are 3 + 4 = 7 elemente.', right: 'A × B are 3 · 4 = 12 elemente, adică 12 perechi.', why: 'Fiecare element din A formează câte o pereche cu fiecare element din B.' },
   ],
   exercises: [
     { id: 'pc-card', make: (rng) => { const m = rng.int(2, 9); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> are ${m} elemente, iar <i>B</i> are ${n}. Câte elemente are <i>A</i> × <i>B</i>?</p>`, m * n, `<p>${m} · ${n} = ${m * n}.</p>`, [[m + n, 'Se înmulțesc, nu se adună.']]), hints: ['Fiecare element din A face pereche cu toate din B.', `Pentru un element din A sunt ${n} perechi.`, `${m} · ${n}.`] }; } },

@@ -164,8 +164,8 @@ export const dependenteLesson: LessonDef = {
     answer: 'Răspuns: între orele 10 și 12.',
   },
   pitfalls: [
-    { wrong: 'La ora 14 sunt 25 de grade, cea mai mare valoare, deci atunci a crescut cel mai mult.', right: 'De la 12 la 20 de grade creșterea este 20 − 12 = 8, mai mare decât de la 23 la 25.', why: 'Creșterea este diferența dintre două valori, nu valoarea însăși.' },
-    { wrong: 'Unesc punctele (2; 10) și (3; 15) pentru caiete, deci 2,5 caiete costă 12,5 lei.', right: 'Punctele rămân separate: nu poți cumpăra 2,5 caiete.', why: 'Linia se trage doar dacă și valorile dintre puncte au sens.' },
+    { wrong: 'La ora 14 sunt 25 de grade, cea mai mare valoare, deci atunci a crescut cel mai mult.', right: 'Dacă într-un interval temperatura urcă de la 12 la 20 de grade, creșterea este 20 − 12 = 8. Într-un alt interval, de la 23 la 25, creșterea este doar 25 − 23 = 2.', why: 'Creșterea este diferența dintre două valori, nu valoarea însăși.' },
+    { wrong: 'Unesc punctele (2; 10) și (3; 15) pentru caiete, deci 2,5 caiete costă 12,5 lei.', right: 'Punctele rămân separate: nu poți cumpăra 2,5 caiete.', why: 'Unești punctele doar când și valorile dintre ele au sens.' },
   ],
   exercises: [
     { id: 'tab-valoare', make: (rng) => { const k = rng.int(2, 7); const xs = [1, 2, 3, 4, 5]; const ys = xs.map((x) => x * k); const i = rng.int(3, 9); return { ...number(`<p>${table('kg', 'lei', xs, ys)} La același preț pe kilogram, cât costă ${i + 3} kg?</p>`, (i + 3) * k, `<p>Un kilogram costă ${k} lei: ${i + 3} · ${k}.</p>`, [[(i + 3) + k, 'Prețul se înmulțește cu cantitatea.']], 'lei'), hints: ['Cât costă un kilogram?', `Un kilogram: ${k} lei.`, 'Înmulțește.'] }; } },
@@ -279,7 +279,7 @@ export const poligonLesson: LessonDef = {
   },
   pitfalls: [
     { wrong: 'punctul (3; 8) pentru „nota 8 apare de 3 ori”', right: 'punctul (8; 3)', why: 'Valoarea pe orizontală, frecvența pe verticală.' },
-    { wrong: 'Notele 7, 8 și 9 apar de 2, 3 și 1 ori, deci sunt 7 + 8 + 9 = 24 de note.', right: 'Sunt 2 + 3 + 1 = 6 note.', why: 'Aduni de câte ori apar notele, nu notele.' },
+    { wrong: 'Notele 7, 8 și 9 apar de 2, 3 și 1 ori, deci sunt 7 + 8 + 9 = 24 de note.', right: 'Sunt 2 + 3 + 1 = 6 note.', why: 'Numărul notelor este suma frecvențelor, nu suma notelor.' },
   ],
   exercises: [
     { id: 'fr-numar', make: (rng) => { const v = rng.pick(NOTES); const data = Array.from({ length: 12 }, () => rng.pick(NOTES)); data[0] = v; const f = data.filter((d) => d === v).length; return { ...number(`<p>Datele: ${data.join(', ')}. Care este frecvența valorii ${v}?</p>`, f, `<p>Valoarea ${v} apare ${f === 1 ? 'o dată' : `de ${f} ori`}.</p>`, v === f ? [] : [[v, 'Se cere de câte ori apare, nu valoarea.']]), hints: ['Caută fiecare apariție a valorii.', 'Bifează-le pe rând.', 'Numără bifele.'] }; } },
