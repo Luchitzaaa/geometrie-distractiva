@@ -2335,3 +2335,48 @@ math {
 .tool {
   min-width: 44px;
 }
+
+/* ——— „Întreabă un AI” ——— */
+.ai-jump {
+  margin-top: 0.5rem;
+}
+.ai-warning {
+  border-left: 3px solid var(--red);
+  padding-left: 0.75rem;
+}
+.ai-block h3 {
+  margin: 1.4rem 0 0.4rem;
+}
+.ai-block label {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.ai-unclear {
+  width: 100%;
+  max-width: 30rem;
+  text-align: left;
+}
+.ai-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 0.8rem 0 0.3rem;
+}
+a.ai-open {
+  text-decoration: none;
+}
+.ai-status {
+  margin: 0.2rem 0;
+}
+.ai-text {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 0.4rem;
+  font: 400 0.85rem/1.5 'JetBrains Mono', monospace;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0.6rem;
+}

@@ -11,6 +11,7 @@ import * as progress from './progress';
 import { mistakes } from './mistakes';
 import type { Chapter, LessonDef, SectionKey, QuestionGen, LessonLink } from './types';
 import { openExplain } from './explain';
+import { aiHelp } from './ai-help';
 import { mm } from '../math/mathml';
 import { findChapter } from '../chapters/registry';
 
@@ -89,6 +90,13 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 1. Enunț
   const statementBody: Node[] = [rich('div', lesson.statement, 'statement')];
   if (lesson.formula) statementBody.push(rich('div', lesson.formula, 'formula'));
+  // scurtătură pentru cine se blochează de la început
+  const toAi = h('button', { type: 'button', class: 'linkish ai-jump' }, 'N-ai înțeles? Întreabă un AI');
+  toAi.addEventListener('click', () => {
+    const target = art.querySelector('#ai');
+    if (target) jumpTo(target);
+  });
+  statementBody.push(toAi);
   section('statement', lesson.kind === 'intro' ? 'Pe scurt' : TITLES.statement, statementBody);
 
   // 2. Desen interactiv
@@ -258,6 +266,11 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     ]);
   }
 
+  // Ajutor din afara caietului: explicații și întrebări în plus, cu un asistent AI
+  const ai = section(null, 'Întreabă un AI', () => aiHelp(chapter, lesson));
+  ai.id = 'ai';
+  ai.classList.replace('sec-extra', 'sec-ai');
+
   // 8. Unde apare asta: exemplul din viața reală și, unde are sens, o scenă interactivă
   const sc = lesson.lifeScene;
   if (lesson.life || sc) {
@@ -308,6 +321,18 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     ),
   );
   return art;
+}
+
+/**
+ * Sare la o secțiune de mai jos. Pe drum apar secțiunile construite abia când se apropie de ecran și o
+ * împing mai jos, așa că ne corectăm până ajunge sus (cel mult vreo secundă).
+ */
+function jumpTo(target: Element, tries = 8): void {
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  if (tries > 0)
+    setTimeout(() => {
+      if (Math.abs(target.getBoundingClientRect().top) > 4) jumpTo(target, tries - 1);
+    }, 120);
 }
 
 /**
