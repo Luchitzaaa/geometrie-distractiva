@@ -1,46 +1,31 @@
-# Caiet de geometrie
+# Matematică distractivă
 
-Site-ul publicat: **https://luchitzaaa.github.io/geometrie-distractiva/**
+Caiet de matematică pentru gimnaziu (clasele a VI-a și a VII-a): geometrie și algebră, cu desene pe care le tragi cu degetul, probleme cu numere noi, atelier de desen, caiet de greșeli și unelte pentru profesor.
 
-Aplicație web de geometrie pentru gimnaziu: șase capitole, în ordinea din programă (Triunghiul, Paralelogramul, Dreptunghiul și pătratul, Rombul, Trapezul, Cercul), fiecare cu lecțiile lui, testul capitolului și antrenament în plus, plus un atelier de desen.
+Aplicație statică: fără server, fără conturi, fără colectare de date. Ce lucrează elevul rămâne în browserul lui.
 
-Fiecare lecție are o comparație din viața de zi cu zi („Unde o vezi în jur”, toate în `src/chapters/life.ts`), iar la problema rezolvată butonul „Altă problemă rezolvată” dă oricâte probleme noi, rezolvate, cu alte numere.
+© 2026 Luca Matei Cristian. Toate drepturile rezervate (`LICENSE`). Licențele fonturilor și ale uneltelor: `LICENSES`.
 
-Nu are server, conturi sau colectare de date. Progresul și desenele din atelier se păstrează doar în `localStorage`, pe dispozitivul elevului.
+## Rulare
 
-## Pentru profesori
-
-- **Fișe de lucru** (`#/fisa`, link în subsolul paginii): alegi capitolul și numărul de probleme, apoi printezi. Baremul e pe o pagină separată. Fiecare fișă are un număr; linkul „Copiază linkul fișei” dă exact aceeași fișă, cu aceleași numere, oricui o deschide.
-- **Testul capitolului** are și el link cu număr (`#/trapez/test?seed=...`): toată grupa primește aceleași întrebări.
-- **Progresul unui elev, fără cont** (`#/progres`): elevul își salvează progresul ca fișier și ți-l trimite. Tu îl deschizi pe aceeași pagină și vezi lecțiile, quiz-urile și greșelile lui, fără să-ți schimbi datele tale. Tot de acolo elevul își poate muta progresul pe alt telefon.
-- **Caietul de greșeli** (`#/greseli`): fiecare problemă greșită revine cu alte numere, după sistemul Leitner cu 3 cutii.
-- **Instalare pe telefon**: varianta publicată (GitHub Pages / Netlify) se poate adăuga pe ecranul telefonului și merge apoi și fără internet.
-
-## Pornire
+Ai nevoie de Node.js 22 sau mai nou.
 
 ```
 npm install
 npm run dev
 ```
 
-Aplicația pornește pe `http://localhost:5173` (sau pe portul afișat de Vite).
+Adresa apare în terminal (de obicei `http://localhost:5173`).
 
 ## Teste
 
 ```
-npm test                 # formulele, modelul trapezului, generatorii de probleme, atelierul (Vitest)
+npm test                          # formule, reguli, generatoare de probleme (Vitest)
 npx playwright install chromium   # o singură dată
-npm run shots            # screenshot-uri pe 360, 768 și 1280 px + verificări de layout
+npm run shots                     # testele din browser, pe telefon și desktop
 ```
 
-`npm run shots` rulează toate fișierele din `tests/e2e`:
-
-- `shots.spec.ts` verifică pe fiecare pagină că nimic nu iese din ecran, că butoanele au cel puțin 44 px pe telefon și că nu apar erori în consolă. Imaginile ajung în `tests/e2e/shots/`.
-- `proofs.spec.ts` parcurge demonstrațiile pas cu pas și salvează câte o imagine pe pas.
-- `atelier.spec.ts` construiește un trapez în atelier, ca un elev, și verifică măsurătorile.
-- `perf.spec.ts` trage de un colț cu procesorul încetinit de 6 ori și măsoară cadrele. Tot aici se verifică modul cu mișcare redusă.
-
-Ca să vezi mai multe imagini deodată: `node tests/e2e/montage.mjs dem-linia 4 1400`.
+După un build, `node tests/e2e/offline-check.mjs` verifică instalarea și mersul fără internet.
 
 ## Publicare
 
@@ -48,39 +33,40 @@ Ca să vezi mai multe imagini deodată: `node tests/e2e/montage.mjs dem-linia 4 
 npm run build
 ```
 
-Folderul `dist/` se poate urca oriunde. Căile sunt relative (`base: './'`), deci merge și într-un subfolder.
+Folderul `dist/` se poate urca pe orice găzduire statică; căile sunt relative. Pentru GitHub Pages publică workflow-ul din `.github/workflows/pages.yml`, la fiecare push pe `main`. Pentru Netlify e pregătit `netlify.toml`.
 
-- **Netlify:** `netlify.toml` e deja configurat. Conectezi repository-ul și atât.
-- **GitHub Pages:** workflow-ul din `.github/workflows/pages.yml` publică automat la fiecare push pe `main`. În setările repository-ului, la Pages, alegi sursa „GitHub Actions”.
+Dacă schimbi găzduirea sau aplicația începe să salveze ori să trimită altceva, actualizează textul din `src/pages/legal.ts`.
+
+`npm run share` face o variantă într-un singur fișier, `share/caiet-de-geometrie.html`, care se deschide cu dublu clic.
+
+## Numele și sigla centrului
+
+Scrie-le în `public/centru.json`, apoi publică:
+
+```json
+{ "nume": "Centrul Exemplu", "sigla": "sigla.png" }
+```
+
+Imaginea siglei se pune în `public/`. Un profesor le poate alege și numai pe dispozitivul lui, din pagina „pentru profesori”.
+
+## Cum adaugi un capitol
+
+1. Fă folderul `src/chapters/<capitol>/` după modelul `romb/`: `index.ts` exportă un `Chapter`, fiecare lecție stă în `lessons/` și e un `LessonDef` (vezi `src/core/types.ts`).
+2. Pune formulele în `formulas.ts`, cu teste. Răspunsurile le calculează codul, nu se scriu de mână, iar fiecare întrebare numerică are greșelile previzibile, cu explicația lor.
+3. Adaugă capitolul în `src/chapters/loader.ts` și în `src/chapters/registry.ts`. Dacă are glosar, adaugă-l în `src/chapters/glossaries.ts`. Comparațiile din viața reală stau în `src/chapters/life.ts`.
+4. Rulează `npm run catalog`, care rescrie cuprinsul, apoi `npm test`.
 
 ## Cum e organizat codul
 
 ```
 src/
-  core/            comun tuturor capitolelor: geometrie, SVG, animații, quiz, progres, router
-  chapters/
-    registry.ts    lista capitolelor
-    trapez/        capitolul despre trapez
-      formulas.ts  formulele (cu teste în formulas.test.ts)
-      model.ts     trapezul care se poate trage de colțuri
-      lessons/     câte un fișier pe lecție
-  atelier/         unealta de desen
-  pages/           cuprinsul, pagina capitolului, testul
-  styles/main.css  tema de caiet
+  core/       comun tuturor capitolelor: geometrie, desene, animații, quiz, progres, router
+  chapters/   un folder pentru fiecare capitol
+  atelier/    unealta de desen
+  pages/      cuprins, fișe, profesor, confidențialitate
+  math/       formule și răspunsuri scrise de elev
+  pwa/        instalare și mers fără internet
+  styles/     tema de caiet
 ```
 
-Fiecare lecție e un obiect `LessonDef` (vezi `src/core/types.ts`) cu enunțul, desenul interactiv, demonstrația, exemplul rezolvat, greșelile frecvente, exercițiile și mini-quiz-ul. Pagina lecției se construiește din el automat.
-
-## Cum adaugi un capitol nou
-
-1. Creezi `src/chapters/<capitol>/` după modelul `romb/` (cel mai scurt): un `index.ts` care exportă un `Chapter` și câte un fișier pe lecție în `lessons/`. Desenele folosesc piesele comune din `core/`: `dragfig.ts` (desenul interactiv), `sketchfig.ts` (schița unei probleme) și `polyscene.ts` (scena demonstrației).
-2. Adaugi capitolul în lista din `src/chapters/registry.ts` și comparațiile din viața reală în `src/chapters/life.ts`.
-3. Scrii formulele într-un `formulas.ts`, cu teste pe figuri construite din coordonate. Testul comun `src/chapters/chapters.test.ts` verifică singur fiecare problemă generată a capitolului (răspuns corect și „curat”, greșeli recunoscute, cele 7 părți ale lecțiilor, comparația din viața reală).
-
-Nu trebuie modificat nimic din `core/`, `atelier/` sau `pages/`.
-
-## Reguli de conținut
-
-- Răspunsurile corecte le calculează codul, din parametrii problemei. Nu se scriu de mână.
-- Fiecare întrebare numerică are o listă de greșeli previzibile (de exemplu „B + b fără împărțire la 2”), iar elevul primește explicația potrivită.
-- Textele folosesc ș și ț cu virgulă dedesubt, nu cu sedilă. Testul de conținut verifică asta.
+Textele folosesc ș și ț cu virgulă dedesubt; un test verifică asta.

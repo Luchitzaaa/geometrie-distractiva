@@ -44,7 +44,7 @@ for (const chapter of await links()) {
   await page.locator('.toc a').first().waitFor();
   routes.push(chapter, ...(await links()), `${chapter}/test`);
 }
-routes.push('#/dictionar', '#/greseli', '#/progres', '#/fisa?c=trapez&n=4&seed=1&d=g', '#/profesor', '#/atelier');
+routes.push('#/dictionar', '#/greseli', '#/progres', '#/fisa?c=trapez&n=4&seed=1&d=g', '#/profesor', '#/confidentialitate', '#/despre', '#/atelier');
 const bad = [];
 for (const r of routes) {
   await page.goto(base + r);

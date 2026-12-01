@@ -1,4 +1,4 @@
-// Regresii pentru bug-urile blocante, în browser, pe telefon.
+// Regresii pentru bug-uri care blocau elevul, în browser, pe telefon.
 import { test, expect, devices, type Page } from '@playwright/test';
 import { scrollThrough } from './helpers';
 

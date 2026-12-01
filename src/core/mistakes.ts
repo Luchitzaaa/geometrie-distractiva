@@ -3,7 +3,9 @@
 // Răspuns bun: problema urcă o cutie (din cutia 3 iese, e învățată). Răspuns greșit: înapoi în cutia 1.
 // Problemele se refac cu alte numere, din același generator; contează tipul greșelii, nu numerele.
 
-const KEY = 'caiet-geometrie.greseli.v1';
+import { STUDENT_KEYS } from './local-data';
+
+const KEY = STUDENT_KEYS.mistakes;
 const DAY = 24 * 60 * 60 * 1000;
 /** După câte zile revine o problemă din fiecare cutie. */
 export const INTERVAL_DAYS = [0, 1, 3] as const;

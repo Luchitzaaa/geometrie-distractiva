@@ -1,6 +1,7 @@
 // Numele și sigla centrului de meditații, pe pagina de start și pe fișele printate.
 // Vin din fișierul centru.json pus lângă aplicație (le văd toți elevii) sau din ce a ales profesorul
 // pe dispozitivul lui (se păstrează doar acolo și are întâietate). Nimic nu se trimite nicăieri.
+import { CENTER_KEY } from './local-data';
 import { h } from './dom';
 
 export interface Center {
@@ -9,7 +10,7 @@ export interface Center {
   logo: string;
 }
 
-export const CENTER_KEY = 'caiet-geometrie.centru.v1';
+export { CENTER_KEY };
 export const CENTER_FILE = './centru.json';
 export const NAME_MAX = 80;
 
@@ -55,8 +56,8 @@ export function saveCenter(c: Center): boolean {
 
 let fromFile: Promise<Center> | undefined;
 const fileCenter = (): Promise<Center> =>
-  (fromFile ??= fetch(CENTER_FILE)
-    .then((r) => (r.ok ? r.json() : null))
+  // fișierul unic, deschis de pe disc, nu are de unde citi centru.json
+  (fromFile ??= (typeof location !== 'undefined' && location.protocol === 'file:' ? Promise.resolve(null) : fetch(CENTER_FILE).then((r) => (r.ok ? r.json() : null)))
     .then(parseCenter)
     .catch(() => ({ ...EMPTY })));
 

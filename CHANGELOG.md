@@ -1,0 +1,32 @@
+# Ce s-a schimbat
+
+## 1 decembrie 2026
+
+- Paginile „Confidențialitate” și „Despre și termeni”, licența și lista licențelor.
+- „Șterge progresul” scoate și caietul de greșeli și desenul din atelier.
+- Pagina profesorului: tabloul grupei din fișierele de progres, exemplu cu date inventate, numele și sigla centrului.
+- Fișa de lucru are trei niveluri de dificultate, păstrate în link.
+- Fiecare capitol se descarcă numai când e deschis; paginile apar mai repede pe telefon.
+- „Întreabă un AI” la fiecare lecție: explicație sau întrebări în plus, pe patru niveluri.
+- Algebră și relații metrice: exemple cu numere, greșeli frecvente și texte corectate.
+
+## 30 noiembrie 2026
+
+- Reparate bug-urile care blocau elevul și cele care deranjau (atelier, desene tăiate, butoane mici, actualizare fără internet).
+- Lecții complete la capitolele de geometrie, cu texte corectate.
+- Pagina nu mai sare la „problemă nouă”.
+
+## 28 noiembrie 2026
+
+- Algebră: numere reale, ecuații și sisteme, organizarea datelor.
+- Geometrie: asemănarea triunghiurilor și relații metrice.
+
+## 27 noiembrie 2026
+
+- Capitolele Triunghiul, Paralelogramul, Dreptunghiul și pătratul, Rombul, Trapezul și Cercul.
+- Atelierul de desen, Dicționarul, caietul de greșeli, fișele printabile, progresul ca fișier.
+- Aplicație instalabilă, care merge și fără internet.
+
+## 26 noiembrie 2026
+
+- Prima lecție: linia mijlocie în trapez.

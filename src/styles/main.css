@@ -1027,6 +1027,28 @@ figcaption {
   min-height: 44px;
 }
 
+/* ——— Paginile de confidențialitate și termeni ——— */
+.legal ul {
+  padding-left: 1.2rem;
+}
+.legal li {
+  margin-bottom: 0.3rem;
+}
+.licenses summary {
+  min-height: 44px;
+  line-height: 44px;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: underline;
+}
+.licenses pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1334,7 +1356,7 @@ figcaption {
   outline-offset: 2px;
 }
 
-/* ——— Etapa 3: probleme noi ——— */
+/* ——— Probleme noi ——— */
 .at-dialog {
   width: min(100vw, 54rem);
   max-width: 100vw;
@@ -1517,7 +1539,7 @@ figcaption {
   margin-bottom: 0.3rem;
 }
 
-/* ——— Etapa 4: note de margine și caietul de greșeli ——— */
+/* ——— Note de margine și caietul de greșeli ——— */
 .mark-done {
   width: 28px;
   height: 22px;
@@ -1642,7 +1664,7 @@ figcaption {
   }
 }
 
-/* ——— Etapa 5: fișa de lucru, progresul ca fișier ——— */
+/* ——— Fișa de lucru, progresul ca fișier ——— */
 .sheet-controls {
   max-width: var(--col);
   margin-bottom: 1.5rem;
@@ -1865,7 +1887,7 @@ input[type='file'] {
   min-height: 420px;
 }
 
-/* Etapa 6: piese comune pentru capitolele noi */
+/* Piese comune pentru capitolele noi */
 .no-fill {
   fill: none;
 }
@@ -2108,7 +2130,7 @@ svg .xp {
   color: var(--ink);
 }
 
-/* ——— Etapa 2: ținte apăsabile pe desen, „de ce?”, scena reală, legături ——— */
+/* ——— Ținte apăsabile pe desen, „de ce?”, scena reală, legături ——— */
 .hitline {
   stroke: transparent;
   stroke-width: 18;
@@ -2189,7 +2211,7 @@ svg .hitline.sym-hi {
   margin: 0.25rem 0;
 }
 
-/* ——— Etapa 4: matematica (MathML), tastatura proprie ——— */
+/* ——— Matematica (MathML), tastatura proprie ——— */
 math {
   font-size: 1.06em;
 }

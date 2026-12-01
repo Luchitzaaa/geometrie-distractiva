@@ -5,6 +5,9 @@ import { test, expect, type Page } from '@playwright/test';
 const ALL = [
   '#/',
   '#/dictionar',
+  '#/confidentialitate',
+  '#/despre',
+  '#/profesor',
   '#/numere-reale',
   '#/numere-reale/scoaterea-factorilor',
   '#/numere-reale/test',

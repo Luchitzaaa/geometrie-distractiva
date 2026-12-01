@@ -1,4 +1,4 @@
-// Teste de regresie pentru bug-urile blocante găsite la audit (30.11).
+// Teste de regresie pentru bug-uri care blocau elevul.
 import { describe, it, expect } from 'vitest';
 import { makeRng } from '../core/rng';
 import { checkNumeric } from '../core/quiz';

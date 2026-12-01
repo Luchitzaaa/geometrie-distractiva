@@ -1,4 +1,4 @@
-# Formatul Evaluării Naționale (pentru problemele „stil EN” din Etapa 3)
+# Formatul Evaluării Naționale (pentru problemele „stil EN”)
 
 Sursa: baremul modelului oficial pentru anul școlar 2025-2026, publicat de Centrul Național pentru Curriculum și Evaluare, găsit pe edupedu.ro:
 https://cdn.edupedu.ro/wp-content/uploads/2025/11/ENVIII_Matematica_2026_bar_model.pdf

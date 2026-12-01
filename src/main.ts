@@ -2,7 +2,7 @@ import './styles/main.css';
 import { onRoute, type Route } from './core/router';
 import { clear, h } from './core/dom';
 import { renderLesson } from './core/lesson-page';
-import { resetAll } from './core/progress';
+import { eraseStudentData } from './core/local-data';
 import { findChapter, loadAll, loadChapter, loadGlossaries } from './chapters/loader';
 import { lessonTitle } from './chapters/catalog';
 import { homePage, chapterPage, testPage, notFoundPage, mistakesPage } from './pages/pages';
@@ -29,12 +29,14 @@ type Page = { el: HTMLElement; title: string; nav: string };
 async function needs(r: Route): Promise<void> {
   if (r.name === 'chapter' || r.name === 'lesson' || r.name === 'test') await loadChapter(r.chapter);
   else if (r.name === 'profesor') teacher = await import('./pages/profesor');
+  else if (r.name === 'confidentialitate' || r.name === 'despre') legal = await import('./pages/legal');
   else if (r.name === 'fisa' || r.name === 'progres' || r.name === 'greseli') await loadAll();
   else if (r.name === 'dictionar') await loadGlossaries();
 }
 
 /** Pagina profesorului e folosită rar: codul ei se descarcă doar când e deschisă. */
 let teacher: typeof import('./pages/profesor') | undefined;
+let legal: typeof import('./pages/legal') | undefined;
 
 /** Când codul paginii nu se poate descărca (fără internet, sau o versiune nouă pe server). */
 function offlinePage(): Page {
@@ -56,6 +58,10 @@ function page(r: Route): Page {
       return { el: fisaPage(r), title: `Fișă de lucru · ${APP}`, nav: '' };
     case 'profesor':
       return { el: teacher!.profesorPage(), title: `Pentru profesor · ${APP}`, nav: '' };
+    case 'confidentialitate':
+      return { el: legal!.privacyPage(), title: `Confidențialitate · ${APP}`, nav: '' };
+    case 'despre':
+      return { el: legal!.aboutPage(), title: `Despre și termeni · ${APP}`, nav: '' };
     case 'progres':
       return { el: progresPage(), title: `Progresul · ${APP}`, nav: '' };
     case 'greseli':
@@ -103,8 +109,8 @@ function installButton(): HTMLElement {
 function footer(): HTMLElement {
   const btn = h('button', { type: 'button', class: 'linkish' }, 'șterge progresul');
   btn.addEventListener('click', () => {
-    if (confirm('Ștergi tot progresul salvat pe acest dispozitiv?')) {
-      resetAll();
+    if (confirm('Ștergi de pe acest dispozitiv progresul, caietul de greșeli și desenul din atelier?')) {
+      eraseStudentData();
       location.reload();
     }
   });
@@ -115,6 +121,10 @@ function footer(): HTMLElement {
     h('a', { href: '#/progres' }, 'salvează-l ca fișier'),
     ' · ',
     h('a', { href: '#/profesor' }, 'pentru profesori'),
+    ' · ',
+    h('a', { href: '#/confidentialitate' }, 'confidențialitate'),
+    ' · ',
+    h('a', { href: '#/despre' }, 'despre și termeni'),
     ' · ',
     btn,
     installButton(),

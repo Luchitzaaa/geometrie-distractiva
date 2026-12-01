@@ -1,4 +1,5 @@
 // Atelierul: o foaie liberă pe care elevul construiește singur figura și o măsoară.
+import { STUDENT_KEYS } from '../core/local-data';
 import { h, rich, clear } from '../core/dom';
 import { board } from '../core/board';
 import { s, line, text, arcPath, bisectorPoint, toSvgPoint, unitsPerPx, draggable, setS } from '../core/svg';
@@ -25,7 +26,7 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
   { id: 'delete', label: 'Șterge', hint: 'Atinge ce vrei să ștergi. Se șterge și tot ce era construit pe el.' },
 ];
 
-const STORE = 'caiet-geometrie.atelier.v1';
+const STORE = STUDENT_KEYS.drawing;
 const WORLD = 2400; // foaia e mai mare decât ecranul; vedem doar colțul din stânga sus
 
 function loadDrawing(): Drawing {

@@ -1,4 +1,4 @@
-// Etapa 3: fișe pe dificultăți, tabloul grupei, personalizarea centrului și datele de exemplu.
+// Fișe pe dificultăți, tabloul grupei, personalizarea centrului și datele de exemplu.
 import { describe, it, expect } from 'vitest';
 import { buildSheet, lessonPool, usedLevel } from './fisa';
 import { summarize, distinctStudents } from './tablou';

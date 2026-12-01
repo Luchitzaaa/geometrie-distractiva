@@ -1,5 +1,6 @@
 // Progresul ca fișier: elevul îl salvează și i-l trimite profesorului; profesorul îl deschide
 // și vede progresul fără cont și fără să-și piardă datele lui. Tot de aici se mută progresul pe alt telefon.
+import { STUDENT_KEYS } from '../core/local-data';
 import { h, clear } from '../core/dom';
 import { lessonScore } from '../core/progress';
 import { doneMark } from '../core/marks';
@@ -8,8 +9,8 @@ import { parseProgressFile, type ProgressFile } from './progres-file';
 
 export { parseProgressFile, type ProgressFile };
 
-const KEY_PROGRESS = 'caiet-geometrie.v1';
-const KEY_MISTAKES = 'caiet-geometrie.greseli.v1';
+const KEY_PROGRESS = STUDENT_KEYS.progress;
+const KEY_MISTAKES = STUDENT_KEYS.mistakes;
 
 const read = <T>(key: string, empty: T): T => {
   try {

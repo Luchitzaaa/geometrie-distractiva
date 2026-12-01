@@ -1,6 +1,8 @@
 // Progresul stă doar în localStorage-ul telefonului. Nu se trimite nimic nicăieri.
 
-const KEY = 'caiet-geometrie.v1';
+import { STUDENT_KEYS } from './local-data';
+
+const KEY = STUDENT_KEYS.progress;
 
 export interface LessonProgress {
   /** Cel mai bun scor la mini-quiz, între 0 și 1. */
@@ -90,9 +92,4 @@ export function lessonScore(p: LessonProgress, exerciseCount: number, hasProof: 
   const ex = exerciseCount ? Math.min(1, Object.keys(p.ex ?? {}).length / exerciseCount) : 1;
   const quiz = p.quiz ?? 0;
   return 0.2 * proof + 0.4 * ex + 0.4 * quiz;
-}
-
-export function resetAll(): void {
-  store = empty();
-  save();
 }

@@ -12,6 +12,8 @@ export type Route =
   | { name: 'atelier' }
   | { name: 'greseli' }
   | { name: 'dictionar' }
+  | { name: 'confidentialitate' }
+  | { name: 'despre' }
   | { name: 'notfound' };
 
 /** Dificultatea unei fișe, cum apare în link (d=u, m sau g); fără ea, fișa e amestecată. */
@@ -35,6 +37,8 @@ export function parseHash(hash: string): Route {
   if (parts[0] === 'dictionar') return { name: 'dictionar' };
   if (parts[0] === 'progres') return { name: 'progres' };
   if (parts[0] === 'profesor') return { name: 'profesor' };
+  if (parts[0] === 'confidentialitate') return { name: 'confidentialitate' };
+  if (parts[0] === 'despre') return { name: 'despre' };
   if (parts[0] === 'fisa') {
     const n = Number(q.get('n'));
     return { name: 'fisa', chapter: q.get('c') ?? undefined, n: n > 0 && n <= 20 ? Math.floor(n) : undefined, seed: seedOf(q), en: q.get('en') === '1', level: LEVEL_CODES[q.get('d') ?? ''] };
@@ -56,6 +60,8 @@ export const href = {
   atelier: () => '#/atelier',
   greseli: () => '#/greseli',
   dictionar: () => '#/dictionar',
+  confidentialitate: () => '#/confidentialitate',
+  despre: () => '#/despre',
 };
 
 /** Linkul complet (cu adresa site-ului), ca profesorul să-l poată trimite elevilor. */

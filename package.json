@@ -1,5 +1,7 @@
 {
   "name": "caiet-de-geometrie",
+  "author": "Luca Matei Cristian",
+  "license": "UNLICENSED",
   "private": true,
   "version": "0.1.0",
   "type": "module",

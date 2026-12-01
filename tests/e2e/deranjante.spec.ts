@@ -1,4 +1,4 @@
-// Regresii pentru problemele deranjante din audit: atelier, desene tăiate, ținte mici, antet.
+// Regresii pentru probleme care deranjau: atelier, desene tăiate, ținte mici, antet.
 import { test, expect, devices, type Page } from '@playwright/test';
 
 test.use({ ...devices['Pixel 5'], viewport: { width: 360, height: 740 } });
