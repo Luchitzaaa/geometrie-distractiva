@@ -32,6 +32,14 @@ npm run shots                     # testele din browser, pe telefon și desktop
 
 După un build, `node tests/e2e/offline-check.mjs` verifică instalarea și mersul fără internet.
 
+## Verificarea matematicii
+
+```
+npm run test:math
+```
+
+Trece fiecare generator de probleme prin 200 de seed-uri (un singur răspuns corect, fără greșeli egale cu răspunsul, fără numere fără sens), verifică formulele pe valori fixe și că orice termen subliniat există în Dicționar. Ține-o separată de `npm test`: o problemă găsită aici nu oprește publicarea.
+
 ## Revizuire de către un profesor
 
 ```

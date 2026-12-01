@@ -117,6 +117,7 @@ export default defineConfig(({ mode }) => {
           rollupOptions: { output: { inlineDynamicImports: true } }, // atelierul intră în același fișier
         }
       : { target: 'es2020', assetsInlineLimit: 0 },
-    test: { include: ['src/**/*.test.ts'], environment: 'node' },
+    // „npm run test:math” rulează verificările de matematică, mai lente, ținute separat de testele de la publicare
+    test: { include: mode === 'math' ? ['tests/math/**/*.math.ts'] : ['src/**/*.test.ts'], environment: 'node', testTimeout: mode === 'math' ? 120_000 : 5_000 },
   };
 });

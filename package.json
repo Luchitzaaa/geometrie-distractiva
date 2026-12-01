@@ -13,7 +13,8 @@
     "shots": "playwright test --trace off",
     "share": "vite build --mode single && node scripts/single-html.mjs",
     "catalog": "vitest run src/chapters/catalog.test.ts --mode catalog",
-    "revizuire": "node scripts/revizuire/genereaza.mjs"
+    "revizuire": "node scripts/revizuire/genereaza.mjs",
+    "test:math": "vitest run --mode math"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",

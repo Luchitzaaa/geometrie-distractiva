@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- Verificări de matematică separate (npm run test:math).
 - Pagina Cercului nu mai are nota despre numerotarea lecțiilor.
 - Dicționar: legături verificate. Romb: „Pătratul” apare la „Vezi și”.
 - Calculele din rezolvări sunt despărțite de textul din jur și la copiere sau citire cu voce.
