@@ -162,7 +162,7 @@ const halfProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Triunghiul echilateral are latura <i>l</i> și unghiurile de 60°.', why: 'Din el scoatem unghiurile de 60° și, prin înjumătățire, de 30°.', apply: (s2, a) => s2.show(['aB', 'l'], a) },
+        { text: 'Triunghiul echilateral are latura <i>l</i> și unghiurile de 60°.', why: 'Din triunghiul echilateral avem unghiul de 60°, iar înălțimea lui îl înjumătățește și dă unghiul de 30°.', apply: (s2, a) => s2.show(['aB', 'l'], a) },
         { text: 'Înălțimea <i>AD</i> e și mediană și bisectoare: <i>BD</i> = <i>l</i>/2, ∢<i>BAD</i> = 30°.', why: 'Proprietățile triunghiului echilateral.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'half', 'aA', 'bd'], a) },
         { text: `Pitagora: ${calc('AD² = l² − (l/2)² = 3l²/4')}, deci <i>AD</i> = <i>l</i>√3/2.`, why: 'Triunghiul ABD este dreptunghic în D.', apply: (s2, a) => s2.show(['ad'], a) },
         { text: `<b>sin 30° = ${calc('BD/AB = 1/2')}</b>, iar sin 60° = <i>AD</i>/<i>AB</i> = √3/2.`, why: 'În triunghiul ABD, unghiul din A are 30°, iar cel din B are 60°.', apply: () => undefined },
@@ -390,7 +390,7 @@ export const regulateLesson: LessonDef = {
     {
       wrong: 'Hexagonul regulat cu latura 4 are aria 6 · 4² = 96.',
       why: '4² este aria unui pătrat. Hexagonul e format din șase triunghiuri echilaterale.',
-      right: 'Fiecare triunghi are aria 4√3, deci hexagonul are 24√3.',
+      right: 'Fiecare triunghi echilateral are aria 4² · √3 : 4 = 4√3, deci hexagonul are 6 · 4√3 = 24√3.',
     },
   ],
   exercises: [

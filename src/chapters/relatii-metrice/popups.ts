@@ -29,7 +29,7 @@ export const popProiectie = (p: Points, end: 'B' | 'C'): Explanation => {
     live: `Acum: ${name} ${len(cm(p[end], D))}`,
     short: `Este proiecția catetei ${leg} pe ipotenuză: bucata de la ${end} până la piciorul înălțimii.`,
     long: `${name} ${len(cm(p[end], D))}, din ipotenuza de 10 cm. Cateta ${leg} are ${len(cm(p.A, p[end])).replace(/^= /, '')}.`,
-    alt: `Umbra pe care cateta ${leg} ar lăsa-o pe ipotenuză, cu lumina venind drept de sus.`,
+    alt: `Umbra pe care cateta ${leg} ar lăsa-o pe ipotenuză, cu lumina venind perpendicular pe ipotenuză.`,
   };
 };
 
@@ -39,7 +39,7 @@ export const popCatetaM = (p: Points, end: 'B' | 'C'): Explanation => ({
   short: 'Una dintre cele două laturi ale unghiului drept. Pătratul ei se leagă de proiecția ei și de ipotenuză.',
   long: `A${end} ${len(cm(p.A, p[end]))}, deci A${end}² este ≈ ${num(cm(p.A, p[end]) ** 2)}.`,
   why: 'Triunghiul mic de lângă catetă este asemenea cu tot triunghiul.',
-  alt: 'Una dintre cele două laturi ale colțului drept.',
+  alt: 'Colțul unei foi de hârtie are două margini: fiecare e o catetă.',
 });
 
 export const popIpotenuzaM = (p: Points): Explanation => ({

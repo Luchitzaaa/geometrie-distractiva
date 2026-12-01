@@ -3,7 +3,8 @@
 export function chains(html: string): { text: string; values: number[] }[] {
   const plain = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   const part = String.raw`[\d(√](?:[\d\s+−·:()²°√]|,(?=\d))*`;
-  const re = new RegExp(`${part}(?:=\\s*${part})+`, 'g');
+  // „tg 45° = 20” nu spune că 45 = 20: sărim peste argumentul unei funcții
+  const re = new RegExp(`(?<!(?:sin|cos|tg|ctg)\\s*\\d*)${part}(?:=\\s*${part})+`, 'g');
   return [...plain.matchAll(re)].map(([text]) => ({
     text,
     values: text.split('=').map((side) => {
@@ -11,6 +12,7 @@ export function chains(html: string): { text: string; values: number[] }[] {
         .replace(/°/g, '')
         .replace(/,/g, '.')
         .replace(/²/g, '**2')
+        .replace(/(\d|\))\s*√/g, '$1*√')
         .replace(/√\s*(\d+)/g, 'Math.sqrt($1)')
         .replace(/−/g, '-')
         .replace(/·/g, '*')

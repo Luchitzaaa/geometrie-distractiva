@@ -202,12 +202,12 @@ export const catetaLesson: LessonDef = {
     },
     {
       wrong: 'BD = 9 cm și BC = 25 cm, deci AB = 9 · 25 = 225 cm.',
-      why: 'Produsul dă pătratul catetei.',
+      why: 'Produsul 9 · 25 dă pătratul catetei, nu cateta. Mai trebuie radicalul.',
       right: 'AB² = 9 · 25 = 225, deci AB = 15 cm.',
     },
     {
       wrong: 'DC = 16 cm și BC = 25 cm, deci AB² = 16 · 25.',
-      why: 'DC este proiecția catetei AC, nu a lui AB.',
+      why: 'DC este proiecția catetei AC, nu a catetei AB.',
       right: 'Produsul 16 · 25 = 400 este AC², deci AC = 20 cm.',
     },
   ],
