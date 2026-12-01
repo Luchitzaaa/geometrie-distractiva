@@ -57,7 +57,8 @@ export const DREPTUNGHI_EXTRAS: Record<string, Extra> = {
       'Diagonalele egale au și jumătăți egale.',
     ],
     needs: [at('diagonalele-paralelogramului', 'diagonalele se înjumătățesc.', 'paralelogram'), at('teorema-lui-pitagora', 'cu ea aflăm lungimea diagonalei.', 'triunghi')],
-    next: [at('patratul', 'dreptunghiul cu laturile egale.'), at('aria-triunghiului', 'triunghiul dreptunghic este jumătate de dreptunghi.', 'triunghi')],
+    next: [at('patratul', 'dreptunghiul cu laturile egale.')],
+    related: [at('aria-triunghiului', 'triunghiul dreptunghic este jumătate de dreptunghi.', 'triunghi')],
     figure: () => [
       hitSegOv((p) => [p.A, p.C], 'diagonala AC', (p) => popDiagonalaDr(p, 'A')),
       hitSegOv((p) => [p.B, p.D], 'diagonala BD', (p) => popDiagonalaDr(p, 'B')),

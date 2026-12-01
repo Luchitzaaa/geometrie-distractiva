@@ -130,7 +130,8 @@ export const PARALELOGRAM_EXTRAS: Record<string, Extra> = {
     ],
     exampleWhy: ['Folosim baza pentru care știm înălțimea.', 'Aceeași suprafață se poate calcula și cu cealaltă bază.', 'Din produs aflăm factorul necunoscut împărțind.'],
     needs: [at('dreptunghiul', 'de acolo vine aria dreptunghiului.', 'dreptunghi-patrat'), at('ce-este-paralelogramul', 'ce este înălțimea.')],
-    next: [at('aria-triunghiului', 'triunghiul este jumătate dintr-un paralelogram.', 'triunghi'), at('aria-rombului', 'și rombul este un paralelogram.', 'romb')],
+    next: [at('aria-rombului', 'și rombul este un paralelogram.', 'romb')],
+    related: [at('aria-triunghiului', 'triunghiul este jumătate dintr-un paralelogram.', 'triunghi')],
     figure: () => [
       hitSegOv((p) => [p.A, p.B], 'baza AB', popBazaPar),
       hitSegOv((p) => [p.A, p.D], 'latura AD', popLaturaOblica),

@@ -16,6 +16,7 @@ interface Extra {
   exampleWhy?: string[];
   needs?: LessonLink[];
   next?: LessonLink[];
+  related?: LessonLink[];
   /** Ținte apăsabile în plus pe desenul lecției. */
   figure?: () => Overlay[];
   scene?: LifeScene;
@@ -228,7 +229,7 @@ export const EXTRAS: Record<string, Extra> = {
       'AD e perpendiculară pe baze, deci e chiar înălțimea din formula ariei.',
     ],
     needs: [at('unghiurile-alaturate', 'regula de 180° pe o latură neparalelă.'), at('teorema-lui-pitagora', 'ca să afli latura oblică.', 'triunghi')],
-    next: [at('aria-si-perimetrul', 'ai deja înălțimea, restul e formula.')],
+    related: [at('aria-si-perimetrul', 'ai deja înălțimea, restul e formula.')],
     figure: () => [hitSeg((m) => [m.v.D, m.v.A], 'latura perpendiculară AD', popLaturaDreapta, 'h')],
     scene: scenes.rampa,
   },
@@ -241,7 +242,7 @@ export function withExtras(lessons: LessonDef[]): LessonDef[] {
     if (!x) return l;
     const out: LessonDef = { ...l };
     if (x.terms) out.statement = markTerms(l.statement, x.terms);
-    if (x.needs || x.next) out.links = { needs: x.needs, next: x.next };
+    if (x.needs || x.next || x.related) out.links = { needs: x.needs, next: x.next, related: x.related };
     if (x.scene) out.lifeScene = x.scene;
     if (x.exampleWhy && l.example) out.example = { ...l.example, why: x.exampleWhy };
     if (x.proofWhy && l.proof) {

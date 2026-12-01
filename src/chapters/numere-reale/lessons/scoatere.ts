@@ -375,7 +375,7 @@ export const scoatereLesson: LessonDef = {
     needs: [
       { chapter: 'dreptunghi-patrat', lesson: 'patratul', why: ': aria pătratului e latura la pătrat, iar radicalul face drumul invers.' },
     ],
-    next: [
+    related: [
       { chapter: 'triunghi', lesson: 'teorema-lui-pitagora', why: ': acolo apar lungimi ca √50, pe care le scrii 5√2.' },
       { chapter: 'dreptunghi-patrat', lesson: 'patratul', why: ': diagonala pătratului este l√2.' },
     ],

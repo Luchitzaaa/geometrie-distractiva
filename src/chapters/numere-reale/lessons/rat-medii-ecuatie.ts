@@ -337,6 +337,6 @@ export const ecuatiaLesson: LessonDef = {
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'modulul', why: ': soluțiile au același modul.' }, { chapter: 'numere-reale', lesson: 'scoaterea-factorilor', why: ': soluțiile se scriu simplificat.' }],
-    next: [{ chapter: 'triunghi', lesson: 'teorema-lui-pitagora', why: ': afli o latură din pătratul ei.' }],
+    related: [{ chapter: 'triunghi', lesson: 'teorema-lui-pitagora', why: ': afli o latură din pătratul ei.' }],
   },
 };

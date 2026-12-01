@@ -2,6 +2,7 @@
 // Un capitol nou = un folder în chapters/, o linie aici și una în registry.ts, apoi `npm run catalog`.
 import type { Chapter, QuestionGen } from '../core/types';
 import { CATALOG } from './catalog';
+import { cleanChapter } from './clean';
 
 const IMPORTS: Record<string, () => Promise<Chapter>> = {
   triunghi: () => import('./triunghi').then((m) => m.triunghi),
@@ -26,7 +27,7 @@ const loaded = new Map<string, Chapter>();
 export const chapters: Chapter[] = [];
 
 export function register(c: Chapter): void {
-  loaded.set(c.id, c);
+  loaded.set(c.id, cleanChapter(c));
   chapters.splice(0, chapters.length, ...CATALOG.map((m) => loaded.get(m.id)).filter((x): x is Chapter => !!x));
 }
 

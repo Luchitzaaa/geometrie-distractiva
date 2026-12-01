@@ -2,6 +2,8 @@
 
 ## 1 decembrie 2026
 
+- Nicio greșeală prevăzută nu mai coincide cu răspunsul și nu mai iese zero sau negativă.
+- Toate legăturile spre lecții anterioare stau la „Vezi și”.
 - Verificări de matematică separate (npm run test:math).
 - Pagina Cercului nu mai are nota despre numerotarea lecțiilor.
 - Dicționar: legături verificate. Romb: „Pătratul” apare la „Vezi și”.
