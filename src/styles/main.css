@@ -2338,7 +2338,8 @@ math {
 
 /* ——— „Întreabă un AI” ——— */
 .ai-jump {
-  margin-top: 0.5rem;
+  display: block;
+  margin-top: 0.8rem;
 }
 .ai-warning {
   border-left: 3px solid var(--red);
