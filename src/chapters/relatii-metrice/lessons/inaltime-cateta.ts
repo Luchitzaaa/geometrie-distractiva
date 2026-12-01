@@ -260,13 +260,13 @@ const rope: LifeScene = {
   title: 'Colțul drept al zidarului',
   intro: 'Faci un triunghi din sfoară, cu două laturi de 3 m și 4 m. Cât trebuie să aibă a treia ca unghiul dintre primele două să fie de 90°?',
   mount(host) {
-    let c = 4;
+    let c = 4.5;
     const draw = visual(host, {
       h: 230,
       label: 'triunghi făcut din sfoară',
       hint: 'schimbă latura a treia',
       grid: false,
-      controls: [slider('a treia latură (m)', 3, 6, c, (v) => ((c = v), draw()), num, 0.5)],
+      controls: [slider('a treia latură (m)', 4.5, 6, c, (v) => ((c = v), draw()), num, 0.5)],
       render(bd, info) {
         const k = 44;
         const A = pt(180, 190);
@@ -277,7 +277,7 @@ const rope: LifeScene = {
         const deg = angleDeg(B, A, C);
         if (c === 5) bd.layer('marks').appendChild(s('path', { d: rightAnglePath(A, B, C, 12), class: 'mark' }));
         bd.layer('labels').append(text(pt((A.x + B.x) / 2, 210), '4 m', 'lbl val'), text(pt((A.x + C.x) / 2 - 24, (A.y + C.y) / 2), '3 m', 'lbl val'), text(pt((B.x + C.x) / 2 + 22, (B.y + C.y) / 2 - 8), `${num(c)} m`, 'lbl val em'));
-        info.innerHTML = `${num(c)}² = ${num(c * c)}, iar 3² + 4² = 25. Unghiul are ${c === 5 ? '<b>exact 90°</b>' : `≈ ${Math.round(deg)}°`}.`;
+        info.innerHTML = `A treia latură: ${num(c)}² = ${num(c * c)}. Celelalte două: 3² + 4² = 25. Unghiul are ${c === 5 ? '<b>exact 90°</b>: catetele au 3 m și 4 m, iar ipotenuza 5 m' : `≈ ${Math.round(deg)}°`}.`;
       },
     });
   },

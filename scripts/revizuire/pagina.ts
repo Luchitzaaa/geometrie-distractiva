@@ -204,7 +204,7 @@ async function lesson(c: Chapter, l: LessonDef, n: number, work: HTMLElement): P
       await s.apply(scene, false);
       list.appendChild(html('li', `${s.text}${s.why ? `<br><span class="rv-why">De ce? ${s.why}</span>` : ''}`));
     }
-    add('Demonstrația, pas cu pas', ...(l.proof.intro ? [html('p', l.proof.intro)] : []), list, h('div', { class: 'rv-fig' }, scene.svg.cloneNode(true) as Element), ...note('proof'));
+    add(l.proof.title ? `${l.proof.title}, pas cu pas` : 'Demonstrația, pas cu pas', ...(l.proof.intro ? [html('p', l.proof.intro)] : []), list, h('div', { class: 'rv-fig' }, scene.svg.cloneNode(true) as Element), ...note('proof'));
   }
   for (const p of l.schoolProofs ?? []) {
     add(`Demonstrația ca în caiet: ${p.title}${p.tag ? ` (${p.tag})` : ''}`, html('p', `<b>Ipoteză:</b> ${p.ipoteza}`), html('p', `<b>Concluzie:</b> ${p.concluzie}`), h('ol', {}, ...p.pasi.map((x) => html('li', x))));

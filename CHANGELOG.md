@@ -2,6 +2,9 @@
 
 ## 1 decembrie 2026
 
+- Clasificarea triunghiurilor: isoscel înseamnă cel puțin două laturi egale, la fel peste tot.
+- Precizări la diagonalele dreptunghiului și la teorema fundamentală a asemănării; la colțul zidarului, a treia latură nu mai poate fi egală cu alta.
+- La grafice, secțiunea se numește „Cum se construiește”.
 - Generatoarele aleg alte numere când două greșeli ar da același rezultat sau când o greșeală ar ieși cât răspunsul.
 - Patru perechi de probleme aproape identice au devenit întrebări diferite; scoasă o greșeală despre o latură care nu apărea în enunț.
 - Nicio greșeală prevăzută nu mai coincide cu răspunsul și nu mai iese zero sau negativă.

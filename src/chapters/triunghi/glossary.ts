@@ -17,7 +17,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     id: 'triunghi-isoscel',
     title: 'triunghi isoscel',
     aliases: ['isoscel'],
-    short: 'Un triunghi cu două laturi egale. A treia latură se numește bază, iar unghiurile de la bază sunt egale.',
+    short: 'Un triunghi cu cel puțin două laturi egale. A treia latură se numește bază, iar unghiurile de la bază sunt egale.',
     long: 'Dacă AB = AC = 5 cm și BC = 8 cm, triunghiul e isoscel cu baza BC, iar ∢B = ∢C.',
     why: 'Mediana din A împarte triunghiul în două triunghiuri cu trei laturi egale două câte două. Ele sunt congruente, deci ∢B = ∢C.',
     alt: 'Un acoperiș cu cele două pante la fel de lungi: stânga arată exact ca dreapta.',

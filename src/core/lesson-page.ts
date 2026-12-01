@@ -112,7 +112,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   // 3. Demonstrație
   if (lesson.proof) {
     const proofDef = lesson.proof;
-    section('proof', TITLES.proof, () => {
+    section('proof', proofDef.title ?? TITLES.proof, () => {
     const host = h('div', {});
     // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
     const animated = renderProof(proofDef, { lazy: true, otherLabel: proofDef.otherLabel, onFinish: () => progress.markProof(chapter.id, lesson.id) });

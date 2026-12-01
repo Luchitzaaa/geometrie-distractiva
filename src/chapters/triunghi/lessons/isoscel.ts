@@ -235,7 +235,7 @@ export const isoscelLesson: LessonDef = {
   kind: 'full',
   scope: 'doar la triunghiul isoscel',
   statement: `
-    <p>Un triunghi e <b>isoscel</b> dacă are două laturi egale. A treia latură se numește <b>bază</b>.</p>
+    <p>Un triunghi e <b>isoscel</b> dacă are cel puțin două laturi egale. A treia latură se numește <b>bază</b>.</p>
     <p>Unghiurile de la bază sunt <b>egale</b>. Mediana dusă din vârf pe bază e în același timp <b>înălțime</b> și <b>bisectoare</b>.</p>
     <p>Triunghiul <b>echilateral</b> are toate laturile egale, deci toate unghiurile egale: fiecare are <b>60°</b>.</p>`,
   formula: 'AB = AC ⇒ ∢B = ∢C',

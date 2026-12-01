@@ -10,14 +10,12 @@ export interface Semn {
 export const SEMNE: Record<string, Semn[]> = {
   // ——— Triunghiul ———
   'triunghi/ce-este-triunghiul': [
-    { text: 'oarecare (toate laturile diferite), isoscel (două laturi egale) sau echilateral', de: 'Clasificarea pune cele trei feluri alături, iar nota de pe margine spune că echilateralul e și isoscel. Convenția „isoscel = cel puțin două laturi egale” se potrivește cu ce predați?' },
     { text: 'segmentul este cel mai scurt drum între două puncte', de: 'Inegalitatea triunghiului se sprijină pe acest fapt, luat ca știut. E o justificare acceptabilă la acest nivel?' },
   ],
   'triunghi/teorema-lui-pitagora': [{ text: 'În clasa a VI-a programa nu cere demonstrația', de: 'Nota capitolului pune Pitagora cu demonstrație în clasa a VII-a. Încadrarea pe clase n-a fost verificată decât în rezumatul programei.' }],
   'triunghi/aria-triunghiului': [{ text: 'Ea taie triunghiul în două triunghiuri dreptunghice', de: 'Demonstrația presupune că piciorul înălțimii cade pe latură. Cazul cu unghi obtuz la bază, amintit pe margine, nu e demonstrat.' }],
 
   // ——— Dreptunghiul și rombul ———
-  'dreptunghi-patrat/dreptunghiul': [{ text: 'Întors ca într-o oglindă față de mijlocul lui AB', de: 'Exprimare imprecisă: oglindirea se face față de mediatoarea lui AB, nu față de un punct.' }],
   'romb/ce-este-rombul': [{ text: 'pe semnul de „drum cu prioritate”', de: 'Semnul are formă de pătrat așezat pe un colț. E romb, dar un elev poate crede că rombul trebuie să aibă unghiuri drepte.' }],
 
   // ——— Trapezul ———
@@ -29,22 +27,14 @@ export const SEMNE: Record<string, Semn[]> = {
 
   // ——— Asemănarea ———
   'asemanare/teorema-lui-thales': [{ text: 'Pe amândouă le folosim fără demonstrație, cum cere programa', de: '„Cum cere programa” vine din rezumatul programei, nu din verificarea unui manual.' }],
-  'asemanare/teorema-fundamentala': [{ text: 'o paralelă la o latură formează, cu celelalte două, un triunghi asemenea cu cel dat', de: 'Desenul și demonstrația iau M pe latura AB. Cazul paralelei care taie prelungirile laturilor nu e amintit.' }],
   'asemanare/criterii-de-asemanare': [
     { text: 'iar DE < AB', de: 'Demonstrația criteriului UU tratează doar cazul DE < AB; cazurile DE = AB și DE > AB lipsesc.' },
     { text: 'Pe celelalte două le folosim aici fără demonstrație', de: 'LUL și LLL sunt doar enunțate. E suficient?' },
   ],
 
-  // ——— Relații metrice ———
-  'relatii-metrice/pitagora-si-reciproca': [{ text: '4² = 16, iar 3² + 4² = 25', de: 'În scenă apar două laturi diferite de 4 m (o catetă și a treia latură), iar textul poate încurca.' }],
-
   // ——— Numere reale ———
   'numere-reale/compararea-numerelor': [{ text: 'după ce introduci factorii', de: 'Lecția folosește introducerea factorilor sub radical, predată abia în lecția despre scoaterea factorilor, două lecții mai încolo.' }],
   'numere-reale/scoaterea-factorilor': [{ text: 'Orice numitor ai alege, pătratul fracției nu iese exact', de: 'Afirmația e adevărată pentru √2, dar e dată fără demonstrație.' }],
-  'numere-reale/operatii-numere-reale': [{ text: 'Puterea cu exponent negativ', de: 'Nu sunt sigur că puterea cu exponent negativ aparține acestui capitol în programa de clasa a VII-a.' }],
-
-  // ——— Date ———
-  'date/tabele-si-grafice': [{ text: 'De la tabel la grafic', de: 'Aici (și la poligonul frecvențelor) secțiunea de demonstrație arată o construcție pas cu pas, nu o demonstrație, deși în aplicație stă sub „De ce e adevărat”.' }],
 };
 
 export const INTREBARI: { titlu: string; ce: string; intreb: string }[] = [

@@ -176,11 +176,11 @@ const quiz: QuestionGen[] = [
       const x = rng.int(5, 12);
       const kind = rng.pick(['isoscel', 'echilateral', 'oarecare'] as const);
       const sides = kind === 'echilateral' ? [x, x, x] : kind === 'isoscel' ? [x, x, x - 2] : [x, x - 1, x - 2];
-      const why: Record<string, string> = { isoscel: 'Isoscel înseamnă două laturi egale.', echilateral: 'Echilateral înseamnă toate trei egale.', oarecare: 'Oarecare înseamnă toate trei diferite.' };
+      const why: Record<string, string> = { isoscel: 'Isoscel înseamnă cel puțin două laturi egale.', echilateral: 'Echilateral înseamnă toate trei egale.', oarecare: 'Oarecare înseamnă toate trei diferite.' };
       return {
         type: 'choice',
         prompt: `<p>Un triunghi are laturile ${sides.join(' cm, ')} cm. Cum este, după laturi (alege cel mai precis nume)?</p>`,
-        options: (['isoscel', 'echilateral', 'oarecare'] as const).map((k) => (k === kind ? { text: k, correct: true } : { text: k, why: why[k] })),
+        options: (['isoscel', 'echilateral', 'oarecare'] as const).map((k) => (k === kind ? { text: k, correct: true } : { text: k, why: k === 'isoscel' && kind === 'echilateral' ? 'E și isoscel, dar are toate trei laturile egale: numele mai precis este echilateral.' : why[k] })),
         explain: why[kind],
       };
     },
@@ -225,7 +225,7 @@ export const introTri: LessonDef = {
   kind: 'intro',
   statement: `
     <p>Un <b>triunghi</b> <i>ABC</i> are trei <b>vârfuri</b> (<i>A</i>, <i>B</i>, <i>C</i>), trei <b>laturi</b> (<i>AB</i>, <i>BC</i>, <i>CA</i>) și trei <b>unghiuri</b> (∢<i>A</i>, ∢<i>B</i>, ∢<i>C</i>).</p>
-    <p><b>După laturi</b>, un triunghi poate fi <b>oarecare</b> (toate laturile diferite), <b>isoscel</b> (două laturi egale) sau <b>echilateral</b> (toate laturile egale).</p>
+    <p><b>După laturi</b>, un triunghi poate fi <b>oarecare</b> (toate trei diferite) sau <b>isoscel</b> (cel puțin două egale). Un caz particular de triunghi isoscel este cel <b>echilateral</b> (toate trei egale).</p>
     <p><b>După unghiuri</b>, poate fi <b>ascuțitunghic</b> (toate unghiurile sub 90°), <b>dreptunghic</b> (un unghi de 90°) sau <b>obtuzunghic</b> (un unghi mai mare de 90°).</p>
     <p>Din fiecare vârf pornesc trei linii importante: <b>înălțimea</b> (perpendiculara pe latura opusă), <b>mediana</b> (până la mijlocul laturii opuse) și <b>bisectoarea</b> (împarte unghiul în două unghiuri egale).</p>
     <p>În orice triunghi, <b>fiecare latură e mai mică decât suma celorlalte două</b>. De aceea nu orice trei lungimi pot fi laturile unui triunghi.</p>`,

@@ -66,6 +66,7 @@ export const table = (headX: string, headY: string, xs: (number | string)[], ys:
 
 function chartProof(intro: string, xs: number[], variants: number[][], join: boolean, words: { x: string; y: string }): ProofDef {
   return {
+    title: 'Cum se construiește',
     intro,
     otherLabel: 'cu alte date',
     build(variant) {

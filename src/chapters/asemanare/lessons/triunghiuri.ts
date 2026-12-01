@@ -76,7 +76,7 @@ export const fundamentalaLesson: LessonDef = {
   statement: `<p>Două triunghiuri sunt ${g('triunghiuri-asemenea', 'asemenea')} dacă au unghiurile respectiv egale și laturile corespunzătoare proporționale. Valoarea comună a rapoartelor e ${g('raport-asemanare', 'raportul de asemănare')}.</p>
     <p><b>Teorema fundamentală:</b> o paralelă la o latură formează, cu celelalte două, un triunghi asemenea cu cel dat.</p>`,
   formula: 'ΔAMN ∼ ΔABC: AM/AB = AN/AC = MN/BC',
-  margin: { statement: 'Scrie vârfurile în ordinea în care își corespund.', pitfalls: 'MN se compară cu BC, iar AM cu tot AB.' },
+  margin: { statement: 'Scrie vârfurile în ordinea în care își corespund. Teorema rămâne adevărată și dacă paralela taie prelungirile laturilor (acest caz nu e cerut).', pitfalls: 'MN se compară cu BC, iar AM cu tot AB.' },
   explore: {
     title: 'Trei rapoarte, o singură valoare',
     intro: 'Trage <i>M</i> sau vârfurile și urmărește rapoartele și unghiurile.',

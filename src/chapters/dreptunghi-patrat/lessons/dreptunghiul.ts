@@ -39,7 +39,7 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['AC', 'BD', 't1', 't2', 'tAD', 'tBC'], a),
         },
         {
-          text: 'Deci Δ<i>ABC</i> ≡ Δ<i>BAD</i> (cazul catetă-catetă). Întors ca într-o oglindă față de mijlocul lui <i>AB</i>, primul triunghi cade peste al doilea.',
+          text: 'Deci Δ<i>ABC</i> ≡ Δ<i>BAD</i> (cazul catetă-catetă). Oglindit față de mediatoarea lui <i>AB</i> (dreapta perpendiculară pe <i>AB</i> care trece prin mijlocul lui), primul triunghi cade peste al doilea.',
           apply: async (s, a) => {
             await s.show(['mv'], a);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(-1, 1)' }], a, 1200);

@@ -137,6 +137,8 @@ export interface ProofStep {
 
 export interface ProofDef {
   intro?: string;
+  /** Titlul secțiunii, când nu e o demonstrație; implicit „De ce e adevărat”. */
+  title?: string;
   /** Textul butonului care refă demonstrația pe altă figură; implicit „pe alt trapez”. */
   otherLabel?: string;
   /** Construiește scena pentru varianta `variant` (0 = trapezul „de manual”, restul = altele). */
