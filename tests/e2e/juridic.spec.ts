@@ -1,4 +1,4 @@
-// Confidențialitate, „Despre și termeni” și ștergerea datelor.
+// Confidențialitate, „Despre | Termeni și condiții” și ștergerea datelor.
 import { test, expect } from '@playwright/test';
 
 for (const size of [
@@ -16,7 +16,7 @@ for (const size of [
     await page.goto('/');
     for (const [link, title, file] of [
       ['confidențialitate', 'Confidențialitate', 'confidentialitate'],
-      ['despre și termeni', 'Despre și termeni', 'despre'],
+      ['despre | termeni și condiții', 'Despre | Termeni și condiții', 'despre'],
     ]) {
       await page.locator('.footer a', { hasText: link }).click();
       await expect(page.locator('main h1')).toHaveText(title);

@@ -1,4 +1,4 @@
-// Paginile „Confidențialitate” (pentru părinți) și „Despre și termeni”.
+// Paginile „Confidențialitate” (pentru părinți) și „Despre | Termeni și condiții”.
 // Ce scrie aici trebuie să rămână adevărat: dacă aplicația începe să salveze sau să trimită altceva,
 // se schimbă și textul, împreună cu data de mai jos.
 import { h } from '../core/dom';
@@ -72,7 +72,7 @@ export function privacyPage(): HTMLElement {
 
 export function aboutPage(): HTMLElement {
   return page(
-    'Despre și termeni',
+    'Despre | Termeni și condiții',
     `„Matematică distractivă” (caietul de matematică) este aplicația lui ${AUTHOR}.`,
     section(
       'Cine a făcut ce',

@@ -61,7 +61,7 @@ function page(r: Route): Page {
     case 'confidentialitate':
       return { el: legal!.privacyPage(), title: `Confidențialitate · ${APP}`, nav: '' };
     case 'despre':
-      return { el: legal!.aboutPage(), title: `Despre și termeni · ${APP}`, nav: '' };
+      return { el: legal!.aboutPage(), title: `Despre | Termeni și condiții · ${APP}`, nav: '' };
     case 'progres':
       return { el: progresPage(), title: `Progresul · ${APP}`, nav: '' };
     case 'greseli':
@@ -124,7 +124,7 @@ function footer(): HTMLElement {
     ' · ',
     h('a', { href: '#/confidentialitate' }, 'confidențialitate'),
     ' · ',
-    h('a', { href: '#/despre' }, 'despre și termeni'),
+    h('a', { href: '#/despre' }, 'despre | termeni și condiții'),
     ' · ',
     btn,
     installButton(),
