@@ -2,6 +2,7 @@
 
 ## 1 decembrie 2026
 
+- „Despre și termeni”: mențiunea despre autori vorbește acum numai despre cod.
 - Corectat „măsoară-o” pe prima pagină; în Dicționar, numele capitolului nu se mai repetă în etichete.
 - „Despre și termeni” spune că textele și problemele nu au fost verificate de un profesor.
 - Aplicația nu mai trimite spre niciun asistent AI: legăturile spre Claude au fost scoase, iar butonul spre ChatGPT este oprit din cod.

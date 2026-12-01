@@ -24,8 +24,7 @@ for (const size of [
       await page.screenshot({ path: `test-results/${file}-${size.width}.png`, fullPage: true });
     }
     await expect(page.locator('main')).toContainText('Luchitzaaa');
-    await expect(page.locator('main')).toContainText('a fost scris de Claude, un asistent AI');
-    await expect(page.locator('main')).toContainText('prima variantă scrisă tot de Claude');
+    await expect(page.locator('main')).toContainText('a fost scris de Claude, la cererea');
     await expect(page.locator('main')).toContainText('Textele și problemele nu au fost verificate de un profesor.');
     await page.locator('.licenses summary').click();
     await expect(page.locator('.licenses pre')).toContainText('SIL OPEN FONT LICENSE');
