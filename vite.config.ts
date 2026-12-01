@@ -38,6 +38,46 @@ function inlineCssAndPreloadFonts(): Plugin {
 }
 
 /**
+ * La un link direct spre o lecție, browserul ar afla de codul capitolului abia după ce rulează codul
+ * principal. Un script mic din pagină citește capitolul din adresă și îl cere de la început, în paralel.
+ */
+function preloadChapter(): Plugin {
+  return {
+    name: 'caiet-preload-capitol',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        if (!ctx.bundle) return html;
+        const chunks = Object.values(ctx.bundle).filter((c) => c.type === 'chunk');
+        const byFile = new Map(chunks.map((c) => [c.fileName, c]));
+        /** Fișierul și tot ce importă el, fără codul principal (care e deja cerut de pagină). */
+        const withDeps = (file: string, out = new Set<string>()): Set<string> => {
+          const c = byFile.get(file);
+          if (!c || c.isEntry || out.has(file)) return out;
+          out.add(file);
+          for (const dep of c.imports) withDeps(dep, out);
+          return out;
+        };
+        const source = (re: RegExp) => chunks.find((c) => c.facadeModuleId && re.test(c.facadeModuleId.replaceAll('\\', '/')));
+        const glossaries = source(/\/chapters\/glossaries\.ts$/);
+        const map: Record<string, string[]> = {};
+        for (const c of chunks) {
+          const id = c.facadeModuleId?.replaceAll('\\', '/').match(/\/chapters\/([a-z-]+)\/index\.ts$/)?.[1];
+          if (!id) continue;
+          const files = withDeps(c.fileName);
+          if (glossaries) withDeps(glossaries.fileName, files);
+          map[id] = [...files].map((f) => `./${f}`);
+        }
+        if (!Object.keys(map).length) throw new Error('preîncărcarea capitolelor: nu am găsit niciun capitol în build');
+        const script = `<script>(function(){var m=${JSON.stringify(map)};(m[location.hash.split('/')[1]]||[]).forEach(function(f){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=f;document.head.appendChild(l)})})()</script>`;
+        return html.replace('</title>', () => `</title>${script}`);
+      },
+    },
+  };
+}
+
+/**
  * Service worker pentru instalare și mers offline: la prima vizită salvează toate fișierele aplicației
  * (lista exactă, generată la build), apoi le servește din cache. O versiune nouă înlocuiește cache-ul vechi.
  */
@@ -67,7 +107,7 @@ export default defineConfig(({ mode }) => {
   const single = mode === 'single';
   return {
     base: './',
-    plugins: single ? [] : [inlineCssAndPreloadFonts(), serviceWorker()],
+    plugins: single ? [] : [inlineCssAndPreloadFonts(), preloadChapter(), serviceWorker()],
     build: single
       ? {
           target: 'es2020',

@@ -7,15 +7,19 @@ import { makeRng, freshSeed } from '../core/rng';
 import * as progress from '../core/progress';
 import { mistakes, type MistakeEntry } from '../core/mistakes';
 import { doneMark, circled } from '../core/marks';
-import { chapters, findChapter, findGen, lessonOfGen } from '../chapters/registry';
+import { findGen, lessonOfGen } from '../chapters/loader';
+import { CATALOG, lessonTitle as titleOf, toLessonMeta, type ChapterMeta, type LessonMeta } from '../chapters/catalog';
 import type { Chapter, LessonDef } from '../core/types';
 
-function lessonPct(c: Chapter, l: LessonDef): number {
-  return progress.lessonScore(progress.getLesson(c.id, l.id), l.exercises?.length ?? 0, !!l.proof, l.kind === 'intro' && !l.quiz?.length);
+const isMeta = (l: LessonDef | LessonMeta): l is LessonMeta => typeof l.proof === 'boolean';
+
+function lessonPct(c: { id: string }, lesson: LessonDef | LessonMeta): number {
+  const l = isMeta(lesson) ? lesson : toLessonMeta(lesson);
+  return progress.lessonScore(progress.getLesson(c.id, l.id), l.exercises, l.proof, l.kind === 'intro' && !l.quiz);
 }
 
 /** Starea unei lecții, pentru nota de pe margine. */
-export function lessonState(c: Chapter, l: LessonDef): 'gata' | 'de refăcut' | 'început' | '' {
+export function lessonState(c: { id: string }, l: LessonDef | LessonMeta): 'gata' | 'de refăcut' | 'început' | '' {
   const p = progress.getLesson(c.id, l.id);
   const stuck = mistakes.byLesson(c.id, l.id).some((e) => e.box === 1);
   if (stuck || (p.quiz !== undefined && p.quiz < 0.5)) return 'de refăcut';
@@ -23,8 +27,8 @@ export function lessonState(c: Chapter, l: LessonDef): 'gata' | 'de refăcut' | 
   return p.seen ? 'început' : '';
 }
 
-export function chapterCounts(c: Chapter): { done: number; redo: number; total: number } {
-  const st = c.lessons.map((l) => lessonState(c, l));
+export function chapterCounts(c: Chapter | ChapterMeta): { done: number; redo: number; total: number } {
+  const st = (c.lessons as (LessonDef | LessonMeta)[]).map((l) => lessonState(c, l));
   return { done: st.filter((x) => x === 'gata').length, redo: st.filter((x) => x === 'de refăcut').length, total: c.lessons.length };
 }
 
@@ -37,15 +41,15 @@ function marginNote(state: string): HTMLElement {
 }
 
 /** Cuprinsul unei materii: capitolele ei, numerotate de la 1. */
-function subjectToc(list: typeof chapters): HTMLElement {
+function subjectToc(list: ChapterMeta[]): HTMLElement {
   const ol = h('ol', { class: 'toc' });
   fillToc(ol, list);
   return ol;
 }
 
 export function homePage(): HTMLElement {
-  const geo = chapters.filter((c) => (c.subject ?? 'geometrie') === 'geometrie');
-  const alg = chapters.filter((c) => c.subject === 'algebra');
+  const geo = CATALOG.filter((c) => (c.subject ?? 'geometrie') === 'geometrie');
+  const alg = CATALOG.filter((c) => c.subject === 'algebra');
   const due = mistakes.due().length;
   return h(
     'div',
@@ -79,7 +83,7 @@ export function homePage(): HTMLElement {
   );
 }
 
-function fillToc(list: HTMLElement, items: typeof chapters): void {
+function fillToc(list: HTMLElement, items: ChapterMeta[]): void {
   items.forEach((c, i) => {
     let note: HTMLElement;
     if (!c.ready) note = h('span', { class: 'p' }, 'în curând');
@@ -194,7 +198,7 @@ function whenText(e: MistakeEntry): string {
 }
 
 function lessonTitle(e: MistakeEntry): string {
-  return findChapter(e.chapter)?.lessons.find((l) => l.id === e.lesson)?.title ?? e.lesson;
+  return titleOf(e.chapter, e.lesson) ?? e.lesson;
 }
 
 export function mistakesPage(): HTMLElement {

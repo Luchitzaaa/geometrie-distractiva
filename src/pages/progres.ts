@@ -3,7 +3,7 @@
 import { h, clear } from '../core/dom';
 import { lessonScore, type LessonProgress } from '../core/progress';
 import { doneMark } from '../core/marks';
-import { chapters } from '../chapters/registry';
+import { chapters } from '../chapters/loader';
 import type { MistakeEntry } from '../core/mistakes';
 
 const KEY_PROGRESS = 'caiet-geometrie.v1';

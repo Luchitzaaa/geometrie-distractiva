@@ -3,7 +3,8 @@ import { onRoute, type Route } from './core/router';
 import { clear, h } from './core/dom';
 import { renderLesson } from './core/lesson-page';
 import { resetAll } from './core/progress';
-import { findChapter } from './chapters/registry';
+import { findChapter, loadAll, loadChapter, loadGlossaries } from './chapters/loader';
+import { lessonTitle } from './chapters/catalog';
 import { homePage, chapterPage, testPage, notFoundPage, mistakesPage } from './pages/pages';
 import { atelierPage, openAtelierDialog } from './atelier/atelier';
 import { fisaPage } from './pages/fisa';
@@ -16,13 +17,29 @@ import { installExplain, setLessonTitles } from './core/explain';
 registerDrawPad(openAtelierDialog);
 // „apasă ca să afli”: termenii din texte și elementele din desene
 installExplain();
-setLessonTitles((c, l) => findChapter(c)?.lessons.find((x) => x.id === l)?.title);
+setLessonTitles(lessonTitle);
 const APP = 'Matematică distractivă';
 import { reducedMotion } from './core/motion';
 
 const app = document.getElementById('app')!;
 
-function page(r: Route): { el: HTMLElement; title: string; nav: string } {
+type Page = { el: HTMLElement; title: string; nav: string };
+
+/** Aduce doar codul de care are nevoie pagina: un capitol, toate capitolele sau doar glosarul. */
+async function needs(r: Route): Promise<void> {
+  if (r.name === 'chapter' || r.name === 'lesson' || r.name === 'test') await loadChapter(r.chapter);
+  else if (r.name === 'fisa' || r.name === 'progres' || r.name === 'greseli') await loadAll();
+  else if (r.name === 'dictionar') await loadGlossaries();
+}
+
+/** Când codul paginii nu se poate descărca (fără internet, sau o versiune nouă pe server). */
+function offlinePage(): Page {
+  const retry = h('button', { type: 'button', class: 'btn' }, 'Încearcă din nou');
+  retry.addEventListener('click', () => location.reload());
+  return { el: h('div', { class: 'sec' }, h('h1', {}, 'Pagina nu s-a putut încărca'), h('p', {}, 'Verifică legătura la internet și încearcă din nou.'), retry), title: APP, nav: '' };
+}
+
+function page(r: Route): Page {
   switch (r.name) {
     case 'home':
       return { el: homePage(), title: APP, nav: 'home' };
@@ -82,7 +99,16 @@ let routeToken = 0;
 let firstRoute = true;
 onRoute(async (r) => {
   const my = ++routeToken;
-  const p = page(r);
+  let p: Page;
+  try {
+    await needs(r);
+    p = page(r);
+  } catch (error) {
+    console.error(error);
+    p = offlinePage();
+  }
+  // între timp elevul a plecat în altă parte
+  if (my !== routeToken) return;
   const swap = () => {
     clear(app);
     app.append(p.el, footer());

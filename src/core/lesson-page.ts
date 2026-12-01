@@ -13,7 +13,7 @@ import type { Chapter, LessonDef, SectionKey, QuestionGen, LessonLink } from './
 import { openExplain } from './explain';
 import { aiHelp } from './ai-help';
 import { mm } from '../math/mathml';
-import { findChapter } from '../chapters/registry';
+import { findMeta } from '../chapters/catalog';
 
 const TITLES: Record<SectionKey, string> = {
   statement: 'Ce spune regula',
@@ -296,7 +296,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
               'ul',
               { class: 'links' },
               ...items.map((k) => {
-                const c = findChapter(k.chapter);
+                const c = findMeta(k.chapter);
                 const l = c?.lessons.find((x) => x.id === k.lesson);
                 if (!c || !l) return h('li', {}, k.why);
                 return h('li', {}, h('a', { href: href.lesson(c.id, l.id) }, c.id === chapter.id ? l.title : `${c.title}: ${l.title}`), rich('span', ` ${k.why}`));

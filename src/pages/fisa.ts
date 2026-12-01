@@ -3,7 +3,7 @@
 import { h, rich } from '../core/dom';
 import { makeRng, freshSeed } from '../core/rng';
 import { href } from '../core/router';
-import { chapters, findChapter } from '../chapters/registry';
+import { chapters, findChapter } from '../chapters/loader';
 import { shareLinkButton } from './pages';
 import type { Chapter, Question, ExamProblem, QuestionGen } from '../core/types';
 import { num } from '../core/format';

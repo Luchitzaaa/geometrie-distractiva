@@ -4,7 +4,7 @@ import { h } from '../core/dom';
 import { allGlossary, type GlossEntry } from '../core/glossary';
 import { openExplain } from '../core/explain';
 import { href } from '../core/router';
-import { findChapter } from '../chapters/registry';
+import { findMeta as findChapter } from '../chapters/catalog';
 
 /** Pentru căutare: litere mici, fără diacritice („baza mica” găsește „baza mică”). */
 export const fold = (s: string): string =>

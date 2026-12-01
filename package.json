@@ -9,7 +9,8 @@
     "preview": "vite preview --port 4173 --strictPort",
     "test": "vitest run",
     "shots": "playwright test --trace off",
-    "share": "vite build --mode single && node scripts/single-html.mjs"
+    "share": "vite build --mode single && node scripts/single-html.mjs",
+    "catalog": "vitest run src/chapters/catalog.test.ts --mode catalog"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
