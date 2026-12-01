@@ -61,6 +61,7 @@ export function homePage(): HTMLElement {
       centerBadge(),
       h('h1', {}, 'Matematică distractivă'),
       h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
+      h('p', { class: 'hand-note' }, 'Conținuturile urmează programa școlară de matematică pentru clasele a V-a până la a VIII-a (OMEN nr. 3393/28.02.2017). Aplicația nu este un produs oficial.'),
       h('h2', { class: 'toc-head' }, 'Geometrie'),
       subjectToc(geo),
       h('h2', { class: 'toc-head' }, 'Algebră'),
@@ -124,7 +125,7 @@ export function chapterPage(c: Chapter): HTMLElement {
         'li',
         { class: st === 'de refăcut' ? 'redo' : '' },
         st === 'de refăcut' ? circled(`${i + first}`) : h('span', { class: 'n' }, `${i + first}`),
-        h('span', { class: 't' }, h('a', { href: href.lesson(c.id, l.id) }, l.title), h('span', { class: 'd' }, l.short)),
+        h('span', { class: 't' }, h('a', { href: href.lesson(c.id, l.id) }, l.title), h('span', { class: 'd' }, l.short), l.badge ? h('span', { class: 'badge' }, l.badge) : null),
         marginNote(st),
       ),
     );

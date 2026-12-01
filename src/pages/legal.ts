@@ -89,7 +89,7 @@ export function aboutPage(): HTMLElement {
       'Cine a făcut ce',
       list(
         [b('Codul'), ` (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude (AI), la cererea și după indicațiile lui ${AUTHOR}.`],
-        [b('Textele lecțiilor'), `: ${AUTHOR} le-a citit, le-a corectat și a refăcut ce nu se potrivea.`],
+        [b('Textele lecțiilor'), ` au fost scrise și corectate cu ajutorul lui Claude (un AI) și revizuite de ${AUTHOR}. Nu le-a verificat un profesor.`],
       ),
     ),
     section(

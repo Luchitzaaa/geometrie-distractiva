@@ -87,68 +87,60 @@ export function cutPieces(v: Verts): { left: Pt[] | null; right: Pt[] | null; re
 }
 
 const proof: LessonDef['proof'] = {
-  intro: 'Tăiem două triunghiuri mici și le mutăm. Trapezul devine un dreptunghi cu aceeași arie.',
+  intro: 'Transformăm trapezul într-un triunghi cu aceeași arie.',
   build(variant) {
-    const v = shapeVerts('oarecare', variant, 220, 20);
-    const T = new TrapScene(v, 'trapezul tăiat și reașezat ca dreptunghi');
-    const c = cutPieces(v);
+    const v = shapeVerts('oarecare', variant, 215, 0);
+    const T = new TrapScene(v, 'trapezul transformat într-un triunghi cu aceeași arie');
+    const M = mid(v.B, v.C);
+    // E e simetricul lui D față de M: stă pe prelungirea lui AB, la distanța b de B
+    const E = pt(2 * M.x - v.D.x, 2 * M.y - v.D.y);
     const foot = pt(v.D.x, v.A.y);
     T.seg('h', v.D, foot, 'aux dashed', 'aux');
     T.label('lh', pt(v.D.x + 9, (v.D.y + foot.y) / 2), 'h', 'lbl start');
-    T.point('M', c.M, 'M', T.center, 16).point('N', c.N, 'N', T.center, 16);
-    T.seg('pM', pt(c.M.x, v.D.y - 14), pt(c.M.x, v.A.y + 14), 'em-line dashed');
-    T.seg('pN', pt(c.N.x, v.D.y - 14), pt(c.N.x, v.A.y + 14), 'em-line dashed');
-    if (c.left) T.fill('cutL', c.left, 'piece-outline');
-    if (c.right) T.fill('cutR', c.right, 'piece-outline');
-    T.sc.add('rect', polygon(c.rect, 'piece-outline'), 'aux');
-    T.label('lLm', pt((c.M.x + c.N.x) / 2, v.D.y - 14), 'Lm', 'lbl val em');
-    // formula se scrie sub dreptunghi, pe două rânduri, după ce piesele s-au așezat
-    T.label('f1', pt((c.M.x + c.N.x) / 2, v.A.y + 24), 'aria = Lm · h', 'lbl val em write');
-    T.label('f2', pt((c.M.x + c.N.x) / 2, v.A.y + 43), '= (B + b) · h : 2', 'lbl val em write');
-    const has = (id: string) => (id === 'cutL' ? !!c.left : id === 'cutR' ? !!c.right : true);
-    const spin = async (s: typeof T.sc, id: 'cutL' | 'cutR', o: Pt, a: boolean) => {
-      if (!has(id)) return;
-      const el = s.get(id);
-      pivot(el, o);
-      await s.move(id, [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], a, 1100);
-    };
+    T.point('M', M, 'M', T.center, 16).point('E', E, 'E', T.center, 16);
+    T.seg('BE', v.B, E, 'ink-line', 'main');
+    T.seg('DE', v.D, E, 'em-line dashed');
+    T.sc.add('big', polygon([v.A, E, v.D], 'piece-outline'), 'aux');
+    T.fill('cut', [v.C, M, v.D], 'piece-outline');
+    pivot(T.sc.get('cut'), M);
+    T.ticks('tCM', v.C, M, 1).ticks('tMB', M, v.B, 1).ticks('tCD', v.C, v.D, 2, 'mark em').ticks('tBE', v.B, E, 2, 'mark em');
+    T.label('lB', pt((v.A.x + v.B.x) / 2, v.A.y + 16), 'B', 'lbl val');
+    T.label('lb', pt((v.B.x + E.x) / 2, v.A.y + 16), 'b', 'lbl val em');
+    T.label('f1', pt(200, v.A.y + 38), 'aria trapezului = aria ΔADE', 'lbl val em write');
+    T.label('f2', pt(200, v.A.y + 56), '= (B + b) · h : 2', 'lbl val em write');
     return {
       scene: T.sc,
       steps: [
         {
-          text: 'Pornim de la un trapez cu înălțimea <i>h</i>. Vrem să-l transformăm într-un dreptunghi, fără să pierdem sau să adăugăm nimic.',
-          apply: (s, a) => s.show(['h', 'lh'], a),
+          text: 'Fie <i>M</i> mijlocul laturii <i>BC</i>, iar <i>h</i> înălțimea trapezului.',
+          apply: (s, a) => s.show(['h', 'lh', 'M-dot', 'M-lbl'], a),
         },
         {
-          text: 'Luăm mijloacele laturilor neparalele, <i>M</i> și <i>N</i>. Prin fiecare ducem o perpendiculară pe baze (liniile roșii).',
+          text: 'Prelungim <i>DM</i> până taie prelungirea lui <i>AB</i> în <i>E</i>.',
           apply: async (s, a) => {
-            await s.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl'], a);
-            await s.show(['pM', 'pN'], a);
+            await s.show(['DE', 'BE', 'E-dot', 'E-lbl'], a);
+            await s.show(['big'], a);
           },
         },
         {
-          text: 'Perpendiculara prin <i>M</i> taie din trapez un triunghi mic. Îl rotim cu 180° în jurul lui <i>M</i>: intră exact în golul de partea cealaltă.',
+          text: 'Δ<i>CMD</i> ≡ Δ<i>BME</i> (cazul ULU): <i>CM</i> = <i>BM</i>, ∢<i>CMD</i> = ∢<i>BME</i> (opuse la vârf) și ∢<i>MCD</i> = ∢<i>MBE</i> (alterne interne, <i>CD</i> ∥ <i>BE</i>). Rotit cu 180° în jurul lui <i>M</i>, primul cade peste al doilea.',
           apply: async (s, a) => {
-            if (has('cutL')) await s.show(['cutL'], a);
-            // o clipă de pauză: elevul vede întâi bucata tăiată, abia apoi cum se mută
+            await s.show(['tCM', 'tMB', 'cut'], a);
             if (a) await wait(350);
-            await spin(s, 'cutL', c.M, a);
+            await s.move('cut', [{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], a, 1100);
           },
         },
         {
-          text: 'La fel în dreapta: triunghiul tăiat de perpendiculara prin <i>N</i> se rotește în jurul lui <i>N</i>.',
+          text: 'Din congruență, <i>BE</i> = <i>CD</i> = <i>b</i>. Triunghiul <i>CMD</i> a ieșit din trapez, iar <i>BME</i> a intrat în loc, deci aria trapezului = aria Δ<i>ADE</i>.',
           apply: async (s, a) => {
-            if (has('cutR')) await s.show(['cutR'], a);
-            await spin(s, 'cutR', c.N, a);
-          },
-        },
-        {
-          text: 'A ieșit un dreptunghi. Lățimea lui e chiar <i>MN</i>, adică linia mijlocie, iar înălțimea lui e <i>h</i>. Deci <b>aria = Lm · h = (B + b) · h : 2</b>.',
-          apply: async (s, a) => {
-            s.dim(['trap']);
-            await s.show(['rect'], a);
-            await s.show(['lLm'], a);
+            await s.show(['tCD', 'tBE', 'lb'], a);
             await s.show(['f1'], a);
+          },
+        },
+        {
+          text: '<i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>, iar înălțimea lui Δ<i>ADE</i> e <i>h</i>. Deci <b>aria = (<i>B</i> + <i>b</i>) · <i>h</i> : 2</b>.',
+          apply: async (s, a) => {
+            await s.show(['lB'], a);
             await s.show(['f2'], a);
           },
         },

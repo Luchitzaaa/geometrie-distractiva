@@ -185,6 +185,8 @@ export interface LessonDef {
   kind: 'full' | 'intro';
   /** Ex.: „orice trapez”, „doar la isoscel”. */
   scope?: string;
+  /** Etichetă scurtă lângă titlu, de exemplu „recapitulare, clasa a VI-a”. */
+  badge?: string;
   statement: string;
   formula?: string;
   /** Unde se vede regula în viața de zi cu zi (o comparație scurtă, pe înțelesul elevului). */

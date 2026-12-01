@@ -2,7 +2,7 @@
 // textul iese citibil, nivelul schimbă întrebarea, nimic nu pleacă singur.
 import { test, expect } from '@playwright/test';
 import { chapters } from '../../src/chapters/registry';
-import { ENABLE_AI_HELP, hasAiHelp } from '../../src/core/flags';
+import { ENABLE_AI_HELP, AI_HELP_LESSONS, hasAiHelp } from '../../src/core/flags';
 import { ASSISTANTS } from '../../src/core/ai-prompt';
 
 const ALL = chapters.flatMap((c) => c.lessons.map((l) => ({ path: `${c.id}/${l.id}`, ai: hasAiHelp(c.id, l.id) })));
@@ -23,11 +23,13 @@ test('butonul apare exact la lecțiile care îl au; testele de capitol nu îl au
   }
 });
 
-test('confidențialitatea spune unde e butonul și nu pomenește de Claude', async ({ page }) => {
+test('confidențialitatea descrie doar ce e activ și nu pomenește de Claude', async ({ page }) => {
   await page.goto('/#/confidentialitate');
-  await expect(page.locator('main')).toContainText(ENABLE_AI_HELP ? 'Butonul este la fiecare lecție.' : 'Butonul este numai la lecția „Triunghiul: elemente și clasificare”.');
-  await expect(page.locator('main')).toContainText('ChatGPT');
-  await expect(page.locator('main')).not.toContainText('Claude');
+  const main = page.locator('main');
+  if (ENABLE_AI_HELP) await expect(main).toContainText('Butonul este la fiecare lecție.');
+  else if (AI_HELP_LESSONS.length) await expect(main).toContainText('Butonul este numai la lecția');
+  else await expect(main).not.toContainText('ChatGPT'); // nicio lecție nu are butonul: pagina nu pomenește de el
+  await expect(main).not.toContainText('Claude');
 });
 
 for (const path of LESSONS) {

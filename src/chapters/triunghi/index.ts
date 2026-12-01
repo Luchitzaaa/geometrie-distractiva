@@ -12,7 +12,7 @@ import { addExtras } from '../add-extras';
 import { TRIUNGHI_EXTRAS } from './extras';
 import { TRIUNGHI_GLOSSARY } from './glossary';
 
-const lessons = addExtras(withLife('triunghi', attachPractice([introTri, sumaLesson, isoscelLesson, dreptunghicLesson, pitagoraLesson, ariaTriLesson], PRACTICE)), TRIUNGHI_EXTRAS);
+const lessons = addExtras(withLife('triunghi', attachPractice([introTri, sumaLesson, isoscelLesson, dreptunghicLesson, pitagoraLesson, ariaTriLesson], PRACTICE)), TRIUNGHI_EXTRAS).map((l, i) => (i <= 3 ? { ...l, badge: 'recapitulare, clasa a VI-a' } : l));
 
 export const triunghi: Chapter = {
   id: 'triunghi',
@@ -23,7 +23,7 @@ export const triunghi: Chapter = {
   lessons,
   glossary: TRIUNGHI_GLOSSARY,
   notes: [
-    { text: 'Lecțiile 1-3 sunt din clasa a VI-a. Pitagora cu demonstrație și aria vin în clasa a VII-a.' },
+    { text: 'Lecțiile 0-3 sunt din clasa a VI-a (recapitulare). Pitagora cu reciproca și aria vin în clasa a VII-a; în clasa a VI-a Pitagora se învață fără demonstrație.' },
     { text: 'Lecțiile 3 și 4 merg doar la triunghiul dreptunghic.', red: true },
   ],
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

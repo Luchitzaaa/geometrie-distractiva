@@ -218,7 +218,7 @@ export const thalesLesson: LessonDef = {
   scope: 'paralelă la o latură',
   statement: `<p>${g('paralele-echidistante', 'Paralelele echidistante')} (la distanțe egale) taie pe orice secantă segmente egale.</p>
     <p>${g('teorema-thales', 'Teorema lui Thales')}: o paralelă la o latură a unui triunghi, care taie celelalte două laturi, determină pe ele <b>segmente proporționale</b>.</p>
-    <p>Pe amândouă le folosim fără demonstrație, cum cere programa.</p>`,
+    <p>Pe amândouă le folosim fără demonstrație, cum cere programa clasei a VII-a.</p>`,
   formula: 'MN ∥ BC ⇒ AM/MB = AN/NC',
   margin: { statement: 'Merg și AM/AB = AN/AC, și MB/AB = NC/AC.', pitfalls: 'Aceeași ordine pe ambele laturi.' },
   explore: {

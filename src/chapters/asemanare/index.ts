@@ -5,6 +5,7 @@ import { calc, cutSketch, side, ratioText } from './kit';
 import { segmenteLesson, thalesLesson, reciprocaLesson } from './lessons/thales';
 import { fundamentalaLesson, criteriiLesson } from './lessons/triunghiuri';
 import { ariiLesson } from './lessons/arii';
+import { apropiereLesson } from './lessons/apropiere';
 import { addExtras } from '../add-extras';
 import { ASEMANARE_EXTRAS } from './extras';
 import { ASEMANARE_GLOSSARY } from './glossary';
@@ -169,6 +170,28 @@ const feArii: QuestionGen = {
   },
 };
 
+const feApropiere: QuestionGen = {
+  id: 'ap-fe',
+  make(rng) {
+    const h = rng.pick([1, 1.5, 2]);
+    const u = rng.pick([2, 3, 4]);
+    const k = rng.pick([3, 4, 5, 6]);
+    const nm = (v: number) => String(v).replace('.', ',');
+    return {
+      type: 'find-error',
+      prompt: `<p>Un băț de ${nm(h)} m are umbra de ${nm(u)} m, iar un copac are, în același moment, umbra de ${nm(u * k)} m. Ana caută înălțimea copacului.</p>`,
+      steps: ['Triunghiurile băț-umbră și copac-umbră sunt asemenea.', `Adună diferența umbrelor: ${nm(h)} + (${nm(u * k)} − ${nm(u)}) = ${nm(h + u * k - u)} m.`, `Răspunde: ${nm(h + u * k - u)} m.`],
+      wrongIndex: 1,
+      reasons: reasons(
+        'Asemănarea păstrează raportul, nu diferența.',
+        ['Triunghiurile nu sunt asemenea.', 'Sunt: razele soarelui sunt paralele și bățul, ca și copacul, stă drept.'],
+        ['Umbrele nu se pot compara.', 'Se pot, cu același tip de măsurătoare.'],
+      ),
+      explain: calc(`${nm(u * k)} : ${nm(u)} = ${k}, ${nm(h)} · ${k} = ${nm(h * k)} m`),
+    };
+  },
+};
+
 const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'segmente-proportionale': { findError: [feSegmente] },
   'teorema-lui-thales': { findError: [feThales] },
@@ -176,16 +199,17 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'teorema-fundamentala': { findError: [feFund], multi: [multiAsemanare], exam: [enAsemanare] },
   'criterii-de-asemanare': { findError: [feCriterii], exam: [enLul] },
   'raportul-ariilor': { findError: [feArii] },
+  'aproximarea-distantelor': { findError: [feApropiere] },
 };
 
-const lessons = addExtras(withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson, ariiLesson], PRACTICE)), ASEMANARE_EXTRAS);
+const lessons = addExtras(withLife('asemanare', attachPractice([segmenteLesson, thalesLesson, reciprocaLesson, fundamentalaLesson, criteriiLesson, ariiLesson, apropiereLesson], PRACTICE)), ASEMANARE_EXTRAS);
 
 export const asemanare: Chapter = {
   id: 'asemanare',
   title: 'Asemănarea triunghiurilor',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare și raportul ariilor.',
+  blurb: 'Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare, raportul ariilor și aproximarea distanțelor.',
   lessons,
   glossary: ASEMANARE_GLOSSARY,
   notes: [{ text: 'Asemenea înseamnă aceeași formă, nu neapărat aceeași mărime.' }, { text: 'Rapoartele se scriu în aceeași ordine pe ambele părți.', red: true }],

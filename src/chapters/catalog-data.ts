@@ -14,7 +14,8 @@ export const CATALOG_DATA: ChapterMeta[] = [
     "kind": "intro",
     "exercises": 3,
     "proof": true,
-    "quiz": true
+    "quiz": true,
+    "badge": "recapitulare, clasa a VI-a"
    },
    {
     "id": "suma-unghiurilor",
@@ -22,7 +23,8 @@ export const CATALOG_DATA: ChapterMeta[] = [
     "kind": "full",
     "exercises": 3,
     "proof": true,
-    "quiz": true
+    "quiz": true,
+    "badge": "recapitulare, clasa a VI-a"
    },
    {
     "id": "triunghiul-isoscel",
@@ -30,7 +32,8 @@ export const CATALOG_DATA: ChapterMeta[] = [
     "kind": "full",
     "exercises": 3,
     "proof": true,
-    "quiz": true
+    "quiz": true,
+    "badge": "recapitulare, clasa a VI-a"
    },
    {
     "id": "triunghiul-dreptunghic",
@@ -38,7 +41,8 @@ export const CATALOG_DATA: ChapterMeta[] = [
     "kind": "full",
     "exercises": 3,
     "proof": true,
-    "quiz": true
+    "quiz": true,
+    "badge": "recapitulare, clasa a VI-a"
    },
    {
     "id": "teorema-lui-pitagora",
@@ -325,7 +329,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "asemanare",
   "title": "Asemănarea triunghiurilor",
-  "blurb": "Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare și raportul ariilor.",
+  "blurb": "Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare, raportul ariilor și aproximarea distanțelor.",
   "ready": true,
   "lessons": [
    {
@@ -371,6 +375,14 @@ export const CATALOG_DATA: ChapterMeta[] = [
    {
     "id": "raportul-ariilor",
     "title": "Raportul ariilor a două triunghiuri asemenea",
+    "kind": "full",
+    "exercises": 3,
+    "proof": true,
+    "quiz": true
+   },
+   {
+    "id": "aproximarea-distantelor",
+    "title": "Aproximarea distanțelor cu asemănarea",
     "kind": "full",
     "exercises": 3,
     "proof": true,
@@ -458,6 +470,14 @@ export const CATALOG_DATA: ChapterMeta[] = [
     "quiz": true
    },
    {
+    "id": "scoaterea-factorilor",
+    "title": "Scoaterea factorilor de sub radical",
+    "kind": "full",
+    "exercises": 3,
+    "proof": true,
+    "quiz": true
+   },
+   {
     "id": "compararea-numerelor",
     "title": "Compararea și ordonarea numerelor reale",
     "kind": "full",
@@ -468,14 +488,6 @@ export const CATALOG_DATA: ChapterMeta[] = [
    {
     "id": "modulul",
     "title": "Modulul unui număr real",
-    "kind": "full",
-    "exercises": 3,
-    "proof": true,
-    "quiz": true
-   },
-   {
-    "id": "scoaterea-factorilor",
-    "title": "Scoaterea factorilor de sub radical",
     "kind": "full",
     "exercises": 3,
     "proof": true,

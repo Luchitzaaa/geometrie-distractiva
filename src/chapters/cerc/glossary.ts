@@ -46,7 +46,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     short: 'Cele două arce rămase între două coarde paralele, de o parte și de alta. Sunt egale.',
     long: 'Dacă AB ∥ CD și arcul AC are 70°, atunci și arcul BD are 70°.',
     why: 'Secanta AD face cu cele două coarde unghiuri alterne interne egale, iar fiecare este jumătate din unul dintre arce.',
-    alt: 'Dintr-o pizza tai cu două linii paralele: cele două margini rotunjite dintre tăieturi sunt la fel de lungi.',
+    alt: 'Tai o pizza cu două linii paralele: bucățile de margine rotunjită din stânga și din dreapta dintre tăieturi sunt la fel de lungi.',
     see: [at('coarde-egale-paralele')],
   },
   {

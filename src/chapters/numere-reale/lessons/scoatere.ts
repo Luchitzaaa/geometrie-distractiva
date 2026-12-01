@@ -345,6 +345,18 @@ export const scoatereLesson: LessonDef = {
         `Deci ${mm('√(a²·b) = a√b')}.`,
       ],
     },
+    {
+      title: 'De ce √2 nu e o fracție',
+      tag: 'în plus',
+      ipoteza: 'Presupunem √2 = <i>p</i>/<i>q</i>, cu fracția ireductibilă.',
+      concluzie: 'Contradicție: √2 nu se poate scrie ca fracție.',
+      pasi: [
+        'Ridicăm la pătrat: <i>p</i>² = 2<i>q</i>².',
+        '<i>p</i>² e par, deci și <i>p</i> e par (pătratul unui număr impar e impar). Scriem <i>p</i> = 2<i>k</i>.',
+        'Atunci 4<i>k</i>² = 2<i>q</i>², deci <i>q</i>² = 2<i>k</i>², iar <i>q</i> e par.',
+        'Atunci <i>p</i> și <i>q</i> se împart amândouă la 2, ceea ce contrazice faptul că fracția e ireductibilă.',
+      ],
+    },
   ],
   example: ex,
   pitfalls: [
@@ -375,6 +387,7 @@ export const scoatereLesson: LessonDef = {
     needs: [
       { chapter: 'dreptunghi-patrat', lesson: 'patratul', why: ': aria pătratului e latura la pătrat, iar radicalul face drumul invers.' },
     ],
+    next: [{ chapter: 'numere-reale', lesson: 'compararea-numerelor', why: ': acolo introduci factorul sub radical ca să compari radicali.' }],
     related: [
       { chapter: 'triunghi', lesson: 'teorema-lui-pitagora', why: ': acolo apar lungimi ca √50, pe care le scrii 5√2.' },
       { chapter: 'dreptunghi-patrat', lesson: 'patratul', why: ': diagonala pătratului este l√2.' },

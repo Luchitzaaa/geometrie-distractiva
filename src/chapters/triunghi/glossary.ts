@@ -102,7 +102,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     id: 'baza-isoscel',
     title: 'baza triunghiului isoscel',
     aliases: ['baza'],
-    short: 'Latura care nu e egală cu celelalte două. Unghiurile de la capetele ei sunt egale.',
+    short: 'Latura care nu face parte din perechea de laturi egale. Unghiurile de la capetele ei sunt egale.',
     long: 'Dacă AB = AC = 7 cm și BC = 4 cm, baza este BC, chiar dacă în desen nu stă jos.',
     alt: 'La un umeraș, bara de jos este baza, iar cele două brațe sunt laturile egale.',
     see: [at('triunghiul-isoscel')],

@@ -47,7 +47,7 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['OA', 'OC', 'tOA', 'tOC'], a),
         },
         {
-          text: 'Δ<i>OMA</i> și Δ<i>ONC</i> sunt dreptunghice în <i>M</i> și <i>N</i>, au ipotenuzele egale și câte o catetă egală: sunt congruente.',
+          text: 'Δ<i>OMA</i> și Δ<i>ONC</i> sunt dreptunghice în <i>M</i> și <i>N</i>, au ipotenuzele egale (<i>OA</i> = <i>OC</i>) și câte o catetă egală (<i>OM</i> = <i>ON</i>): sunt congruente.',
           apply: (s, a) => s.show(['f1', 'f2'], a),
         },
         {
@@ -100,10 +100,14 @@ function parallelSketch(up: number, down: number, notes: { AB?: string; CD?: str
 
 /** Arcele AB și CD (fără celelalte două puncte), din 10 în 10 grade, cu restul cercului împărțit în două arce egale. */
 function arcs(rng: Parameters<QuestionGen['make']>[0]): { x: number; y: number; side: number } {
-  const x = 10 * rng.int(4, 14);
-  let y = 10 * rng.int(4, 14);
-  if (((x + y) / 10) % 2) y += 10;
-  return { x, y, side: (360 - x - y) / 2 };
+  for (;;) {
+    const x = 10 * rng.int(4, 14);
+    const y = 10 * rng.int(4, 14);
+    const rest = 360 - x - y;
+    // AB și CD diferite, suma pară (jumătatea iese întreagă), iar restul nu iese egal cu AB sau CD
+    if (((x + y) / 10) % 2 || x === y || rest === x || rest === y || rest / 2 === x || rest / 2 === y) continue;
+    return { x, y, side: rest / 2 };
+  }
 }
 
 const exercises: ExerciseGen[] = [
@@ -121,8 +125,8 @@ const exercises: ExerciseGen[] = [
           { value: h, msg: `${h} cm este jumătatea coardei.` },
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
-        hints: ['Ce știi despre coardele egal depărtate de centru?', `Află jumătatea coardei: ${r}² − ${d}².`, `Jumătatea este ${h} cm.`],
-        explain: `<p>${calc(`(CD : 2)² = ${r * r} − ${d * d} = ${h * h}`)}${calc(`CD = ${2 * h} cm`)} La fel are și <i>AB</i>.</p>`,
+        hints: ['Ce știi despre coardele egal depărtate de centru?', `Află jumătatea coardei: (CD : 2)² = ${r}² − ${d}².`, `Jumătatea este ${h} cm.`],
+        explain: `<p>${calc(`(CD : 2)² = ${r * r} − ${d * d} = ${h * h}`)}<br>${calc(`CD = ${2 * h} cm`)}<br>La fel are și <i>AB</i>.</p>`,
       };
     },
   },
@@ -140,8 +144,8 @@ const exercises: ExerciseGen[] = [
           { value: d, msg: 'Aceasta este distanța de la centru la o singură coardă.' },
           { value: 2 * (r - h), msg: 'Se scad pătratele, nu lungimile.' },
         ],
-        hints: ['Coardele egale sunt la aceeași distanță de centru.', `Distanța la o coardă: d² = ${r}² − ${h}².`, `d = ${d} cm. Mai sunt două coarde.`],
-        explain: `<p>${calc(`d² = ${r * r} − ${h * h} = ${d * d}, d = ${d} cm`)} Între coarde: ${calc(`2 · ${d} = ${2 * d} cm`)}</p>`,
+        hints: ['Coardele egale sunt la aceeași distanță de centru.', `Distanța la o coardă: d² = ${r}² − ${h}².`, `d = ${d} cm. Coardele sunt de o parte și de alta a centrului, deci adună cele două distanțe.`],
+        explain: `<p>${calc(`d² = ${r * r} − ${h * h} = ${d * d}, d = ${d} cm`)}<br>Între coarde: ${calc(`2 · ${d} = ${2 * d} cm`)}</p>`,
       };
     },
   },
@@ -225,14 +229,13 @@ export const coardeEgaleLesson: LessonDef = {
   kind: 'full',
   scope: 'în același cerc',
   statement: `
-    <p>${g('coarde-egal-departate', 'Coarde egal depărtate de centru')}: dacă două coarde ale unui cerc sunt la aceeași distanță de centru, atunci <b>sunt egale</b>.</p>
-    <p>${g('arce-intre-paralele', 'Arcele cuprinse între coarde paralele')} <b>sunt egale</b>: dacă <i>AB</i> ∥ <i>CD</i>, cu <i>C</i> de aceeași parte cu <i>A</i>, atunci arcul <i>AC</i> = arcul <i>BD</i>.</p>
-    <p><b>În plus:</b> și invers, coardele egale sunt la aceeași distanță de centru.</p>`,
+    <p>${g('coarde-egal-departate', 'Coarde egal depărtate de centru')}: într-un cerc, două coarde aflate la aceeași distanță de centru <b>sunt egale</b>. Și invers: coardele egale sunt la aceeași distanță de centru.</p>
+    <p>${g('arce-intre-paralele', 'Arcele cuprinse între coarde paralele')} <b>sunt egale</b>: dacă <i>AB</i> ∥ <i>CD</i>, iar punctele sunt pe cerc în ordinea <i>A</i>, <i>B</i>, <i>D</i>, <i>C</i>, atunci arcul <i>AC</i> = arcul <i>BD</i>.</p>`,
   formula: 'OM = ON ⇒ AB = CD',
   margin: {
-    statement: 'Amândouă proprietățile se aplică în același cerc.',
+    statement: 'Amândouă proprietățile se aplică în același cerc (prima merge și în cercuri cu raze egale).',
     explore: 'Coardele rămân paralele oricum ai trage.',
-    pitfalls: 'Arcele „dintre” coarde sunt cele din lateral, nu cele de deasupra și de dedesubt.',
+    pitfalls: 'Arcele „dintre” coarde sunt cele din stânga și din dreapta, nu cele de sus și de jos, care sunt tăiate de câte o coardă.',
   },
   explore: {
     title: 'Două coarde paralele',
@@ -283,21 +286,20 @@ export const coardeEgaleLesson: LessonDef = {
       concluzie: 'arcul <i>AC</i> = arcul <i>BD</i>.',
       pasi: [
         'Ducem coarda <i>AD</i>.',
-        '∢<i>BAD</i> = ∢<i>ADC</i> (unghiuri alterne interne: <i>AB</i> ∥ <i>CD</i>, secanta <i>AD</i>).',
-        '∢<i>BAD</i> este unghi înscris, deci este jumătate din arcul <i>BD</i>.',
-        '∢<i>ADC</i> este unghi înscris, deci este jumătate din arcul <i>AC</i>.',
+        '∢<i>BAD</i> = ∢<i>ADC</i> (unghiuri alterne interne: <i>AB</i> ∥ <i>CD</i>, secanta <i>AD</i>; <i>B</i> și <i>C</i> sunt de o parte și de alta a lui <i>AD</i>).',
+        '∢<i>BAD</i> este unghi înscris și cuprinde arcul <i>BD</i>, deci este jumătate din el.',
+        '∢<i>ADC</i> este unghi înscris și cuprinde arcul <i>AC</i>, deci este jumătate din el.',
         'Unghiurile fiind egale, arcul <i>AC</i> = arcul <i>BD</i>.',
       ],
     },
     {
       title: 'Coardele egale sunt egal depărtate de centru',
-      tag: 'în plus: reciproca',
       ipoteza: '<i>AB</i> = <i>CD</i>, <i>OM</i> ⊥ <i>AB</i>, <i>ON</i> ⊥ <i>CD</i>.',
       concluzie: '<i>OM</i> = <i>ON</i>.',
       pasi: [
         '<i>M</i> și <i>N</i> sunt mijloacele coardelor, deci <i>AM</i> = <i>AB</i> : 2 = <i>CD</i> : 2 = <i>CN</i>.',
         '<i>OA</i> = <i>OC</i> (raze).',
-        'Δ<i>OMA</i> ≡ Δ<i>ONC</i> (cazul ipotenuză-catetă).',
+        'Δ<i>OMA</i> ≡ Δ<i>ONC</i> (cazul ipotenuză-catetă: <i>OA</i> = <i>OC</i> și <i>AM</i> = <i>CN</i>).',
         'Deci <i>OM</i> = <i>ON</i>.',
       ],
     },
@@ -305,7 +307,7 @@ export const coardeEgaleLesson: LessonDef = {
   example: {
     problem: '<p>Coardele <i>AB</i> și <i>CD</i> sunt paralele. Arcul <i>AB</i> (fără <i>C</i> și <i>D</i>) are 80°, iar arcul <i>CD</i> (fără <i>A</i> și <i>B</i>) are 120°. Află arcul <i>AC</i> și unghiul <i>ADC</i>.</p>',
     figure: () => parallelSketch(40, 60, { AB: '80°', CD: '120°', AC: '?' }, true),
-    steps: [`Pentru arcele din lateral rămân: ${calc('360° − 80° − 120° = 160°')}`, `Ele sunt egale: ${calc('AC = BD = 160° : 2 = 80°')}`, `Unghiul <i>ADC</i> este înscris și cuprinde arcul <i>AC</i>: ${calc('∢ADC = 80° : 2 = 40°')}`],
+    steps: [`Pentru cele două arce din lateral rămân: ${calc('360° − 80° − 120° = 160°')}`, `Ele sunt egale: ${calc('AC = BD = 160° : 2 = 80°')}`, `Unghiul <i>ADC</i> este înscris și cuprinde arcul <i>AC</i>: ${calc('∢ADC = 80° : 2 = 40°')}`],
     answer: 'Răspuns: <span class="mono">arcul AC = 80°, ∢ADC = 40°</span>.',
   },
   pitfalls: [

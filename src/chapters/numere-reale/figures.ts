@@ -79,7 +79,7 @@ export function squareAndAxis(host: HTMLElement): void {
     else {
       const f = closestFraction(n);
       const lo = Math.floor(r);
-      info.innerHTML = `${mm(`√${n}`)} e între ${lo} și ${lo + 1}, aproximativ ${num(r, 3)}. Cea mai apropiată fracție cu numitorul până la 12 este ${mm(`${f.p}/${f.q}`)}, dar pătratul ei e ${mm(`${f.p * f.p}/${f.q * f.q}`)}, nu ${n}. Orice numitor ai alege, pătratul fracției nu iese exact: numărul e <b>irațional</b>.`;
+      info.innerHTML = `${mm(`√${n}`)} e între ${lo} și ${lo + 1}, aproximativ ${num(r, 3)}. Cea mai apropiată fracție cu numitorul până la 12 este ${mm(`${f.p}/${f.q}`)}, dar pătratul ei e ${mm(`${f.p * f.p}/${f.q * f.q}`)}, nu ${n}. Orice numitor ai alege, pătratul unei fracții nu iese exact ${n}: numărul e <b>irațional</b>.`;
     }
   };
   const sl = slider('n', 1, 50, n, (v) => {

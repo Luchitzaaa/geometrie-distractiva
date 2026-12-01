@@ -49,6 +49,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
       h('p', { class: 'crumbs' }, h('a', { href: href.chapter(chapter.id) }, chapter.title), ` · lecția ${chapter.lessons[0].kind === 'intro' ? idx : idx + 1}`),
       h('h1', {}, lesson.title),
       lesson.scope ? h('p', { class: 'scope' }, lesson.scope) : null,
+      lesson.badge ? h('p', { class: 'badge' }, lesson.badge) : null,
     ),
   );
 
@@ -252,7 +253,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   practiceList(pr?.draw, 'Fără desen dat', 'Desenul îl faci tu, în atelier. Abia apoi calculezi.');
   if (pr?.exam?.length) {
     const exams = pr.exam;
-    section(null, 'Ca la Evaluarea Națională', () => {
+    section(null, 'Problemă cu barem', () => {
       const box = h('div', { class: 'practice' });
       exams.forEach((g, i) => box.appendChild(renderExam(g, i + 1, (got, total) => progress.recordExam(chapter.id, lesson.id, g.id, got / total))));
       return [box];

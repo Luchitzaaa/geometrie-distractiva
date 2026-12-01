@@ -194,8 +194,8 @@ export const scenes = {
     extras: ['h'],
   }),
   scara: trapScene({
-    title: 'O scară sprijinită între două polițe',
-    intro: 'Podeaua și polița de sus sunt paralele, iar scara le taie pe amândouă. Mută piciorul scării și vezi unghiurile de la capetele ei.',
+    title: 'O scândură sprijinită între două polițe',
+    intro: 'O scândură sprijinită oblic între două polițe paralele. Polițele sunt paralele, iar scândura le taie pe amândouă. Mută piciorul scândurii și vezi unghiurile de la capetele ei.',
     start: { B: 20, b: 10, h: 15, off: 6 },
     sliders: [
       ['off', 'cât e înclinată', 1, 9],

@@ -156,11 +156,12 @@ const critProof: ProofDef = {
     return {
       scene: P.sc,
       steps: [
-        { text: 'Știm: ∢<i>A</i> = ∢<i>D</i> și ∢<i>B</i> = ∢<i>E</i>, iar <i>DE</i> &lt; <i>AB</i>.', why: 'Notăm datele, ca să știm ce putem folosi.', apply: (s2, a) => s2.show(['def', 'D-dot', 'D-lbl', 'E-dot', 'E-lbl', 'F-dot', 'F-lbl', 'aA', 'aD', 'aB', 'aE'], a) },
+        { text: 'Știm: ∢<i>A</i> = ∢<i>D</i> și ∢<i>B</i> = ∢<i>E</i>. Presupunem întâi că <i>DE</i> &lt; <i>AB</i>; celelalte cazuri le tratăm la sfârșit.', why: 'Notăm datele, ca să știm ce putem folosi.', apply: (s2, a) => s2.show(['def', 'D-dot', 'D-lbl', 'E-dot', 'E-lbl', 'F-dot', 'F-lbl', 'aA', 'aD', 'aB', 'aE'], a) },
         { text: 'Luăm <i>M</i> pe <i>AB</i> cu <i>AM</i> = <i>DE</i> și ducem <i>MN</i> ∥ <i>BC</i>.', why: 'Așa construim în triunghiul mare un triunghi despre care știm că e asemenea cu el.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
         { text: 'Δ<i>AMN</i> ∼ Δ<i>ABC</i>.', why: 'Teorema fundamentală a asemănării.', apply: (s2, a) => s2.show(['t'], a) },
         { text: 'Δ<i>AMN</i> ≡ Δ<i>DEF</i> (cazul ULU).', why: '∢A = ∢D, AM = DE și ∢AMN = ∢B = ∢E, ca unghiuri corespondente.', apply: () => undefined },
         { text: '<b>Deci Δ<i>DEF</i> ∼ Δ<i>ABC</i>.</b>', why: 'Un triunghi congruent cu unul asemenea cu ABC este și el asemenea cu ABC.', apply: () => undefined },
+        { text: 'Dacă <i>DE</i> &gt; <i>AB</i>, schimbi rolul triunghiurilor, iar raportul de asemănare devine inversul. Dacă <i>DE</i> = <i>AB</i>, triunghiurile sunt congruente (cazul ULU), deci asemenea, cu raportul 1.', why: 'Cazurile rămase se reduc la cel demonstrat.', apply: () => undefined },
       ],
     };
   },
@@ -203,7 +204,7 @@ export const criteriiLesson: LessonDef = {
   scope: 'orice două triunghiuri',
   statement: `<p>Ca să arăți că două triunghiuri sunt asemenea, ajunge unul dintre ${g('criteriu-asemanare', 'criteriile de asemănare')}:</p>
     <p><b>UU:</b> două unghiuri respectiv egale.<br><b>LUL:</b> două laturi proporționale și unghiul dintre ele egal.<br><b>LLL:</b> toate cele trei laturi proporționale.</p>
-    <p>Mai jos demonstrăm criteriul UU. Pe celelalte două le folosim aici fără demonstrație.</p>`,
+    <p>Mai jos demonstrăm criteriul UU. LUL și LLL sunt doar enunțate, fără demonstrație.</p>`,
   formula: 'UU · LUL · LLL',
   margin: { statement: 'La UU nu ai nevoie de nicio lungime.', pitfalls: 'La LUL, unghiul e între cele două laturi.' },
   explore: {
@@ -274,6 +275,24 @@ export const criteriiLesson: LessonDef = {
   quiz: [
     { id: 'cr-q-uu', make: (rng) => { const a = rng.int(40, 70); const b = rng.int(30, 60); return choiceQ(`<p>Un triunghi are unghiurile ${a}° și ${b}°, altul ${b}° și ${180 - a - b}°. Sunt asemenea?</p>`, 'da, UU', [['nu', 'Al treilea unghi al celui de-al doilea este ' + a + '°.'], ['nu se poate ști fără laturi', 'La UU nu ai nevoie de laturi.']], 'Au aceleași trei unghiuri.'); } },
     { id: 'cr-q-ech', make: () => choiceQ('<p>Oricare două triunghiuri echilaterale sunt:</p>', 'asemenea', [['congruente', 'Pot avea laturi diferite.'], ['nici una, nici alta', 'Au toate unghiurile de 60°.']], 'Toate unghiurile au 60°.') },
+    {
+      id: 'cr-q-lul',
+      make: (rng) => {
+        const x = rng.int(2, 6);
+        const y = x + rng.int(1, 4);
+        const k = rng.pick([2, 3]);
+        const a = rng.pick([40, 50, 60, 70]);
+        return choiceQ(`<p>Δ<i>ABC</i> are <i>AB</i> = ${x} cm, <i>AC</i> = ${y} cm și ∢<i>A</i> = ${a}°. Δ<i>DEF</i> are <i>DE</i> = ${k * x} cm, <i>DF</i> = ${k * y} cm și ∢<i>D</i> = ${a}°. Sunt asemenea?</p>`, 'da, LUL', [['nu, laturile nu sunt egale', 'Asemenea nu înseamnă congruente: laturile pot diferi, dar sunt proporționale.'], ['nu se poate ști fără a treia latură', 'La LUL ajung două laturi proporționale și unghiul dintre ele.']], `<i>AB</i>/<i>DE</i> = <i>AC</i>/<i>DF</i> = 1/${k}, iar unghiul dintre ele e același.`);
+      },
+    },
+    {
+      id: 'cr-q-lll',
+      make: (rng) => {
+        const a = rng.int(3, 6);
+        const k = rng.pick([2, 3]);
+        return choiceQ(`<p>Un triunghi are laturile ${a}, ${a + 1}, ${a + 2} cm, altul ${k * a}, ${k * (a + 1)}, ${k * (a + 2)} cm. Sunt asemenea?</p>`, 'da, LLL', [['nu, laturile sunt diferite', 'Contează raportul: toate cele trei laturi sunt înmulțite cu același număr.'], ['nu, unghiurile nu sunt date', 'La LLL nu ai nevoie de unghiuri.']], `Toate rapoartele sunt egale cu ${k}.`);
+      },
+    },
     { id: 'cr-q-nu', make: () => choiceQ('<p>Care NU este criteriu de asemănare?</p>', 'o latură proporțională și un unghi egal', [['UU', 'Este criteriu.'], ['LLL', 'Este criteriu.']], 'O singură pereche de laturi nu ajunge.') },
   ],
   lifeScene: roofs,

@@ -54,7 +54,7 @@ const proof: ProofDef = {
           apply: (s, an) => s.show(['P-dot', 'P-lbl', 'A-dot', 'A-lbl', 'C-dot', 'C-lbl', 'PA', 'PC', 'arcAC', 'aP'], an),
         },
         {
-          text: 'Ducem diametrul <i>PD</i>, prin centrul <i>O</i>. El împarte unghiul în ∢<i>APD</i> și ∢<i>DPC</i>.',
+          text: 'Ducem diametrul <i>PD</i>, prin centrul <i>O</i>. Dacă <i>O</i> e în interiorul unghiului, <i>PD</i> îl împarte în ∢<i>APD</i> și ∢<i>DPC</i>.',
           apply: (s, an) => s.show(['PD', 'O-dot', 'O-lbl', 'D-dot', 'D-lbl'], an),
         },
         {
@@ -256,6 +256,20 @@ export const inscrisLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Celelalte două cazuri: centrul pe o latură sau în afara unghiului',
+      tag: 'în plus',
+      ipoteza: 'Unghiul înscris ∢<i>APC</i>, cu centrul <i>O</i> pe o latură sau în afara unghiului.',
+      concluzie: '∢<i>APC</i> = arcul <i>AC</i> : 2.',
+      pasi: [
+        'Demonstrația de mai sus e făcută pentru cazul în care centrul e în interiorul unghiului; celelalte două cazuri se reduc la ea.',
+        'Centrul pe o latură: dacă <i>PC</i> e diametru, ∢<i>APC</i> e chiar cazul din pașii 3 și 4 (triunghiul <i>OAP</i> e isoscel, iar ∢<i>AOC</i> e exterior), deci ∢<i>APC</i> = arcul <i>AC</i> : 2.',
+        'Centrul în afara unghiului: ducem diametrul <i>PD</i>. Dacă <i>A</i> e între <i>D</i> și <i>C</i> pe arc, ∢<i>APC</i> = ∢<i>DPC</i> − ∢<i>DPA</i>.',
+        'Fiecare dintre ele e jumătate din arcul lui (cazul precedent), deci ∢<i>APC</i> = (arcul <i>DC</i> − arcul <i>DA</i>) : 2 = arcul <i>AC</i> : 2.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {

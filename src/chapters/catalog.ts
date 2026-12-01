@@ -11,6 +11,7 @@ export interface LessonMeta {
   exercises: number;
   proof: boolean;
   quiz: boolean;
+  badge?: string;
 }
 
 export interface ChapterMeta {
@@ -22,7 +23,7 @@ export interface ChapterMeta {
   lessons: LessonMeta[];
 }
 
-export const toLessonMeta = (l: LessonDef): LessonMeta => ({ id: l.id, title: l.title, kind: l.kind, exercises: l.exercises?.length ?? 0, proof: !!l.proof, quiz: !!l.quiz?.length });
+export const toLessonMeta = (l: LessonDef): LessonMeta => ({ id: l.id, title: l.title, kind: l.kind, exercises: l.exercises?.length ?? 0, proof: !!l.proof, quiz: !!l.quiz?.length, ...(l.badge ? { badge: l.badge } : {}) });
 
 export const toMeta = (c: Chapter): ChapterMeta => ({
   id: c.id,

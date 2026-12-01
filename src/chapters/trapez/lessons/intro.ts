@@ -242,7 +242,7 @@ export const intro: LessonDef = {
     <p>Un <b>trapez</b> e un patrulater cu <b>două laturi paralele</b>, iar celelalte două <b>nu sunt paralele</b>.</p>
     <p>Laturile paralele se numesc <b>baze</b>. Cea mai lungă e <b>baza mare</b>, notată <i>B</i>, iar cea mai scurtă e <b>baza mică</b>, notată <i>b</i>.
     Celelalte două sunt <b>laturile neparalele</b>.</p>
-    <p><b>Înălțimea</b>, notată <i>h</i>, e distanța dintre baze: segmentul dus perpendicular dintr-o bază pe cealaltă.</p>
+    <p><b>Înălțimea</b>, notată <i>h</i>, e distanța dintre baze: lungimea unui segment perpendicular pe ambele baze.</p>
     <p>Peste tot în capitol notăm trapezul <i>ABCD</i>, cu <i>AB</i> ∥ <i>CD</i>: <i>AB</i> e baza mare, jos, iar <i>CD</i> e baza mică, sus.
     Unghiurile le scriem cu semnul ∢, de exemplu ∢<i>A</i>, ca să nu le încurcăm cu baza <i>B</i>.</p>`,
   margin: {

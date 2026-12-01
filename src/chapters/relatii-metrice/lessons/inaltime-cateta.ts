@@ -266,7 +266,7 @@ const rope: LifeScene = {
       label: 'triunghi făcut din sfoară',
       hint: 'schimbă latura a treia',
       grid: false,
-      controls: [slider('a treia latură (m)', 4.5, 6, c, (v) => ((c = v), draw()), num, 0.5)],
+      controls: [slider('a treia latură (m)', 4.5, 5.5, c, (v) => ((c = v), draw()), num, 0.1)],
       render(bd, info) {
         const k = 44;
         const A = pt(180, 190);

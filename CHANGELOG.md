@@ -2,6 +2,12 @@
 
 ## 1 decembrie 2026
 
+- Corecturile autorului din fișierul „de corectat”: lecțiile noi, locurile nesigure, notițele de pe margine și hotărârile din partea a treia.
+- Lecție nouă, „Aproximarea distanțelor cu asemănarea”, ultima din capitolul Asemănarea.
+- Demonstrația ariei trapezului merge la orice trapez (mijlocul laturii BC și triunghiul ADE).
+- La numerele reale, „Scoaterea factorilor” vine înaintea lecției „Compararea”.
+- Triunghiul, lecțiile 0-3, au eticheta „recapitulare, clasa a VI-a”; pe prima pagină apare programa după care urmează conținuturile.
+- Butonul spre ChatGPT nu mai e la nicio lecție (steagul rămâne oprit); „Despre” și README spun că textele au fost scrise cu ajutorul lui Claude și revizuite de autor.
 - Atelier: segmentul se desenează prin tragere (capetele se prind de puncte și de pătrățele, lungimea se vede cât tragi, un singur pas la Anulează); la Paralelă și Perpendiculară tragi de pe segment până la punct. „Două atingeri” păstrează felul vechi.
 - Corectat acordul „de 64 de ori” (numere de la 20 în sus).
 - Corecturile autorului la lecția „Raportul ariilor a două triunghiuri asemenea”; raportul din desen ia valorile 2, 3 și 4.

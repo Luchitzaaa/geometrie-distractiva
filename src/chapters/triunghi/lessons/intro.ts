@@ -266,7 +266,7 @@ export const introTri: LessonDef = {
       pasi: [
         '<i>BC</i> este segmentul care unește punctele <i>B</i> și <i>C</i>.',
         'Linia frântă <i>BAC</i> unește aceleași puncte și are lungimea <i>BA</i> + <i>AC</i>.',
-        '<i>A</i> nu e pe dreapta <i>BC</i>, iar segmentul este cel mai scurt drum între două puncte, deci <i>BC</i> < <i>BA</i> + <i>AC</i>.',
+        '<i>A</i> nu e pe dreapta <i>BC</i>, deci <i>BAC</i> nu este un segment. Segmentul este cel mai scurt drum între două puncte (îl acceptăm ca fapt cunoscut), deci <i>BC</i> < <i>BA</i> + <i>AC</i>.',
         'La fel se arată că <i>AB</i> < <i>BC</i> + <i>AC</i> și <i>AC</i> < <i>AB</i> + <i>BC</i>.',
       ],
     },

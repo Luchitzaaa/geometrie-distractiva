@@ -47,7 +47,7 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['AM', 'DN', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rM', 'rN'], a),
         },
         {
-          text: 'Δ<i>ABM</i> ∼ Δ<i>DEN</i>, deci <i>AM</i>/<i>DN</i> = <i>AB</i>/<i>DE</i> = <i>k</i>: și înălțimile au raportul <i>k</i>.',
+          text: 'Δ<i>ABM</i> ∼ Δ<i>DEN</i>, deci <i>AM</i>/<i>DN</i> = <i>AB</i>/<i>DE</i> = <i>k</i>. Și înălțimile au raportul <i>k</i>.',
           why: 'Criteriul UU: unghiurile din M și N sunt drepte, iar ∢B = ∢E din asemănare. Dacă ∢B e obtuz, M cade pe prelungirea lui BC, dar unghiurile din B și E ale triunghiurilor mici rămân egale.',
           apply: (s, a) => s.show(['f1', 'f2', 'aB', 'aE'], a),
         },
@@ -102,7 +102,7 @@ const exercises: ExerciseGen[] = [
           ...numQ(
             `<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = ${p * u} cm, <i>DE</i> = ${q * u} cm, iar aria triunghiului <i>DEF</i> este ${q * q * m} cm². Cât este aria triunghiului <i>ABC</i>?</p>`,
             big,
-            `<p>${calc(`k = ${u > 1 ? `${p * u}/${q * u} = ` : ''}${p}/${q}`)}${calc(`Aria = ${q * q * m} · ${p * p}/${q * q} = ${big} cm²`)}</p>`,
+            `<p>${calc(`k = ${u > 1 ? `${p * u}/${q * u} = ` : ''}${p}/${q}`)}<br>${calc(`Aria = ${q * q * m} · ${p * p}/${q * q} = ${big} cm²`)}</p>`,
             [[p * q * m, 'Ai înmulțit cu raportul laturilor. Aria se înmulțește cu pătratul lui.']],
             'cm²',
             () => twins(`${p * u} cm`, `${q * u} cm`),
@@ -124,10 +124,10 @@ const exercises: ExerciseGen[] = [
         numQ(
           `<p>Două triunghiuri asemenea au ariile ${p * p * m} cm² și ${q * q * m} cm². O latură a celui mic are ${q * u} cm. Cât are latura corespunzătoare din cel mare?</p>`,
           p * u,
-          `<p>${calc(`k² = ${m > 1 ? `${p * p * m}/${q * q * m} = ` : ''}${p * p}/${q * q}, deci k = ${p}/${q}`)}${calc(`${q * u} · ${p}/${q} = ${p * u} cm`)}</p>`,
+          `<p>${calc(`k² = ${m > 1 ? `${p * p * m}/${q * q * m} = ` : ''}${p * p}/${q * q}, deci k = ${p}/${q}`)}<br>${calc(`${q * u} · ${p}/${q} = ${p * u} cm`)}</p>`,
           [[(q * u * p * p) / (q * q), 'Raportul ariilor este k². Pentru laturi îți trebuie k, adică radicalul lui.']],
         ),
-        'Simplifică raportul ariilor.',
+        `Scrie raportul ariilor, în ordinea în care sunt date: ${p * p * m}/${q * q * m}.`,
         `k² = ${p * p}/${q * q}, deci k = ${p}/${q}.`,
         `Latura = ${q * u} · ${p} : ${q}.`,
       );
@@ -143,7 +143,7 @@ const exercises: ExerciseGen[] = [
         numQ(
           `<p>Două triunghiuri asemenea au perimetrele ${p * u} cm și ${q * u} cm. Aria celui mic este ${q * q * m} cm². Cât este aria celui mare?</p>`,
           p * p * m,
-          `<p>Perimetrele au raportul de asemănare: ${calc(`k = ${p}/${q}`)}${calc(`Aria = ${q * q * m} · ${p * p}/${q * q} = ${p * p * m} cm²`)}</p>`,
+          `<p>Perimetrele au raportul de asemănare: ${calc(`k = ${p}/${q}`)}<br>${calc(`Aria = ${q * q * m} · ${p * p}/${q * q} = ${p * p * m} cm²`)}</p>`,
           [[p * q * m, 'Perimetrele au raportul k, dar ariile au raportul k².']],
           'cm²',
         ),
@@ -181,7 +181,7 @@ const quiz: QuestionGen[] = [
         `${q * q}/${p * p}`,
         [
           [ratioText(q, p), 'Acesta e raportul laturilor și al perimetrelor.'],
-          [`${2 * q}/${2 * p + 1}`, 'Raportul se ridică la pătrat, nu se dublează.'],
+          [`${q * q}/${p}`, 'Ai ridicat la pătrat doar numărătorul. Se ridică ambii termeni.'],
         ],
         `(${q}/${p})² = ${q * q}/${p * p}.`,
       );
@@ -219,7 +219,7 @@ export const ariiLesson: LessonDef = {
   },
   explore: {
     title: 'Câte triunghiuri mici încap',
-    intro: 'Schimbă raportul de asemănare: 2, 3 sau 4. Triunghiul mare se împarte în <i>k</i> · <i>k</i> triunghiuri egale cu cel mic; unele dintre ele stau întoarse.',
+    intro: 'Schimbă raportul de asemănare: 2, 3 sau 4. Triunghiul mare se împarte în <i>k</i> · <i>k</i> triunghiuri egale cu cel mic, unele așezate cu vârful în jos.',
     mount(host) {
       let k = 3;
       const draw = visual(host, {
@@ -252,7 +252,7 @@ export const ariiLesson: LessonDef = {
     problem: '<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = 6 cm, <i>DE</i> = 4 cm, iar aria triunghiului <i>DEF</i> este 20 cm². Află aria triunghiului <i>ABC</i>.</p>',
     figure: () => twins('6 cm', '4 cm'),
     steps: [`${calc('k = AB/DE = 6/4 = 3/2')}`, `Raportul ariilor: ${calc('k² = 9/4')}`, `${calc('Aria(ABC) = 20 · 9 : 4 = 45 cm²')}`],
-    why: ['Raportul de asemănare se ia din două laturi corespunzătoare.', 'Raportul ariilor este pătratul raportului de asemănare.', 'Aria(ABC) : Aria(DEF) = 9/4 și Aria(DEF) = 20, deci Aria(ABC) = 20 · 9/4.'],
+    why: ['Raportul de asemănare se ia din două laturi corespunzătoare.', 'Raportul ariilor este pătratul raportului de asemănare.', 'Aria(ABC) : Aria(DEF) = 9/4, iar Aria(DEF) = 20, deci Aria(ABC) = 20 · 9/4.'],
     answer: 'Răspuns: <span class="mono">45 cm²</span>.',
   },
   pitfalls: [

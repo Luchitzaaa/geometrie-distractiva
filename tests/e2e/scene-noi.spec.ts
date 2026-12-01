@@ -66,5 +66,5 @@ test('zarul adună aruncări', async ({ page }) => {
 
 test('problema cu trapez are desen și barem în fișa de lucru', async ({ page }) => {
   await page.goto('/#/relatii-metrice/rezolvarea-triunghiului');
-  await expect(page.locator('body')).toContainText('Evaluarea Națională');
+  await expect(page.locator('body')).toContainText('Problemă cu barem');
 });

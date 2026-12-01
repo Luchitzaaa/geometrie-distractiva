@@ -96,11 +96,11 @@ export const EXTRAS: Record<string, Extra> = {
       ['înălțimea', 'inaltime-trapez'],
     ],
     proofWhy: [
-      'Pentru dreptunghi știm deja aria. Dacă facem din trapez un dreptunghi cu aceeași suprafață, problema e rezolvată.',
-      'Alegem mijloacele pentru că o rotație în jurul lor duce o latură neparalelă exact peste ea însăși, cap la cap.',
-      'Rotația cu 180° nu schimbă nici forma, nici aria. Piesa mutată umple golul de sub baza mică.',
-      'Procedeul e simetric: la fel ca în stânga, aria nu se pierde și nu se adaugă.',
-      'Aria dreptunghiului e lungimea ori lățimea. Lungimea e linia mijlocie, adică media bazelor, iar lățimea e înălțimea.',
+      'Pentru triunghi știm formula ariei, deci transformăm trapezul într-un triunghi cu aceeași arie.',
+      'Obținem un triunghi mare, ADE, a cărui arie știm s-o calculăm.',
+      'ULU: o latură și cele două unghiuri alăturate ei.',
+      'Triunghiurile congruente au aceeași arie.',
+      'Formula ariei triunghiului: bază ori înălțime, împărțit la 2.',
     ],
     exampleWhy: [
       'Avem aria și linia mijlocie. Formula care le leagă pe amândouă de înălțime e aria = Lm · h.',

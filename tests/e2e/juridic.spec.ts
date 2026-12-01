@@ -25,7 +25,7 @@ for (const size of [
     }
     await expect(page.locator('main')).toContainText('Luchitzaaa');
     await expect(page.locator('main')).toContainText('a fost scris de Claude (AI), la cererea');
-    await expect(page.locator('main')).toContainText('le-a citit, le-a corectat');
+    await expect(page.locator('main')).toContainText('au fost scrise și corectate cu ajutorul lui Claude (un AI) și revizuite de Luchitzaaa');
     await expect(page.locator('main')).toContainText('Textele și problemele nu au fost verificate de un profesor.');
     await page.locator('.licenses summary').click();
     await expect(page.locator('.licenses pre')).toContainText('SIL OPEN FONT LICENSE');

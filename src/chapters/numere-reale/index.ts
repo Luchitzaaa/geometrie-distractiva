@@ -73,7 +73,7 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
 // ordinea din programă
 const lessons = withLife(
   'numere-reale',
-  attachPractice([patrateLesson, irationaleLesson, comparareLesson, modulLesson, scoatereLesson, operatiiLesson, rationalizareLesson, mediiLesson, ecuatiaLesson], PRACTICE).map((l) =>
+  attachPractice([patrateLesson, irationaleLesson, scoatereLesson, comparareLesson, modulLesson, operatiiLesson, rationalizareLesson, mediiLesson, ecuatiaLesson], PRACTICE).map((l) =>
     SCENES[l.id] ? { ...l, lifeScene: SCENES[l.id] } : l,
   ),
 );

@@ -148,7 +148,7 @@ export const comparareLesson: LessonDef = {
   kind: 'full',
   scope: 'numere reale',
   statement: `<p>Pe ${g('axa-numerelor', 'axa numerelor')}, numărul din dreapta este mai mare.</p>
-    <p>Pentru numere pozitive: ${mm('a < b')} exact când ${mm('a² < b²')}. De aceea compari radicalii prin numerele de sub ei, după ce introduci factorii.</p>
+    <p>Pentru numere pozitive: ${mm('a < b')} exact când ${mm('a² < b²')}. De aceea compari radicalii prin numerele de sub ei. Dacă în fața radicalului e un factor, îl introduci mai întâi sub radical: ${mm('3√2 = √18')}.</p>
     <p>La numere negative ordinea se întoarce: ${mm('−√7 < −√5')}.</p>`,
   formula: `${mm('0 ≤ x < y')} ⇒ ${mm('√x < √y')}`,
   margin: { statement: 'Introduci factorul sub radical și compari un singur număr cu altul.' },

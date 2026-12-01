@@ -107,7 +107,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
     'div',
     { class: 'sheet-controls no-print' },
     h('p', {}, 'Alege capitolul și numărul de probleme. Fiecare fișă are alte numere; linkul de mai jos dă exact fișa asta.'),
-    h('div', { class: 'at-row' }, chSel, nSel, dSel, h('label', { class: 'chk' }, enBox, ' plus o problemă ca la Evaluarea Națională')),
+    h('div', { class: 'at-row' }, chSel, nSel, dSel, h('label', { class: 'chk' }, enBox, ' plus o problemă cu barem')),
     h(
       'div',
       { class: 'at-row' },

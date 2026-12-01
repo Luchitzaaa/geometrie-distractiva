@@ -8,40 +8,15 @@ export interface Semn {
 }
 
 export const SEMNE: Record<string, Semn[]> = {
-  // ——— Triunghiul ———
-  'triunghi/ce-este-triunghiul': [
-    { text: 'segmentul este cel mai scurt drum între două puncte', de: 'Inegalitatea triunghiului se sprijină pe acest fapt, luat ca știut. E o justificare acceptabilă la acest nivel?' },
-  ],
-  'triunghi/teorema-lui-pitagora': [{ text: 'În clasa a VI-a programa nu cere demonstrația', de: 'Nota capitolului pune Pitagora cu demonstrație în clasa a VII-a. Încadrarea pe clase n-a fost verificată decât în rezumatul programei.' }],
-  'triunghi/aria-triunghiului': [{ text: 'Ea taie triunghiul în două triunghiuri dreptunghice', de: 'Demonstrația presupune că piciorul înălțimii cade pe latură. Cazul cu unghi obtuz la bază, amintit pe margine, nu e demonstrat.' }],
-
-  // ——— Dreptunghiul și rombul ———
-  'romb/ce-este-rombul': [{ text: 'pe semnul de „drum cu prioritate”', de: 'Semnul are formă de pătrat așezat pe un colț. E romb, dar un elev poate crede că rombul trebuie să aibă unghiuri drepte.' }],
-
-  // ——— Trapezul ———
-  'trapez/ce-este-trapezul': [{ text: 'celelalte două nu sunt paralele', de: 'Definiția cu exact o pereche de laturi paralele exclude paralelogramul. Confirmați că e cea din manualul folosit.' }],
-  'trapez/aria-si-perimetrul': [{ text: 'Perpendiculara prin M taie din trapez un triunghi mic', de: 'Decuparea e arătată pentru trapezul în care triunghiurile mici cad în interior. La un trapez cu unghi obtuz la baza mare figura se schimbă; demonstrația ca în caiet, cu diagonala, merge în toate cazurile.' }],
-
-  // ——— Cercul ———
-  'cerc/unghiul-inscris': [{ text: 'El împarte unghiul în', de: 'Demonstrația acoperă doar cazul în care centrul e în interiorul unghiului. Cazurile cu centrul pe o latură sau în afară nu apar.' }],
-
-  // ——— Asemănarea ———
-  'asemanare/teorema-lui-thales': [{ text: 'Pe amândouă le folosim fără demonstrație, cum cere programa', de: '„Cum cere programa” vine din rezumatul programei, nu din verificarea unui manual.' }],
-  'asemanare/criterii-de-asemanare': [
-    { text: 'iar DE < AB', de: 'Demonstrația criteriului UU tratează doar cazul DE < AB; cazurile DE = AB și DE > AB lipsesc.' },
-    { text: 'Pe celelalte două le folosim aici fără demonstrație', de: 'LUL și LLL sunt doar enunțate. E suficient?' },
-  ],
-
-  // ——— Numere reale ———
-  'numere-reale/compararea-numerelor': [{ text: 'după ce introduci factorii', de: 'Lecția folosește introducerea factorilor sub radical, predată abia în lecția despre scoaterea factorilor, două lecții mai încolo.' }],
-  'numere-reale/scoaterea-factorilor': [{ text: 'Orice numitor ai alege, pătratul fracției nu iese exact', de: 'Afirmația e adevărată pentru √2, dar e dată fără demonstrație.' }],
+  // Nimic marcat acum: locurile din fișa de revizuire au fost lămurite sau corectate.
+  // La un loc nou, adaugă aici „capitol/lecție”: [{ text: '…fragment exact din lecție…', de: 'de ce nu sunt sigur' }].
 };
 
 export const INTREBARI: { titlu: string; ce: string; intreb: string }[] = [
   { titlu: 'Sursa temelor', ce: 'Temele și ordinea lor vin din programa OMEN 3393/2017, citită din fișierul publicat de ROCNEE. Manualele aprobate nu au fost consultate. Pentru Evaluarea Națională s-a citit un singur barem de model (2025-2026).', intreb: 'Ordinea capitolelor și a lecțiilor se potrivește cu felul în care predați?' },
   { titlu: 'Materie de clasa a VI-a', ce: 'Capitolul despre triunghi și o parte din cel despre cerc reiau materie de clasa a VI-a.', intreb: 'Rămân în aplicație, ca recapitulare?' },
   { titlu: 'Reciproce în plus', ce: 'Câteva demonstrații „ca în caiet” sunt reciproce pe care s-ar putea ca programa să nu le ceară, de exemplu la paralelogram și la trapezul isoscel.', intreb: 'Le păstrăm, le marcăm ca „în plus” sau le scoatem?' },
-  { titlu: 'Ce lipsește', ce: 'Aproximarea distanțelor folosind asemănarea apare doar în exemple, fără lecție proprie. Nu există nimic de clasa a VIII-a.', intreb: 'Lipsește ceva ce predați în clasa a VI-a sau a VII-a?' },
+  { titlu: 'Ce lipsește', ce: 'Nu există nimic de clasa a VIII-a. Tot ce cere programa clasei a VII-a la geometrie are o lecție.', intreb: 'Lipsește ceva ce predați în clasa a VI-a sau a VII-a?' },
   { titlu: 'Barem și punctaj', ce: 'Problemele „ca la Evaluarea Națională” au barem scris pentru aplicație: a) 2 puncte, b) 3 puncte.', intreb: 'Pașii și punctele sunt împărțite cum ați face la corectare?' },
   { titlu: 'Exemplele din viața reală', ce: 'Sunt scrise pentru aplicație. Unele sunt modele simplificate; la câteva lecții textul spune că nu există un exemplu firesc.', intreb: 'Care exemple sună fals sau forțat?' },
   { titlu: 'Aruncarea zarului', ce: 'La poligonul frecvențelor, o scenă simulează aruncările unui zar. Ideea atinge probabilitățile.', intreb: 'E potrivită aici?' },

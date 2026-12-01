@@ -142,7 +142,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
       'O verificare rapidă prinde adunarea făcută în loc de scădere.',
     ],
     needs: [at('triunghiul-dreptunghic', 'ce sunt catetele și ipotenuza.')],
-    next: [at('isoscel-proiectia', 'așa afli înălțimea într-un trapez isoscel.', 'trapez'), at('teorema-catetei', 'din relațiile metrice iese încă o demonstrație.', 'relatii-metrice')],
+    next: [at('isoscel-proiectia', 'așa afli înălțimea într-un trapez isoscel.', 'trapez'), at('teorema-catetei', 'aici e demonstrația din teorema catetei.', 'relatii-metrice')],
     figure: rightSides,
     scene: screen,
   },

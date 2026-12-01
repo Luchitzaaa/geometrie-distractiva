@@ -45,7 +45,7 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: 'Ducem înălțimea <i>AH</i> pe baza <i>BC</i>. Ea taie triunghiul în două triunghiuri dreptunghice.',
+          text: 'Ducem înălțimea <i>AH</i> pe baza <i>BC</i>. Dacă <i>H</i> cade pe latura <i>BC</i>, ea taie triunghiul în două triunghiuri dreptunghice, <i>ABH</i> și <i>AHC</i>.',
           apply: (s, a) => s.show(['AH', 'rH', 'H-dot', 'H-lbl', 'h', 't1', 't2'], a),
         },
         {
@@ -285,6 +285,20 @@ export const ariaTriLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Aria când unghiul din C e obtuz',
+      tag: 'în plus',
+      ipoteza: 'Δ<i>ABC</i> cu ∢<i>C</i> obtuz, <i>AH</i> ⊥ <i>BC</i>, iar <i>H</i> pe prelungirea lui <i>BC</i>, dincolo de <i>C</i>.',
+      concluzie: 'Aria(<i>ABC</i>) = <i>BC</i> · <i>AH</i> : 2.',
+      pasi: [
+        'Aria(<i>ABC</i>) = aria(<i>ABH</i>) − aria(<i>ACH</i>).',
+        'Δ<i>ABH</i> și Δ<i>ACH</i> sunt dreptunghice în <i>H</i>: aria(<i>ABH</i>) = <i>BH</i> · <i>AH</i> : 2 și aria(<i>ACH</i>) = <i>CH</i> · <i>AH</i> : 2.',
+        'Deci aria(<i>ABC</i>) = (<i>BH</i> · <i>AH</i> − <i>CH</i> · <i>AH</i>) : 2 = (<i>BH</i> − <i>CH</i>) · <i>AH</i> : 2.',
+        '<i>BH</i> − <i>CH</i> = <i>BC</i>, deci aria(<i>ABC</i>) = <i>BC</i> · <i>AH</i> : 2.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {
