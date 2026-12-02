@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { pt } from '../core/geometry';
 import { emptyDrawing, addSegment, resolve, History, type Drawing } from './model';
-import { spotAt, placeSpot, tooClose, snapRadius, hitRadius, isExisting, clampToSheet, MIN_DRAG_PX, SNAP_PX, HIT_PX } from './gesture';
+import { spotAt, placeSpot, tooClose, snapRadius, hitRadius, angleHitRadius, isExisting, clampToSheet, MIN_DRAG_PX, SNAP_PX, HIT_PX, ANGLE_HIT_PX } from './gesture';
 
 const SQ = 20;
 
@@ -40,6 +40,13 @@ describe('unde cade un capăt', () => {
     expect(snapRadius('pen')).toBe(snapRadius('touch'));
     expect(hitRadius('touch') * 2).toBeGreaterThanOrEqual(44);
     expect(HIT_PX.touch).toBeGreaterThan(HIT_PX.mouse);
+  });
+
+  it('la Unghi ținta e mult mai mare, mai ales pe deget', () => {
+    expect(angleHitRadius('touch')).toBe(ANGLE_HIT_PX.touch);
+    expect(angleHitRadius('touch')).toBeGreaterThan(hitRadius('touch'));
+    expect(angleHitRadius('mouse')).toBeGreaterThan(hitRadius('mouse'));
+    expect(angleHitRadius('touch') * 2).toBeGreaterThanOrEqual(80);
   });
 
   it('punctul rămâne în foaie, chiar dacă degetul iese pe lângă margine', () => {

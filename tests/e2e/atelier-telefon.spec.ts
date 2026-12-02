@@ -41,6 +41,30 @@ test('(d) se desenează un segment cu degetul și apare lungimea lui', async ({ 
   await expect(page.locator('.at-status')).toContainText('2 puncte, 1 segment');
 });
 
+test('Unghi: segmentul se alege și când degetul nimerește pe lângă el, până la 40 px', async ({ page }) => {
+  await open(page);
+  await touchSegment(page, [2 * SQ, 14 * SQ], [10 * SQ, 14 * SQ]); // AB, orizontal la y = 280
+  await page.getByRole('button', { name: 'Unghi', exact: true }).click();
+  const box = (await page.locator('.atelier-board').boundingBox())!;
+  const touchTap = (x: number, y: number) =>
+    page.evaluate(
+      ({ bx, by, x, y }) => {
+        const svg = document.querySelector('.atelier-board')!;
+        const fire = (type: string) => svg.dispatchEvent(new PointerEvent(type, { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: bx + x, clientY: by + y, bubbles: true, cancelable: true, button: 0 }));
+        fire('pointerdown');
+        fire('pointerup');
+      },
+      { bx: box.x, by: box.y, x, y },
+    );
+  // 38 px deasupra segmentului: cu degetul se alege
+  await touchTap(6 * SQ, 14 * SQ - 38);
+  await expect(page.locator('.at-hint')).toContainText('al doilea segment');
+  await expect(page.locator('.atelier-board .at-seg.sel')).toHaveCount(1);
+  // 60 px: prea departe, nu se alege nimic
+  await touchTap(6 * SQ, 14 * SQ - 60);
+  await expect(page.locator('.atelier-board .at-seg.sel')).toHaveCount(0);
+});
+
 test('(a) scrisul de pe foaie se vede de cel puțin 12 px, și după ce figura e mare', async ({ page }) => {
   await open(page);
   await touchSegment(page, [2 * SQ, 14 * SQ], [10 * SQ, 14 * SQ]);

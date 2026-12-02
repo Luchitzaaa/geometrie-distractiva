@@ -13,9 +13,13 @@ export const SNAP_PX = { mouse: 14, touch: 22 } as const;
 /** Raza de selectare a unui punct, segment sau unghi: pe deget înseamnă o țintă de 48 px. */
 export const HIT_PX = { mouse: 16, touch: 24 } as const;
 
+/** La Unghi alegi segmente subțiri, cu degetul care le acoperă: raza e mare, ținta are aproape 90 px. */
+export const ANGLE_HIT_PX = { mouse: 28, touch: 44 } as const;
+
 export const isTouch = (pointerType: string): boolean => pointerType !== 'mouse';
 export const snapRadius = (pointerType: string): number => (isTouch(pointerType) ? SNAP_PX.touch : SNAP_PX.mouse);
 export const hitRadius = (pointerType: string): number => (isTouch(pointerType) ? HIT_PX.touch : HIT_PX.mouse);
+export const angleHitRadius = (pointerType: string): number => (isTouch(pointerType) ? ANGLE_HIT_PX.touch : ANGLE_HIT_PX.mouse);
 
 /**
  * Unde ajunge un capăt pus în `p`. Întâi un punct existent aflat în raza `tol` (în unități de desen);

@@ -9,7 +9,7 @@ import {
   type Drawing, type Id, type Resolved, type SegmentObj, emptyDrawing, resolve, addSegment, addAngle, remove, movePoint, isMovable,
   nearestPoint, nearestSegment, nearestLine, nearestAngle, angleValue, nextName, History,
 } from './model';
-import { type Spot, MIN_DRAG_PX, snapRadius, hitRadius, spotAt, placeSpot, tooClose, isExisting, clampToSheet } from './gesture';
+import { type Spot, MIN_DRAG_PX, snapRadius, hitRadius, angleHitRadius, spotAt, placeSpot, tooClose, isExisting, clampToSheet } from './gesture';
 import { exportPng } from './export';
 import { findQuads } from './detect';
 import { CHALLENGES, type Challenge } from './challenges';
@@ -378,7 +378,8 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
       return say(TOOLS[3].hint);
     }
     if (tool !== 'angle') return;
-    const seg = nearestSegment(dr, r, p, hit);
+    // la Unghi segmentele se aleg dintr-o rază mai mare; dacă sunt două aproape, câștigă cel mai apropiat
+    const seg = nearestSegment(dr, r, p, angleHitRadius(type) * u);
     if (!seg) {
       picked = null;
       render();
@@ -590,7 +591,8 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
     const size = `${Math.round(stage.clientWidth)}x${Math.round(stage.clientHeight)}`;
     if (!stage.clientWidth || size === lastSize) return;
     lastSize = size;
-    fit();
+    // pe cadrul următor: fit() schimbă înălțimea foii, iar asta, în mijlocul observatorului, ar da o eroare de buclă
+    requestAnimationFrame(() => svg.isConnected && fit());
   });
   ro.observe(stage);
   const onResize = () => {
