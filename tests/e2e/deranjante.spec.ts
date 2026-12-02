@@ -12,18 +12,18 @@ for (const width of [320, 360, 375, 390]) {
   test(`D1: la ${width}px toate uneltele din atelier se văd, fără derulare`, async ({ page }) => {
     await page.setViewportSize({ width, height: 740 });
     await open(page, 'atelier');
-    const tools = page.locator('.at-tools .tool');
-    await expect(tools).toHaveCount(8);
+    const tools = page.locator('.at-bar .tool');
+    await expect(tools).toHaveCount(6); // patru unelte, Anulează și Refă
     for (const tool of await tools.all()) {
       const box = (await tool.boundingBox())!;
-      expect(box.x, await tool.innerText()).toBeGreaterThanOrEqual(0);
-      expect(box.x + box.width, await tool.innerText()).toBeLessThanOrEqual(width);
+      expect(box.x, (await tool.innerText()) || (await tool.getAttribute('aria-label'))).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
       expect(box.height).toBeGreaterThanOrEqual(43.5);
       expect(box.width).toBeGreaterThanOrEqual(43.5);
     }
-    expect(await page.locator('.at-tools').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+    expect(await page.locator('.at-bar').evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
     const rows = new Set(await tools.evaluateAll((list) => list.map((e) => Math.round(e.getBoundingClientRect().top))));
-    expect(rows.size).toBeLessThanOrEqual(width >= 360 ? 2 : 3);
+    expect(rows.size, 'uneltele stau pe un singur rând').toBe(1);
   });
 }
 

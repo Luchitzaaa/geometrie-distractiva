@@ -60,14 +60,14 @@ function notTrapReason(qs: QuadReport[]): string {
   if (q.kind === 'nu-e-convex') return q.why[0];
   if (['paralelogram', 'dreptunghi', 'romb', 'pătrat'].includes(q.kind))
     return `${q.names.join('')} are două perechi de laturi paralele, deci e ${q.kind}. Un trapez are o singură pereche.`;
-  return `${q.names.join('')} nu are nicio pereche de laturi paralele. Folosește unealta Paralelă ca să faci baza mică paralelă cu baza mare.`;
+  return `${q.names.join('')} nu are nicio pereche de laturi paralele. Pune baza mică pe un rând de pătrățele, ca să fie paralelă cu baza mare.`;
 }
 
 export const CHALLENGES: Challenge[] = [
   {
     id: 'trapez-isoscel',
     title: 'Un trapez isoscel',
-    task: 'Construiește un trapez isoscel. Ai voie să folosești orice unealtă. Verificarea se uită la laturi, nu la cum arată.',
+    task: 'Construiește un trapez isoscel. Verificarea se uită la laturi, nu la cum arată.',
     check(dr, r) {
       const qs = findQuads(dr, r);
       const good = qs.find((q) => q.kind === 'trapez isoscel');
@@ -94,7 +94,7 @@ export const CHALLENGES: Challenge[] = [
       const m = trapMeasures(t, r);
       const hOk = Math.abs(cm(m.h) - 4) <= TOL.length;
       if (t.kind !== 'trapez dreptunghic') {
-        return { ok: false, msg: `${t.names.join('')} e trapez, dar nu are unghiuri drepte. Folosește Perpendiculară ca o latură să fie perpendiculară pe baze.` };
+        return { ok: false, msg: `${t.names.join('')} e trapez, dar nu are unghiuri drepte. Desenează o latură pe verticală, pe o linie de pătrățele, ca să fie perpendiculară pe baze.` };
       }
       if (!hOk) return { ok: false, msg: `Trapezul e dreptunghic, dar înălțimea are ${f(m.h)}, nu 4 cm.` };
       return { ok: true, msg: `${t.names.join('')} e trapez dreptunghic, iar latura perpendiculară pe baze are ${f(m.h)}.` };
@@ -124,7 +124,7 @@ export const CHALLENGES: Challenge[] = [
     check(dr, r) {
       const angles = dr.objs.filter((o): o is AngleObj => o.kind === 'angle');
       const vals = angles.map((a) => angleValue(r, a) ?? 0);
-      if (angles.length < 2) return { ok: false, msg: `Ai măsurat ${angles.length === 0 ? 'niciun unghi' : 'un singur unghi'}. Măsoară două unghiuri cu unealta Unghi.` };
+      if (angles.length < 2) return { ok: false, msg: `Ai măsurat ${angles.length === 0 ? 'niciun unghi' : 'un singur unghi'}. Măsoară două unghiuri cu unealta Unghi: atingi două segmente care se întâlnesc într-un punct.` };
       for (let i = 0; i < vals.length; i++)
         for (let j = i + 1; j < vals.length; j++)
           if (Math.abs(vals[i] + vals[j] - 180) <= TOL.angle)

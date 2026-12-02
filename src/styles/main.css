@@ -1068,35 +1068,196 @@ figcaption {
 .atelier {
   max-width: 52rem;
 }
-/* Pe telefon: un singur rând care se derulează cu degetul, ca foaia să rămână sus pe ecran. */
-.at-tools {
+.at-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.7rem;
+  margin-bottom: 0.4rem;
+}
+.at-head h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+.at-head p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.at-hint {
+  min-height: 2.4em;
+  margin: 0.4rem 0 0.35rem;
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+/* foaia are mărimea ecranului; împreună cu bara de sub ea încape pe un telefon fără derulare */
+.at-stage {
+  position: relative;
+  height: clamp(280px, calc(100dvh - 400px), 620px); /* până pornește scriptul, care măsoară exact */
+  background: var(--paper-sheet);
+  border: 1px solid rgba(28, 61, 140, 0.35);
+}
+.atelier-board {
+  --u: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: crosshair;
+}
+.atelier-board:focus-visible {
+  outline: 2.5px solid var(--red);
+  outline-offset: 2px;
+}
+/* --u = unități de desen pe un pixel de ecran: liniile și scrisul au aceeași grosime pe orice foaie */
+.at-grid {
+  fill: none;
+  stroke: rgba(88, 128, 176, 0.3);
+  stroke-width: calc(var(--u) * 1px);
+}
+.at-seg {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: calc(var(--u) * 3px);
+  stroke-linecap: round;
+}
+.at-seg.sel {
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 3.5px);
+}
+.at-line {
+  stroke: var(--pencil);
+  stroke-width: calc(var(--u) * 1.4px);
+  stroke-dasharray: calc(var(--u) * 6px) calc(var(--u) * 4px);
+}
+.at-pt {
+  fill: var(--paper-sheet);
+  stroke: var(--ink);
+  stroke-width: calc(var(--u) * 2.4px);
+}
+.at-pt.sel {
+  fill: var(--red);
+  stroke: var(--red);
+}
+.at-pt.kb {
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 3.4px);
+}
+.at-ring {
+  fill: rgba(194, 58, 43, 0.12);
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 1.5px);
+  stroke-dasharray: calc(var(--u) * 4px) calc(var(--u) * 3px);
+  pointer-events: none;
+}
+.at-cross {
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 1.6px);
+  pointer-events: none;
+}
+.at-arc {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 2px);
+}
+.at-lbl {
+  font-family: var(--mono);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--paper-sheet);
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.at-len {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.at-ang,
+.at-bubble {
+  fill: var(--red);
+  font-weight: 700;
+}
+.at-name {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 600;
+  fill: var(--text);
+}
+/* bara de unelte stă lipită sub foaie și rămâne pe ecran cât timp foaia se vede */
+.at-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  display: grid;
   gap: 0.35rem;
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 0.4rem var(--gutter) calc(0.45rem + env(safe-area-inset-bottom, 0px));
+  background-color: var(--paper);
+  border-top: 2px solid var(--ink);
 }
-.at-tools .tool {
-  flex: 1 0 auto;
+.at-bar-row {
+  display: flex;
+  gap: 0.2rem;
 }
-@media (min-width: 700px) {
-  .at-tools .tool {
-    flex: 0 0 auto;
-  }
+.at-verdict[hidden] {
+  display: none;
 }
-@media (max-width: 480px) {
-  .at-tools .tool {
-    padding: 0 0.3rem;
-    font-size: 0.85rem;
-  }
+.at-bar .tool {
+  flex: 1 1 0;
+  min-width: 44px;
+  padding: 0 0.15rem;
 }
-.tool {
+.at-bar .tool.icon {
+  flex: 0 0 44px;
+  min-width: 44px;
+  padding: 0;
+}
+.at-verdict {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  background: var(--paper-sheet);
+  border-bottom: 1.5px solid rgba(28, 61, 140, 0.35);
+  pointer-events: none;
+}
+.at-challenge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.at-pick {
+  flex: 1 1 100%;
+  min-width: 0;
   min-height: 44px;
-  padding: 0 0.7rem;
+  padding: 0 0.4rem;
   border: 1.5px solid rgba(28, 61, 140, 0.4);
   border-radius: 2px;
   background: var(--paper-sheet);
   color: var(--ink);
   font: inherit;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
+}
+.at-check {
+  flex: 1 1 100%;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 44px;
+  border: 1.5px solid rgba(28, 61, 140, 0.4);
+  border-radius: 2px;
+  background: var(--paper-sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(0.68rem, 3.1vw, 0.82rem);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -1105,120 +1266,31 @@ figcaption {
   border-color: var(--ink);
   color: var(--paper-sheet);
 }
-.at-hint {
-  min-height: 2.6em;
-  margin: 0.5rem 0 0.4rem;
-  font-size: 1.25rem;
-  line-height: 1.15;
+.tool:disabled {
+  opacity: 0.4;
+  cursor: default;
 }
-.at-stage {
-  position: relative;
-}
-.atelier-board {
+.at-ico {
   display: block;
-  width: 100%;
-  /* aceeași înălțime pe care o calculează și scriptul, ca pagina să nu sară la încărcare */
-  height: clamp(360px, 58vh, 600px);
-  background: var(--paper-sheet);
-  border: 1px solid rgba(28, 61, 140, 0.35);
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  cursor: crosshair;
+}
+.at-ico .ico {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .at-status {
   margin: 0.3rem 0 0.6rem;
   font-size: 0.85rem;
 }
 .at-actions {
-  display: grid;
-  gap: 0.5rem;
+  margin: 0.3rem 0 0.6rem;
 }
 .at-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-}
-.at-seg {
-  stroke: var(--ink);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-}
-.at-seg.sel {
-  stroke: var(--red);
-  stroke-width: 3;
-}
-.at-line {
-  stroke: var(--pencil);
-  stroke-width: 1.3;
-  stroke-dasharray: 6 4;
-}
-.at-pt {
-  fill: var(--paper-sheet);
-  stroke: var(--ink);
-  stroke-width: 2.2;
-}
-.at-pt.mid {
-  fill: var(--ink);
-  stroke: none;
-}
-.at-pt.on {
-  fill: var(--ink-wash);
-}
-.at-pt.sel {
-  stroke: var(--red);
-  fill: var(--red);
-}
-.protractor .pr-body {
-  fill: rgba(251, 247, 237, 0.72);
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  cursor: move;
-  touch-action: none;
-}
-.ruler .ru-body {
-  fill: rgba(251, 247, 237, 0.8);
-  stroke: var(--ink);
-  stroke-width: 1.2;
-  cursor: move;
-  touch-action: none;
-}
-.pr-ticks,
-.pr-base,
-.pr-center {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 0.9;
-  pointer-events: none;
-}
-.pr-num,
-.ru-num {
-  font: 9.5px var(--mono);
-  fill: var(--ink);
-  text-anchor: middle;
-  dominant-baseline: central;
-  pointer-events: none;
-}
-.pr-num.inner {
-  fill: var(--muted);
-  font-size: 8px;
-}
-.pr-knob {
-  fill: var(--red);
-  stroke: var(--paper-sheet);
-  stroke-width: 2;
-  cursor: grab;
-  touch-action: none;
-}
-.pr-knob-lbl path {
-  fill: none;
-  stroke: var(--paper-sheet);
-  stroke-width: 1.6;
-  stroke-linecap: round;
-  pointer-events: none;
-}
-.pr-knob-lbl {
-  pointer-events: none;
 }
 .at-guide {
   margin-top: 2rem;
@@ -1329,9 +1401,12 @@ figcaption {
 }
 /* Atelier: provocări și detectorul de patrulatere */
 .at-challenge {
-  margin: 0.4rem 0 0.8rem;
-  padding: 0.6rem 0 0.4rem 0.8rem;
+  margin: 0.4rem 0 0.5rem;
+  padding: 0.3rem 0 0.1rem 0.7rem;
   border-left: 2px solid var(--red);
+}
+.at-challenge[hidden] {
+  display: none;
 }
 .at-picks {
   display: flex;
@@ -1339,7 +1414,9 @@ figcaption {
   gap: 0.35rem;
 }
 .at-task {
-  margin: 0.6rem 0;
+  margin: 0.4rem 0;
+  font-size: 0.97rem;
+  line-height: 1.35;
 }
 .at-detect {
   margin: 0 0 0.8rem;
@@ -1352,14 +1429,6 @@ figcaption {
   margin: 0.2rem 0 0.6rem;
   padding-left: 1.1rem;
   color: var(--muted);
-}
-.at-pt.kb {
-  stroke: var(--red);
-  stroke-width: 3;
-}
-.atelier-board:focus-visible {
-  outline: 2.5px solid var(--red);
-  outline-offset: 2px;
 }
 
 /* ——— Probleme noi ——— */
@@ -1934,10 +2003,22 @@ input[type='file'] {
   /* ținta tactilă crește în jos și în sus fără să miște rândul */
   position: relative;
 }
-.gl::after {
+/* ținta tactilă are cel puțin 44 × 44 px, chiar dacă cuvântul e mic; stratul nevăzut nu mișcă rândul */
+.gl::after,
+main :is(p, li, dd, figcaption, .statement) a::after {
   content: '';
   position: absolute;
-  inset: -12px -4px;
+  left: 50%;
+  top: 50%;
+  width: max(100% + 8px, 44px);
+  height: max(100% + 24px, 44px);
+  transform: translate(-50%, -50%);
+}
+main :is(p, li, dd, figcaption, .statement) a {
+  position: relative;
+}
+.dict-term {
+  min-width: 44px;
 }
 .gl:hover {
   text-decoration-color: var(--ink);

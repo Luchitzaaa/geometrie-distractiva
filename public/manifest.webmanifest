@@ -1,7 +1,7 @@
 {
   "name": "Matematică distractivă",
   "short_name": "Matematică",
-  "description": "Matematică pentru gimnaziu, geometrie și algebră: lecții cu desene pe care le tragi cu degetul, probleme cu numere noi și un caiet de greșeli.",
+  "description": "Matematică pentru clasele a VI-a și a VII-a, geometrie și algebră: lecții cu desene pe care le tragi cu degetul, probleme cu numere noi și un caiet de greșeli.",
   "lang": "ro",
   "start_url": "./",
   "scope": "./",

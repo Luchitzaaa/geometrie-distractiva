@@ -1,5 +1,11 @@
 # Ce s-a schimbat
 
+## 2 decembrie 2026
+
+- Atelierul, refăcut: patru unelte (Segment, Mută, Unghi, Șterge) și un singur fel de a desena, tragând; bara de unelte stă lipită sub foaie; scrisul se vede de cel puțin 14 px pe telefon; provocările au lista și butonul de verificare deasupra foii.
+- Orice buton sau link are o țintă tactilă de cel puțin 44 × 44 px, în toată aplicația.
+- Aplicația spune peste tot că e pentru clasele a VI-a și a VII-a; programa (OMEN 3393/2017) apare doar ca referință.
+
 ## 1 decembrie 2026
 
 - Corecturile autorului din fișierul „de corectat”: lecțiile noi, locurile nesigure, notițele de pe margine și hotărârile din partea a treia.

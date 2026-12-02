@@ -1,6 +1,6 @@
 # Programa de geometrie, gimnaziu (pentru capitolele noi)
 
-Sursa: programa școlară de matematică pentru clasele V-VIII, aprobată prin OMEN 3393/28.02.2017, din fișierul oficial publicat de ROCNEE:
+Sursa: programa școlară de matematică pentru gimnaziu (documentul acoperă clasele V-VIII, iar aplicația o folosește pentru clasele a VI-a și a VII-a), aprobată prin OMEN 3393/28.02.2017, din fișierul oficial publicat de ROCNEE:
 https://rocnee.eu/images/rocnee/fisiere/planuri-cadru/gimnazial/21102024/OMEN%203393_MATEMATICA%20SI%20STIINTE%20ALE%20NATURII.pdf
 (paginile 17, 23-24 și 33-34 din programa de matematică). Textul a fost extras local din PDF pe 27.11.2026. Ce e mai jos e rezumat, cu trimitere la pagina din program.
 

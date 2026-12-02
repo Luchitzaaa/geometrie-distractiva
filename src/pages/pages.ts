@@ -61,7 +61,7 @@ export function homePage(): HTMLElement {
       centerBadge(),
       h('h1', {}, 'Matematică distractivă'),
       h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
-      h('p', { class: 'hand-note' }, 'Conținuturile urmează programa școlară de matematică pentru clasele a V-a până la a VIII-a (OMEN nr. 3393/28.02.2017). Aplicația nu este un produs oficial.'),
+      h('p', { class: 'hand-note' }, 'Pentru clasele a VI-a și a VII-a. Conținuturile urmează programa școlară de matematică (OMEN nr. 3393/28.02.2017). Aplicația nu este un produs oficial.'),
       h('h2', { class: 'toc-head' }, 'Geometrie'),
       subjectToc(geo),
       h('h2', { class: 'toc-head' }, 'Algebră'),
