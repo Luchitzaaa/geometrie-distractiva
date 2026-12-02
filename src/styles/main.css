@@ -1136,9 +1136,11 @@ figcaption {
   stroke: var(--ink);
   stroke-width: calc(var(--u) * 2.4px);
 }
+/* cursorul de desen: roșu, cu contur negru, ca să se vadă pe pătrățele și pe segmente */
 .at-pt.sel {
   fill: var(--red);
-  stroke: var(--red);
+  stroke: #000;
+  stroke-width: calc(var(--u) * 2px);
 }
 .at-pt.kb {
   stroke: var(--red);
@@ -1154,6 +1156,13 @@ figcaption {
 .at-cross {
   stroke: var(--red);
   stroke-width: calc(var(--u) * 1.6px);
+  stroke-linecap: round;
+  pointer-events: none;
+}
+.at-cross-outline {
+  stroke: #000;
+  stroke-width: calc(var(--u) * 4.4px);
+  stroke-linecap: round;
   pointer-events: none;
 }
 .at-arc {

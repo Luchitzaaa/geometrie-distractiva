@@ -201,10 +201,15 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   function drawGesture(dr: Drawing, g: Gesture): void {
     const cross = (p: Pt) => {
       const a = 15 * u;
-      L.ghost.append(line(pt(p.x - a, p.y), pt(p.x + a, p.y), 'at-cross'), line(pt(p.x, p.y - a), pt(p.x, p.y + a), 'at-cross'));
+      const arms: [Pt, Pt][] = [[pt(p.x - a, p.y), pt(p.x + a, p.y)], [pt(p.x, p.y - a), pt(p.x, p.y + a)]];
+      for (const [from, to] of arms) L.ghost.append(line(from, to, 'at-cross-outline'));
+      for (const [from, to] of arms) L.ghost.append(line(from, to, 'at-cross'));
     };
     if (g.kind === 'move') {
-      if (g.moved) cross(g.at);
+      if (g.moved) {
+        cross(g.at);
+        L.ghost.appendChild(dot(g.at, 'at-pt sel'));
+      }
       return;
     }
     if (g.kind !== 'segment') return;
