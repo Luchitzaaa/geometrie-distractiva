@@ -8,6 +8,23 @@ import { linieMijlocie, segmentDiagonale } from '../formulas';
 
 const proof: LessonDef['proof'] = {
   intro: 'Folosim tot linia mijlocie în triunghi, de două ori.',
+  hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> > <i>CD</i>; <i>P</i> mijlocul lui <i>BD</i>, <i>Q</i> mijlocul lui <i>AC</i>.',
+  conclusion: '<i>PQ</i> = (<i>B</i> − <i>b</i>) : 2.',
+  academic: [
+    {
+      title: 'Segmentul dintre mijloacele diagonalelor',
+      teorema: 'Segmentul care unește mijloacele diagonalelor unui trapez are lungimea (B − b) : 2.',
+      ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> = <i>B</i> > <i>CD</i> = <i>b</i>; <i>P</i> mijlocul lui [<i>BD</i>], <i>Q</i> mijlocul lui [<i>AC</i>].',
+      concluzie: '<i>PQ</i> = (<i>B</i> − <i>b</i>) : 2.',
+      pasi: [
+        'Fie <i>M</i> mijlocul lui [<i>AD</i>]. În Δ<i>ABD</i>, <i>MP</i> este linie mijlocie: <i>MP</i> ∥ <i>AB</i> și <i>MP</i> = <i>B</i> : 2.',
+        'În Δ<i>ACD</i>, <i>MQ</i> este linie mijlocie: <i>MQ</i> ∥ <i>CD</i> și <i>MQ</i> = <i>b</i> : 2.',
+        '<i>AB</i> ∥ <i>CD</i>, deci <i>MP</i> și <i>MQ</i> sunt paralele cu aceeași dreaptă și trec prin <i>M</i>: <i>M</i>, <i>P</i>, <i>Q</i> sunt coliniare.',
+        '<i>P</i> și <i>Q</i> sunt de aceeași parte a dreptei <i>AD</i> (partea lui <i>B</i> și <i>C</i>), deci <i>Q</i> ∈ semidreapta [<i>MP</i>.',
+        '<i>MQ</i> = <i>b</i> : 2 < <i>B</i> : 2 = <i>MP</i>, deci <i>Q</i> ∈ [<i>MP</i>], iar <i>PQ</i> = <i>MP</i> − <i>MQ</i> = (<i>B</i> − <i>b</i>) : 2. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('oarecare', variant);
     const T = new TrapScene(v, 'demonstrația pentru segmentul dintre mijloacele diagonalelor');
@@ -34,10 +51,14 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Desenăm diagonalele <i>AC</i> și <i>BD</i>. <i>P</i> e mijlocul lui <i>BD</i>, iar <i>Q</i> e mijlocul lui <i>AC</i>. Vrem lungimea lui <i>PQ</i>.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă și ce vrem să aflăm",
+          focus: ['AC','BD'],
           apply: (s, a) => s.show(['AC', 'BD', 'P-dot', 'P-lbl', 'Q-dot', 'Q-lbl'], a),
         },
         {
           text: 'Luăm și <i>M</i>, mijlocul lui <i>AD</i>. În triunghiul <i>ABD</i>, <i>M</i> și <i>P</i> sunt mijloace de laturi, deci <i>MP</i> e linie mijlocie: <i>MP</i> ∥ <i>AB</i> și <i>MP</i> = <i>B</i> : 2.',
+          because: "linia mijlocie a unui triunghi unește mijloacele a două laturi, e paralelă cu a treia și are jumătate din ea",
+          focus: ['MP'],
           apply: async (s, a) => {
             await s.show(['M-dot', 'M-lbl', 'ABD'], a);
             await s.show(['MP', 'lMP'], a);
@@ -45,6 +66,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'În triunghiul <i>ACD</i>, <i>M</i> și <i>Q</i> sunt mijloace de laturi, deci <i>MQ</i> ∥ <i>CD</i> și <i>MQ</i> = <i>b</i> : 2.',
+          because: "același motiv, în triunghiul ACD",
+          focus: ['MQ'],
           apply: async (s, a) => {
             s.hide(['ABD']);
             await s.show(['ACD'], a);
@@ -53,6 +76,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Prin <i>M</i> trece o singură paralelă la baze. <i>MP</i> și <i>MQ</i> sunt amândouă paralele cu bazele, deci <i>Q</i> și <i>P</i> stau pe aceeași dreaptă: chiar pe linia mijlocie <i>MN</i>.',
+          because: "printr-un punct exterior unei drepte trece o singură paralelă la ea",
+          focus: ['MN'],
           apply: (s, a) => {
             s.hide(['ACD']);
             return s.show(['MN', 'N-dot', 'N-lbl'], a);
@@ -60,6 +85,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Cum <i>b</i> : 2 e mai mic decât <i>B</i> : 2, punctul <i>Q</i> e între <i>M</i> și <i>P</i>. Deci <b><i>PQ</i> = <i>MP</i> − <i>MQ</i> = (<i>B</i> − <i>b</i>) : 2</b>.',
+          because: "P și Q sunt de aceeași parte a dreptei AD (partea lui B și C), deci pe aceeași semidreaptă din M; MQ < MP, deci Q e între M și P, iar PQ = MP − MQ",
+          focus: ['PQ'],
           apply: async (s, a) => {
             await s.show(['PQ'], a);
             await s.show(['lPQ'], a);

@@ -117,3 +117,44 @@ test('inegalitatea triunghiului nu are variantă academică', async ({ page }) =
   await scrollThrough(page);
   await expect(page.locator('#proof').getByRole('button', { name: 'Varianta academică' })).toHaveCount(0);
 });
+
+// Capitolul Trapezul: lecție → numărul de pași ai demonstrației.
+const TRAP: Record<string, number> = {
+  'ce-este-trapezul': 5,
+  'linia-mijlocie': 6,
+  'segmentul-dintre-diagonale': 5,
+  'aria-si-perimetrul': 5,
+  'unghiurile-alaturate': 5,
+  'isoscel-unghiurile': 6,
+  'isoscel-diagonalele': 6,
+  'isoscel-proiectia': 6,
+  'trapezul-dreptunghic': 5,
+};
+for (const [id, steps] of Object.entries(TRAP)) {
+  test(`trapez/${id}: Demonstrație cu ipoteză, concluzie, motive; academică`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/trapez/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await expect(proof.locator('h2').first()).toHaveText(/Demonstrație$/);
+    await expect(proof.locator('.proof-hc dt').nth(0)).toHaveText('Ipoteză');
+    await expect(proof.locator('.proof-hc dt').nth(1)).toHaveText('Concluzie');
+    const next = proof.locator('.proof-controls .btn-main');
+    let n = 0;
+    while (await next.isEnabled()) {
+      n++;
+      await expect(proof.locator('.proof-text .pf-n')).toHaveText(`${n}. `);
+      await expect(proof.locator('.proof-text .proof-because')).toBeVisible();
+      await next.click();
+      await page.waitForTimeout(50);
+    }
+    expect(n).toBe(steps - 1);
+    await proof.getByRole('button', { name: 'Varianta academică' }).click();
+    const acad = proof.locator('.school-proofs.academic');
+    await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
+    expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(3);
+    expect(errors).toEqual([]);
+  });
+}

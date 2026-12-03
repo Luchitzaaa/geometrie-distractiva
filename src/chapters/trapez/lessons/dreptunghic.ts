@@ -9,6 +9,23 @@ import { lateraDreptunghic, aria, perimetru } from '../formulas';
 
 const proof: LessonDef['proof'] = {
   intro: 'Pornim de la un singur unghi drept și ajungem la tot restul. La final folosim teorema lui Pitagora.',
+  hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> > <i>CD</i>, ∢<i>A</i> = 90°.',
+  conclusion: '∢<i>D</i> = 90°; <i>AD</i> = <i>h</i>; <i>BC</i>² = <i>h</i>² + (<i>B</i> − <i>b</i>)².',
+  academic: [
+    {
+      title: 'Trapezul dreptunghic',
+      teorema: 'Într-un trapez dreptunghic, înălțimea este latura perpendiculară pe baze, iar latura oblică se află din teorema lui Pitagora.',
+      ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> = <i>B</i> > <i>CD</i> = <i>b</i>, m(∢<i>A</i>) = 90°.',
+      concluzie: 'm(∢<i>D</i>) = 90°; <i>AD</i> = <i>h</i>; <i>BC</i>² = <i>h</i>² + (<i>B</i> − <i>b</i>)².',
+      pasi: [
+        'm(∢<i>A</i>) + m(∢<i>D</i>) = 180° (lecția 4), deci m(∢<i>D</i>) = 90°.',
+        '<i>AD</i> ⊥ <i>AB</i> și <i>AD</i> ⊥ <i>CD</i>: <i>AD</i> este perpendiculară pe ambele baze, deci <i>AD</i> = <i>h</i> (lecția „Ce este un trapez”).',
+        'Fie <i>F</i> piciorul perpendicularei din <i>C</i> pe <i>AB</i>. <i>AFCD</i> are trei unghiuri drepte (<i>A</i>, <i>D</i>, <i>F</i>), deci este dreptunghi. Rezultă <i>AF</i> = <i>CD</i> = <i>b</i> și <i>CF</i> = <i>AD</i> = <i>h</i>.',
+        '<i>AF</i> = <i>b</i> < <i>B</i> = <i>AB</i>, deci <i>F</i> ∈ [<i>AB</i>] și <i>FB</i> = <i>AB</i> − <i>AF</i> = <i>B</i> − <i>b</i>.',
+        'Δ<i>CFB</i> este dreptunghic în <i>F</i>; din teorema lui Pitagora, <i>BC</i>² = <i>CF</i>² + <i>FB</i>² = <i>h</i>² + (<i>B</i> − <i>b</i>)². ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('dreptunghic', variant, 230, 10);
     const T = new TrapScene(v, 'trapezul dreptunghic');
@@ -29,18 +46,26 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Trapezul <i>ABCD</i> are ∢<i>A</i> = 90°: latura <i>AD</i> e perpendiculară pe baza mare.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['rA'],
           apply: (s, a) => s.show(['rA'], a),
         },
         {
           text: 'Din lecția 4 știm că ∢<i>A</i> + ∢<i>D</i> = 180°. Atunci ∢<i>D</i> = 180° − 90° = 90°. Unghiurile drepte vin mereu în pereche, pe aceeași latură.',
+          because: "unghiurile alăturate unei laturi neparalele sunt suplementare (lecția 4)",
+          focus: ['rD'],
           apply: (s, a) => s.show(['rD'], a),
         },
         {
           text: '<i>AD</i> e perpendiculară pe ambele baze. Distanța dintre baze se măsoară exact pe o astfel de perpendiculară, așa că <b><i>AD</i> = <i>h</i></b>.',
+          because: "distanța dintre două paralele se măsoară pe o perpendiculară comună",
+          focus: ['AD'],
           apply: (s, a) => s.show(['AD', 'lh'], a),
         },
         {
           text: 'Mai ducem <i>CF</i> ⊥ <i>AB</i>. Patrulaterul <i>AFCD</i> e dreptunghi, deci <i>AF</i> = <i>DC</i> = <i>b</i> și <i>CF</i> = <i>AD</i> = <i>h</i>. Pentru <i>FB</i> rămâne <i>B</i> − <i>b</i>.',
+          because: "AFCD are trei unghiuri drepte (A, D, F), deci și al patrulea e drept; un patrulater cu patru unghiuri drepte este dreptunghi, cu laturile opuse egale; AF = DC = b < B = AB, deci F e pe [AB] și FB = B − b",
+          focus: ['CF','FB'],
           apply: async (s, a) => {
             await s.show(['CF', 'rF', 'lF'], a);
             await s.show(['lAF', 'FB', 'lFB'], a);
@@ -48,6 +73,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Triunghiul <i>CFB</i> e dreptunghic în <i>F</i>. Cu teorema lui Pitagora găsești latura oblică: <i>BC</i>² = <i>h</i>² + (<i>B</i> − <i>b</i>)².',
+          because: "teorema lui Pitagora: pătratul ipotenuzei este suma pătratelor catetelor",
+          focus: ['CFB'],
           apply: async (s, a) => {
             await s.show(['CFB'], a);
             await s.show(['lPit'], a);

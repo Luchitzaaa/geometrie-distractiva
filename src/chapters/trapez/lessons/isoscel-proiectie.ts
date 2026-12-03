@@ -10,6 +10,22 @@ import { ISO_DEF } from './isoscel-unghiuri';
 
 const proof: LessonDef['proof'] = {
   intro: 'Coborâm perpendiculare din capetele bazei mici și împărțim baza mare în trei bucăți.',
+  hypothesis: 'Trapez isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>, <i>AD</i> = <i>BC</i>); <i>DE</i> ⊥ <i>AB</i>, <i>CF</i> ⊥ <i>AB</i>, <i>E</i>, <i>F</i> ∈ [<i>AB</i>].',
+  conclusion: '<i>AE</i> = (<i>B</i> − <i>b</i>) : 2.',
+  academic: [
+    {
+      title: 'Proiecția laturii neparalele',
+      teorema: 'Într-un trapez isoscel, proiecția laturii neparalele pe baza mare are lungimea (B − b) : 2.',
+      ipoteza: '<i>ABCD</i> trapez isoscel, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> = <i>B</i> > <i>CD</i> = <i>b</i>, <i>AD</i> = <i>BC</i>; <i>DE</i> ⊥ <i>AB</i>, <i>CF</i> ⊥ <i>AB</i>, <i>E</i>, <i>F</i> ∈ [<i>AB</i>].',
+      concluzie: '<i>AE</i> = (<i>B</i> − <i>b</i>) : 2.',
+      pasi: [
+        '<i>DE</i> ∥ <i>CF</i> și <i>DC</i> ∥ <i>EF</i>; <i>DEFC</i> are m(∢<i>DEF</i>) = 90°, deci este dreptunghi. Rezultă <i>EF</i> = <i>DC</i> = <i>b</i>.',
+        'În Δ<i>ADE</i> și Δ<i>BCF</i>: <i>AD</i> = <i>BC</i> (ipoteză), <i>DE</i> = <i>CF</i> (distanța dintre bazele paralele, lecția „Ce este un trapez”), m(∢<i>E</i>) = m(∢<i>F</i>) = 90°. Rezultă Δ<i>ADE</i> ≡ Δ<i>BCF</i> (I.C.), deci <i>AE</i> = <i>FB</i>.',
+        'Vectorii <i>AB</i> și <i>DC</i> au același sens, deci <i>E</i> e înaintea lui <i>F</i>. Cu <i>E</i>, <i>F</i> ∈ [<i>AB</i>]: <i>AB</i> = <i>AE</i> + <i>EF</i> + <i>FB</i>, adică <i>B</i> = 2 · <i>AE</i> + <i>b</i>.',
+        'De aici <i>AE</i> = (<i>B</i> − <i>b</i>) : 2. ∎',
+      ],
+    },
+  ],
   build(variant) {
     // figura e ridicată puțin, ca sub bază să încapă două rânduri de calcul
     const v = shapeVerts('isoscel', variant, 205);
@@ -31,10 +47,14 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Trapezul <i>ABCD</i> e isoscel: <i>AD</i> = <i>BC</i>.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['tAD','tBC'],
           apply: (s, a) => s.show(['tAD', 'tBC'], a),
         },
         {
           text: 'Din <i>D</i> coborâm perpendiculara pe baza mare. Ea cade în punctul <i>E</i>. Segmentul <i>AE</i> e <b>proiecția</b> laturii <i>AD</i> pe baza mare: „umbra” ei pe bază.',
+          because: "prin D trece o singură perpendiculară pe AB; AE e „umbra” lui AD pe bază",
+          focus: ['DE','rE'],
           apply: async (s, a) => {
             await s.show(['DE'], a);
             await s.show(['rE', 'lE'], a);
@@ -42,6 +62,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'La fel din <i>C</i>: perpendiculara cade în <i>F</i>, iar <i>FB</i> e proiecția lui <i>BC</i>.',
+          because: "același motiv",
+          focus: ['CF','rF'],
           apply: async (s, a) => {
             await s.show(['CF'], a);
             await s.show(['rF', 'lF'], a);
@@ -49,14 +71,20 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: '<i>DCFE</i> are toate unghiurile drepte, deci e dreptunghi. Laturile lui opuse sunt egale: <i>EF</i> = <i>DC</i> = <i>b</i>.',
+          because: "un patrulater cu patru unghiuri drepte este dreptunghi; laturile opuse ale dreptunghiului sunt egale",
+          focus: ['EF'],
           apply: (s, a) => s.show(['EF', 'lEF'], a),
         },
         {
           text: 'Triunghiurile <i>ADE</i> și <i>BCF</i> sunt congruente (am văzut în lecția 5), deci <i>AE</i> = <i>FB</i>.',
+          because: "două triunghiuri dreptunghice cu ipotenuza egală și o catetă egală sunt congruente (cazul IC), ca în lecția 5",
+          focus: ['AE','FB'],
           apply: (s, a) => s.show(['AE', 'FB', 'tAE', 'tFB'], a),
         },
         {
           text: 'Baza mare e formată din trei bucăți: <i>B</i> = <i>AE</i> + <i>b</i> + <i>FB</i> = 2 · <i>AE</i> + <i>b</i>. De aici <b><i>AE</i> = (<i>B</i> − <i>b</i>) : 2</b>.',
+          because: "E și F sunt pe [AB], cu E înaintea lui F (vectorii AB și DC au același sens), deci AB = AE + EF + FB",
+          focus: ['AE','FB'],
           apply: async (s, a) => {
             await s.show(['lAB'], a);
             await s.show(['lRes'], a);

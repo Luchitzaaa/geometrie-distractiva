@@ -187,6 +187,24 @@ function exploreMount(host: HTMLElement): void {
 
 const proof: LessonDef['proof'] = {
   intro: 'Folosim linia mijlocie în triunghi (clasa a VII-a): ea unește mijloacele a două laturi, e paralelă cu a treia și are jumătate din ea.',
+  hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>; <i>M</i> mijlocul lui <i>AD</i>, <i>N</i> mijlocul lui <i>BC</i>.',
+  conclusion: '<i>MN</i> ∥ <i>AB</i> ∥ <i>CD</i> și <i>MN</i> = (<i>B</i> + <i>b</i>) : 2.',
+  academic: [
+    {
+      title: 'Linia mijlocie a trapezului',
+      teorema: 'Linia mijlocie a unui trapez este paralelă cu bazele și are lungimea egală cu semisuma bazelor.',
+      ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>; <i>M</i> mijlocul lui [<i>AD</i>], <i>N</i> mijlocul lui [<i>BC</i>].',
+      concluzie: '<i>MN</i> ∥ <i>AB</i>, <i>MN</i> ∥ <i>CD</i> și <i>MN</i> = (<i>AB</i> + <i>CD</i>) : 2.',
+      pasi: [
+        'Fie <i>E</i> punctul în care dreapta <i>DN</i> taie dreapta <i>AB</i>.',
+        'În Δ<i>DCN</i> și Δ<i>EBN</i>: <i>CN</i> = <i>BN</i> (<i>N</i> mijlocul lui [<i>BC</i>]), ∢<i>DNC</i> ≡ ∢<i>ENB</i> (opuse la vârf), ∢<i>DCN</i> ≡ ∢<i>EBN</i> (alterne interne, <i>CD</i> ∥ <i>BE</i>). Rezultă Δ<i>DCN</i> ≡ Δ<i>EBN</i> (U.L.U.).',
+        'Deci <i>BE</i> = <i>CD</i> și <i>DN</i> = <i>NE</i>; <i>N</i> este mijlocul lui [<i>DE</i>].',
+        '<i>B</i> este între <i>A</i> și <i>E</i>: punctele <i>D</i> și <i>E</i> sunt de o parte și de alta a dreptei <i>BC</i> (<i>N</i> e pe <i>BC</i> și între <i>D</i> și <i>E</i>), iar <i>A</i> e de aceeași parte cu <i>D</i>. Deci dreapta <i>BC</i> separă <i>A</i> de <i>E</i>, adică <i>B</i> e între ei. Așadar <i>AE</i> = <i>AB</i> + <i>BE</i> = <i>AB</i> + <i>CD</i>.',
+        'În Δ<i>ADE</i>, <i>M</i> și <i>N</i> sunt mijloacele laturilor [<i>AD</i>] și [<i>DE</i>], deci <i>MN</i> este linie mijlocie: <i>MN</i> ∥ <i>AE</i> și <i>MN</i> = <i>AE</i> : 2 = (<i>AB</i> + <i>CD</i>) : 2.',
+        '<i>AE</i> se află pe dreapta <i>AB</i>, deci <i>MN</i> ∥ <i>AB</i> ∥ <i>CD</i>. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('oarecare', variant);
     const T = new TrapScene(v, 'demonstrația liniei mijlocii');
@@ -214,11 +232,15 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: `Pornim de la trapezul <i>ABCD</i>, cu <i>AB</i> ∥ <i>CD</i>. <i>M</i> e ${g('mijloc', 'mijlocul')} lui <i>AD</i>, iar <i>N</i> e mijlocul lui <i>BC</i>.`,
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['M-dot','N-dot'],
           why: 'Scriem întâi ce știm (ipoteza): trapez, baze paralele, M și N mijloace. Tot ce urmează trebuie să se sprijine doar pe aceste fapte.',
           apply: (s, a) => s.show(['tM', 'tM2', 'tN', 'tN2', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl'], a),
         },
         {
           text: `Ducem dreapta <i>DN</i> și o ${g('prelungire', 'prelungim')} dincolo de <i>N</i>, până taie prelungirea bazei <i>AB</i> într-un punct <i>E</i>.`,
+          because: "e o construcție ajutătoare: ne dă un triunghi mare ADE în care M și N sunt mijloace",
+          focus: ['DE','BE'],
           why: 'Vrem să ajungem la un triunghi, pentru că despre linia mijlocie a triunghiului știm deja tot. Punctul E închide triunghiul ADE, în care MN va fi linie mijlocie.',
           apply: async (s, a) => {
             await s.show(['DE'], a);
@@ -227,11 +249,15 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: `Comparăm triunghiurile <i>DCN</i> și <i>EBN</i>. <i>CN</i> = <i>NB</i>, fiindcă <i>N</i> e mijloc. Unghiurile din <i>N</i> sunt ${g('unghiuri-opuse-la-varf', 'opuse la vârf')}. ∢<i>DCN</i> = ∢<i>EBN</i>, fiindcă sunt ${g('unghiuri-alterne-interne', 'alterne interne')} (<i>CD</i> ∥ <i>BE</i>). Deci triunghiurile sunt ${g('triunghiuri-congruente', 'congruente')} (${g('cazul-ulu', 'cazul ULU')}).`,
+          because: "două unghiuri egale și latura dintre ele egală înseamnă triunghiuri congruente (cazul ULU); unghiurile opuse la vârf sunt egale; alternele interne sunt egale la paralele",
+          focus: ['triDCN','triEBN'],
           why: 'Avem o latură egală (CN = NB) și unghiurile de la capetele ei egale. Exact asta cere cazul ULU, deci triunghiurile se suprapun perfect și toate celelalte elemente ies egale.',
           apply: (s, a) => s.show(['triDCN', 'triEBN', 'aN1', 'aN2', 'aC', 'aB'], a),
         },
         {
           text: 'Din congruență rezultă <i>BE</i> = <i>CD</i> = <i>b</i> și <i>DN</i> = <i>NE</i>. Deci <i>N</i> e și mijlocul segmentului <i>DE</i>.',
+          because: "în triunghiuri congruente, laturile corespunzătoare sunt egale",
+          focus: ['BE'],
           why: 'În triunghiuri congruente, laturile care se suprapun sunt egale. BE se suprapune peste CD, iar NE peste ND. Așa aflăm lungimea lui BE fără s-o măsurăm.',
           apply: async (s, a) => {
             s.emph(['BE']);
@@ -240,6 +266,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: `Acum ne uităm la triunghiul mare <i>ADE</i>. <i>M</i> e mijlocul lui <i>AD</i>, <i>N</i> e mijlocul lui <i>DE</i>, deci <i>MN</i> e ${g('linia-mijlocie-triunghi', 'linie mijlocie în triunghi')}: e paralelă cu <i>AE</i> și are jumătate din lungimea lui.`,
+          because: "linia mijlocie a unui triunghi unește mijloacele a două laturi, e paralelă cu a treia și are jumătate din ea",
+          focus: ['MN'],
           why: 'Folosim o teoremă deja demonstrată, cea despre linia mijlocie a triunghiului. M și N sunt mijloacele a două laturi ale triunghiului ADE, deci se aplică.',
           apply: async (s, a) => {
             s.hide(['triDCN', 'triEBN', 'aN1', 'aN2', 'aC', 'aB']);
@@ -249,6 +277,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Dar <i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>. Așa că <b><i>MN</i> = (<i>B</i> + <i>b</i>) : 2</b>, iar <i>MN</i> ∥ <i>AB</i> ∥ <i>CD</i>.',
+          because: "B e între A și E (vezi varianta academică, pasul 4), deci AE = AB + BE = B + b",
+          focus: ['lblAE'],
           why: 'AE e format din AB și BE puse cap la cap, pe aceeași dreaptă. Știm AB = B și, de la pasul 4, BE = b. Punem asta în MN = AE : 2.',
           apply: (s, a) => s.show(['lblAE', 'lblMN'], a),
         },

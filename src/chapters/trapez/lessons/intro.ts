@@ -19,6 +19,22 @@ export const INTRO_STEPS = [
 
 const proof: ProofDef = {
   intro: 'Poți duce înălțimea din orice punct al bazei mici. Demonstrăm că iese de fiecare dată la fel de lungă.',
+  hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>; <i>DE</i> ⊥ <i>AB</i>, <i>CF</i> ⊥ <i>AB</i>, cu <i>E</i>, <i>F</i> pe dreapta <i>AB</i>.',
+  conclusion: '<i>DE</i> = <i>CF</i>.',
+  academic: [
+    {
+      title: 'Înălțimea e aceeași oriunde',
+      teorema: 'Distanța dintre două drepte paralele este aceeași în orice punct.',
+      ipoteza: '<i>AB</i> ∥ <i>CD</i>; <i>DE</i> ⊥ <i>AB</i>, <i>CF</i> ⊥ <i>AB</i>, <i>E</i>, <i>F</i> ∈ <i>AB</i>.',
+      concluzie: '<i>DE</i> = <i>CF</i>.',
+      pasi: [
+        '<i>DE</i> ∥ <i>CF</i> (perpendiculare pe aceeași dreaptă <i>AB</i>).',
+        '<i>DC</i> ∥ <i>EF</i> (ipoteză: <i>E</i>, <i>F</i> ∈ <i>AB</i>).',
+        '<i>DEFC</i> are laturile opuse paralele: este paralelogram. Cum m(∢<i>DEF</i>) = 90°, este dreptunghi.',
+        'Laturile opuse ale paralelogramului sunt congruente: <i>DE</i> = <i>CF</i>. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('oarecare', variant);
     const T = new TrapScene(v, 'două înălțimi duse în același trapez');
@@ -46,7 +62,15 @@ const proof: ProofDef = {
         await s.show(['DE', 'CF'], a);
       },
     ];
-    return { scene: T.sc, steps: INTRO_STEPS.map((text, i) => ({ text, apply: steps[i] })) };
+    const because = [
+      'ipoteza e punctul de plecare: scriem ce se dă și ce vrem să arătăm',
+      'prin D trece o singură perpendiculară pe dreapta AB (la fel din C)',
+      'două drepte perpendiculare pe aceeași dreaptă sunt paralele',
+      'un patrulater cu laturile opuse paralele și un unghi drept este dreptunghi',
+      'laturile opuse ale dreptunghiului sunt egale; D și C erau oarecare pe baza mică, deci toate înălțimile sunt egale',
+    ];
+    const focus: (string[] | undefined)[] = [undefined, ['DE', 'CF'], ['rE', 'rF'], ['rect'], ['DE', 'CF']];
+    return { scene: T.sc, steps: INTRO_STEPS.map((text, i) => ({ text, because: because[i], focus: focus[i], apply: steps[i] })) };
   },
 };
 

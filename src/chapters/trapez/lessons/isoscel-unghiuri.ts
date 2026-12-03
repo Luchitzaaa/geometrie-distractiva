@@ -16,6 +16,23 @@ export const ISO_DEF =
 
 const proof: LessonDef['proof'] = {
   intro: 'Ne trebuie congruența triunghiurilor dreptunghice (cazul ipotenuză-catetă, IC) și regula din lecția 4.',
+  hypothesis: 'Trapez isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>, <i>AD</i> = <i>BC</i>, <i>AD</i> nu e paralelă cu <i>BC</i>).',
+  conclusion: '∢<i>A</i> = ∢<i>B</i> și ∢<i>C</i> = ∢<i>D</i>.',
+  academic: [
+    {
+      title: 'Unghiurile de la baze, la trapezul isoscel',
+      teorema: 'Într-un trapez isoscel, unghiurile de la fiecare bază sunt congruente.',
+      ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> > <i>CD</i>, <i>AD</i> = <i>BC</i>, <i>AD</i> ∦ <i>BC</i>.',
+      concluzie: '∢<i>A</i> ≡ ∢<i>B</i>; ∢<i>C</i> ≡ ∢<i>D</i>.',
+      pasi: [
+        'Prin <i>C</i> ducem <i>CE</i> ∥ <i>AD</i>, cu <i>E</i> ∈ <i>AB</i>. Cum <i>AB</i> ∥ <i>CD</i>, <i>AECD</i> este paralelogram, deci <i>CE</i> = <i>AD</i> și <i>AE</i> = <i>CD</i> < <i>AB</i>, deci <i>E</i> ∈ [<i>AB</i>].',
+        '<i>CE</i> = <i>AD</i> = <i>BC</i>, deci Δ<i>CEB</i> este isoscel și ∢<i>CEB</i> ≡ ∢<i>CBE</i>.',
+        '<i>CE</i> ∥ <i>AD</i>, secanta <i>AB</i>: ∢<i>A</i> ≡ ∢<i>CEB</i> (corespondente).',
+        'Din 2 și 3: ∢<i>A</i> ≡ ∢<i>CBE</i> = ∢<i>B</i>.',
+        '∢<i>A</i> și ∢<i>D</i>, respectiv ∢<i>B</i> și ∢<i>C</i>, sunt suplementare (lecția 4). Cum ∢<i>A</i> ≡ ∢<i>B</i>, rezultă ∢<i>D</i> ≡ ∢<i>C</i>. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('isoscel', variant, 230);
     const T = new TrapScene(v, 'unghiurile de la baze ale trapezului isoscel');
@@ -36,18 +53,25 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Trapezul <i>ABCD</i> e isoscel: <i>AD</i> = <i>BC</i> (liniuțele arată laturile egale).',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['tAD','tBC'],
           apply: (s, a) => s.show(['tAD', 'tBC'], a),
         },
         {
           text: 'Ducem înălțimile <i>DE</i> și <i>CF</i>, perpendiculare pe baza mare.',
+          because: "prin fiecare punct trece o singură perpendiculară pe baza mare",
+          focus: ['DE','CF'],
           apply: (s, a) => s.show(['DE', 'CF', 'rE', 'rF', 'lE', 'lF'], a),
         },
         {
           text: 'Triunghiurile <i>ADE</i> și <i>BCF</i> sunt dreptunghice. Au ipotenuzele egale (<i>AD</i> = <i>BC</i>) și câte o catetă egală (<i>DE</i> = <i>CF</i> = <i>h</i>). Deci sunt congruente (cazul IC).',
+          because: "două triunghiuri dreptunghice cu ipotenuza egală și o catetă egală sunt congruente (cazul IC); înălțimile sunt egale (lecția „Ce este un trapez”)",
+          focus: ['ADE','BCF'],
           apply: (s, a) => s.show(['ADE', 'BCF'], a),
         },
         {
           text: 'Ca să vezi asta: răsturnăm triunghiul <i>ADE</i> peste axa trapezului. Cade exact peste <i>BCF</i>.',
+          because: "triunghiurile congruente se pot suprapune prin mișcare (aceasta e doar imaginea; demonstrația e congruența de la pasul 3)",
           apply: async (s, a) => {
             await s.show(['flip'], a);
             pivot(s.get('flip'), pt(axis, v.A.y));
@@ -56,6 +80,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Din congruență, unghiurile de lângă baza mare sunt egale: <b>∢<i>A</i> = ∢<i>B</i></b>.',
+          because: "în triunghiuri congruente, unghiurile corespunzătoare sunt egale",
+          focus: ['aA','aB'],
           apply: (s, a) => {
             s.hide(['flip']);
             return s.show(['aA', 'aB'], a);
@@ -63,6 +89,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Iar din lecția 4: ∢<i>D</i> = 180° − ∢<i>A</i> și ∢<i>C</i> = 180° − ∢<i>B</i>. Cum ∢<i>A</i> = ∢<i>B</i>, rezultă și <b>∢<i>C</i> = ∢<i>D</i></b>.',
+          because: "unghiurile alăturate unei laturi neparalele sunt suplementare (lecția 4); cu ∢A = ∢B rezultă ∢C = ∢D",
+          focus: ['aC','aD'],
           apply: (s, a) => s.show(['aC', 'aD'], a),
         },
       ],

@@ -88,6 +88,22 @@ export function cutPieces(v: Verts): { left: Pt[] | null; right: Pt[] | null; re
 
 const proof: LessonDef['proof'] = {
   intro: 'Transformăm trapezul într-un triunghi cu aceeași arie.',
+  hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>, bazele <i>B</i> și <i>b</i>, înălțimea <i>h</i>; <i>M</i> mijlocul lui <i>BC</i>.',
+  conclusion: 'Aria trapezului = (<i>B</i> + <i>b</i>) · <i>h</i> : 2.',
+  academic: [
+    {
+      title: 'Aria trapezului',
+      teorema: 'Aria unui trapez este semisuma bazelor înmulțită cu înălțimea.',
+      ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>, <i>AB</i> = <i>B</i>, <i>CD</i> = <i>b</i>, distanța dintre baze <i>h</i>.',
+      concluzie: '𝒜(<i>ABCD</i>) = ½ · (<i>B</i> + <i>b</i>) · <i>h</i>.',
+      pasi: [
+        'Fie <i>M</i> mijlocul lui [<i>BC</i>] și <i>E</i> punctul în care dreapta <i>DM</i> taie dreapta <i>AB</i>.',
+        'Δ<i>CMD</i> ≡ Δ<i>BME</i> (U.L.U.: <i>CM</i> = <i>BM</i>; ∢<i>CMD</i> ≡ ∢<i>BME</i> opuse la vârf; ∢<i>MCD</i> ≡ ∢<i>MBE</i> alterne interne), deci <i>BE</i> = <i>CD</i> = <i>b</i> și 𝒜(<i>CMD</i>) = 𝒜(<i>BME</i>).',
+        '𝒜(<i>ABCD</i>) = 𝒜(<i>ABMD</i>) + 𝒜(<i>CMD</i>) = 𝒜(<i>ABMD</i>) + 𝒜(<i>BME</i>) = 𝒜(<i>ADE</i>).',
+        '<i>B</i> e între <i>A</i> și <i>E</i> (ca la linia mijlocie, pasul 4), deci <i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>. Înălțimea din <i>D</i> a Δ<i>ADE</i> este <i>h</i>. Deci 𝒜(<i>ADE</i>) = ½ · (<i>B</i> + <i>b</i>) · <i>h</i>. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('oarecare', variant, 215, 0);
     const T = new TrapScene(v, 'trapezul transformat într-un triunghi cu aceeași arie');
@@ -113,10 +129,14 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Fie <i>M</i> mijlocul laturii <i>BC</i>, iar <i>h</i> înălțimea trapezului.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['h'],
           apply: (s, a) => s.show(['h', 'lh', 'M-dot', 'M-lbl'], a),
         },
         {
           text: 'Prelungim <i>DM</i> până taie prelungirea lui <i>AB</i> în <i>E</i>.',
+          because: "e o construcție ajutătoare: o să ne dea un triunghi cu aceeași arie",
+          focus: ['DE','BE'],
           apply: async (s, a) => {
             await s.show(['DE', 'BE', 'E-dot', 'E-lbl'], a);
             await s.show(['big'], a);
@@ -124,6 +144,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Δ<i>CMD</i> ≡ Δ<i>BME</i> (cazul ULU): <i>CM</i> = <i>BM</i>, ∢<i>CMD</i> = ∢<i>BME</i> (opuse la vârf) și ∢<i>MCD</i> = ∢<i>MBE</i> (alterne interne, <i>CD</i> ∥ <i>BE</i>). Rotit cu 180° în jurul lui <i>M</i>, primul cade peste al doilea.',
+          because: "două unghiuri egale și latura dintre ele egală înseamnă triunghiuri congruente (cazul ULU); unghiurile opuse la vârf sunt egale; alternele interne sunt egale la paralele",
+          focus: ['cut'],
           apply: async (s, a) => {
             await s.show(['tCM', 'tMB', 'cut'], a);
             if (a) await wait(350);
@@ -132,6 +154,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Din congruență, <i>BE</i> = <i>CD</i> = <i>b</i>. Triunghiul <i>CMD</i> a ieșit din trapez, iar <i>BME</i> a intrat în loc, deci aria trapezului = aria Δ<i>ADE</i>.',
+          because: "triunghiurile congruente au arii egale: trapezul pierde ΔCMD și primește ΔBME, aria rămâne aceeași",
+          focus: ['tCD','tBE'],
           apply: async (s, a) => {
             await s.show(['tCD', 'tBE', 'lb'], a);
             await s.show(['f1'], a);
@@ -139,6 +163,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: '<i>AE</i> = <i>AB</i> + <i>BE</i> = <i>B</i> + <i>b</i>, iar înălțimea lui Δ<i>ADE</i> e <i>h</i>. Deci <b>aria = (<i>B</i> + <i>b</i>) · <i>h</i> : 2</b>.',
+          because: "B e între A și E (la fel ca la linia mijlocie), iar aria triunghiului este baza · înălțimea : 2, cu înălțimea lui ΔADE egală cu distanța dintre baze, h",
+          focus: ['lB'],
           apply: async (s, a) => {
             await s.show(['lB'], a);
             await s.show(['f2'], a);

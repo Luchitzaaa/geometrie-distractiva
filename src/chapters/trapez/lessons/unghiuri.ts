@@ -10,6 +10,22 @@ const r0 = (v: number) => Math.round(v);
 
 const proof: LessonDef['proof'] = {
   intro: 'Avem nevoie doar de dreptele paralele tăiate de o secantă (clasa a VI-a).',
+  hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>.',
+  conclusion: '∢<i>A</i> + ∢<i>D</i> = 180° și ∢<i>B</i> + ∢<i>C</i> = 180°.',
+  academic: [
+    {
+      title: 'Unghiurile alăturate unei laturi neparalele',
+      teorema: 'Într-un trapez, unghiurile alăturate unei laturi neparalele sunt suplementare.',
+      ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>.',
+      concluzie: 'm(∢<i>A</i>) + m(∢<i>D</i>) = 180°; m(∢<i>B</i>) + m(∢<i>C</i>) = 180°.',
+      pasi: [
+        'Fie <i>P</i> pe prelungirea lui [<i>AD</i>, cu <i>D</i> între <i>A</i> și <i>P</i>.',
+        '<i>AB</i> ∥ <i>CD</i>, secanta <i>AP</i>: ∢<i>DAB</i> și ∢<i>PDC</i> sunt corespondente (<i>P</i> și <i>C</i> sunt de aceeași parte a dreptei <i>AB</i>), deci m(∢<i>PDC</i>) = m(∢<i>A</i>).',
+        '∢<i>PDC</i> și ∢<i>ADC</i> sunt adiacente suplementare (<i>A</i>, <i>D</i>, <i>P</i> coliniare), deci m(∢<i>PDC</i>) + m(∢<i>ADC</i>) = 180°.',
+        'Înlocuind: m(∢<i>A</i>) + m(∢<i>D</i>) = 180°. La fel, cu secanta <i>BC</i>: m(∢<i>B</i>) + m(∢<i>C</i>) = 180°. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('oarecare', variant, 230, 10);
     const T = new TrapScene(v, 'unghiurile alăturate unei laturi neparalele');
@@ -31,14 +47,20 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Ne uităm la latura neparalelă <i>AD</i> și la cele două unghiuri de la capetele ei: ∢<i>A</i> (roșu) și ∢<i>D</i>.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['aA','aD'],
           apply: (s, a) => s.show(['aA', 'aD'], a),
         },
         {
           text: 'Prelungim latura <i>AD</i> dincolo de <i>D</i>. Dreapta <i>AD</i> e o secantă care taie cele două baze paralele.',
+          because: "o dreaptă care taie două paralele este secantă",
+          focus: ['sec'],
           apply: (s, a) => s.show(['sec'], a),
         },
         {
           text: 'Mutăm unghiul <i>A</i> de-a lungul secantei, până în <i>D</i>. Se potrivește exact pe unghiul dintre prelungire și <i>DC</i>, pentru că sunt unghiuri corespondente (<i>AB</i> ∥ <i>CD</i>).',
+          because: "două drepte paralele tăiate de o secantă formează unghiuri corespondente congruente",
+          focus: ['aCorr'],
           apply: async (s, a) => {
             await s.show(['aCopy'], a);
             await s.move('aCopy', [{ transform: 'translate(0px, 0px)' }, { transform: `translate(${shift.x}px, ${shift.y}px)` }], a, 1200);
@@ -48,10 +70,14 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Unghiul mutat și ∢<i>D</i> stau unul lângă altul pe o dreaptă, deci împreună fac 180°. Așa că <b>∢<i>A</i> + ∢<i>D</i> = 180°</b>.',
+          because: "unghiurile adiacente suplementare au suma 180° (stau pe aceeași dreaptă)",
+          focus: ['aCorr','aD','l180'],
           apply: (s, a) => s.show(['l180'], a),
         },
         {
           text: 'Același raționament merge pe latura <i>BC</i>: <b>∢<i>B</i> + ∢<i>C</i> = 180°</b>.',
+          because: "același motiv, cu secanta BC",
+          focus: ['aB','aC'],
           apply: (s, a) => s.show(['aB', 'aC'], a),
         },
       ],

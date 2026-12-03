@@ -14,6 +14,21 @@ const approx = (v: number) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-7 ? 
 
 const proof: LessonDef['proof'] = {
   intro: 'Comparăm două triunghiuri care au câte o diagonală drept latură. Folosim cazul LUL și lecția 5.',
+  hypothesis: 'Trapez isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>, <i>AD</i> = <i>BC</i>).',
+  conclusion: '<i>AC</i> = <i>BD</i>.',
+  academic: [
+    {
+      title: 'Diagonalele trapezului isoscel',
+      teorema: 'Diagonalele unui trapez isoscel sunt congruente.',
+      ipoteza: '<i>ABCD</i> trapez isoscel, <i>AB</i> ∥ <i>CD</i>, <i>AD</i> = <i>BC</i>.',
+      concluzie: '<i>AC</i> = <i>BD</i>.',
+      pasi: [
+        'În Δ<i>DAB</i> și Δ<i>CBA</i>: <i>AD</i> = <i>BC</i> (ipoteză), [<i>AB</i>] latură comună, ∢<i>DAB</i> ≡ ∢<i>CBA</i> (unghiurile de la baza <i>AB</i>, lecția 5).',
+        'Rezultă Δ<i>DAB</i> ≡ Δ<i>CBA</i> (L.U.L.).',
+        'Din congruență, laturile corespunzătoare sunt congruente: <i>DB</i> = <i>CA</i>. ∎',
+      ],
+    },
+  ],
   build(variant) {
     const v = shapeVerts('isoscel', variant, 230);
     const T = new TrapScene(v, 'diagonalele trapezului isoscel');
@@ -32,14 +47,20 @@ const proof: LessonDef['proof'] = {
       steps: [
         {
           text: 'Trapezul isoscel <i>ABCD</i>, cu diagonalele <i>AC</i> și <i>BD</i>.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['AC','BD'],
           apply: (s, a) => s.show(['AC', 'BD'], a),
         },
         {
           text: 'Uită-te la triunghiul <i>ABD</i> (albastru), care conține diagonala <i>BD</i>…',
+          because: "BD este latură a triunghiului ABD",
+          focus: ['ABD'],
           apply: (s, a) => s.show(['ABD'], a),
         },
         {
           text: '…și la triunghiul <i>BAC</i> (roșu), care conține diagonala <i>AC</i>.',
+          because: "AC este latură a triunghiului BAC",
+          focus: ['BAC'],
           apply: (s, a) => {
             s.hide(['ABD']);
             return s.show(['BAC'], a);
@@ -47,6 +68,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Au latura <i>AB</i> comună, <i>AD</i> = <i>BC</i> (trapez isoscel) și ∢<i>DAB</i> = ∢<i>CBA</i> (lecția 5). Două laturi și unghiul dintre ele: triunghiurile sunt congruente (cazul LUL).',
+          because: "două laturi egale și unghiul dintre ele egal înseamnă triunghiuri congruente (cazul LUL); ∢DAB = ∢CBA din lecția 5",
+          focus: ['ABc','aA','aB'],
           apply: (s, a) => {
             s.hide(['BAC']);
             return s.show(['ABc', 'tAD', 'tBC', 'aA', 'aB'], a);
@@ -54,6 +77,7 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Răsturnăm triunghiul <i>ABD</i> peste axa trapezului: ajunge exact peste <i>BAC</i>, iar <i>BD</i> ajunge peste <i>AC</i>.',
+          because: "triunghiurile congruente se pot suprapune prin mișcare (doar imaginea)",
           apply: async (s, a) => {
             await s.show(['flip'], a);
             pivot(s.get('flip'), pt(axis, v.A.y));
@@ -62,6 +86,8 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Laturile corespunzătoare din triunghiuri congruente sunt egale, deci <b><i>AC</i> = <i>BD</i></b>.',
+          because: "în triunghiuri congruente, laturile corespunzătoare sunt egale (BD și AC sunt opuse unghiurilor egale ∢DAB și ∢CBA)",
+          focus: ['ACe','BDe'],
           apply: (s, a) => {
             s.hide(['flip']);
             return s.show(['ACe', 'BDe', 'tAC', 'tBD'], a);
