@@ -158,3 +158,43 @@ for (const [id, steps] of Object.entries(TRAP)) {
     expect(errors).toEqual([]);
   });
 }
+
+// Capitolul Paralelogramul: lecție → numărul de pași ai demonstrației.
+const PAR: Record<string, number> = {
+  'ce-este-paralelogramul': 5,
+  'laturile-si-unghiurile': 5,
+  'diagonalele-paralelogramului': 5,
+  'linia-mijlocie-in-triunghi': 5,
+  'centrul-de-greutate': 6,
+  'aria-paralelogramului': 5,
+};
+for (const [id, steps] of Object.entries(PAR)) {
+  test(`paralelogram/${id}: Demonstrație cu ipoteză, concluzie, motive; academică și ca în caiet`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/paralelogram/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await expect(proof.locator('h2').first()).toHaveText(/Demonstrație$/);
+    await expect(proof.locator('.proof-hc dt').nth(0)).toHaveText('Ipoteză');
+    await expect(proof.locator('.proof-hc dt').nth(1)).toHaveText('Concluzie');
+    const next = proof.locator('.proof-controls .btn-main');
+    let n = 0;
+    while (await next.isEnabled()) {
+      n++;
+      await expect(proof.locator('.proof-text .pf-n')).toHaveText(`${n}. `);
+      await expect(proof.locator('.proof-text .proof-because')).toBeVisible();
+      await next.click();
+      await page.waitForTimeout(50);
+    }
+    expect(n).toBe(steps - 1);
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    expect(await proof.locator('.school-proofs:not(.academic) .sp-steps li').count()).toBeGreaterThanOrEqual(3);
+    await proof.getByRole('button', { name: 'Varianta academică' }).click();
+    const acad = proof.locator('.school-proofs.academic');
+    await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
+    expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(3);
+    expect(errors).toEqual([]);
+  });
+}

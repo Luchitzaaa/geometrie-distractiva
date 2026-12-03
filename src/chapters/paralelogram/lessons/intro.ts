@@ -9,6 +9,9 @@ import { PAR_START, parFromAngle } from '../kit';
 
 // ——— De ce orice dreptunghi e paralelogram ———
 
+/** «AB» devine <i>AB</i>. */
+const it = (s: string): string => s.replace(/«([^»]+)»/g, '<i>$1</i>');
+
 export const INTRO_PAR_STEPS = [
   'Luăm un dreptunghi <i>ABCD</i>: toate cele patru unghiuri ale lui sunt drepte.',
   'Laturile <i>AD</i> și <i>BC</i> sunt amândouă perpendiculare pe <i>AB</i>.',
@@ -26,6 +29,21 @@ const RECTS: [number, number, number, number][] = [
 
 const proof: ProofDef = {
   intro: 'Verificăm, pe baza definiției, că un dreptunghi este și el paralelogram.',
+  hypothesis: 'dreptunghiul <i>ABCD</i>.',
+  conclusion: '<i>ABCD</i> este paralelogram (<i>AB</i> ∥ <i>CD</i> și <i>AD</i> ∥ <i>BC</i>).',
+  academic: [
+    {
+      title: 'Orice dreptunghi este paralelogram',
+      teorema: 'Orice dreptunghi este paralelogram.',
+      ipoteza: '<i>ABCD</i> dreptunghi: m(∢<i>A</i>) = m(∢<i>B</i>) = m(∢<i>C</i>) = m(∢<i>D</i>) = 90°.',
+      concluzie: '<i>AB</i> ∥ <i>CD</i> și <i>AD</i> ∥ <i>BC</i>.',
+      pasi: [
+        'Cu secanta <i>AB</i>: ∢<i>A</i> și ∢<i>B</i> sunt unghiuri interne de aceeași parte a secantei (<i>D</i> și <i>C</i> sunt de aceeași parte a dreptei <i>AB</i>), iar m(∢<i>A</i>) + m(∢<i>B</i>) = 90° + 90° = 180°. Rezultă <i>AD</i> ∥ <i>BC</i>.',
+        'Cu secanta <i>AD</i>: ∢<i>A</i> și ∢<i>D</i> sunt unghiuri interne de aceeași parte a secantei (<i>B</i> și <i>C</i> sunt de aceeași parte a dreptei <i>AD</i>), iar m(∢<i>A</i>) + m(∢<i>D</i>) = 180°. Rezultă <i>AB</i> ∥ <i>DC</i>.',
+        'Laturile opuse ale lui <i>ABCD</i> sunt paralele două câte două, deci, prin definiție, <i>ABCD</i> este paralelogram. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt dreptunghi',
   build(variant) {
     const [x, y, w, ht] = RECTS[variant % RECTS.length];
@@ -52,7 +70,15 @@ const proof: ProofDef = {
       },
       () => undefined,
     ];
-    return { scene: P.sc, steps: INTRO_PAR_STEPS.map((text, i) => ({ text, apply: apply[i] })) };
+    const because = [
+      'ipoteza ne spune ce figură avem și ce vrem să arătăm',
+      'toate unghiurile dreptunghiului sunt drepte (90°)',
+      'două drepte perpendiculare pe aceeași dreaptă fac cu ea unghiuri corespondente egale (drepte), deci sunt paralele',
+      'aceleași unghiuri drepte, acum cu «AD» ca secantă',
+      'asta înseamnă, prin definiție, că «ABCD» este paralelogram',
+    ].map(it);
+    const focus: string[][] = [['rA', 'rB', 'rC', 'rD'], ['ab', 'ad2'], ['par1', 'p1'], ['par2', 'p2'], ['par1', 'par2']];
+    return { scene: P.sc, steps: INTRO_PAR_STEPS.map((text, i) => ({ text, because: because[i], focus: focus[i], apply: apply[i] })) };
   },
 };
 

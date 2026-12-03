@@ -11,6 +11,22 @@ import { jumatateDiagonala } from '../formulas';
 
 const proof: ProofDef = {
   intro: 'Folosim ce știm deja: laturile opuse sunt egale și paralele.',
+  hypothesis: 'paralelogramul <i>ABCD</i>; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+  conclusion: '<i>AO</i> = <i>OC</i> și <i>BO</i> = <i>OD</i>.',
+  academic: [
+    {
+      title: 'Diagonalele paralelogramului se înjumătățesc',
+      teorema: 'Diagonalele unui paralelogram se înjumătățesc.',
+      ipoteza: '<i>ABCD</i> paralelogram; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AO</i> = <i>OC</i>; <i>BO</i> = <i>OD</i>.',
+      pasi: [
+        'În Δ<i>AOB</i> și Δ<i>COD</i>: <i>AB</i> = <i>CD</i> (laturi opuse, lecția 1).',
+        '<i>AB</i> ∥ <i>CD</i>, secanta <i>AC</i>: ∢<i>OAB</i> ≡ ∢<i>OCD</i>; secanta <i>BD</i>: ∢<i>OBA</i> ≡ ∢<i>ODC</i> (alterne interne; <i>O</i> este între <i>A</i> și <i>C</i>, respectiv între <i>B</i> și <i>D</i>).',
+        'Rezultă Δ<i>AOB</i> ≡ Δ<i>COD</i> (U.L.U.).',
+        'Din congruență: <i>AO</i> = <i>OC</i> și <i>BO</i> = <i>OD</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt paralelogram',
   build(variant) {
     const { A, B, C, D } = parPoints(variant);
@@ -33,18 +49,26 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Ducem diagonalele <i>AC</i> și <i>BD</i>. Ele se taie în punctul <i>O</i>. Vrem să arătăm că <i>O</i> e mijlocul amândurora.',
+          because: 'ipoteza ne spune ce figură avem și ce trebuie arătat',
+          focus: ['AC', 'BD', 'O-dot'],
           apply: (s, a) => s.show(['AC', 'BD', 'O-dot', 'O-lbl'], a),
         },
         {
           text: 'Comparăm triunghiurile <i>AOB</i> și <i>COD</i>. Știm <i>AB</i> = <i>CD</i> (laturi opuse).',
+          because: 'laturile opuse ale paralelogramului sunt egale (lecția 1)',
+          focus: ['t1', 't2', 'tAB', 'tCD'],
           apply: (s, a) => s.show(['t1', 't2', 'tAB', 'tCD'], a),
         },
         {
           text: '∢<i>OAB</i> = ∢<i>OCD</i> și ∢<i>OBA</i> = ∢<i>ODC</i>: perechi de unghiuri alterne interne, cu <i>AB</i> ∥ <i>CD</i>.',
+          because: '<i>AB</i> ∥ <i>CD</i>, tăiate de secantele <i>AC</i> și <i>BD</i>, dau unghiuri alterne interne egale',
+          focus: ['a1', 'c1', 'b1', 'd1'],
           apply: (s, a) => s.show(['a1', 'c1', 'b1', 'd1'], a),
         },
         {
           text: 'Deci Δ<i>AOB</i> ≡ Δ<i>COD</i> (cazul ULU). Rotit cu 180° în jurul lui <i>O</i>, primul triunghi cade peste al doilea.',
+          because: 'două unghiuri egale și latura dintre ele, egală, dau triunghiuri congruente (cazul ULU)',
+          focus: ['t1', 't2'],
           apply: async (s, a) => {
             await s.show(['mv'], a);
             await s.move('mv', rot(180), a, 1200);
@@ -53,6 +77,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență: <b><i>AO</i> = <i>OC</i></b> și <b><i>BO</i> = <i>OD</i></b>. Diagonalele se taie una pe alta în părți egale (se înjumătățesc).',
+          because: '<i>AO</i> și <i>OC</i> stau vizavi de unghiurile egale ∢<i>OBA</i> și ∢<i>ODC</i>; la fel <i>BO</i> și <i>OD</i>',
+          focus: ['tAO', 'tOC', 'tBO', 'tOD'],
           apply: (s, a) => s.show(['tAO', 'tOC', 'tBO', 'tOD'], a),
         },
       ],
@@ -238,6 +264,17 @@ export const diagonaleLesson: LessonDef = {
   },
   proof,
   schoolProofs: [
+    {
+      title: 'Diagonalele se înjumătățesc',
+      ipoteza: 'paralelogramul <i>ABCD</i>, <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AO</i> = <i>OC</i> și <i>BO</i> = <i>OD</i>.',
+      pasi: [
+        '<i>AB</i> = <i>CD</i> (laturi opuse în paralelogram).',
+        '∢<i>OAB</i> = ∢<i>OCD</i> și ∢<i>OBA</i> = ∢<i>ODC</i> (alterne interne, <i>AB</i> ∥ <i>CD</i>, secantele <i>AC</i> și <i>BD</i>).',
+        'Δ<i>AOB</i> ≡ Δ<i>COD</i> (cazul U.L.U.).',
+        'Din congruență: <i>AO</i> = <i>OC</i> și <i>BO</i> = <i>OD</i>.',
+      ],
+    },
     {
       title: 'Un patrulater cu diagonalele care se înjumătățesc e paralelogram',
       tag: 'reciprocă',

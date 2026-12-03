@@ -19,6 +19,24 @@ const TRIS: [Pt, Pt, Pt][] = [
 
 const proof: ProofDef = {
   intro: 'Luăm două mediane și găsim un paralelogram în jurul punctului în care se taie.',
+  hypothesis: 'Δ<i>ABC</i>; medianele <i>BM</i> și <i>CN</i> (<i>M</i> mijlocul lui <i>AC</i>, <i>N</i> mijlocul lui <i>AB</i>), <i>BM</i> ∩ <i>CN</i> = {<i>G</i>}.',
+  conclusion: '<i>BG</i> = 2 · <i>GM</i>, <i>CG</i> = 2 · <i>GN</i> și a treia mediană trece prin <i>G</i>.',
+  academic: [
+    {
+      title: 'Centrul de greutate al triunghiului',
+      teorema: 'Medianele unui triunghi sunt concurente, iar punctul lor comun (centrul de greutate) se află pe fiecare mediană la două treimi de vârf.',
+      ipoteza: 'Δ<i>ABC</i>; [<i>BM</i>], [<i>CN</i>], [<i>AD</i>] mediane; <i>BM</i> ∩ <i>CN</i> = {<i>G</i>}.',
+      concluzie: '<i>BG</i> = 2 · <i>GM</i>; <i>CG</i> = 2 · <i>GN</i>; <i>G</i> ∈ <i>AD</i>.',
+      pasi: [
+        '<i>MN</i> este linie mijlocie în Δ<i>ABC</i> (lecția 3): <i>MN</i> ∥ <i>BC</i>, <i>MN</i> = <i>BC</i> : 2.',
+        'Fie <i>P</i> mijlocul lui [<i>BG</i>], <i>Q</i> mijlocul lui [<i>CG</i>]. În Δ<i>GBC</i>, <i>PQ</i> este linie mijlocie: <i>PQ</i> ∥ <i>BC</i>, <i>PQ</i> = <i>BC</i> : 2.',
+        '<i>MN</i> ∥ <i>PQ</i>, <i>MN</i> = <i>PQ</i>, iar <i>NM</i> și <i>PQ</i> au același sens (cel al lui <i>BC</i>), deci patrulaterul <i>MNPQ</i> (vârfurile în ordinea <i>M</i>, <i>N</i>, <i>P</i>, <i>Q</i>) este paralelogram.',
+        'Diagonalele [<i>MP</i>] și [<i>NQ</i>] se înjumătățesc (lecția 2). Ele se află pe dreptele <i>BM</i> și <i>CN</i>, care se taie în <i>G</i>, deci [<i>MP</i>] ∩ [<i>NQ</i>] = {<i>G</i>}: <i>G</i> este mijlocul lui [<i>MP</i>] și al lui [<i>NQ</i>]. Rezultă <i>GM</i> = <i>GP</i>.',
+        '<i>P</i> este mijlocul lui [<i>BG</i>], deci <i>GP</i> = <i>PB</i>, adică <i>BG</i> = 2 · <i>GP</i> = 2 · <i>GM</i>. La fel, <i>CG</i> = 2 · <i>GN</i>.',
+        'Aplicând pașii 1–5 medianelor <i>BM</i> și <i>AD</i>, punctul <i>G′</i> în care <i>AD</i> taie <i>BM</i> satisface <i>BG′</i> = 2 · <i>G′M</i>. Pe [<i>BM</i>] există un singur punct cu această proprietate, deci <i>G′</i> = <i>G</i>, adică <i>G</i> ∈ <i>AD</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt triunghi',
   build(variant) {
     const [A, B, C] = TRIS[variant % TRIS.length];
@@ -43,31 +61,43 @@ const proof: ProofDef = {
       steps: [
         {
           text: '<i>BM</i> și <i>CN</i> sunt mediane: <i>M</i> e mijlocul lui <i>AC</i>, <i>N</i> e mijlocul lui <i>AB</i>. Ele se taie în <i>G</i>.',
+          because: 'ipoteza ne spune ce avem și ce trebuie arătat',
+          focus: ['BM', 'CN', 'G-dot'],
           why: 'O mediană unește un vârf cu mijlocul laturii opuse.',
           apply: (s, a) => s.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'BM', 'CN', 'tAN', 'tNB', 'tAM', 'tMC', 'G-dot', 'G-lbl'], a),
         },
         {
           text: '<i>MN</i> e linie mijlocie în Δ<i>ABC</i>: <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+          because: 'linia mijlocie unește mijloacele a două laturi, e paralelă cu a treia și are jumătate din ea (lecția 3)',
+          focus: ['MN'],
           why: 'M și N sunt mijloacele a două laturi.',
           apply: (s, a) => s.show(['MN'], a),
         },
         {
           text: 'Luăm <i>P</i> mijlocul lui <i>BG</i> și <i>Q</i> mijlocul lui <i>CG</i>. În Δ<i>GBC</i>: <i>PQ</i> ∥ <i>BC</i> și <i>PQ</i> = <i>BC</i> : 2.',
+          because: 'același motiv: în Δ<i>GBC</i>, <i>PQ</i> e linie mijlocie',
+          focus: ['P-dot', 'Q-dot', 'PQ'],
           why: 'PQ e linie mijlocie în triunghiul GBC.',
           apply: (s, a) => s.show(['P-dot', 'P-lbl', 'Q-dot', 'Q-lbl', 'PQ'], a),
         },
         {
           text: '<i>MN</i> și <i>PQ</i> sunt paralele și egale, deci <i>MNPQ</i> e paralelogram.',
+          because: 'un patrulater cu două laturi opuse paralele, egale și de același sens este paralelogram',
+          focus: ['par', 'NP', 'MQ'],
           why: 'Un patrulater cu două laturi opuse paralele și egale e paralelogram.',
           apply: (s, a) => s.show(['par', 'NP', 'MQ'], a),
         },
         {
           text: 'Diagonalele lui, <i>MP</i> și <i>NQ</i>, se înjumătățesc în <i>G</i>: <i>MG</i> = <i>GP</i> = <i>PB</i>. Deci <b><i>BG</i> = 2 · <i>GM</i></b>, și la fel <i>CG</i> = 2 · <i>GN</i>.',
+          because: 'diagonalele paralelogramului se înjumătățesc (lecția 2); <i>MP</i> e pe <i>BM</i>, <i>NQ</i> e pe <i>CN</i>, iar acestea se taie în <i>G</i>; apoi <i>GP</i> = <i>PB</i> (<i>P</i> e mijlocul lui <i>BG</i>), deci <i>BG</i> = 2 · <i>GP</i> = 2 · <i>GM</i>',
+          focus: ['NP', 'MQ', 'G-dot'],
           why: 'P e mijlocul lui BG, iar G e mijlocul lui MP: mediana BM e tăiată în trei părți egale.',
           apply: () => undefined,
         },
         {
           text: 'A treia mediană, <i>AD</i>, taie și ea <i>BM</i> la două treimi de <i>B</i>, deci trece tot prin <i>G</i>. <b>Cele trei mediane sunt concurente.</b>',
+          because: 'aceeași demonstrație, aplicată pentru <i>BM</i> și <i>AD</i>, dă pe <i>BM</i> un punct cu aceeași proprietate; pe <i>BM</i> există un singur astfel de punct',
+          focus: ['AA', 'D-dot'],
           why: 'Repetăm raționamentul pentru BM și AD: punctul lor comun e la două treimi de B pe BM, iar acolo e un singur punct.',
           apply: (s, a) => s.show(['D-dot', 'D-lbl', 'AA'], a),
         },
@@ -161,6 +191,20 @@ export const centrulDeGreutateLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Medianele și centrul de greutate',
+      ipoteza: 'Δ<i>ABC</i>, medianele <i>BM</i> și <i>CN</i>, <i>BM</i> ∩ <i>CN</i> = {<i>G</i>}.',
+      concluzie: '<i>BG</i> = 2 · <i>GM</i>, <i>CG</i> = 2 · <i>GN</i> și a treia mediană trece prin <i>G</i>.',
+      pasi: [
+        '<i>MN</i> e linie mijlocie în Δ<i>ABC</i>: <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+        '<i>P</i> mijlocul lui <i>BG</i>, <i>Q</i> mijlocul lui <i>CG</i>. În Δ<i>GBC</i>: <i>PQ</i> ∥ <i>BC</i> și <i>PQ</i> = <i>BC</i> : 2.',
+        '<i>MN</i> ∥ <i>PQ</i>, <i>MN</i> = <i>PQ</i> și același sens, deci <i>MNPQ</i> e paralelogram.',
+        'Diagonalele <i>MP</i> și <i>NQ</i> se înjumătățesc în <i>G</i>: <i>GM</i> = <i>GP</i> = <i>PB</i>. Deci <i>BG</i> = 2 · <i>GM</i> și la fel <i>CG</i> = 2 · <i>GN</i>.',
+        'Aceeași demonstrație pentru <i>BM</i> și <i>AD</i> arată că și <i>AD</i> trece prin <i>G</i>.',
+      ],
+    },
+  ],
   example: {
     problem: '<p>În triunghiul <i>ABC</i>, mediana <i>BM</i> are 12 cm, iar <i>G</i> e centrul de greutate. Află <i>BG</i> și <i>GM</i>.</p>',
     figure: () => sketch([{ a: 'B', b: 'M', t: '12 cm' }]),

@@ -11,6 +11,23 @@ import { ariaPar, aDouaInaltime } from '../formulas';
 
 const proof: ProofDef = {
   intro: 'Tăiem un triunghi și îl mutăm în partea cealaltă: din paralelogram iese un dreptunghi.',
+  hypothesis: 'paralelogramul <i>ABCD</i>; <i>DH</i> ⊥ <i>AB</i>, <i>H</i> ∈ [<i>AB</i>]; <i>h</i> = <i>DH</i>.',
+  conclusion: 'aria(<i>ABCD</i>) = <i>AB</i> · <i>h</i>.',
+  academic: [
+    {
+      title: 'Aria paralelogramului',
+      teorema: 'Aria unui paralelogram este produsul dintre o latură și înălțimea corespunzătoare ei.',
+      ipoteza: '<i>ABCD</i> paralelogram; <i>DH</i> ⊥ <i>AB</i>, <i>CH′</i> ⊥ <i>AB</i>, <i>H</i>, <i>H′</i> pe dreapta <i>AB</i> (<i>H′</i> poate fi în afara segmentului [<i>AB</i>]); <i>h</i> = <i>DH</i>.',
+      concluzie: '𝒜(<i>ABCD</i>) = <i>AB</i> · <i>h</i>.',
+      pasi: [
+        '<i>DH</i> ∥ <i>CH′</i> (perpendiculare pe <i>AB</i>) și <i>DC</i> ∥ <i>HH′</i>: <i>HH′CD</i> este dreptunghi. Rezultă <i>HH′</i> = <i>DC</i> = <i>AB</i> și <i>CH′</i> = <i>DH</i> = <i>h</i>.',
+        'Δ<i>AHD</i> ≡ Δ<i>BH′C</i> (I.C.: <i>AD</i> = <i>BC</i>, <i>DH</i> = <i>CH′</i>, ∢<i>H</i> = ∢<i>H′</i> = 90°).',
+        'Cazul <i>H</i> între <i>A</i> și <i>B</i>. 𝒜(<i>ABCD</i>) = 𝒜(<i>HBCD</i>) + 𝒜(<i>AHD</i>) și 𝒜(<i>HH′CD</i>) = 𝒜(<i>HBCD</i>) + 𝒜(<i>BH′C</i>). Cum Δ<i>AHD</i> ≡ Δ<i>BH′C</i>, 𝒜(<i>AHD</i>) = 𝒜(<i>BH′C</i>), deci 𝒜(<i>ABCD</i>) = 𝒜(<i>HH′CD</i>).',
+        'Cazul <i>H</i> în afara lui [<i>AB</i>] (∢<i>A</i> sau ∢<i>B</i> obtuz). 𝒜(<i>ABCD</i>) = 𝒜(<i>HBCD</i>) − 𝒜(<i>HAD</i>) și 𝒜(<i>HH′CD</i>) = 𝒜(<i>HBCD</i>) − 𝒜(<i>H′BC</i>), cu 𝒜(<i>HAD</i>) = 𝒜(<i>H′BC</i>) (aceeași congruență). Din nou 𝒜(<i>ABCD</i>) = 𝒜(<i>HH′CD</i>).',
+        'Aria dreptunghiului <i>HH′CD</i> este <i>HH′</i> · <i>CH′</i> = <i>AB</i> · <i>h</i>. Deci 𝒜(<i>ABCD</i>) = <i>AB</i> · <i>h</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt paralelogram',
   build(variant) {
     const { A, B, C, D } = parPoints(variant);
@@ -32,14 +49,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Ducem înălțimea <i>DH</i> pe baza <i>AB</i>. Lungimea ei e <i>h</i>.',
+          because: 'înălțimea e perpendiculară pe bază, iar aici <i>H</i> cade pe segmentul <i>AB</i>; dacă <i>H</i> cade în afara lui <i>AB</i>, se tratează ca în varianta academică',
+          focus: ['DH', 'rH', 'h'],
           apply: (s, a) => s.show(['DH', 'rH', 'H-dot', 'H-lbl', 'h'], a),
         },
         {
           text: 'Tăiem triunghiul dreptunghic <i>AHD</i>.',
+          because: 'tăierea și lipirea nu schimbă aria: o parte mutată își păstrează aria',
+          focus: ['cut'],
           apply: (s, a) => s.show(['cut'], a),
         },
         {
           text: 'Îl mutăm spre dreapta, cât lungimea lui <i>AB</i>. Latura <i>AD</i> ajunge exact pe <i>BC</i>, pentru că sunt paralele și egale.',
+          because: '<i>AD</i> și <i>BC</i> sunt paralele și egale (lecția 1), deci translația cu <i>AB</i> duce <i>AD</i> exact pe <i>BC</i>',
+          focus: ['cut', 'BH2', 'CH2'],
           apply: async (s, a) => {
             await s.move('cut', tr(B.x - A.x, 0), a, 1200);
             await s.show(['BH2', 'CH2', 'H2-dot', 'H2-lbl'], a);
@@ -47,10 +70,14 @@ const proof: ProofDef = {
         },
         {
           text: 'Am obținut dreptunghiul <i>HH′CD</i>. Lungimea lui e <i>HH′</i> = <i>AB</i>, iar lățimea e <i>h</i>. N-am adăugat și n-am pierdut nimic, deci are aceeași arie ca paralelogramul.',
+          because: 'nu am adăugat și nu am pierdut nimic; <i>HH′</i> = <i>AB</i>, iar lățimea e <i>h</i>',
+          focus: ['rect'],
           apply: (s, a) => s.show(['rect'], a),
         },
         {
           text: 'Așadar <b>aria paralelogramului = <i>AB</i> · <i>h</i></b>, adică baza ori înălțimea dusă pe ea.',
+          because: 'aria dreptunghiului este lungime · lățime',
+          focus: ['form'],
           apply: (s, a) => s.show(['form'], a),
         },
       ],
@@ -252,6 +279,18 @@ export const ariaParLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Aria paralelogramului',
+      ipoteza: 'paralelogramul <i>ABCD</i>, <i>DH</i> ⊥ <i>AB</i>, <i>h</i> = <i>DH</i>.',
+      concluzie: 'aria(<i>ABCD</i>) = <i>AB</i> · <i>h</i>.',
+      pasi: [
+        'Tăiem Δ<i>AHD</i> și îl mutăm cu <i>AB</i> spre dreapta: <i>AD</i> ajunge pe <i>BC</i> (sunt paralele și egale).',
+        'Se obține dreptunghiul <i>HH′CD</i>, cu <i>HH′</i> = <i>AB</i> și lățimea <i>h</i>.',
+        'Nu am adăugat și nu am pierdut nimic, deci aria(<i>ABCD</i>) = aria(<i>HH′CD</i>) = <i>AB</i> · <i>h</i>.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {

@@ -10,6 +10,23 @@ import { unghiAlaturat, perimetruPar } from '../formulas';
 const proof: ProofDef = {
   intro: 'Împărțim paralelogramul în două triunghiuri și arătăm că sunt congruente (cazul ULU).',
   otherLabel: 'pe alt paralelogram',
+  hypothesis: 'paralelogramul <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>, <i>AD</i> ∥ <i>BC</i>).',
+  conclusion: '<i>AB</i> = <i>CD</i>, <i>BC</i> = <i>AD</i>, ∢<i>B</i> = ∢<i>D</i>, ∢<i>A</i> = ∢<i>C</i>.',
+  academic: [
+    {
+      title: 'Laturile și unghiurile opuse ale paralelogramului',
+      teorema: 'Într-un paralelogram, laturile opuse sunt congruente și unghiurile opuse sunt congruente.',
+      ipoteza: '<i>ABCD</i> paralelogram, <i>AB</i> ∥ <i>CD</i>, <i>AD</i> ∥ <i>BC</i>.',
+      concluzie: '<i>AB</i> = <i>CD</i>; <i>BC</i> = <i>AD</i>; ∢<i>B</i> ≡ ∢<i>D</i>; ∢<i>A</i> ≡ ∢<i>C</i>.',
+      pasi: [
+        'Diagonala [<i>AC</i>] se află în interiorul paralelogramului (convex): <i>B</i> și <i>D</i> sunt de o parte și de alta a dreptei <i>AC</i>.',
+        '<i>AB</i> ∥ <i>CD</i>, secanta <i>AC</i>: ∢<i>BAC</i> ≡ ∢<i>DCA</i> (alterne interne). <i>AD</i> ∥ <i>BC</i>, secanta <i>AC</i>: ∢<i>DAC</i> ≡ ∢<i>BCA</i> (alterne interne).',
+        'În Δ<i>ABC</i> și Δ<i>CDA</i>: [<i>AC</i>] comună, ∢<i>BAC</i> ≡ ∢<i>DCA</i>, ∢<i>BCA</i> ≡ ∢<i>DAC</i>. Rezultă Δ<i>ABC</i> ≡ Δ<i>CDA</i> (U.L.U.).',
+        'Din congruență: <i>AB</i> = <i>CD</i>, <i>BC</i> = <i>DA</i> și ∢<i>B</i> ≡ ∢<i>D</i>.',
+        '[<i>AC</i>] se află în interiorul ∢<i>A</i> și al ∢<i>C</i>, deci m(∢<i>A</i>) = m(∢<i>BAC</i>) + m(∢<i>CAD</i>) = m(∢<i>DCA</i>) + m(∢<i>ACB</i>) = m(∢<i>C</i>). ∎',
+      ],
+    },
+  ],
   build(variant) {
     const { A, B, C, D } = parPoints(variant);
     const O = mid(A, C);
@@ -31,18 +48,26 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Ducem diagonala <i>AC</i>. Ea împarte paralelogramul în triunghiurile <i>ABC</i> și <i>CDA</i>.',
+          because: 'diagonala împarte paralelogramul în două triunghiuri, pe care le putem compara',
+          focus: ['AC', 't1', 't2'],
           apply: (s, a) => s.show(['AC', 't1', 't2'], a),
         },
         {
           text: '∢<i>BAC</i> = ∢<i>DCA</i>: sunt alterne interne, pentru că <i>AB</i> ∥ <i>CD</i>, iar <i>AC</i> e secantă.',
+          because: '<i>AB</i> ∥ <i>CD</i>, tăiate de secanta <i>AC</i>, dau unghiuri alterne interne egale; <i>B</i> și <i>D</i> sunt de o parte și de alta a lui <i>AC</i>, fiindcă paralelogramul e convex',
+          focus: ['a1', 'c1'],
           apply: (s, a) => s.show(['a1', 'c1'], a),
         },
         {
           text: '∢<i>DAC</i> = ∢<i>BCA</i>: tot alterne interne, de data asta pentru <i>AD</i> ∥ <i>BC</i>.',
+          because: 'același raționament, cu <i>AD</i> ∥ <i>BC</i> tăiate de <i>AC</i>',
+          focus: ['a2', 'c2'],
           apply: (s, a) => s.show(['a2', 'c2'], a),
         },
         {
           text: 'Latura <i>AC</i> e comună, deci Δ<i>ABC</i> ≡ Δ<i>CDA</i> (cazul ULU). Rotit cu 180° în jurul mijlocului lui <i>AC</i>, primul triunghi cade exact peste al doilea.',
+          because: 'două unghiuri egale și latura dintre ele dau triunghiuri congruente (cazul ULU); rotirea din animație e doar ilustrare',
+          focus: ['t1', 't2'],
           apply: async (s, a) => {
             await s.show(['mv'], a);
             await s.move('mv', rot(180), a, 1200);
@@ -51,6 +76,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență: <b><i>AB</i> = <i>CD</i></b>, <b><i>BC</i> = <i>AD</i></b> și <b>∢<i>B</i> = ∢<i>D</i></b>. Iar ∢<i>A</i> = ∢<i>C</i>, pentru că fiecare e suma câte unui unghi roșu și unui unghi dublu.',
+          because: 'laturile și unghiurile corespondente din triunghiuri congruente sunt egale; iar <i>A</i> și <i>C</i> sunt sume de unghiuri egale două câte două: ∢<i>A</i> = ∢<i>BAC</i> + ∢<i>CAD</i>, ∢<i>C</i> = ∢<i>DCA</i> + ∢<i>ACB</i>',
+          focus: ['tAB', 'tCD', 'tAD', 'tBC', 'aB', 'aD'],
           apply: (s, a) => s.show(['tAB', 'tCD', 'tAD', 'tBC', 'aB', 'aD'], a),
         },
       ],
@@ -244,6 +271,20 @@ export const proprietatiLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Laturile și unghiurile opuse',
+      ipoteza: 'paralelogramul <i>ABCD</i>.',
+      concluzie: '<i>AB</i> = <i>CD</i>, <i>BC</i> = <i>AD</i>, ∢<i>B</i> = ∢<i>D</i>, ∢<i>A</i> = ∢<i>C</i>.',
+      pasi: [
+        'Ducem diagonala <i>AC</i>.',
+        '∢<i>BAC</i> = ∢<i>DCA</i> (alterne interne, <i>AB</i> ∥ <i>CD</i>, secanta <i>AC</i>) și ∢<i>DAC</i> = ∢<i>BCA</i> (alterne interne, <i>AD</i> ∥ <i>BC</i>, secanta <i>AC</i>).',
+        'Δ<i>ABC</i> ≡ Δ<i>CDA</i> (cazul U.L.U.): <i>AC</i> e latură comună.',
+        'Din congruență: <i>AB</i> = <i>CD</i>, <i>BC</i> = <i>AD</i> și ∢<i>B</i> = ∢<i>D</i>.',
+        '∢<i>A</i> = ∢<i>BAC</i> + ∢<i>CAD</i> = ∢<i>DCA</i> + ∢<i>ACB</i> = ∢<i>C</i>.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {

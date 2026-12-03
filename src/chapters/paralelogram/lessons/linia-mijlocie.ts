@@ -17,6 +17,23 @@ const TRIS: [Pt, Pt, Pt][] = [
 
 const proof: ProofDef = {
   intro: 'Prelungim linia mijlocie de două ori lungimea ei și găsim un paralelogram.',
+  hypothesis: 'Δ<i>ABC</i>; <i>M</i> mijlocul lui <i>AB</i>, <i>N</i> mijlocul lui <i>AC</i>.',
+  conclusion: '<i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+  academic: [
+    {
+      title: 'Linia mijlocie în triunghi',
+      teorema: 'Linia mijlocie a unui triunghi este paralelă cu a treia latură și are jumătate din lungimea ei.',
+      ipoteza: 'Δ<i>ABC</i>; <i>M</i> mijlocul lui [<i>AB</i>], <i>N</i> mijlocul lui [<i>AC</i>].',
+      concluzie: '<i>MN</i> ∥ <i>BC</i>; <i>MN</i> = <i>BC</i> : 2.',
+      pasi: [
+        'Fie <i>P</i> pe semidreapta [<i>MN</i>, cu <i>N</i> între <i>M</i> și <i>P</i> și <i>NP</i> = <i>MN</i>.',
+        'În Δ<i>AMN</i> și Δ<i>CPN</i>: <i>AN</i> = <i>CN</i> (<i>N</i> mijlocul lui [<i>AC</i>]), <i>MN</i> = <i>PN</i> (construcție), ∢<i>ANM</i> ≡ ∢<i>CNP</i> (opuse la vârf). Rezultă Δ<i>AMN</i> ≡ Δ<i>CPN</i> (L.U.L.).',
+        'Deci <i>CP</i> = <i>AM</i> = <i>MB</i> și ∢<i>NCP</i> ≡ ∢<i>NAM</i>. <i>M</i> și <i>P</i> sunt de o parte și de alta a dreptei <i>AC</i> (<i>N</i> ∈ <i>AC</i>, între ele), deci aceste unghiuri sunt alterne interne pentru dreptele <i>AB</i> și <i>CP</i> cu secanta <i>AC</i>: <i>CP</i> ∥ <i>AB</i>.',
+        'Triunghiurile fiind congruente prin simetria față de <i>N</i>, <i>CP</i> este simetricul lui <i>AM</i> față de <i>N</i>, deci <i>CP</i> și <i>MB</i> au sensuri opuse. Cu <i>MB</i> ∥ <i>CP</i> și <i>MB</i> = <i>CP</i>, patrulaterul <i>MBCP</i> este paralelogram.',
+        'Rezultă <i>MP</i> ∥ <i>BC</i> și <i>MP</i> = <i>BC</i>. Cum <i>MN</i> = <i>MP</i> : 2: <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt triunghi',
   build(variant) {
     const [A, B, C] = TRIS[variant % TRIS.length];
@@ -41,14 +58,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: '<i>M</i> e mijlocul lui <i>AB</i>, iar <i>N</i> e mijlocul lui <i>AC</i>. Segmentul <i>MN</i> e o linie mijlocie. Vrem: <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+          because: 'ipoteza ne spune ce puncte avem și ce vrem să arătăm',
+          focus: ['M-dot', 'N-dot', 'MN'],
           apply: (s, a) => s.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN', 'tAM', 'tMB', 'tAN', 'tNC'], a),
         },
         {
           text: 'Prelungim <i>MN</i> dincolo de <i>N</i> cu <i>NP</i> = <i>MN</i>.',
+          because: 'e o construcție ajutătoare: ne dă un triunghi congruent cu Δ<i>AMN</i>',
+          focus: ['NP', 'P-dot'],
           apply: (s, a) => s.show(['NP', 'P-dot', 'P-lbl'], a),
         },
         {
           text: 'Δ<i>AMN</i> ≡ Δ<i>CPN</i> (cazul LUL): <i>AN</i> = <i>NC</i>, <i>MN</i> = <i>NP</i>, iar unghiurile din <i>N</i> sunt opuse la vârf. Rotit cu 180° în jurul lui <i>N</i>, primul triunghi cade peste al doilea.',
+          because: 'două laturi egale și unghiul dintre ele, egal, dau triunghiuri congruente (cazul LUL); unghiurile opuse la vârf sunt egale',
+          focus: ['t1', 't2'],
           apply: async (s, a) => {
             await s.show(['t1', 'mv'], a);
             await s.move('mv', rot(180), a, 1200);
@@ -58,6 +81,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență, <i>CP</i> = <i>AM</i> = <i>MB</i>, iar ∢<i>NCP</i> = ∢<i>NAM</i>. Acestea sunt alterne interne, deci <i>CP</i> ∥ <i>AB</i>.',
+          because: 'în triunghiuri congruente, laturile și unghiurile corespondente sunt egale; <i>M</i> și <i>P</i> sunt de o parte și de alta a lui <i>AC</i>, deci alternele interne egale dau <i>CP</i> ∥ <i>AB</i>',
+          focus: ['CP'],
           apply: (s, a) => {
             s.hide(['t1', 't2']);
             return s.show(['CP'], a);
@@ -65,6 +90,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Patrulaterul <i>MBCP</i> are <i>MB</i> ∥ <i>CP</i> și <i>MB</i> = <i>CP</i>, deci e paralelogram. Atunci <i>MP</i> ∥ <i>BC</i> și <i>MP</i> = <i>BC</i>. Cum <i>MN</i> e jumătate din <i>MP</i>: <b><i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2</b>.',
+          because: '<i>CP</i> e simetricul lui <i>AM</i> față de <i>N</i>, deci are sens opus lui <i>MB</i>; un patrulater cu două laturi opuse paralele, egale și de sens opus este paralelogram; apoi <i>MP</i> e latura opusă lui <i>BC</i>, iar <i>N</i> e mijlocul lui <i>MP</i>',
+          focus: ['par', 'MP'],
           apply: (s, a) => s.show(['par', 'MP'], a),
         },
       ],
@@ -254,6 +281,20 @@ export const liniaMijlocieTriLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Linia mijlocie în triunghi',
+      ipoteza: 'Δ<i>ABC</i>, <i>M</i> mijlocul lui <i>AB</i>, <i>N</i> mijlocul lui <i>AC</i>.',
+      concluzie: '<i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+      pasi: [
+        'Prelungim <i>MN</i> dincolo de <i>N</i> cu <i>NP</i> = <i>MN</i>.',
+        'Δ<i>AMN</i> ≡ Δ<i>CPN</i> (cazul L.U.L.): <i>AN</i> = <i>NC</i>, <i>MN</i> = <i>NP</i>, ∢<i>ANM</i> = ∢<i>CNP</i> (opuse la vârf).',
+        'Deci <i>CP</i> = <i>AM</i> = <i>MB</i> și ∢<i>NCP</i> = ∢<i>NAM</i> (alterne interne), așa că <i>CP</i> ∥ <i>AB</i>.',
+        '<i>MBCP</i> are <i>MB</i> ∥ <i>CP</i>, <i>MB</i> = <i>CP</i> și laturile de sens opus, deci e paralelogram.',
+        'Atunci <i>MP</i> ∥ <i>BC</i> și <i>MP</i> = <i>BC</i>. Cum <i>MN</i> = <i>MP</i> : 2, rezultă <i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {
