@@ -12,6 +12,23 @@ import { laturaRomb, unghiDiagLatura, unghiABO } from '../formulas';
 
 const proof: ProofDef = {
   intro: 'Rombul e paralelogram, deci diagonalele lui se înjumătățesc. Arătăm ce mai au în plus.',
+  hypothesis: 'rombul <i>ABCD</i>; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+  conclusion: '<i>AC</i> ⊥ <i>BD</i> și <i>AC</i> este bisectoarea ∢<i>A</i> (la fel pentru celelalte unghiuri).',
+  academic: [
+    {
+      title: 'Diagonalele rombului',
+      teorema: 'Diagonalele rombului sunt perpendiculare și sunt bisectoarele unghiurilor rombului.',
+      ipoteza: '<i>ABCD</i> romb; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AC</i> ⊥ <i>BD</i>; [<i>AC</i>] este bisectoarea ∢<i>A</i> (și, la fel, a ∢<i>C</i>; [<i>BD</i>] a ∢<i>B</i> și ∢<i>D</i>).',
+      pasi: [
+        'Rombul este paralelogram, deci diagonalele se înjumătățesc: <i>O</i> este mijlocul lui [<i>AC</i>] și al lui [<i>BD</i>] (capitolul Paralelogramul, lecția 2). În particular <i>OB</i> = <i>OD</i>.',
+        'În Δ<i>AOB</i> și Δ<i>AOD</i>: <i>AB</i> = <i>AD</i> (laturile rombului), <i>OB</i> = <i>OD</i>, [<i>AO</i>] comună. Rezultă Δ<i>AOB</i> ≡ Δ<i>AOD</i> (L.L.L.).',
+        'Deci ∢<i>AOB</i> ≡ ∢<i>AOD</i>. Cum <i>O</i> ∈ (<i>BD</i>), sunt adiacente suplementare: m(∢<i>AOB</i>) + m(∢<i>AOD</i>) = 180°, deci fiecare are 90°: <i>AC</i> ⊥ <i>BD</i>.',
+        'Tot din congruență, ∢<i>OAB</i> ≡ ∢<i>OAD</i>. [<i>AC</i>] e în interiorul ∢<i>A</i> (romb convex), deci [<i>AC</i>] este bisectoarea ∢<i>A</i>.',
+        'Analog, din Δ<i>BOA</i> ≡ Δ<i>BOC</i> (L.L.L.: <i>BA</i> = <i>BC</i>, <i>OA</i> = <i>OC</i>, [<i>BO</i>] comună) rezultă că [<i>BD</i>] este bisectoarea ∢<i>B</i>; la fel pentru ∢<i>C</i> și ∢<i>D</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt romb',
   build(variant) {
     const [p, q] = RHOMBS[variant % RHOMBS.length];
@@ -33,14 +50,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Rombul <i>ABCD</i> are toate laturile egale. Ducem diagonalele; ele se taie în <i>O</i> și, ca la orice paralelogram, se înjumătățesc: <i>OB</i> = <i>OD</i>.',
+          because: 'rombul e paralelogram, deci diagonalele se înjumătățesc (capitolul Paralelogramul, lecția 2): <i>OB</i> = <i>OD</i>',
+          focus: ['AC', 'BD', 'O-dot', 'tOB', 'tOD'],
           apply: (s, a) => s.show(['tAB', 'tBC', 'tCD', 'tDA', 'AC', 'BD', 'O-dot', 'O-lbl', 'tOB', 'tOD'], a),
         },
         {
-          text: 'Comparăm triunghiurile <i>AOB</i> și <i>AOD</i>: <i>AB</i> = <i>AD</i> (laturi ale rombului), <i>OB</i> = <i>OD</i>, iar <i>AO</i> e latură comună. Deci Δ<i>AOB</i> ≡ Δ<i>AOD</i> (cazul LLL).',
+          text: 'Comparăm triunghiurile <i>AOB</i> și <i>AOD</i>: <i>AB</i> = <i>AD</i> (laturi ale rombului), <i>OB</i> = <i>OD</i>, iar <i>AO</i> e latură comună. Deci Δ<i>AOB</i> ≡ Δ<i>AOD</i> (cazul L.L.L.).',
+          because: '<i>AB</i> = <i>AD</i> (laturi ale rombului), <i>OB</i> = <i>OD</i> (pasul 1), iar <i>AO</i> e comună: cele trei laturi sunt egale două câte două (cazul L.L.L.)',
+          focus: ['t1', 't2'],
           apply: (s, a) => s.show(['t1', 't2'], a),
         },
         {
           text: 'Oglindit față de diagonala <i>AC</i>, triunghiul <i>AOB</i> cade exact peste <i>AOD</i>.',
+          because: 'e doar ilustrarea congruenței din pasul 2; nu aduce nimic nou',
+          focus: ['t1', 't2'],
           apply: async (s, a) => {
             await s.show(['mv'], a);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(1, -1)' }], a, 1200);
@@ -49,10 +72,14 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență, ∢<i>AOB</i> = ∢<i>AOD</i>. Împreună fac 180°, deci fiecare are 90°: <b>diagonalele sunt perpendiculare</b>.',
+          because: 'unghiurile corespunzătoare din triunghiuri congruente sunt egale, iar ∢<i>AOB</i> și ∢<i>AOD</i> sunt adiacente suplementare (<i>B</i>, <i>O</i>, <i>D</i> coliniare, <i>O</i> între <i>B</i> și <i>D</i>)',
+          focus: ['rO'],
           apply: (s, a) => s.show(['rO'], a),
         },
         {
           text: 'Tot din congruență, ∢<i>OAB</i> = ∢<i>OAD</i>: <b>diagonala <i>AC</i> e bisectoarea unghiului <i>A</i></b>. La fel se arată pentru celelalte unghiuri.',
+          because: 'unghiurile corespunzătoare sunt egale, iar [<i>AC</i>] e în interiorul ∢<i>A</i> (rombul e convex); pentru celelalte unghiuri, același raționament cu alte perechi de triunghiuri (de exemplu Δ<i>BOA</i> și Δ<i>BOC</i>)',
+          focus: ['a1', 'a2'],
           apply: (s, a) => s.show(['a1', 'a2'], a),
         },
       ],
@@ -269,6 +296,19 @@ export const diagonaleRombLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Diagonalele rombului',
+      ipoteza: 'rombul <i>ABCD</i>, <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AC</i> ⊥ <i>BD</i>; <i>AC</i> bisectoarea ∢<i>A</i>.',
+      pasi: [
+        'Diagonalele se înjumătățesc: <i>OB</i> = <i>OD</i>.',
+        'Δ<i>AOB</i> ≡ Δ<i>AOD</i> (L.L.L.): <i>AB</i> = <i>AD</i>, <i>OB</i> = <i>OD</i>, <i>AO</i> comună.',
+        '∢<i>AOB</i> = ∢<i>AOD</i> și suma lor e 180°, deci fiecare e 90°: <i>AC</i> ⊥ <i>BD</i>.',
+        '∢<i>OAB</i> = ∢<i>OAD</i>, deci <i>AC</i> e bisectoarea ∢<i>A</i>. La fel pentru celelalte unghiuri.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {

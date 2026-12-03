@@ -198,3 +198,43 @@ for (const [id, steps] of Object.entries(PAR)) {
     expect(errors).toEqual([]);
   });
 }
+
+// Capitolele Dreptunghiul și pătratul, Rombul: lecție → numărul de pași ai demonstrației.
+const DR_ROMB: [string, string, number][] = [
+  ['dreptunghi-patrat', 'ce-sunt-dreptunghiul-si-patratul', 5],
+  ['dreptunghi-patrat', 'dreptunghiul', 5],
+  ['dreptunghi-patrat', 'patratul', 6],
+  ['romb', 'ce-este-rombul', 5],
+  ['romb', 'diagonalele-rombului', 5],
+  ['romb', 'aria-rombului', 5],
+];
+for (const [chapter, id, steps] of DR_ROMB) {
+  test(`${chapter}/${id}: Demonstrație cu ipoteză, concluzie, motive; academică și ca în caiet`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/${chapter}/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await expect(proof.locator('h2').first()).toHaveText(/Demonstrație$/);
+    await expect(proof.locator('.proof-hc dt').nth(0)).toHaveText('Ipoteză');
+    await expect(proof.locator('.proof-hc dt').nth(1)).toHaveText('Concluzie');
+    const next = proof.locator('.proof-controls .btn-main');
+    let n = 0;
+    while (await next.isEnabled()) {
+      n++;
+      await expect(proof.locator('.proof-text .pf-n')).toHaveText(`${n}. `);
+      await expect(proof.locator('.proof-text .proof-because')).toBeVisible();
+      await next.click();
+      await page.waitForTimeout(50);
+    }
+    expect(n).toBe(steps - 1);
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    expect(await proof.locator('.school-proofs:not(.academic) .sp-steps li').count()).toBeGreaterThanOrEqual(2);
+    await proof.getByRole('button', { name: 'Varianta academică' }).click();
+    const acad = proof.locator('.school-proofs.academic');
+    await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
+    expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(2);
+    expect(errors).toEqual([]);
+  });
+}

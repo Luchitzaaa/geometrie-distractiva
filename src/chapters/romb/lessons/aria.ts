@@ -10,6 +10,23 @@ import { ariaRomb } from '../formulas';
 
 const proof: ProofDef = {
   intro: 'Punem rombul într-un dreptunghi și arătăm că ocupă exact jumătate din el.',
+  hypothesis: 'rombul <i>ABCD</i>; <i>AC</i> = <i>d</i>₁, <i>BD</i> = <i>d</i>₂; <i>AC</i> ⊥ <i>BD</i> (lecția 1).',
+  conclusion: '𝒜(<i>ABCD</i>) = <i>d</i>₁ · <i>d</i>₂ : 2.',
+  academic: [
+    {
+      title: 'Aria rombului',
+      teorema: 'Aria unui romb este egală cu semiprodusul diagonalelor.',
+      ipoteza: '<i>ABCD</i> romb; <i>AC</i> = <i>d</i>₁, <i>BD</i> = <i>d</i>₂; <i>AC</i> ⊥ <i>BD</i>, <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '𝒜(<i>ABCD</i>) = <i>d</i>₁ · <i>d</i>₂ : 2.',
+      pasi: [
+        'Prin <i>A</i> și <i>C</i> ducem paralele la <i>BD</i>, iar prin <i>B</i> și <i>D</i> paralele la <i>AC</i>. Ele formează un patrulater <i>EFGH</i> cu laturile paralele cu două drepte perpendiculare, deci cu toate unghiurile drepte: <i>EFGH</i> este dreptunghi.',
+        'Distanța dintre paralelele duse prin <i>A</i> și <i>C</i> (perpendiculare pe <i>AC</i>) este <i>AC</i> = <i>d</i>₁, iar dintre cele duse prin <i>B</i> și <i>D</i> este <i>BD</i> = <i>d</i>₂. Deci 𝒜(<i>EFGH</i>) = <i>d</i>₁ · <i>d</i>₂.',
+        'Fie <i>T</i> colțul dreptunghiului din apropierea laturii <i>AD</i>. Patrulaterul <i>AODT</i> are <i>AT</i> ∥ <i>OD</i> și <i>DT</i> ∥ <i>AO</i>, deci e paralelogram cu un unghi drept (∢<i>AOD</i> = 90°): este dreptunghi. Diagonala [<i>AD</i>] îl împarte în Δ<i>AOD</i> ≡ Δ<i>DTA</i> (L.L.L.), deci 𝒜(Δ<i>DTA</i>) = 𝒜(Δ<i>AOD</i>).',
+        'La fel, celelalte trei colțuri au ariile egale, pe rând, cu 𝒜(Δ<i>AOB</i>), 𝒜(Δ<i>BOC</i>), 𝒜(Δ<i>COD</i>).',
+        'Dreptunghiul <i>EFGH</i> este alcătuit din romb și cele patru colțuri, iar aria celor patru colțuri este 𝒜(<i>AOD</i>) + 𝒜(<i>AOB</i>) + 𝒜(<i>BOC</i>) + 𝒜(<i>COD</i>) = 𝒜(<i>ABCD</i>). Deci 𝒜(<i>EFGH</i>) = 2 · 𝒜(<i>ABCD</i>), adică 𝒜(<i>ABCD</i>) = <i>d</i>₁ · <i>d</i>₂ : 2. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt romb',
   build(variant) {
     const [p, q] = RHOMBS[variant % RHOMBS.length];
@@ -39,24 +56,34 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Ducem diagonalele <i>AC</i> = <i>d</i>₁ și <i>BD</i> = <i>d</i>₂. Ele sunt perpendiculare și împart rombul în 4 triunghiuri dreptunghice.',
+          because: 'diagonalele rombului sunt perpendiculare (lecția 1)',
+          focus: ['AC', 'BD', 'd1', 'd2'],
           apply: (s, a) => s.show(['AC', 'BD', 'd1', 'd2'], a),
         },
         {
           text: 'Desenăm dreptunghiul care are laturile paralele cu diagonalele și trece prin vârfurile rombului. Laturile lui sunt <i>d</i>₁ și <i>d</i>₂, deci aria lui e <i>d</i>₁ · <i>d</i>₂.',
+          because: 'laturile lui sunt paralele cu două drepte perpendiculare, deci unghiurile lui sunt drepte; distanța dintre paralelele duse prin <i>A</i> și <i>C</i> este chiar <i>AC</i> = <i>d</i>₁, iar dintre cele duse prin <i>B</i> și <i>D</i> este <i>BD</i> = <i>d</i>₂, deci aria lui e <i>d</i>₁ · <i>d</i>₂ (aria dreptunghiului = lungime · lățime)',
+          focus: ['rect'],
           apply: (s, a) => s.show(['rect'], a),
         },
         {
           text: 'În colțurile dreptunghiului rămân 4 triunghiuri, afară din romb.',
+          because: 'dreptunghiul este rombul plus aceste patru colțuri',
+          focus: ['cTL', 'cTR', 'cBR', 'cBL'],
           apply: (s, a) => s.show(['cTL', 'cTR', 'cBR', 'cBL'], a),
         },
         {
           text: 'Rotim fiecare triunghi de afară cu 180° în jurul mijlocului laturii rombului. Fiecare cade exact peste un triunghi din interior.',
+          because: 'un colț, de exemplu cel de lângă latura <i>AD</i>, împreună cu Δ<i>AOD</i> formează un dreptunghi (trei unghiuri drepte) în care <i>AD</i> e diagonală; diagonala trece prin centrul dreptunghiului, iar rotirea de 180° în jurul centrului (mijlocul lui <i>AD</i>) duce un triunghi peste celălalt',
+          focus: ['cTL', 'cTR', 'cBR', 'cBL'],
           apply: async (s, a) => {
             await Promise.all(['cTL', 'cTR', 'cBR', 'cBL'].map((id) => s.move(id, rot(180), a, 1200)));
           },
         },
         {
           text: 'Deci rombul și cele 4 triunghiuri de afară au aceeași arie: rombul e jumătate din dreptunghi. <b>Aria rombului = <i>d</i>₁ · <i>d</i>₂ : 2</b>.',
+          because: 'cele patru colțuri sunt congruente, pe rând, cu cele patru triunghiuri din interior, care alcătuiesc rombul; dreptunghiul = romb + colțuri = 2 · romb, deci 𝒜 = <i>d</i>₁ · <i>d</i>₂ : 2',
+          focus: ['form'],
           apply: (s, a) => s.show(['form'], a),
         },
       ],
@@ -258,6 +285,18 @@ export const ariaRombLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Aria rombului',
+      ipoteza: 'rombul <i>ABCD</i>, <i>AC</i> = <i>d</i>₁, <i>BD</i> = <i>d</i>₂, <i>AC</i> ⊥ <i>BD</i>.',
+      concluzie: '𝒜 = <i>d</i>₁ · <i>d</i>₂ : 2.',
+      pasi: [
+        'Prin vârfuri ducem paralele la diagonale: se formează un dreptunghi cu laturile <i>d</i>₁ și <i>d</i>₂, deci aria lui e <i>d</i>₁ · <i>d</i>₂.',
+        'Colțurile rămase în afara rombului sunt 4 triunghiuri dreptunghice, congruente pe rând cu cele 4 triunghiuri din interior (rotire de 180° în jurul mijlocului laturii).',
+        'Deci dreptunghiul e de două ori cât rombul: 𝒜(<i>ABCD</i>) = <i>d</i>₁ · <i>d</i>₂ : 2.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {

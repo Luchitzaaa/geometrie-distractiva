@@ -19,6 +19,20 @@ export const INTRO_ROMB_STEPS = [
 
 const proof: ProofDef = {
   intro: 'Pornim de la două laturi alăturate egale și le găsim pe celelalte două.',
+  hypothesis: 'paralelogramul <i>ABCD</i>, <i>AB</i> = <i>AD</i>.',
+  conclusion: '<i>AB</i> = <i>BC</i> = <i>CD</i> = <i>DA</i>, deci <i>ABCD</i> este romb.',
+  academic: [
+    {
+      title: 'Laturile rombului',
+      teorema: 'Într-un romb, toate laturile sunt congruente.',
+      ipoteza: '<i>ABCD</i> paralelogram, <i>AB</i> = <i>AD</i>.',
+      concluzie: '<i>AB</i> = <i>BC</i> = <i>CD</i> = <i>DA</i>.',
+      pasi: [
+        'Laturile opuse ale paralelogramului sunt congruente (capitolul Paralelogramul, lecția 1): <i>CD</i> = <i>AB</i> și <i>BC</i> = <i>DA</i>.',
+        'Din ipoteză, <i>AB</i> = <i>AD</i>. Atunci <i>CD</i> = <i>AB</i> = <i>AD</i> = <i>BC</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt romb',
   build(variant) {
     const [p, q] = RHOMBS[variant % RHOMBS.length];
@@ -28,7 +42,16 @@ const proof: ProofDef = {
     P.seg('eAB', A, B, 'em-line').seg('eAD', A, D, 'em-line').seg('eCD', C, D, 'em-line').seg('eBC', B, C, 'em-line');
     P.label('p', pt(O.x, O.y + 6), '4 laturi egale', 'lbl hand-lbl em');
     const shown = [['eAB', 'eAD', 'tAB', 'tAD'], ['eCD', 'tCD'], ['eBC', 'tBC'], [], ['p']];
-    return { scene: P.sc, steps: INTRO_ROMB_STEPS.map((text, i) => ({ text, apply: (s, a) => s.show(shown[i], a) })) };
+    const it = (s: string): string => s.replace(/«([^»]+)»/g, '<i>$1</i>');
+    const because = [
+      'ipoteza ne spune ce avem',
+      'așa e la orice paralelogram: laturile opuse sunt egale (capitolul Paralelogramul, lecția 1)',
+      'același motiv, pentru cealaltă pereche de laturi opuse',
+      'două lungimi egale cu a treia sunt egale între ele',
+      'asta spune definiția rombului',
+    ].map(it);
+    const focus: string[][] = [['eAB', 'eAD'], ['eCD'], ['eBC'], ['eAB', 'eAD', 'eCD', 'eBC'], ['p']];
+    return { scene: P.sc, steps: INTRO_ROMB_STEPS.map((text, i) => ({ text, because: because[i], focus: focus[i], apply: (s, a) => s.show(shown[i], a) })) };
   },
 };
 

@@ -78,9 +78,10 @@ export const DREPTUNGHI_EXTRAS: Record<string, Extra> = {
     proofWhy: [
       'Pornim de la definiție și de la ce moștenește pătratul.',
       'Tot ce are dreptunghiul are și pătratul.',
-      'Trei perechi de laturi egale: cazul LLL.',
+      'Trei perechi de laturi egale: cazul L.L.L.',
       'Două unghiuri egale care fac împreună 180° au fiecare 90°.',
-      'Unghiul de 90° se împarte în două părți egale, iar aria se adună din patru triunghiuri.',
+      'Unghiul de 90° se împarte în două părți egale.',
+      'Aria pătratului se adună din patru triunghiuri congruente.',
     ],
     exampleWhy: [
       'La pătrat toate laturile au aceeași lungime.',

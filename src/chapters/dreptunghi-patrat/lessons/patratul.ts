@@ -14,6 +14,23 @@ const SIZES = [95, 105, 85, 110];
 
 const proof: ProofDef = {
   intro: 'Pătratul e dreptunghi cu toate laturile egale. Arătăm ce mai au în plus diagonalele lui.',
+  hypothesis: 'pătratul <i>ABCD</i> (laturi egale, unghiuri drepte); <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+  conclusion: '<i>AC</i> = <i>BD</i>, <i>AC</i> ⊥ <i>BD</i>, ∢<i>OAB</i> = ∢<i>OAD</i> = 45° și aria = <i>d</i>² : 2 (<i>d</i> = <i>AC</i>).',
+  academic: [
+    {
+      title: 'Diagonalele și aria pătratului',
+      teorema: 'Diagonalele pătratului sunt congruente, perpendiculare, bisectoare ale unghiurilor pătratului, iar aria lui este <i>d</i>² : 2 (<i>d</i> = lungimea diagonalei).',
+      ipoteza: '<i>ABCD</i> pătrat; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}; <i>d</i> = <i>AC</i>.',
+      concluzie: '<i>AC</i> = <i>BD</i>; <i>AC</i> ⊥ <i>BD</i>; m(∢<i>OAB</i>) = m(∢<i>OAD</i>) = 45°; 𝒜(<i>ABCD</i>) = <i>d</i>² : 2.',
+      pasi: [
+        'Pătratul este dreptunghi, deci <i>AC</i> = <i>BD</i> și [<i>AC</i>], [<i>BD</i>] se înjumătățesc în <i>O</i> (lecția 1).',
+        'În Δ<i>AOB</i> și Δ<i>AOD</i>: <i>AB</i> = <i>AD</i>, <i>OB</i> = <i>OD</i>, [<i>AO</i>] comună. Rezultă Δ<i>AOB</i> ≡ Δ<i>AOD</i> (L.L.L.).',
+        'Deci ∢<i>AOB</i> ≡ ∢<i>AOD</i>. Cum <i>O</i> ∈ (<i>BD</i>), unghiurile sunt adiacente suplementare: m(∢<i>AOB</i>) + m(∢<i>AOD</i>) = 180°, deci fiecare are 90°: <i>AC</i> ⊥ <i>BD</i>.',
+        'Tot din congruență, ∢<i>OAB</i> ≡ ∢<i>OAD</i>. [<i>AC</i>] se află în interiorul ∢<i>A</i>, deci m(∢<i>OAB</i>) + m(∢<i>OAD</i>) = m(∢<i>A</i>) = 90°. Rezultă m(∢<i>OAB</i>) = 45°. La fel pentru celelalte unghiuri.',
+        '<i>OA</i> = <i>OB</i> = <i>d</i> : 2 (pasul 1), iar ∢<i>AOB</i> = 90°: 𝒜(<i>AOB</i>) = (<i>d</i> : 2) · (<i>d</i> : 2) : 2 = <i>d</i>² : 8. Cele patru triunghiuri <i>AOB</i>, <i>BOC</i>, <i>COD</i>, <i>DOA</i> sunt congruente (același raționament), deci 𝒜(<i>ABCD</i>) = 4 · <i>d</i>² : 8 = <i>d</i>² : 2. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt pătrat',
   build(variant) {
     const r = SIZES[variant % SIZES.length];
@@ -42,14 +59,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Pătratul are toate laturile egale și toate unghiurile drepte. E și dreptunghi, și romb.',
+          because: 'așa e definit; laturile egale îl fac romb, unghiurile drepte îl fac dreptunghi',
+          focus: ['tAB', 'tBC', 'tCD', 'tDA', 'rA', 'rB', 'rC', 'rD'],
           apply: (s, a) => s.show(['tAB', 'tBC', 'tCD', 'tDA', 'rA', 'rB', 'rC', 'rD'], a),
         },
         {
           text: 'Fiind dreptunghi, diagonalele lui sunt <b>egale</b> și se înjumătățesc în <i>O</i>.',
+          because: 'aceasta e proprietatea diagonalelor dreptunghiului (lecția 1)',
+          focus: ['AC', 'BD', 'O-dot'],
           apply: (s, a) => s.show(['AC', 'BD', 'O-dot', 'O-lbl'], a),
         },
         {
-          text: 'Δ<i>AOB</i> ≡ Δ<i>AOD</i> (cazul LLL): <i>AB</i> = <i>AD</i>, <i>OB</i> = <i>OD</i>, <i>AO</i> comună. Oglindit față de <i>AC</i>, primul triunghi cade peste al doilea.',
+          text: 'Δ<i>AOB</i> ≡ Δ<i>AOD</i> (cazul L.L.L.): <i>AB</i> = <i>AD</i>, <i>OB</i> = <i>OD</i>, <i>AO</i> comună. Oglindit față de <i>AC</i>, primul triunghi cade peste al doilea.',
+          because: '<i>AB</i> = <i>AD</i> (laturi ale pătratului), <i>OB</i> = <i>OD</i> (diagonalele se înjumătățesc), <i>AO</i> comună; oglindirea e doar ilustrare',
+          focus: ['t1', 't2'],
           apply: async (s, a) => {
             await s.show(['t1', 't2', 'mv'], a);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(1, -1)' }], a, 1200);
@@ -58,11 +81,21 @@ const proof: ProofDef = {
         },
         {
           text: 'Deci ∢<i>AOB</i> = ∢<i>AOD</i>. Împreună fac 180°, așa că fiecare are 90°: diagonalele sunt <b>perpendiculare</b>.',
+          because: '∢<i>AOB</i> și ∢<i>AOD</i> sunt adiacente: <i>B</i>, <i>O</i>, <i>D</i> sunt coliniare, cu <i>O</i> între <i>B</i> și <i>D</i>',
+          focus: ['rO'],
           apply: (s, a) => s.show(['rO'], a),
         },
         {
-          text: 'Tot din congruență, ∢<i>OAB</i> = ∢<i>OAD</i> = 90° : 2 = <b>45°</b>: diagonala e bisectoarea unghiului. Iar pătratul e făcut din 4 triunghiuri ca <i>AOB</i>, deci aria = 4 · (<i>d</i>/2 · <i>d</i>/2 : 2) = <b><i>d</i>² : 2</b>.',
+          text: 'Tot din congruență, ∢<i>OAB</i> = ∢<i>OAD</i> = 90° : 2 = <b>45°</b>: diagonala e bisectoarea unghiului.',
+          because: '∢<i>OAB</i> ≡ ∢<i>OAD</i> (unghiuri corespunzătoare), iar [<i>AC</i>] e în interiorul unghiului <i>A</i> (pătratul e convex), deci suma lor e 90°',
+          focus: ['a1', 'a2', 'l45a', 'l45b'],
           apply: (s, a) => s.show(['a1', 'a2', 'l45a', 'l45b'], a),
+        },
+        {
+          text: 'Pătratul e făcut din 4 triunghiuri ca <i>AOB</i>, deci aria = 4 · (<i>d</i>/2 · <i>d</i>/2 : 2) = <b><i>d</i>² : 2</b>.',
+          because: '<i>OA</i> = <i>OB</i> = <i>d</i> : 2 (diagonale egale, înjumătățite), deci Δ<i>AOB</i> e dreptunghic în <i>O</i>, cu ambele catete <i>d</i> : 2; aria lui e (<i>d</i> : 2) · (<i>d</i> : 2) : 2, iar cele 4 triunghiuri sunt congruente (același raționament)',
+          focus: ['t1', 't2'],
+          apply: () => undefined,
         },
       ],
     };
@@ -274,6 +307,20 @@ export const patratLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Diagonalele și aria pătratului',
+      ipoteza: 'pătratul <i>ABCD</i>, <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AC</i> = <i>BD</i>, <i>AC</i> ⊥ <i>BD</i>, ∢<i>OAB</i> = 45°, aria = <i>d</i>² : 2.',
+      pasi: [
+        'Pătratul e dreptunghi: <i>AC</i> = <i>BD</i> și se înjumătățesc în <i>O</i>.',
+        'Δ<i>AOB</i> ≡ Δ<i>AOD</i> (L.L.L.): <i>AB</i> = <i>AD</i>, <i>OB</i> = <i>OD</i>, <i>AO</i> comună.',
+        '∢<i>AOB</i> = ∢<i>AOD</i> și ∢<i>AOB</i> + ∢<i>AOD</i> = 180°, deci fiecare e 90°: <i>AC</i> ⊥ <i>BD</i>.',
+        '∢<i>OAB</i> = ∢<i>OAD</i> și ∢<i>OAB</i> + ∢<i>OAD</i> = 90°, deci ∢<i>OAB</i> = 45°.',
+        '<i>OA</i> = <i>OB</i> = <i>d</i> : 2, Δ<i>AOB</i> dreptunghic. 𝒜(<i>ABCD</i>) = 4 · (<i>d</i> : 2) · (<i>d</i> : 2) : 2 = <i>d</i>² : 2.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {

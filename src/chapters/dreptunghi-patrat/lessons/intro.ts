@@ -20,6 +20,21 @@ export const INTRO_DR_STEPS = [
 
 const proof: ProofDef = {
   intro: 'Pornim de la un singur unghi drept și le găsim pe celelalte trei.',
+  hypothesis: 'paralelogramul <i>ABCD</i>, ∢<i>A</i> = 90°.',
+  conclusion: '∢<i>B</i> = ∢<i>C</i> = ∢<i>D</i> = 90°, deci <i>ABCD</i> este dreptunghi.',
+  academic: [
+    {
+      title: 'Paralelogram cu un unghi drept',
+      teorema: 'Un paralelogram cu un unghi drept are toate unghiurile drepte (este dreptunghi).',
+      ipoteza: '<i>ABCD</i> paralelogram, m(∢<i>A</i>) = 90°.',
+      concluzie: 'm(∢<i>B</i>) = m(∢<i>C</i>) = m(∢<i>D</i>) = 90°.',
+      pasi: [
+        '<i>AD</i> ∥ <i>BC</i>, secanta <i>AB</i>: ∢<i>A</i> și ∢<i>B</i> sunt interne de aceeași parte, deci m(∢<i>A</i>) + m(∢<i>B</i>) = 180° (capitolul Paralelogramul, lecția 1). Rezultă m(∢<i>B</i>) = 90°.',
+        'Unghiurile opuse ale paralelogramului sunt congruente (aceeași lecție): m(∢<i>C</i>) = m(∢<i>A</i>) = 90° și m(∢<i>D</i>) = m(∢<i>B</i>) = 90°.',
+        'Cele patru unghiuri ale lui <i>ABCD</i> sunt drepte, deci <i>ABCD</i> este dreptunghi. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt paralelogram',
   build(variant) {
     const { A, B, C, D } = rectPoints(variant);
@@ -27,7 +42,16 @@ const proof: ProofDef = {
     P.right('rA', A, B, D).right('rB', B, C, A).right('rC', C, D, B).right('rD', D, A, C);
     P.label('p', pt((A.x + B.x) / 2, (A.y + D.y) / 2 + 6), '4 × 90°', 'lbl hand-lbl em');
     const shown = ['rA', 'rB', 'rC', 'rD', 'p'];
-    return { scene: P.sc, steps: INTRO_DR_STEPS.map((text, i) => ({ text, apply: (s, a) => s.show([shown[i]], a) })) };
+    const it = (s: string): string => s.replace(/«([^»]+)»/g, '<i>$1</i>');
+    const because = [
+      'ipoteza ne spune ce avem',
+      'în paralelogram unghiurile alăturate unei laturi sunt suplementare (capitolul Paralelogramul, lecția 1)',
+      'în paralelogram unghiurile opuse sunt egale (aceeași lecție)',
+      'același motiv',
+      'acum are toate unghiurile drepte, ca dreptunghiul din lecția 1 (definiție: paralelogram cu un unghi drept, plus rezultatul pasului 1)',
+    ].map(it);
+    const focus: string[][] = [['rA'], ['rB'], ['rC'], ['rD'], ['p']];
+    return { scene: P.sc, steps: INTRO_DR_STEPS.map((text, i) => ({ text, because: because[i], focus: focus[i], apply: (s, a) => s.show([shown[i]], a) })) };
   },
 };
 

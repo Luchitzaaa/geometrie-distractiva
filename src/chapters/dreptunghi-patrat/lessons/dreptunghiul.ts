@@ -12,6 +12,22 @@ import { ariaDreptunghi, perimetruDreptunghi } from '../formulas';
 
 const proof: ProofDef = {
   intro: 'Comparăm două triunghiuri dreptunghice care au o latură comună.',
+  hypothesis: 'dreptunghiul <i>ABCD</i>; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+  conclusion: '<i>AC</i> = <i>BD</i> și <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>.',
+  academic: [
+    {
+      title: 'Diagonalele dreptunghiului',
+      teorema: 'Diagonalele unui dreptunghi sunt congruente și, împreună cu mijlocul lor comun, determină patru segmente congruente.',
+      ipoteza: '<i>ABCD</i> dreptunghi; <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AC</i> = <i>BD</i>; <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>.',
+      pasi: [
+        '<i>ABCD</i> este paralelogram, deci <i>AD</i> = <i>BC</i> (capitolul Paralelogramul, lecția 1) și diagonalele se înjumătățesc: <i>O</i> este mijlocul lui [<i>AC</i>] și al lui [<i>BD</i>] (lecția 2).',
+        'În Δ<i>ABC</i> și Δ<i>BAD</i>: [<i>AB</i>] comună, <i>BC</i> = <i>AD</i>, ∢<i>ABC</i> ≡ ∢<i>BAD</i> (ambele drepte). Rezultă Δ<i>ABC</i> ≡ Δ<i>BAD</i> (C.C.).',
+        'Din congruență: <i>AC</i> = <i>BD</i>.',
+        '<i>OA</i> = <i>OC</i> = <i>AC</i> : 2 și <i>OB</i> = <i>OD</i> = <i>BD</i> : 2. Cum <i>AC</i> = <i>BD</i>, avem <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt dreptunghi',
   build(variant) {
     const { A, B, C, D } = rectPoints(variant);
@@ -32,14 +48,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Dreptunghiul e un paralelogram cu un unghi drept. Unghiurile opuse sunt egale și cele alăturate suplementare, deci <b>toate patru sunt drepte</b>.',
+          because: 'un paralelogram cu un unghi drept are toate unghiurile drepte (lecția „Ce sunt dreptunghiul și pătratul”)',
+          focus: ['rA', 'rB', 'rC', 'rD'],
           apply: (s, a) => s.show(['rA', 'rB', 'rC', 'rD'], a),
         },
         {
           text: 'Ducem diagonalele și comparăm triunghiurile <i>ABC</i> și <i>BAD</i>: <i>AB</i> e comună, <i>BC</i> = <i>AD</i> (laturi opuse), iar ∢<i>B</i> = ∢<i>A</i> = 90°.',
+          because: '<i>AB</i> e comună, <i>BC</i> = <i>AD</i> (laturi opuse în paralelogram, capitolul Paralelogramul, lecția 1), iar unghiurile <i>B</i> și <i>A</i> sunt drepte',
+          focus: ['t1', 't2', 'tAD', 'tBC'],
           apply: (s, a) => s.show(['AC', 'BD', 't1', 't2', 'tAD', 'tBC'], a),
         },
         {
           text: 'Deci Δ<i>ABC</i> ≡ Δ<i>BAD</i> (cazul catetă-catetă). Oglindit față de mediatoarea lui <i>AB</i> (dreapta perpendiculară pe <i>AB</i> care trece prin mijlocul lui), primul triunghi cade peste al doilea.',
+          because: 'două catete egale, două câte două, dau triunghiuri dreptunghice congruente; oglindirea din animație e doar ilustrare',
+          focus: ['t1', 't2'],
           apply: async (s, a) => {
             await s.show(['mv'], a);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(-1, 1)' }], a, 1200);
@@ -48,6 +70,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență: <b><i>AC</i> = <i>BD</i></b>. Diagonalele dreptunghiului sunt egale.',
+          because: '<i>AC</i> și <i>BD</i> sunt ipotenuzele triunghiurilor congruente',
+          focus: ['AC2', 'BD2'],
           apply: (s, a) => {
             s.hide(['t1', 't2']);
             return s.show(['AC2', 'BD2'], a);
@@ -55,6 +79,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Diagonalele se și înjumătățesc (dreptunghiul e paralelogram). Atunci <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>: <i>O</i> e la aceeași distanță de toate colțurile.',
+          because: 'diagonalele oricărui paralelogram se înjumătățesc (capitolul Paralelogramul, lecția 2): <i>OA</i> = <i>OC</i> = <i>AC</i> : 2 și <i>OB</i> = <i>OD</i> = <i>BD</i> : 2, iar <i>AC</i> = <i>BD</i>',
+          focus: ['O-dot', 't1o', 't2o', 't3o', 't4o'],
           apply: (s, a) => s.show(['O-dot', 'O-lbl', 't1o', 't2o', 't3o', 't4o'], a),
         },
       ],
@@ -260,6 +286,19 @@ export const dreptunghiLesson: LessonDef = {
     },
   },
   proof,
+  schoolProofs: [
+    {
+      title: 'Diagonalele dreptunghiului',
+      ipoteza: 'dreptunghiul <i>ABCD</i>, <i>AC</i> ∩ <i>BD</i> = {<i>O</i>}.',
+      concluzie: '<i>AC</i> = <i>BD</i> și <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>.',
+      pasi: [
+        'Δ<i>ABC</i> ≡ Δ<i>BAD</i> (catetă-catetă): <i>AB</i> comună, <i>BC</i> = <i>AD</i>, ∢<i>B</i> = ∢<i>A</i> = 90°.',
+        'Deci <i>AC</i> = <i>BD</i> (ipotenuze).',
+        'Diagonalele se înjumătățesc: <i>OA</i> = <i>OC</i> = <i>AC</i> : 2, <i>OB</i> = <i>OD</i> = <i>BD</i> : 2.',
+        'Cum <i>AC</i> = <i>BD</i>, rezultă <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>.',
+      ],
+    },
+  ],
   example: ex,
   pitfalls: [
     {
