@@ -28,6 +28,8 @@ export const INTRO_TRI_STEPS = [
 
 const proof: ProofDef = {
   intro: 'Comparăm două drumuri dintre aceleași două puncte.',
+  hypothesis: 'Δ<i>ABC</i>.',
+  conclusion: '<i>BC</i> < <i>AB</i> + <i>AC</i> (și la fel pentru celelalte laturi). Aceasta e o justificare intuitivă, nu o demonstrație riguroasă.',
   otherLabel: 'pe alt triunghi',
   build(variant) {
     const [A, B, C] = TRI[variant % TRI.length];
@@ -54,7 +56,15 @@ const proof: ProofDef = {
       (s, an) => s.show(['l1', 't1', 'l2', 'l3', 'sep', 't2'], an),
       (s, an) => s.show(['l1'], an),
     ];
-    return { scene: P.sc, steps: INTRO_TRI_STEPS.map((text, i) => ({ text, apply: apply[i] })) };
+    const because = [
+      'ipoteza e punctul de plecare: scriem ce se dă și ce vrem să arătăm',
+      'segmentul unește direct cele două puncte',
+      'A e al treilea vârf: drumul prin A trece prin alt punct',
+      'așa se compară vizual lungimile (e o imagine, nu o demonstrație)',
+      'se admite că segmentul este cel mai scurt drum între două puncte; A nu e pe segmentul BC, fiindcă A, B, C nu sunt coliniare',
+    ];
+    const focus: (string[] | undefined)[] = [undefined, ['bc'], ['ba', 'ac'], ['l1', 'l2', 'l3'], undefined];
+    return { scene: P.sc, steps: INTRO_TRI_STEPS.map((text, i) => ({ text, because: because[i], focus: focus[i], apply: apply[i] })) };
   },
 };
 

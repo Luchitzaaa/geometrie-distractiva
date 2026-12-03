@@ -13,7 +13,7 @@ import { registerDrawPad } from './core/drawpad';
 import { dictionarPage } from './pages/dictionar';
 import { installExplain, setLessonTitles } from './core/explain';
 import { installShapeLinks } from './core/shapes';
-import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from './core/haptics';
+import { haptic, hapticMode, hapticsEnabled, setHapticsEnabled } from './core/haptics';
 
 // problemele fără desen deschid atelierul peste lecție
 registerDrawPad(openAtelierDialog);
@@ -109,9 +109,13 @@ function installButton(): HTMLElement {
   return box;
 }
 
-/** „vibrații: pornite/oprite”: apare doar pe dispozitivele care pot vibra (nu pe iPhone Safari sau calculator). */
+/** „vibrații: pornite/oprite” + „testează”. Pe un telefon fără vibrații spune clar asta, ca să nu pară stricat. */
 function hapticToggle(): Node {
-  if (!hapticsSupported()) return document.createDocumentFragment();
+  const mode = hapticMode();
+  if (mode === 'none') {
+    const touch = typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0;
+    return touch ? h('span', { 'data-haptics-unavailable': '' }, ' · vibrațiile nu merg pe acest telefon') : document.createDocumentFragment();
+  }
   const b = h('button', { type: 'button', class: 'linkish', 'data-haptics': '' });
   const paint = (): void => {
     b.textContent = hapticsEnabled() ? 'vibrații: pornite' : 'vibrații: oprite';
@@ -121,8 +125,10 @@ function hapticToggle(): Node {
     paint();
     haptic('tap');
   });
+  const test = h('button', { type: 'button', class: 'linkish', 'data-haptics-test': '' }, 'testează');
+  test.addEventListener('click', () => haptic('complete'));
   paint();
-  return h('span', {}, ' · ', b);
+  return h('span', {}, ' · ', b, ' (', test, ')');
 }
 
 function footer(): HTMLElement {

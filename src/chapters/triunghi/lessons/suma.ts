@@ -10,6 +10,24 @@ import { unghiAlTreilea, unghiExterior } from '../formulas';
 
 const proof: ProofDef = {
   intro: 'Avem nevoie de o paralelă și de unghiurile alterne interne, din clasa a VI-a.',
+  hypothesis: 'Δ<i>ABC</i> oarecare.',
+  conclusion: '∢<i>A</i> + ∢<i>B</i> + ∢<i>C</i> = 180°.',
+  academic: [
+    {
+      title: 'Suma unghiurilor unui triunghi',
+      teorema: 'Suma măsurilor unghiurilor unui triunghi este 180°.',
+      ipoteza: 'Δ<i>ABC</i>.',
+      concluzie: 'm(∢<i>A</i>) + m(∢<i>B</i>) + m(∢<i>C</i>) = 180°.',
+      pasi: [
+        'Prin <i>C</i> ducem dreapta <i>d</i> ∥ <i>AB</i> (există și este unică, axioma paralelelor).',
+        'Alegem <i>D</i>, <i>E</i> ∈ <i>d</i>, cu <i>C</i> între <i>D</i> și <i>E</i>, astfel încât <i>D</i> și <i>B</i> sunt de părți diferite ale dreptei <i>AC</i>, iar <i>E</i> și <i>A</i> sunt de părți diferite ale dreptei <i>BC</i>.',
+        '<i>d</i> ∥ <i>AB</i>, secanta <i>AC</i>: ∢<i>CAB</i> și ∢<i>ACD</i> sunt alterne interne, deci m(∢<i>ACD</i>) = m(∢<i>A</i>).',
+        '<i>d</i> ∥ <i>AB</i>, secanta <i>BC</i>: ∢<i>CBA</i> și ∢<i>BCE</i> sunt alterne interne, deci m(∢<i>BCE</i>) = m(∢<i>B</i>).',
+        'Din alegerea lui <i>D</i> și <i>E</i>, [<i>CA</i> e între [<i>CD</i> și [<i>CB</i>, iar [<i>CB</i> e între [<i>CA</i> și [<i>CE</i>. Deci ∢<i>DCA</i>, ∢<i>ACB</i>, ∢<i>BCE</i> sunt adiacente și împreună formează unghiul alungit <i>DCE</i>: m(∢<i>DCA</i>) + m(∢<i>ACB</i>) + m(∢<i>BCE</i>) = 180°.',
+        'Înlocuind: m(∢<i>A</i>) + m(∢<i>C</i>) + m(∢<i>B</i>) = 180°. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt triunghi',
   build(variant) {
     const [A, B, C] = TRI[variant % TRI.length];
@@ -33,14 +51,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Avem un triunghi oarecare <i>ABC</i>. Vrem să arătăm că ∢<i>A</i> + ∢<i>B</i> + ∢<i>C</i> = 180°.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă și ce vrem să arătăm",
+          focus: ['aA','aB','aC'],
           apply: (s, a) => s.show(['aA', 'aB', 'aC'], a),
         },
         {
           text: 'Prin vârful <i>C</i> ducem dreapta <i>d</i>, paralelă cu <i>AB</i>.',
+          because: "printr-un punct exterior unei drepte trece o singură paralelă la ea",
+          focus: ['par'],
           apply: (s, a) => s.show(['par', 'dlbl'], a),
         },
         {
           text: 'Rotim unghiul <i>A</i> cu 180° în jurul mijlocului lui <i>AC</i>. Ajunge lângă <i>C</i>, între <i>d</i> și <i>CA</i>. Cele două unghiuri sunt alterne interne (<i>d</i> ∥ <i>AB</i>, secanta <i>AC</i>), deci sunt egale.',
+          because: "două drepte paralele tăiate de o secantă formează unghiuri alterne interne congruente",
+          focus: ['cA'],
           apply: async (s, a) => {
             await s.show(['mA'], a);
             await s.move('mA', rot(180), a, 1100);
@@ -50,6 +74,8 @@ const proof: ProofDef = {
         },
         {
           text: 'La fel cu unghiul <i>B</i>, în jurul mijlocului lui <i>BC</i>: ajunge între <i>CB</i> și <i>d</i>, tot ca unghi alterne interne.',
+          because: "același motiv, cu secanta BC",
+          focus: ['cB'],
           apply: async (s, a) => {
             await s.show(['mB'], a);
             await s.move('mB', rot(180), a, 1100);
@@ -59,6 +85,8 @@ const proof: ProofDef = {
         },
         {
           text: 'Acum, în <i>C</i>, cele trei unghiuri stau unul lângă altul și umplu dreapta <i>d</i>: un unghi alungit, de 180°. Deci <b>∢<i>A</i> + ∢<i>B</i> + ∢<i>C</i> = 180°</b>.',
+          because: "unghiurile așezate unul lângă altul, pe aceeași parte a dreptei, formează un unghi alungit de 180°",
+          focus: ['cA','cB','aC'],
           apply: (s, a) => s.show(['l180'], a),
         },
       ],

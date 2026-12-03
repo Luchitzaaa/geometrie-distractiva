@@ -17,6 +17,21 @@ const SHAPES: [number, number][] = [
 
 const proof: ProofDef = {
   intro: 'Aria triunghiului vine din aria dreptunghiului, pe care o știi deja.',
+  hypothesis: 'Δ<i>ABC</i>; <i>AH</i> ⊥ <i>BC</i>, <i>H</i> ∈ [<i>BC</i>]; <i>h</i> = <i>AH</i>.',
+  conclusion: 'Aria Δ<i>ABC</i> = <i>BC</i> · <i>h</i> : 2.',
+  academic: [
+    {
+      title: 'Aria triunghiului',
+      teorema: 'Aria unui triunghi este jumătate din produsul dintre o latură și înălțimea corespunzătoare ei.',
+      ipoteza: 'Δ<i>ABC</i>; <i>AH</i> ⊥ <i>BC</i>, <i>H</i> ∈ [<i>BC</i>]; <i>h</i> = <i>AH</i>.',
+      concluzie: '𝒜(<i>ABC</i>) = ½ · <i>BC</i> · <i>h</i>.',
+      pasi: [
+        'Înălțimea [<i>AH</i>] împarte Δ<i>ABC</i> în Δ<i>ABH</i> și Δ<i>AHC</i>, dreptunghice în <i>H</i>; 𝒜(<i>ABC</i>) = 𝒜(<i>ABH</i>) + 𝒜(<i>AHC</i>).',
+        'Un triunghi dreptunghic are aria jumătate din aria dreptunghiului construit pe catetele lui (diagonala îl împarte în două triunghiuri congruente): 𝒜(<i>ABH</i>) = ½ · <i>BH</i> · <i>h</i> și 𝒜(<i>AHC</i>) = ½ · <i>HC</i> · <i>h</i>.',
+        'Adunând: 𝒜(<i>ABC</i>) = ½ · <i>h</i> · (<i>BH</i> + <i>HC</i>) = ½ · <i>h</i> · <i>BC</i>, pentru că <i>H</i> ∈ [<i>BC</i>]. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt triunghi',
   build(variant) {
     const [ax, ay] = SHAPES[variant % SHAPES.length];
@@ -46,14 +61,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Ducem înălțimea <i>AH</i> pe baza <i>BC</i>. Dacă <i>H</i> cade pe latura <i>BC</i>, ea taie triunghiul în două triunghiuri dreptunghice, <i>ABH</i> și <i>AHC</i>.',
+          because: "înălțimea e perpendiculară pe bază, deci formează unghiuri drepte în H",
+          focus: ['AH'],
           apply: (s, a) => s.show(['AH', 'rH', 'H-dot', 'H-lbl', 'h', 't1', 't2'], a),
         },
         {
           text: 'Desenăm dreptunghiul <i>BCQP</i>, cu baza <i>BC</i> și înălțimea <i>h</i>. Aria lui e <i>BC</i> · <i>h</i>.',
+          because: "aria dreptunghiului este lungime · lățime; latura de sus a dreptunghiului trece prin A, fiindcă A e la distanța h de BC",
+          focus: ['rect'],
           apply: (s, a) => s.show(['rect', 'P-dot', 'P-lbl', 'Q-dot', 'Q-lbl'], a),
         },
         {
           text: 'Rotim o copie a triunghiului <i>ABH</i> cu 180° în jurul mijlocului lui <i>AB</i>. Ea umple exact colțul <i>BPA</i> al dreptunghiului.',
+          because: "rotirea păstrează lungimile și unghiurile; A și B își schimbă locurile, iar H ajunge în P (AHBP e dreptunghi, deci diagonalele AB și HP au același mijloc)",
+          focus: ['c1'],
           apply: async (s, a) => {
             await s.show(['c1'], a);
             await s.move('c1', rot(180), a, 1100);
@@ -61,6 +82,8 @@ const proof: ProofDef = {
         },
         {
           text: 'La fel cu o copie a triunghiului <i>AHC</i>, în jurul mijlocului lui <i>AC</i>: umple colțul <i>AQC</i>.',
+          because: "același motiv (AHCQ e dreptunghi, H ajunge în Q)",
+          focus: ['c2'],
           apply: async (s, a) => {
             await s.show(['c2'], a);
             await s.move('c2', rot(180), a, 1100);
@@ -68,6 +91,7 @@ const proof: ProofDef = {
         },
         {
           text: 'Dreptunghiul e format din triunghiul <i>ABC</i> și încă o copie a lui. Deci aria triunghiului e jumătate din aria dreptunghiului: <b><i>BC</i> · <i>h</i> : 2</b>.',
+          because: "dreptunghiul e acoperit de ΔABH, ΔAHC și de copiile lor, adică de două arii egale cu aria lui ABC; deci aria dreptunghiului e dublul ariei ABC",
           apply: (s, a) => s.show(['form'], a),
         },
       ],

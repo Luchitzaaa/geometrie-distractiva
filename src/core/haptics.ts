@@ -1,7 +1,7 @@
 // Vibrații scurte la răspuns corect, greșit, selectare. Web Vibration API are o singură intensitate (pornit/oprit),
 // așa că intensitatea se simulează prin PWM: în loc de o vibrație continuă, alternăm pornit/oprit foarte repede.
 // Cu cât „pornit” e mai mare față de „oprit”, cu atât se simte mai tare; schimbând raportul în timp iese un val
-// care crește sau scade. Pe iPhone (Safari) navigator.vibrate nu există: acolo nu se întâmplă nimic, fără erori.
+// care crește sau scade. Pe iPhone (Safari) navigator.vibrate nu există: acolo folosim un truc, un comutator HTML ascuns (<input type=checkbox switch>, Safari 17.4+) care dă o bătaie la fiecare atingere. Pe alte dispozitive nu se întâmplă nimic, fără erori.
 
 import { PREF_KEYS } from './local-data';
 
@@ -13,7 +13,9 @@ export type Ramp = { ms: number; from: number; to?: number };
 /** Perioada unui ciclu PWM, ms. Sub ~16 ms motorul nu mai apucă să pornească; peste ~30 ms se simte ca un bâzâit. */
 export const PWM_PERIOD = 20;
 /** Cea mai scurtă pornire pe care motorul o redă. */
-const MIN_ON = 2;
+const MIN_ON = 6;
+/** Amplificare: de 2 ori mai tare decât scala inițială (intensitățile se înmulțesc și se taie la maxim). */
+const GAIN = 2;
 
 /** Transformă rampele în șablonul pentru navigator.vibrate: [pornit, oprit, pornit, oprit, …]. Fără DOM, testabil. */
 export function pwm(ramps: Ramp[]): number[] {
@@ -30,7 +32,7 @@ export function pwm(ramps: Ramp[]): number[] {
     const to = r.to ?? r.from;
     for (let i = 0; i < steps; i++) {
       const k = steps === 1 ? r.from : r.from + ((to - r.from) * i) / (steps - 1);
-      const level = Math.min(1, Math.max(0, k));
+      const level = Math.min(1, Math.max(0, k * GAIN));
       const on = level < 0.04 ? 0 : Math.max(MIN_ON, Math.round(PWM_PERIOD * level));
       push(true, on);
       push(false, PWM_PERIOD - on);
@@ -72,10 +74,50 @@ export const hapticPattern = (type: HapticType): number[] => pwm(PATTERNS[type])
 
 const KEY = PREF_KEYS.haptics;
 
-/** Telefonul poate vibra? Pe iPhone Safari și pe calculator, nu. */
-export const hapticsSupported = (): boolean => typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+/** Cum se simte vibrația pe acest dispozitiv: Vibration API (Android), comutator ascuns (iPhone) sau deloc. */
+export type HapticMode = 'vibrate' | 'switch' | 'none';
 
-/** Pornit implicit, dar nu și la „mișcare redusă”: cine a cerut asta nu vrea nici vibrații. */
+const isIOS = (): boolean =>
+  typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+export function hapticMode(): HapticMode {
+  if (typeof navigator === 'undefined') return 'none';
+  if (typeof navigator.vibrate === 'function') return 'vibrate';
+  return isIOS() ? 'switch' : 'none';
+}
+
+/** Dispozitivul poate da vreo formă de vibrație? */
+export const hapticsSupported = (): boolean => hapticMode() !== 'none';
+
+/** Pe iPhone: momentele (ms de la gest) la care dăm câte o bătaie, pentru fiecare tip. */
+export const TICKS: Record<HapticType, number[]> = {
+  tap: [0],
+  select: [0],
+  success: [0, 80],
+  error: [0, 70, 140],
+  complete: [0, 90, 180, 320],
+};
+
+let sw: HTMLLabelElement | null = null;
+/** O bătaie pe iPhone: atingerea unui comutator ascuns. Trebuie apelată din gestul elevului (clic/atingere). */
+function tick(): void {
+  if (typeof document === 'undefined') return;
+  if (!sw) {
+    sw = document.createElement('label');
+    sw.setAttribute('aria-hidden', 'true');
+    sw.setAttribute('data-haptic-switch', '');
+    sw.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';
+    const i = document.createElement('input');
+    i.type = 'checkbox';
+    i.setAttribute('switch', '');
+    i.tabIndex = -1;
+    sw.appendChild(i);
+    document.body.appendChild(sw);
+  }
+  sw.click();
+}
+
+/** Pornit implicit. Vibrația nu e mișcare pe ecran, deci „mișcare redusă” nu o oprește (elevul o poate opri din subsol). */
 export function hapticsEnabled(): boolean {
   try {
     const v = localStorage.getItem(KEY);
@@ -84,7 +126,7 @@ export function hapticsEnabled(): boolean {
   } catch {
     /* stocare blocată: folosim valoarea implicită */
   }
-  return !(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  return true;
 }
 
 export function setHapticsEnabled(on: boolean): void {
@@ -93,14 +135,16 @@ export function setHapticsEnabled(on: boolean): void {
   } catch {
     /* stocare blocată: alegerea ține doar până la reîncărcare */
   }
-  if (!on && hapticsSupported()) navigator.vibrate(0);
+  if (!on && hapticMode() === 'vibrate') navigator.vibrate(0);
 }
 
 /** Vibrează după tip. Nu face nimic dacă dispozitivul nu poate sau elevul a oprit vibrațiile; nu aruncă erori. */
 export function haptic(type: HapticType): void {
-  if (!hapticsSupported() || !hapticsEnabled()) return;
+  const mode = hapticMode();
+  if (mode === 'none' || !hapticsEnabled()) return;
   try {
-    navigator.vibrate(hapticPattern(type));
+    if (mode === 'vibrate') navigator.vibrate(hapticPattern(type));
+    else for (const t of TICKS[type]) (t === 0 ? tick() : void setTimeout(tick, t));
   } catch {
     /* unele browsere refuză vibrația fără gest al utilizatorului */
   }

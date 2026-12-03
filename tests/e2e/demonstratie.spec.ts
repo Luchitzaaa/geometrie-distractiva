@@ -74,3 +74,46 @@ test('lecția cu aria discului nu are variantă academică', async ({ page }) =>
   await scrollThrough(page);
   await expect(page.locator('#proof').getByRole('button', { name: 'Varianta academică' })).toHaveCount(0);
 });
+
+// Capitolul Triunghiul: aceeași structură.
+const TRI = ['ce-este-triunghiul', 'suma-unghiurilor', 'triunghiul-isoscel', 'triunghiul-dreptunghic', 'teorema-lui-pitagora', 'aria-triunghiului'];
+for (const id of TRI) {
+  test(`triunghi/${id}: Demonstrație cu ipoteză, concluzie, pași numerotați și motive`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/triunghi/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await expect(proof.locator('h2').first()).toHaveText(/Demonstrație$/);
+    await expect(proof.locator('.proof-hc dt').nth(0)).toHaveText('Ipoteză');
+    await expect(proof.locator('.proof-hc dt').nth(1)).toHaveText('Concluzie');
+    const next = proof.locator('.proof-controls .btn-main');
+    let n = 0;
+    while (await next.isEnabled()) {
+      n++;
+      await expect(proof.locator('.proof-text .pf-n')).toHaveText(`${n}. `);
+      await expect(proof.locator('.proof-text .proof-because')).toBeVisible();
+      await next.click();
+      await page.waitForTimeout(50);
+    }
+    expect(n).toBe(4); // 5 pași = 4 apăsări pe „Pasul următor”
+  });
+}
+
+for (const id of TRI.slice(1)) {
+  test(`triunghi/${id}: varianta academică`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/triunghi/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await proof.getByRole('button', { name: 'Varianta academică' }).click();
+    const acad = proof.locator('.school-proofs.academic');
+    await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
+    expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(3);
+  });
+}
+
+test('inegalitatea triunghiului nu are variantă academică', async ({ page }) => {
+  await page.goto('/#/triunghi/ce-este-triunghiul');
+  await scrollThrough(page);
+  await expect(page.locator('#proof').getByRole('button', { name: 'Varianta academică' })).toHaveCount(0);
+});

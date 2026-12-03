@@ -18,6 +18,23 @@ const SHAPES: [number, number][] = [
 
 const proof: ProofDef = {
   intro: 'Folosim un caz de congruență (LLL), din clasa a VI-a.',
+  hypothesis: 'Δ<i>ABC</i> cu <i>AB</i> = <i>AC</i>; <i>M</i> este mijlocul lui <i>BC</i>.',
+  conclusion: '∢<i>B</i> = ∢<i>C</i>; <i>AM</i> ⊥ <i>BC</i> și <i>AM</i> este bisectoarea ∢<i>BAC</i>.',
+  academic: [
+    {
+      title: 'Triunghiul isoscel',
+      teorema: 'Într-un triunghi isoscel, unghiurile de la bază sunt congruente, iar mediana din vârf este și înălțime și bisectoare.',
+      ipoteza: 'Δ<i>ABC</i>, <i>AB</i> = <i>AC</i>; <i>M</i> mijlocul lui [<i>BC</i>].',
+      concluzie: '∢<i>B</i> ≡ ∢<i>C</i>; <i>AM</i> ⊥ <i>BC</i>; ∢<i>BAM</i> ≡ ∢<i>CAM</i>.',
+      pasi: [
+        'În Δ<i>ABM</i> și Δ<i>ACM</i>: <i>AB</i> = <i>AC</i> (ipoteză), <i>BM</i> = <i>CM</i> (<i>M</i> mijlocul lui [<i>BC</i>]), [<i>AM</i>] latură comună.',
+        'Rezultă Δ<i>ABM</i> ≡ Δ<i>ACM</i> (L.L.L.).',
+        'Din congruență, unghiurile corespunzătoare sunt congruente: ∢<i>B</i> ≡ ∢<i>C</i>, ∢<i>AMB</i> ≡ ∢<i>AMC</i> și ∢<i>BAM</i> ≡ ∢<i>CAM</i>.',
+        '∢<i>AMB</i> și ∢<i>AMC</i> sunt adiacente suplementare (<i>B</i>, <i>M</i>, <i>C</i> coliniare), deci m(∢<i>AMB</i>) + m(∢<i>AMC</i>) = 180°. Cum sunt congruente, fiecare are 90°: <i>AM</i> ⊥ <i>BC</i>.',
+        '<i>M</i> este între <i>B</i> și <i>C</i>, deci [<i>AM</i> e în interiorul ∢<i>BAC</i>. Cum ∢<i>BAM</i> ≡ ∢<i>CAM</i>, [<i>AM</i> este bisectoarea ∢<i>BAC</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt triunghi isoscel',
   build(variant) {
     const [yA, w] = SHAPES[variant % SHAPES.length];
@@ -44,14 +61,19 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Triunghiul <i>ABC</i> are <i>AB</i> = <i>AC</i>. Fie <i>M</i> mijlocul bazei <i>BC</i>. Ducem mediana <i>AM</i>.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă",
+          focus: ['tAB','tAC','AM'],
           apply: (s, a) => s.show(['tAB', 'tAC', 'M-dot', 'M-lbl', 'AM', 'tBM', 'tMC'], a),
         },
         {
           text: 'Comparăm triunghiurile <i>ABM</i> și <i>ACM</i>: <i>AB</i> = <i>AC</i> (din ipoteză), <i>BM</i> = <i>CM</i> (<i>M</i> e mijlocul lui <i>BC</i>), iar <i>AM</i> e latură comună. Deci Δ<i>ABM</i> ≡ Δ<i>ACM</i> (cazul LLL).',
+          because: "trei laturi egale, câte una din fiecare, înseamnă triunghiuri congruente (cazul LLL)",
+          focus: ['tAB','tAC','tBM','tMC','AM'],
           apply: (s, a) => s.show(['fL', 'fR'], a),
         },
         {
           text: 'Dacă pliem foaia după <i>AM</i>, triunghiul <i>ABM</i> cade exact peste <i>ACM</i>.',
+          because: "triunghiurile congruente se pot suprapune prin mișcare (aceasta e doar imaginea; demonstrația e congruența de la pasul 2)",
           apply: async (s, a) => {
             await s.show(['fold'], a);
             await s.move('fold', [{ transform: 'scale(1, 1)' }, { transform: 'scale(-1, 1)' }], a, 1200);
@@ -60,10 +82,14 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență, unghiurile care se suprapun sunt egale: <b>∢<i>B</i> = ∢<i>C</i></b>.',
+          because: "în triunghiuri congruente, unghiurile corespunzătoare sunt egale (B și C sunt opuse laturii comune AM)",
+          focus: ['aB','aC'],
           apply: (s, a) => s.show(['aB', 'aC'], a),
         },
         {
           text: 'Tot din congruență, ∢<i>AMB</i> = ∢<i>AMC</i>. Împreună fac 180°, deci fiecare are 90°: mediana <i>AM</i> e și <b>înălțime</b>. Iar ∢<i>BAM</i> = ∢<i>CAM</i>, deci <i>AM</i> e și <b>bisectoare</b>.',
+          because: "în triunghiuri congruente, unghiurile corespunzătoare sunt egale; unghiurile AMB și AMC formează un unghi alungit",
+          focus: ['rM','aA1','aA2'],
           apply: (s, a) => s.show(['rM', 'aA1', 'aA2'], a),
         },
       ],

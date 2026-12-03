@@ -16,6 +16,24 @@ const SHAPES: [number, number][] = [
 
 const proof: ProofDef = {
   intro: 'O demonstrație fără calcule: mutăm patru triunghiuri într-un pătrat și comparăm ce rămâne liber.',
+  hypothesis: 'Un triunghi dreptunghic cu catetele <i>a</i>, <i>b</i> și ipotenuza <i>c</i>. Demonstrația folosește patru copii ale triunghiului.',
+  conclusion: '<i>c</i>² = <i>a</i>² + <i>b</i>².',
+  academic: [
+    {
+      title: 'Teorema lui Pitagora',
+      teorema: 'Într-un triunghi dreptunghic, pătratul ipotenuzei este egal cu suma pătratelor catetelor.',
+      ipoteza: 'Δ<i>ABC</i>, m(∢<i>A</i>) = 90°; <i>AB</i> = <i>a</i>, <i>AC</i> = <i>b</i> (catete), <i>BC</i> = <i>c</i> (ipotenuză).',
+      concluzie: '<i>c</i>² = <i>a</i>² + <i>b</i>².',
+      pasi: [
+        'Construim un pătrat de latură <i>a</i> + <i>b</i>. Aria lui este (<i>a</i> + <i>b</i>)². Ținem minte că aria unui triunghi dreptunghic este <i>ab</i> : 2 (jumătate din dreptunghiul cu aceleași catete).',
+        '<i>Așezarea 1.</i> Pe fiecare latură a pătratului marcăm, în sensul acelor de ceasornic, un punct la distanța <i>a</i> de colț. Unind punctele obținem patru triunghiuri dreptunghice congruente (L.U.L.), cu catetele <i>a</i> și <i>b</i>, și un patrulater interior cu laturile de lungime <i>c</i> (ipotenuzele, congruente).',
+        'Într-un punct marcat, unghiul patrulaterului se află între două triunghiuri vecine. Unul are acolo unghiul opus catetei <i>b</i>, celălalt unghiul opus catetei <i>a</i>; fie α și β aceste unghiuri ascuțite. Atunci m(α) + m(β) = 90° (suma unghiurilor în triunghiul dreptunghic), iar unghiul patrulaterului are 180° − (m(α) + m(β)) = 90°. Patrulaterul interior are patru laturi congruente și patru unghiuri drepte, deci este pătrat de latură <i>c</i>.',
+        'Calculând aria în <i>așezarea 1</i>: (<i>a</i> + <i>b</i>)² = 4 · (<i>ab</i> : 2) + <i>c</i>².',
+        '<i>Așezarea 2.</i> Același pătrat se împarte în două pătrate, de laturi <i>a</i> și <i>b</i>, și două dreptunghiuri <i>a</i> × <i>b</i>. Fiecare dreptunghi se împarte prin diagonală în două triunghiuri dreptunghice congruente cu cele de mai sus: (<i>a</i> + <i>b</i>)² = 4 · (<i>ab</i> : 2) + <i>a</i>² + <i>b</i>².',
+        'Comparând relațiile din pașii 4 și 5: <i>c</i>² = <i>a</i>² + <i>b</i>². ∎',
+      ],
+    },
+  ],
   otherLabel: 'cu alte catete',
   build(variant) {
     const [a, b] = SHAPES[variant % SHAPES.length];
@@ -53,14 +71,19 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Luăm patru triunghiuri dreptunghice la fel, cu catetele <i>a</i>, <i>b</i> și ipotenuza <i>c</i>. Le punem în colțurile unui pătrat cu latura <i>a</i> + <i>b</i>.',
+          because: "ipoteza e punctul de plecare; pe fiecare latură a pătratului mare stau alăturate o catetă a și o catetă b, deci latura are a + b",
+          focus: ['TL','TR','BR','BL'],
           apply: (sc, an) => sc.show(['outer', 'TL', 'TR', 'BR', 'BL', 'ta', 'tb', 'lb', 'la'], an),
         },
         {
           text: 'În mijloc rămâne un pătrat cu latura <i>c</i>. Laturile lui sunt ipotenuze, deci egale. Fiecare colț are 90°, pentru că lângă el stau cele două unghiuri ascuțite ale unui triunghi, care au împreună 90°. Aria lui e <i>c</i>².',
+          because: "laturile lui sunt ipotenuze, deci egale, iar unghiurile lui au 90° (cele două unghiuri ascuțite ale unui triunghi dreptunghic au împreună 90°)",
+          focus: ['inner'],
           apply: (sc, an) => sc.show(['inner', 'cl', 'c2'], an),
         },
         {
           text: 'Mutăm trei dintre triunghiuri, fără să le rotim, în altă așezare în același pătrat mare.',
+          because: "mutarea fără rotire nu schimbă forma și mărimea triunghiurilor; ele rămân tot patru și nu se suprapun",
           apply: async (sc, an) => {
             sc.hide(['inner', 'cl', 'c2', 'lb', 'la']);
             await Promise.all([sc.move('TL', tr(0, a), an, 1100), sc.move('BR', tr(-b, 0), an, 1100), sc.move('BL', tr(a, -b), an, 1100)]);
@@ -69,10 +92,13 @@ const proof: ProofDef = {
         },
         {
           text: 'Acum rămân libere două pătrate: unul cu latura <i>a</i> și unul cu latura <i>b</i>. Aria lor la un loc e <i>a</i>² + <i>b</i>².',
+          because: "aria unui pătrat cu latura x este x²",
+          focus: ['sqA','sqB'],
           apply: (sc, an) => sc.show(['sqA', 'sqB', 'a2', 'b2'], an),
         },
         {
           text: 'De fiecare dată am scos din același pătrat mare aceleași patru triunghiuri. Deci ce a rămas liber are aceeași arie: <b><i>c</i>² = <i>a</i>² + <i>b</i>²</b>.',
+          because: "din aceeași arie, scăzând aceeași arie, rămân arii egale",
           apply: (sc, an) => sc.show(['eq'], an),
         },
       ],

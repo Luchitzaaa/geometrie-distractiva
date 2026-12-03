@@ -17,6 +17,24 @@ const SHAPES: [number, number][] = [
 
 const proof: ProofDef = {
   intro: 'Prelungim mediana și folosim de două ori congruența triunghiurilor.',
+  hypothesis: 'Δ<i>ABC</i> cu ∢<i>A</i> = 90°; <i>M</i> este mijlocul ipotenuzei <i>BC</i>.',
+  conclusion: '<i>AM</i> = <i>BC</i> : 2.',
+  academic: [
+    {
+      title: 'Mediana din unghiul drept',
+      teorema: 'Într-un triunghi dreptunghic, mediana corespunzătoare ipotenuzei este jumătate din ipotenuză.',
+      ipoteza: 'Δ<i>ABC</i>, m(∢<i>A</i>) = 90°; <i>M</i> mijlocul lui [<i>BC</i>].',
+      concluzie: '<i>AM</i> = ½ · <i>BC</i>.',
+      pasi: [
+        'Fie <i>D</i> pe semidreapta [<i>AM</i>, cu <i>M</i> între <i>A</i> și <i>D</i> și <i>MD</i> = <i>AM</i>.',
+        'În Δ<i>AMB</i> și Δ<i>DMC</i>: <i>AM</i> = <i>DM</i> (construcție), <i>BM</i> = <i>CM</i> (<i>M</i> mijlocul lui [<i>BC</i>]), ∢<i>AMB</i> ≡ ∢<i>DMC</i> (opuse la vârf). Rezultă Δ<i>AMB</i> ≡ Δ<i>DMC</i> (L.U.L.).',
+        'Deci <i>DC</i> = <i>AB</i> și ∢<i>MDC</i> ≡ ∢<i>MAB</i>. <i>B</i> și <i>C</i> sunt de părți diferite ale dreptei <i>AD</i> (<i>M</i> ∈ <i>AD</i>, între <i>B</i> și <i>C</i>), deci aceste unghiuri sunt alterne interne pentru dreptele <i>AB</i> și <i>DC</i> cu secanta <i>AD</i>. Rezultă <i>AB</i> ∥ <i>DC</i>.',
+        '<i>AB</i> ⊥ <i>AC</i> și <i>AB</i> ∥ <i>DC</i>, deci <i>DC</i> ⊥ <i>AC</i>: m(∢<i>ACD</i>) = 90°.',
+        'În Δ<i>BAC</i> și Δ<i>DCA</i>: <i>AB</i> = <i>DC</i>, [<i>AC</i>] comună, m(∢<i>BAC</i>) = m(∢<i>DCA</i>) = 90°. Rezultă Δ<i>BAC</i> ≡ Δ<i>DCA</i> (L.U.L.), deci <i>BC</i> = <i>DA</i>.',
+        '<i>AD</i> = <i>AM</i> + <i>MD</i> = 2 · <i>AM</i>, deci <i>AM</i> = ½ · <i>BC</i>. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt triunghi dreptunghic',
   build(variant) {
     const [bx, cy] = SHAPES[variant % SHAPES.length];
@@ -45,14 +63,20 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Triunghiul <i>ABC</i> are ∢<i>A</i> = 90°. <i>M</i> e mijlocul ipotenuzei <i>BC</i>, iar <i>AM</i> e mediana. Vrem să arătăm că <i>AM</i> = <i>BC</i> : 2.',
+          because: "ipoteza e punctul de plecare: scriem ce se dă și ce vrem să arătăm",
+          focus: ['AM'],
           apply: (s, a) => s.show(['rA', 'M-dot', 'M-lbl', 'AM', 'tBM', 'tMC'], a),
         },
         {
           text: 'Prelungim mediana dincolo de <i>M</i> cu un segment <i>MD</i> = <i>AM</i>.',
+          because: "e o construcție ajutătoare: ne dă un triunghi congruent cu ΔAMB",
+          focus: ['MD'],
           apply: (s, a) => s.show(['MD', 'D-dot', 'D-lbl', 'tAM', 'tMD'], a),
         },
         {
           text: 'Δ<i>AMB</i> ≡ Δ<i>DMC</i> (cazul LUL): <i>AM</i> = <i>MD</i>, <i>BM</i> = <i>MC</i>, iar ∢<i>AMB</i> = ∢<i>DMC</i> (unghiuri opuse la vârf). Rotit cu 180° în jurul lui <i>M</i>, primul triunghi cade peste al doilea.',
+          because: "două laturi egale și unghiul dintre ele egal înseamnă triunghiuri congruente (cazul LUL); unghiurile opuse la vârf sunt egale",
+          focus: ['f1','f2'],
           apply: async (s, a) => {
             await s.show(['f1', 'mv'], a);
             await s.move('mv', rot(180), a, 1200);
@@ -62,13 +86,17 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență, <i>DC</i> = <i>AB</i> și ∢<i>MDC</i> = ∢<i>MAB</i>. Acestea sunt alterne interne, deci <i>DC</i> ∥ <i>AB</i>. Cum <i>AB</i> ⊥ <i>AC</i>, avem și <i>DC</i> ⊥ <i>AC</i>: ∢<i>ACD</i> = 90°.',
+          because: "unghiurile alterne interne egale dau drepte paralele; o dreaptă perpendiculară pe una din două paralele e perpendiculară și pe cealaltă",
+          focus: ['DC','rC'],
           apply: (s, a) => {
             s.hide(['f1', 'f2']);
             return s.show(['DC', 'rC'], a);
           },
         },
         {
-          text: 'Δ<i>BAC</i> ≡ Δ<i>DCA</i> (cazul catetă-catetă: <i>AB</i> = <i>DC</i>, <i>AC</i> comună). Deci <i>BC</i> = <i>AD</i>. Dar <i>AD</i> = 2 · <i>AM</i>, așa că <b><i>AM</i> = <i>BC</i> : 2</b>.',
+          text: 'Δ<i>BAC</i> ≡ Δ<i>DCA</i> (cazul LUL: <i>AB</i> = <i>DC</i>, ∢<i>BAC</i> = ∢<i>DCA</i> = 90°, <i>AC</i> comună). Deci <i>BC</i> = <i>AD</i>. Dar <i>AD</i> = 2 · <i>AM</i>, așa că <b><i>AM</i> = <i>BC</i> : 2</b>.',
+          because: "două laturi egale și unghiul dintre ele egal înseamnă triunghiuri congruente (cazul LUL); aici unghiul dintre laturi e de 90° în ambele triunghiuri",
+          focus: ['AD','AM'],
           apply: (s, a) => s.show(['AD'], a),
         },
       ],

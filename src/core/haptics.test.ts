@@ -5,7 +5,7 @@ const TYPES: HapticType[] = ['tap', 'select', 'success', 'error', 'complete'];
 
 describe('PWM pentru vibrații', () => {
   it('fiecare ciclu are lungimea perioadei: pornit + oprit', () => {
-    const p = pwm([{ ms: 100, from: 0.5 }]);
+    const p = pwm([{ ms: 100, from: 0.3 }]); // 0,3 · 2 = 0,6: nu ajunge la maxim
     expect(p.length % 2).toBe(0);
     for (let i = 0; i < p.length; i += 2) expect(p[i] + p[i + 1]).toBe(PWM_PERIOD);
   });
