@@ -114,6 +114,8 @@ export interface ExamGen {
 /** Demonstrația scrisă ca la școală. */
 export interface SchoolProof {
   title: string;
+  /** Enunțul teoremei, înainte de ipoteză (varianta academică). */
+  teorema?: string;
   ipoteza: string;
   concluzie: string;
   pasi: string[];

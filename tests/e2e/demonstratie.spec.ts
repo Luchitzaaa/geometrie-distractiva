@@ -49,3 +49,28 @@ test('pasul se aprinde în figură, iar textul alunecă între pași', async ({ 
   await page.getByRole('button', { name: '← Pasul anterior' }).click();
   await expect(proof.locator('.proof-text .pf-n')).toHaveText('2. ', { timeout: 3000 });
 });
+
+for (const id of ['elementele-cercului', 'unghiul-inscris', 'coardele', 'coarde-egale-paralele', 'tangenta-la-cerc', 'poligoane-regulate']) {
+  test(`${id}: comutatorul „Varianta academică” arată teorema, ipoteza, concluzia și pașii`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/cerc/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await proof.getByRole('button', { name: 'Varianta academică' }).click();
+    const acad = proof.locator('.school-proofs.academic');
+    await expect(acad).toBeVisible();
+    await expect(proof.locator('.proof').first()).toBeHidden();
+    await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
+    await expect(acad.locator('.sp-hc dt').first()).toHaveText('Ipoteză');
+    expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(4);
+    expect(await acad.innerText()).not.toMatch(/\{(seg|ang|tri|arc|pt):/);
+    await proof.getByRole('button', { name: 'Animată' }).click();
+    await expect(proof.locator('.proof').first()).toBeVisible();
+  });
+}
+
+test('lecția cu aria discului nu are variantă academică', async ({ page }) => {
+  await page.goto('/#/cerc/lungimea-si-aria-cercului');
+  await scrollThrough(page);
+  await expect(page.locator('#proof').getByRole('button', { name: 'Varianta academică' })).toHaveCount(0);
+});

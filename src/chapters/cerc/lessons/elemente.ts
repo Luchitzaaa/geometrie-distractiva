@@ -22,6 +22,22 @@ const proof: ProofDef = {
   intro: 'Arătăm că două coarde egale „văd” din centru unghiuri egale, deci taie arce egale.',
   hypothesis: 'Coardele {seg:AB} și {seg:CD} ale aceluiași cerc sunt egale; {pt:O} e centrul.',
   conclusion: 'Unghiurile la centru sunt egale, {ang:AOB} = {ang:COD}, iar arcele sunt egale, arc {arc:AB} = arc {arc:CD}.',
+  academic: [
+    {
+      title: 'Coarde congruente, unghiuri la centru congruente, arce congruente',
+      teorema: 'În același cerc, coardelor congruente le corespund unghiuri la centru congruente și arce mici congruente.',
+      ipoteza: '𝒞({pt:O}, r); [{seg:AB}] și [{seg:CD}] coarde; [{seg:AB}] ≡ [{seg:CD}].',
+      concluzie: '{ang:AOB} ≡ {ang:COD} și ⌒{arc:AB} ≡ ⌒{arc:CD} (arcele mici).',
+      pasi: [
+        '[{seg:OA}] ≡ [{seg:OB}] ≡ [{seg:OC}] ≡ [{seg:OD}] (raze ale aceluiași cerc).',
+        'Dacă [{seg:AB}] este diametru, atunci {seg:AB} = 2r. Cum {seg:CD} = {seg:AB}, și [{seg:CD}] este diametru. Ambele unghiuri la centru au 180°, iar arcele sunt semicercuri. Gata.',
+        'Dacă [{seg:AB}] nu este diametru, atunci {pt:O} ∉ {seg:AB}, iar {tri:AOB} și {tri:COD} există ({pt:O} ∉ {seg:CD}, pentru că {seg:CD} = {seg:AB} < 2r).',
+        'În {tri:AOB} și {tri:COD}: [{seg:OA}] ≡ [{seg:OC}], [{seg:OB}] ≡ [{seg:OD}], [{seg:AB}] ≡ [{seg:CD}] (ipoteză). Rezultă {tri:AOB} ≡ {tri:COD} (L.L.L.).',
+        'Din congruență, {ang:AOB} ≡ {ang:COD} (sunt unghiurile opuse laturilor congruente [{seg:AB}] și [{seg:CD}]).',
+        'Măsura unui arc mic este egală cu măsura unghiului la centru corespunzător. Deci ⌒{arc:AB} ≡ ⌒{arc:CD}. ∎',
+      ],
+    },
+  ],
   otherLabel: 'cu alte coarde',
   build(variant) {
     const [a, span, c] = VARIANTS[variant % VARIANTS.length];

@@ -28,6 +28,21 @@ const proof: ProofDef = {
   intro: 'Arătăm că latura hexagonului regulat e egală cu raza cercului în care e înscris.',
   hypothesis: 'Hexagon regulat înscris într-un cerc cu centrul {pt:O} și raza <i>R</i>.',
   conclusion: 'Latura hexagonului este egală cu raza: <i>l</i>₆ = <i>R</i>.',
+  academic: [
+    {
+      title: 'Latura hexagonului regulat',
+      teorema: 'Latura hexagonului regulat înscris într-un cerc de rază R este congruentă cu raza: l₆ = R.',
+      ipoteza: 'Hexagon regulat ABCDEF înscris în 𝒞({pt:O}, R).',
+      concluzie: '{seg:AB} = R.',
+      pasi: [
+        'Cele 6 laturi sunt coarde congruente. Din teorema 1, cele 6 unghiuri la centru sunt congruente.',
+        'Împreună formează un unghi complet, deci fiecare are 360° : 6 = 60°. Așadar m({ang:AOB}) = 60°.',
+        '{seg:OA} = {seg:OB} = R, deci {tri:AOB} este isoscel și m({ang:OAB}) = m({ang:OBA}) = (180° − 60°) : 2 = 60°.',
+        '{tri:AOB} are toate unghiurile de 60°, deci este echilateral.',
+        'Rezultă {seg:AB} = {seg:OA} = R. ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt hexagon',
   build(variant) {
     const r = [100, 90, 110, 95][variant % 4];

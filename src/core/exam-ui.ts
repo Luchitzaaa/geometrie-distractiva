@@ -61,6 +61,7 @@ export function renderSchoolProof(p: SchoolProof): HTMLElement {
     'div',
     { class: 'school-proof' },
     h('p', { class: 'sp-title' }, p.title, p.tag ? h('span', { class: 'sp-tag' }, p.tag) : null),
+    p.teorema ? rich('p', `<b>Teoremă.</b> ${p.teorema}`, 'sp-teorema') : null,
     h(
       'dl',
       { class: 'sp-hc' },

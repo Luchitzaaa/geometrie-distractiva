@@ -14,6 +14,22 @@ const proof: ProofDef = {
   intro: 'Folosim triunghiul isoscel format de două raze și o congruență de triunghiuri dreptunghice.',
   hypothesis: '{seg:AB} e o coardă a cercului cu centrul {pt:O}; {seg:OM} ⊥ {seg:AB}, cu {pt:M} pe {seg:AB}.',
   conclusion: '{seg:AM} = {seg:MB}, adică {pt:M} e mijlocul coardei; și <i>d</i>² + (<i>l</i> : 2)² = <i>r</i>², unde <i>d</i> = {seg:OM}, <i>l</i> = {seg:AB}, <i>r</i> = raza cercului.',
+  academic: [
+    {
+      title: 'Perpendiculara din centru pe o coardă',
+      teorema: 'Perpendiculara dusă din centrul cercului pe o coardă trece prin mijlocul coardei, deci este mediatoarea coardei.',
+      ipoteza: '𝒞({pt:O}, r); [{seg:AB}] coardă; {pt:M} piciorul perpendicularei din {pt:O} pe dreapta {seg:AB} ({seg:OM} ⊥ {seg:AB}, {pt:M} ∈ {seg:AB}).',
+      concluzie: '{pt:M} este mijlocul lui [{seg:AB}], adică {seg:AM} = {seg:MB}. Mai mult, {seg:OM}² + {seg:AM}² = r².',
+      pasi: [
+        'Dacă [{seg:AB}] este diametru, {pt:O} ∈ {seg:AB}, deci {pt:M} = {pt:O} și {seg:AM} = {seg:MB} = r. Afirmația e evidentă.',
+        'Dacă [{seg:AB}] nu este diametru, {tri:OMA} și {tri:OMB} sunt dreptunghice în {pt:M}.',
+        '{seg:OA} = {seg:OB} = r (ipotenuze congruente) și [{seg:OM}] este catetă comună.',
+        'Rezultă {tri:OMA} ≡ {tri:OMB} (I.C.), deci {seg:AM} = {seg:MB}. Așadar {pt:M} este mijlocul lui [{seg:AB}], și în particular {pt:M} ∈ [{seg:AB}].',
+        'Dreapta {seg:OM} este perpendiculară pe {seg:AB} și trece prin mijlocul lui [{seg:AB}]. Deci este mediatoarea lui [{seg:AB}].',
+        'În {tri:OMA}, dreptunghic în {pt:M}, teorema lui Pitagora dă {seg:OM}² + {seg:AM}² = {seg:OA}² = r². ∎',
+      ],
+    },
+  ],
   otherLabel: 'cu altă coardă',
   build(variant) {
     const phi = PHIS[variant % PHIS.length];

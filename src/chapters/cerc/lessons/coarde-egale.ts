@@ -14,6 +14,21 @@ const proof: ProofDef = {
   intro: 'Două coarde la aceeași distanță de centru: comparăm triunghiurile dreptunghice de lângă ele.',
   hypothesis: '{seg:AB} și {seg:CD} sunt coarde ale cercului cu centrul {pt:O}; {seg:OM} ⊥ {seg:AB}, {seg:ON} ⊥ {seg:CD} și {seg:OM} = {seg:ON}.',
   conclusion: '{seg:AB} = {seg:CD}.',
+  academic: [
+    {
+      title: 'Coarde la distanțe egale de centru sunt congruente',
+      teorema: 'Într-un cerc, două coarde aflate la distanțe egale de centru sunt congruente.',
+      ipoteza: '𝒞({pt:O}, r); [{seg:AB}], [{seg:CD}] coarde; {seg:OM} ⊥ {seg:AB}, {pt:M} ∈ {seg:AB}; {seg:ON} ⊥ {seg:CD}, {pt:N} ∈ {seg:CD}; {seg:OM} = ON.',
+      concluzie: '{seg:AB} = CD.',
+      pasi: [
+        'Dacă {seg:OM} = {seg:ON} = 0, ambele coarde trec prin O. Sunt diametre, deci {seg:AB} = {seg:CD} = 2r.',
+        'Altfel, {seg:OA} = {seg:OC} = r.',
+        '{tri:OMA} și {tri:ONC} sunt dreptunghice (în {pt:M}, respectiv {pt:N}), cu {seg:OA} = {seg:OC} (ipotenuze) și {seg:OM} = {seg:ON} (catete).',
+        'Rezultă {tri:OMA} ≡ {tri:ONC} (I.C.), deci {seg:AM} = CN.',
+        '{pt:M} și {pt:N} sunt mijloacele coardelor (teorema din lecția „Coardele"). Deci {seg:AB} = 2·{seg:AM} = 2·{seg:CN} = CD. ∎',
+      ],
+    },
+  ],
   otherLabel: 'cu alte coarde',
   build(variant) {
     const w = HALF[variant % HALF.length];

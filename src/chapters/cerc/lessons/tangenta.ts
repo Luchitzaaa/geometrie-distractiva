@@ -19,6 +19,20 @@ const proof: ProofDef = {
   intro: 'Folosim proprietatea că tangenta e perpendiculară pe raza dusă în punctul de contact, apoi o congruență de triunghiuri dreptunghice.',
   hypothesis: '{pt:P} e în afara cercului cu centrul {pt:O}; {seg:PA} și {seg:PB} sunt tangente, cu {pt:A}, {pt:B} pe cerc.',
   conclusion: '{seg:PA} = {seg:PB}, iar {seg:PO} e bisectoarea unghiului {ang:APB}.',
+  academic: [
+    {
+      title: 'Tangentele duse dintr-un punct exterior',
+      teorema: 'Segmentele tangente duse dintr-un punct exterior la un cerc sunt congruente, iar semidreapta care unește punctul cu centrul este bisectoarea unghiului lor.',
+      ipoteza: '𝒞({pt:O}, r); {pt:P} exterior cercului; {seg:PA} și {seg:PB} tangente, {pt:A}, {pt:B} ∈ 𝒞 (puncte de contact).',
+      concluzie: '{seg:PA} = {seg:PB} și {ang:APO} ≡ {ang:BPO}.',
+      pasi: [
+        'Tangenta este perpendiculară pe raza dusă în punctul de contact: {seg:OA} ⊥ {seg:PA} și {seg:OB} ⊥ PB.',
+        '{tri:OAP} și {tri:OBP} sunt dreptunghice (în {pt:A}, respectiv {pt:B}), cu [{seg:OP}] ipotenuză comună și {seg:OA} = {seg:OB} = r.',
+        'Rezultă {tri:OAP} ≡ {tri:OBP} (I.C.).',
+        'Deci {seg:PA} = {seg:PB} și {ang:APO} ≡ {ang:BPO}. Adică [{seg:PO} este bisectoarea {ang:APB}. ∎',
+      ],
+    },
+  ],
   otherLabel: 'cu alt punct P',
   build(variant) {
     const d = DISTS[variant % DISTS.length];

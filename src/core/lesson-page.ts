@@ -121,12 +121,13 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     const host = h('div', {});
     // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
     const animated = renderProof(proofDef, { lazy: true, otherLabel: proofDef.otherLabel, onFinish: () => progress.markProof(chapter.id, lesson.id) });
-    if (lesson.schoolProofs?.length) {
+    if (lesson.schoolProofs?.length || proofDef.academic?.length) {
       // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet.
-      const written = h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof));
+      const written = lesson.schoolProofs?.length ? h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof)) : null;
       const academic = proofDef.academic?.length ? h('div', { class: 'school-proofs academic', hidden: true }, ...proofDef.academic.map(renderSchoolProof)) : null;
       const tabs = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'cum vrei demonstrația' });
-      const kinds: [string, HTMLElement][] = [['Animată', animated], ['Ca în caiet', written]];
+      const kinds: [string, HTMLElement][] = [['Animată', animated]];
+      if (written) kinds.push(['Ca în caiet', written]);
       if (academic) kinds.push(['Varianta academică', academic]);
       for (const [label, show] of kinds) {
         const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(show === animated) }, label);
@@ -136,7 +137,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
         });
         tabs.appendChild(b);
       }
-      host.append(tabs, animated, written, ...(academic ? [academic] : []));
+      host.append(tabs, animated, ...(written ? [written] : []), ...(academic ? [academic] : []));
     } else host.appendChild(animated);
     return [host];
     });

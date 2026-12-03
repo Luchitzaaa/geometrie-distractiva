@@ -20,6 +20,22 @@ const proof: ProofDef = {
   intro: 'Folosim triunghiul isoscel format de două raze și unghiul exterior al unui triunghi.',
   hypothesis: '{pt:P}, {pt:A}, {pt:C} sunt pe un cerc cu centrul {pt:O}; {pt:O} e în interiorul unghiului {ang:APC}.',
   conclusion: '{ang:APC} = (măsura arcului {arc:AC}) : 2. Arătăm cazul când {pt:O} e în interior; celelalte cazuri se fac asemănător.',
+  academic: [
+    {
+      title: 'Unghiul înscris',
+      teorema: 'Măsura unui unghi înscris în cerc este jumătate din măsura arcului cuprins între laturile sale.',
+      ipoteza: '𝒞({pt:O}, r); {pt:A}, {pt:P}, {pt:C} ∈ 𝒞; {pt:O} este în interiorul {ang:APC}.',
+      concluzie: 'm({ang:APC}) = ½ · m(⌒{arc:AC}), unde ⌒{arc:AC} este arcul care nu conține {pt:P}.',
+      pasi: [
+        'Fie [{seg:PD}] diametru. Cum {pt:O} este în interiorul {ang:APC} și {pt:D} se află pe semidreapta [{seg:PO}, semidreapta [{seg:PD} este în interiorul {ang:APC}. Deci m({ang:APC}) = m({ang:APD}) + m({ang:DPC}), iar {pt:D} se află pe arcul ⌒{arc:AC}.',
+        '{seg:OA} = {seg:OP} = r, deci {tri:AOP} este isoscel și {ang:OAP} ≡ {ang:OPA}. Notăm m({ang:OPA}) = x. Aici x < 90°, pentru că x este unghi la baza unui triunghi isoscel.',
+        '{ang:AOD} este unghi exterior al {tri:AOP}, deci m({ang:AOD}) = x + x = 2x < 180°.',
+        '{ang:AOD} este unghi la centru și 2x < 180°, deci arcul ⌒{arc:AD} este arc mic și m(⌒{arc:AD}) = 2x. Rezultă m({ang:APD}) = x = ½ · m(⌒{arc:AD}).',
+        'La fel, m({ang:DPC}) = ½ · m(⌒{arc:DC}).',
+        'Adunând: m({ang:APC}) = ½ · (m(⌒{arc:AD}) + m(⌒{arc:DC})) = ½ · m(⌒{arc:AC}). ∎',
+      ],
+    },
+  ],
   otherLabel: 'pe alt unghi înscris',
   build(variant) {
     const [a, c] = VARIANTS[variant % VARIANTS.length];
