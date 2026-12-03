@@ -131,13 +131,22 @@ export interface ProofStep {
   text: string;
   /** „De ce?”: regula folosită și de ce e voie. Se deschide la apăsare. */
   why?: string;
+  /** Justificarea scurtă a pasului, vizibilă sub text: „pentru că …”. */
+  because?: string;
+  /** Piesele din figură folosite la acest pas: se aprind în roșu cât timp pasul e pe ecran. */
+  focus?: string[];
   /** Aplică pasul pe scenă; `animated` e fals când refacem pașii anteriori instant. */
   apply(scene: Scene, animated: boolean): Promise<void> | void;
 }
 
 export interface ProofDef {
   intro?: string;
-  /** Titlul secțiunii, când nu e o demonstrație; implicit „De ce e adevărat”. */
+  /** Ipoteza și concluzia, ca în caiet: apar deasupra figurii. */
+  hypothesis?: string;
+  conclusion?: string;
+  /** Aceeași teoremă scrisă riguros, în stil de manual: apare sub comutatorul „Varianta academică”. */
+  academic?: SchoolProof[];
+  /** Titlul secțiunii, când nu e o demonstrație; implicit „Demonstrație”. */
   title?: string;
   /** Textul butonului care refă demonstrația pe altă figură; implicit „pe alt trapez”. */
   otherLabel?: string;

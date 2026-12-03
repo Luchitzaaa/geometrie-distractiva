@@ -39,6 +39,8 @@ export function sectorTarget(i: number, n: number, r: number, row: { x0: number;
 
 const proof: ProofDef = {
   intro: 'Tăiem discul în felii și le așezăm altfel. Formula ariei iese din aria paralelogramului. E o justificare intuitivă, nu o demonstrație riguroasă.',
+  hypothesis: 'Un disc de rază <i>r</i>, tăiat în felii egale.',
+  conclusion: 'Lungimea cercului este <i>L</i> = 2 · π · <i>r</i>, iar aria discului este π · <i>r</i>².',
   otherLabel: 'cu alt număr de felii',
   build(variant) {
     const n = NS[variant % NS.length];
@@ -62,11 +64,18 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: `Tăiem discul în ${n} felii egale, ca o pizza. Fiecare felie are două laturi de lungime <i>r</i> și o bucată de arc.`,
-          apply: (s, an) => s.show(['circ', ...ids], an),
+          text: 'Lungimea cercului de rază <i>r</i> este <i>L</i> = 2 · π · <i>r</i>. Jumătate din ea este π · <i>r</i>.',
+          because: 'π este raportul dintre lungimea cercului și diametrul lui: <i>L</i> = π · 2<i>r</i>',
+          apply: (s, an) => s.show(['circ'], an),
+        },
+        {
+          text: 'Tăiem discul în mai multe felii egale, ca o pizza. Fiecare felie are două laturi de lungime <i>r</i> și o bucată de arc.',
+          because: 'împărțim discul în bucăți fără să pierdem nimic: aria totală rămâne aceeași',
+          apply: (s, an) => s.show(ids, an),
         },
         {
           text: 'Așezăm feliile una lângă alta, pe rând cu vârful în sus și cu vârful în jos.',
+          because: 'rearanjarea nu schimbă aria',
           apply: async (s, an) => {
             s.hide(['circ']);
             await Promise.all(
@@ -78,11 +87,13 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Iese o figură aproape ca un paralelogram. Jos stau arcele a jumătate din felii, adică jumătate din lungimea cercului: π · <i>r</i>. Înălțimea e cât raza, <i>r</i>.',
+          text: 'Iese o figură aproape ca un paralelogram. Jos stau arcele a jumătate din felii, adică π · <i>r</i>. Înălțimea e cât raza, <i>r</i>.',
+          because: 'arcele de jos sunt arcele a jumătate din felii, deci cât jumătate din lungimea cercului',
           apply: (s, an) => s.show(['lpr', 'lr'], an),
         },
         {
-          text: 'Cu felii tot mai subțiri, figura seamănă tot mai mult cu un dreptunghi cu laturile π · <i>r</i> și <i>r</i>. Deci <b>aria discului = π · <i>r</i>²</b>.',
+          text: 'Cu felii tot mai subțiri, figura seamănă tot mai mult cu un dreptunghi cu laturile π · <i>r</i> și <i>r</i>. Deci <b>aria discului = π · <i>r</i> · <i>r</i> = π · <i>r</i>²</b>.',
+          because: 'cu cât feliile sunt mai subțiri, cu atât figura se apropie mai mult de un dreptunghi; aria dreptunghiului e lungime · lățime',
           apply: (s, an) => s.show(['form'], an),
         },
       ],

@@ -58,7 +58,7 @@ export const popMedianaBM = (p: Points): Explanation => {
     live: `Acum: BM ${eqCm(bm)}`,
     short: 'Unește vârful B cu mijlocul laturii AC. Punctul G o împarte în raportul 2 la 1.',
     long: `BM ${eqCm(bm)}, deci BG ${eqCm((2 * bm) / 3)} și GM ${eqCm(bm / 3)}.`,
-    why: 'Două linii mijlocii dau un paralelogram cu diagonalele care se taie în G. Pașii sunt la „De ce e adevărat”.',
+    why: 'Două linii mijlocii dau un paralelogram cu diagonalele care se taie în G. Pașii sunt la „Demonstrație”.',
     alt: 'Taie mediana în trei bucăți egale: de la vârf la G sunt două, de la G la mijlocul laturii una.',
   };
 };

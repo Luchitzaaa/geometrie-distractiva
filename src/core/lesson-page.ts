@@ -19,7 +19,7 @@ import { findMeta } from '../chapters/catalog';
 const TITLES: Record<SectionKey, string> = {
   statement: 'Ce spune regula',
   explore: 'Încearcă pe orice trapez',
-  proof: 'De ce e adevărat',
+  proof: 'Demonstrație',
   example: 'Problemă rezolvată',
   pitfalls: 'Greșeli frecvente',
   exercises: 'Exerciții',
@@ -124,17 +124,19 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     if (lesson.schoolProofs?.length) {
       // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet.
       const written = h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof));
+      const academic = proofDef.academic?.length ? h('div', { class: 'school-proofs academic', hidden: true }, ...proofDef.academic.map(renderSchoolProof)) : null;
       const tabs = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'cum vrei demonstrația' });
-      for (const [label, show] of [['Animată', animated], ['Ca în caiet', written]] as const) {
+      const kinds: [string, HTMLElement][] = [['Animată', animated], ['Ca în caiet', written]];
+      if (academic) kinds.push(['Varianta academică', academic]);
+      for (const [label, show] of kinds) {
         const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(show === animated) }, label);
         b.addEventListener('click', () => {
-          animated.hidden = show !== animated;
-          written.hidden = show !== written;
+          for (const [, el] of kinds) el.hidden = el !== show;
           tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         });
         tabs.appendChild(b);
       }
-      host.append(tabs, animated, written);
+      host.append(tabs, animated, written, ...(academic ? [academic] : []));
     } else host.appendChild(animated);
     return [host];
     });

@@ -12,6 +12,8 @@ const HALF = [45, 55, 35];
 
 const proof: ProofDef = {
   intro: 'Două coarde la aceeași distanță de centru: comparăm triunghiurile dreptunghice de lângă ele.',
+  hypothesis: '{seg:AB} și {seg:CD} sunt coarde ale cercului cu centrul {pt:O}; {seg:OM} ⊥ {seg:AB}, {seg:ON} ⊥ {seg:CD} și {seg:OM} = {seg:ON}.',
+  conclusion: '{seg:AB} = {seg:CD}.',
   otherLabel: 'cu alte coarde',
   build(variant) {
     const w = HALF[variant % HALF.length];
@@ -41,24 +43,33 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: 'Avem coardele {seg:AB} și {seg:CD} la aceeași distanță de centru: {seg:OM} ⊥ {seg:AB}, {seg:ON} ⊥ {seg:CD} și {seg:OM} = {seg:ON}.',
-          apply: (s, a) => s.show(['AB', 'CD', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'C-dot', 'C-lbl', 'D-dot', 'D-lbl', 'O-dot', 'O-lbl', 'OM', 'ON', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rM', 'rN', 'tOM', 'tON'], a),
+          text: 'Se dă: {seg:OM} ⊥ {seg:AB}, {seg:ON} ⊥ {seg:CD} și {seg:OM} = {seg:ON}. Adică cele două coarde sunt la aceeași distanță de centru.',
+          because: 'ipoteza e punctul de plecare: scriem ce se dă',
+          focus: ['AB', 'CD', 'OM', 'ON'],
+          apply: (s, an) => s.show(['AB', 'CD', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'C-dot', 'C-lbl', 'D-dot', 'D-lbl', 'O-dot', 'O-lbl', 'OM', 'ON', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rM', 'rN', 'tOM', 'tON'], an),
         },
         {
           text: 'Ducem razele {seg:OA} și {seg:OC}. Sunt egale.',
-          apply: (s, a) => s.show(['OA', 'OC', 'tOA', 'tOC'], a),
+          because: 'razele aceluiași cerc sunt egale',
+          focus: ['OA', 'OC'],
+          apply: (s, an) => s.show(['OA', 'OC', 'tOA', 'tOC'], an),
         },
         {
-          text: '{tri:OMA} și {tri:ONC} sunt dreptunghice în {pt:M} și {pt:N}, au ipotenuzele egale ({seg:OA} = {seg:OC}) și câte o catetă egală ({seg:OM} = {seg:ON}): sunt congruente.',
-          apply: (s, a) => s.show(['f1', 'f2'], a),
+          text: '{tri:OMA} și {tri:ONC} sunt dreptunghice în {pt:M} și {pt:N}. Au ipotenuzele egale ({seg:OA} = {seg:OC}) și catetele {seg:OM} = {seg:ON}. Deci sunt congruente (cazul IC).',
+          because: 'două triunghiuri dreptunghice cu ipotenuza egală și o catetă egală sunt congruente (cazul IC)',
+          focus: ['OA', 'OC', 'OM', 'ON'],
+          apply: (s, an) => s.show(['f1', 'f2'], an),
         },
         {
           text: 'Din congruență, {seg:AM} = {seg:CN}.',
-          apply: (s, a) => s.show(['tAM', 'tCN'], a),
+          because: 'în triunghiuri congruente, laturile corespunzătoare sunt egale',
+          apply: (s, an) => s.show(['tAM', 'tCN'], an),
         },
         {
-          text: '{pt:M} și {pt:N} sunt mijloacele coardelor, deci <b>{seg:AB} = 2 · {seg:AM} = 2 · {seg:CN} = {seg:CD}</b>.',
-          apply: (s, a) => s.show(['form'], a),
+          text: '{pt:M} e mijlocul lui {seg:AB}, iar {pt:N} e mijlocul lui {seg:CD}. Deci <b>{seg:AB} = 2 · {seg:AM} = 2 · {seg:CN} = {seg:CD}</b>.',
+          because: 'perpendiculara din centru pe o coardă o împarte în două părți egale',
+          focus: ['AB', 'CD'],
+          apply: (s, an) => s.show(['form'], an),
         },
       ],
     };

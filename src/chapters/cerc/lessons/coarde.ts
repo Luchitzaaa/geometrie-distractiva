@@ -12,6 +12,8 @@ const PHIS = [30, 20, 45, 15];
 
 const proof: ProofDef = {
   intro: 'Folosim triunghiul isoscel format de două raze și o congruență de triunghiuri dreptunghice.',
+  hypothesis: '{seg:AB} e o coardă a cercului cu centrul {pt:O}; {seg:OM} ⊥ {seg:AB}, cu {pt:M} pe {seg:AB}.',
+  conclusion: '{seg:AM} = {seg:MB}, adică {pt:M} e mijlocul coardei; și <i>d</i>² + (<i>l</i> : 2)² = <i>r</i>², unde <i>d</i> = {seg:OM}, <i>l</i> = {seg:AB}, <i>r</i> = raza cercului.',
   otherLabel: 'cu altă coardă',
   build(variant) {
     const phi = PHIS[variant % PHIS.length];
@@ -42,28 +44,47 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: 'Avem coarda {seg:AB} și ducem din centru perpendiculara {seg:OM} pe ea. Vrem să arătăm că {pt:M} e mijlocul coardei.',
+          text: 'Se dă coarda {seg:AB} și perpendiculara {seg:OM} din centru pe ea. Vrem să arătăm că {seg:AM} = {seg:MB}.',
+          because: 'ipoteza e punctul de plecare: scriem ce se dă și ce vrem să arătăm',
+          focus: ['AB', 'OM'],
           apply: (s, an) => s.show(['A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'O-dot', 'O-lbl', 'AB', 'OM', 'M-dot', 'M-lbl', 'rM'], an),
         },
         {
-          text: 'Ducem razele {seg:OA} și {seg:OB}. Sunt egale, deci {tri:OAB} e isoscel.',
+          text: 'Ducem razele {seg:OA} și {seg:OB}. Sunt egale.',
+          because: 'razele aceluiași cerc sunt egale',
+          focus: ['OA', 'OB'],
           apply: (s, an) => s.show(['OA', 'OB', 'tOA', 'tOB'], an),
         },
         {
-          text: '{tri:OMA} și {tri:OMB} sunt dreptunghice în {pt:M}, au ipotenuzele egale ({seg:OA} = {seg:OB}) și cateta {seg:OM} comună: sunt congruente (cazul ipotenuză-catetă). Oglindit față de {seg:OM}, primul cade peste al doilea.',
+          text: '{tri:OMA} și {tri:OMB} sunt dreptunghice în {pt:M}. Au ipotenuzele egale ({seg:OA} = {seg:OB}) și cateta {seg:OM} comună. Deci sunt congruente (cazul IC).',
+          because: 'două triunghiuri dreptunghice cu ipotenuza egală și o catetă egală sunt congruente (cazul IC)',
+          focus: ['OA', 'OB', 'OM'],
+          apply: (s, an) => s.show(['f1', 'f2'], an),
+        },
+        {
+          text: 'Oglindit față de {seg:OM}, primul triunghi cade peste al doilea.',
+          because: 'triunghiurile congruente se pot suprapune prin mișcare',
           apply: async (s, an) => {
-            await s.show(['f1', 'f2', 'mv'], an);
+            await s.show(['mv'], an);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(-1, 1)' }], an, 1200);
             s.hide(['mv']);
           },
         },
         {
           text: 'Deci <b>{seg:AM} = {seg:MB}</b>: perpendiculara din centru împarte coarda în două părți egale.',
+          because: 'în triunghiuri congruente, laturile corespunzătoare sunt egale',
           apply: (s, an) => s.show(['tAM', 'tMB'], an),
         },
         {
-          text: 'În {tri:OMA}, dreptunghic în {pt:M}, teorema lui Pitagora leagă distanța <i>d</i> de la centru la coardă, jumătatea coardei și raza: <b><i>d</i>² + (<i>l</i> : 2)² = <i>r</i>²</b>.',
+          text: 'În {tri:OMA}, dreptunghic în {pt:M}, teorema lui Pitagora dă {seg:OM}² + {seg:AM}² = {seg:OA}². Cu <i>d</i> = {seg:OM}, <i>l</i> = {seg:AB}, <i>r</i> = {seg:OA} și {seg:AM} = <i>l</i> : 2, obținem <b><i>d</i>² + (<i>l</i> : 2)² = <i>r</i>²</b>.',
+          because: 'teorema lui Pitagora se aplică în triunghiul dreptunghic {tri:OMA}',
+          focus: ['OA', 'OM'],
           apply: (s, an) => s.show(['ld', 'lr', 'lh', 'form'], an),
+        },
+        {
+          text: 'Dacă {seg:AB} e diametru, atunci {pt:M} = {pt:O} și <i>d</i> = 0. Formula rămâne adevărată: (<i>l</i> : 2)² = <i>r</i>².',
+          because: 'diametrul trece prin centru, deci distanța de la centru la el e 0',
+          apply: () => undefined,
         },
       ],
     };

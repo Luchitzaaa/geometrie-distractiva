@@ -17,6 +17,8 @@ export function tangentPoints(o: { x: number; y: number }, r: number, d: number)
 
 const proof: ProofDef = {
   intro: 'Folosim proprietatea că tangenta e perpendiculară pe raza dusă în punctul de contact, apoi o congruență de triunghiuri dreptunghice.',
+  hypothesis: '{pt:P} e în afara cercului cu centrul {pt:O}; {seg:PA} și {seg:PB} sunt tangente, cu {pt:A}, {pt:B} pe cerc.',
+  conclusion: '{seg:PA} = {seg:PB}, iar {seg:PO} e bisectoarea unghiului {ang:APB}.',
   otherLabel: 'cu alt punct P',
   build(variant) {
     const d = DISTS[variant % DISTS.length];
@@ -45,18 +47,25 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Din punctul {pt:P}, aflat în afara cercului, ducem cele două tangente. Ele ating cercul în {pt:A} și în {pt:B}.',
+          because: 'ipoteza e punctul de plecare: scriem ce se dă',
+          focus: ['PA', 'PB'],
           apply: (s, an) => s.show(['O-dot', 'O-lbl', 'P-dot', 'P-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'PA', 'PB'], an),
         },
         {
-          text: 'Ducem razele {seg:OA} și {seg:OB}. Tangenta e perpendiculară pe raza din punctul de contact: {ang:OAP} = {ang:OBP} = 90°.',
+          text: 'Ducem razele {seg:OA} și {seg:OB}. Atunci {ang:OAP} = {ang:OBP} = 90°.',
+          because: 'tangenta e perpendiculară pe raza din punctul de contact',
+          focus: ['OA', 'OB'],
           apply: (s, an) => s.show(['OA', 'OB', 'rA', 'rB', 'tOA', 'tOB'], an),
         },
         {
-          text: 'Triunghiurile {tri:OAP} și {tri:OBP} sunt dreptunghice, au ipotenuza {seg:OP} comună și catetele {seg:OA} = {seg:OB} (raze). Deci {tri:OAP} ≡ {tri:OBP} (cazul ipotenuză-catetă).',
+          text: 'Triunghiurile {tri:OAP} și {tri:OBP} sunt dreptunghice. Au ipotenuza {seg:OP} comună și catetele {seg:OA} = {seg:OB} (raze). Deci {tri:OAP} ≡ {tri:OBP} (cazul IC).',
+          because: 'două triunghiuri dreptunghice cu ipotenuza comună și o catetă egală sunt congruente (cazul IC)',
+          focus: ['OP', 'OA', 'OB'],
           apply: (s, an) => s.show(['OP', 'f1', 'f2'], an),
         },
         {
           text: 'Oglindit față de dreapta {seg:OP}, primul triunghi cade exact peste al doilea.',
+          because: 'triunghiurile congruente se pot suprapune prin mișcare',
           apply: async (s, an) => {
             await s.show(['mv'], an);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(1, -1)' }], an, 1200);
@@ -64,7 +73,9 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Din congruență: <b>{seg:PA} = {seg:PB}</b>, iar {ang:APO} = {ang:BPO}: dreapta {seg:PO} e bisectoarea unghiului dintre tangente.',
+          text: 'Din congruență: <b>{seg:PA} = {seg:PB}</b> și {ang:APO} = {ang:BPO}. Deci dreapta {seg:PO} e bisectoarea unghiului dintre tangente.',
+          because: 'în triunghiuri congruente, laturile și unghiurile corespunzătoare sunt egale',
+          focus: ['PA', 'PB', 'OP'],
           apply: (s, an) => s.show(['tPA', 'tPB', 'a1', 'a2'], an),
         },
       ],

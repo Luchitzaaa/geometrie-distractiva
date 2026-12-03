@@ -2687,3 +2687,22 @@ svg text.shape-hi {
   vector-effect: non-scaling-stroke;
   pointer-events: visibleStroke;
 }
+
+/* Etapa 3: pasul numerotat, justificarea lui și ipoteza/concluzia deasupra figurii */
+.proof-hc {
+  margin-bottom: 0.6rem;
+}
+.pf-n {
+  font: 700 1.2rem var(--hand);
+  color: var(--ink-2);
+}
+.proof-text .proof-because {
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.proof-because::before {
+  content: 'pentru că ';
+  font-family: var(--hand);
+  font-size: 1.1rem;
+}

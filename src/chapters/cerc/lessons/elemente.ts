@@ -20,6 +20,8 @@ const VARIANTS: [number, number, number][] = [
 
 const proof: ProofDef = {
   intro: 'Arătăm că două coarde egale „văd” din centru unghiuri egale, deci taie arce egale.',
+  hypothesis: 'Coardele {seg:AB} și {seg:CD} ale aceluiași cerc sunt egale; {pt:O} e centrul.',
+  conclusion: 'Unghiurile la centru sunt egale, {ang:AOB} = {ang:COD}, iar arcele sunt egale, arc {arc:AB} = arc {arc:CD}.',
   otherLabel: 'cu alte coarde',
   build(variant) {
     const [a, span, c] = VARIANTS[variant % VARIANTS.length];
@@ -49,19 +51,26 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: 'În cercul cu centrul {pt:O} avem două coarde egale: {seg:AB} = {seg:CD}.',
+          text: 'Se dă cercul cu centrul {pt:O} și două coarde egale: {seg:AB} = {seg:CD}.',
+          because: 'ipoteza e punctul de plecare: ce se dă e tot ce avem voie să folosim la început',
+          focus: ['AB', 'CD'],
           apply: (s, an) => s.show(['O-dot', 'O-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'C-dot', 'C-lbl', 'D-dot', 'D-lbl', 'AB', 'CD', 'tAB', 'tCD'], an),
         },
         {
-          text: 'Ducem razele spre capetele coardelor. Toate razele au aceeași lungime: {seg:OA} = {seg:OB} = {seg:OC} = {seg:OD}.',
+          text: 'Ducem razele {seg:OA}, {seg:OB}, {seg:OC}, {seg:OD}. Toate au aceeași lungime.',
+          because: 'toate razele aceluiași cerc sunt egale',
+          focus: ['OA', 'OB', 'OC', 'OD'],
           apply: (s, an) => s.show(['OA', 'OB', 'OC', 'OD', 't1', 't2', 't3', 't4'], an),
         },
         {
-          text: 'Triunghiurile {tri:AOB} și {tri:COD} au toate laturile egale două câte două, deci {tri:AOB} ≡ {tri:COD} (cazul LLL).',
+          text: 'Triunghiurile {tri:AOB} și {tri:COD} au câte trei laturi egale: {seg:OA} = {seg:OC}, {seg:OB} = {seg:OD}, {seg:AB} = {seg:CD}. Deci {tri:AOB} ≡ {tri:COD} (cazul LLL).',
+          because: 'trei laturi egale, câte una din fiecare, înseamnă triunghiuri congruente (cazul LLL)',
+          focus: ['OA', 'OB', 'OC', 'OD', 'AB', 'CD'],
           apply: (s, an) => s.show(['f1', 'f2'], an),
         },
         {
-          text: 'Dacă rotim triunghiul {tri:AOB} în jurul centrului, el cade exact peste {tri:COD}.',
+          text: 'Triunghiul {tri:AOB} se poate muta peste {tri:COD} printr-o rotație sau o oglindire.',
+          because: 'triunghiurile congruente se pot suprapune prin mișcare',
           apply: async (s, an) => {
             await s.show(['mv'], an);
             await s.move('mv', rot(a - c), an, 1300);
@@ -69,8 +78,16 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Din congruență, <b>{ang:AOB} = {ang:COD}</b>. Unghiul la centru are măsura arcului dintre laturile lui, deci și <b>arcele {arc:AB} și {seg:CD} sunt egale</b>.',
-          apply: (s, an) => s.show(['u1', 'u2', 'arc1', 'arc2'], an),
+          text: 'Din congruență, {ang:AOB} = {ang:COD}.',
+          because: 'în triunghiuri congruente, unghiurile opuse laturilor egale sunt egale',
+          focus: ['u1', 'u2'],
+          apply: (s, an) => s.show(['u1', 'u2'], an),
+        },
+        {
+          text: 'Unghiul la centru are măsura arcului dintre laturile lui. Deci <b>arc {arc:AB} = arc {arc:CD}</b>.',
+          because: 'unghiul la centru are măsura arcului dintre laturile lui',
+          focus: ['arc1', 'arc2'],
+          apply: (s, an) => s.show(['arc1', 'arc2'], an),
         },
       ],
     };

@@ -1,0 +1,51 @@
+// Etapa 3: secțiunea se numește „Demonstrație”, are ipoteză/concluzie, pași numerotați cu motiv,
+// trecerea între pași se animează (stânga ↔ dreapta), iar figura aprinde ce se folosește la pas.
+import { test, expect } from '@playwright/test';
+import { scrollThrough } from './helpers';
+
+const LESSONS = ['elementele-cercului', 'unghiul-inscris', 'coardele', 'coarde-egale-paralele', 'tangenta-la-cerc', 'poligoane-regulate', 'lungimea-si-aria-cercului'];
+
+for (const id of LESSONS) {
+  test(`${id}: Demonstrație cu ipoteză, concluzie, pași numerotați și motive`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(`/#/cerc/${id}`);
+    await scrollThrough(page);
+    const proof = page.locator('#proof');
+    await expect(proof.locator('h2').first()).toHaveText(/Demonstrație$/);
+    await expect(proof.locator('.proof-hc dt').nth(0)).toHaveText('Ipoteză');
+    await expect(proof.locator('.proof-hc dt').nth(1)).toHaveText('Concluzie');
+    const next = proof.locator('.proof-controls .btn-main');
+    let n = 0;
+    while (await next.isEnabled()) {
+      n++;
+      await expect(proof.locator('.proof-text .pf-n')).toHaveText(`${n}. `);
+      await expect(proof.locator('.proof-text .proof-because')).toBeVisible();
+      await next.click();
+      await page.waitForTimeout(50);
+    }
+    expect(n).toBeGreaterThanOrEqual(3);
+    await expect(proof.getByRole('button', { name: '← Pasul anterior' })).toBeEnabled();
+    expect(await page.locator('main').innerText()).not.toContain('De ce e adevărat');
+  });
+}
+
+test('pasul se aprinde în figură, iar textul alunecă între pași', async ({ page }) => {
+  await page.goto('/#/cerc/coardele');
+  await scrollThrough(page);
+  const proof = page.locator('#proof');
+  await proof.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const next = proof.locator('.proof-controls .btn-main');
+  await next.click(); // pasul 2: razele OA, OB
+  await expect(proof.locator('.proof-stage svg line.em').first()).toBeAttached({ timeout: 4000 });
+  // animația: pe parcurs, textul are un transform sau o opacitate între 0 și 1
+  await next.click();
+  const mid = await proof.locator('.proof-text').evaluate(async (el) => {
+    await new Promise((r) => setTimeout(r, 60));
+    return { op: getComputedStyle(el).opacity, tr: getComputedStyle(el).transform };
+  });
+  expect(mid.op !== '1' || mid.tr !== 'none').toBe(true);
+  await expect(proof.locator('.proof-text .pf-n')).toHaveText('3. ', { timeout: 3000 });
+  await page.getByRole('button', { name: '← Pasul anterior' }).click();
+  await expect(proof.locator('.proof-text .pf-n')).toHaveText('2. ', { timeout: 3000 });
+});

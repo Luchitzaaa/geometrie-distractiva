@@ -68,7 +68,7 @@ function exploreMount(host: HTMLElement): void {
         live: `Acum: MN = ${cmv(m.Lm)} = (${num(m.B)} + ${num(m.b)}) : 2`,
         short: 'Unește mijloacele laturilor neparalele. E paralelă cu bazele și are cât media lor.',
         long: `Bazele au ${cmv(m.B)} și ${cmv(m.b)}. Adunate dau ${cmv(m.B + m.b)}, iar jumătate din sumă este ${cmv(m.Lm)}.`,
-        why: 'Pașii sunt mai jos, la „De ce e adevărat”: se prelungește DN până la baza mare și se folosește linia mijlocie dintr-un triunghi.',
+        why: 'Pașii sunt mai jos, la „Demonstrație”: se prelungește DN până la baza mare și se folosește linia mijlocie dintr-un triunghi.',
         alt: 'Imaginează-ți că baza mică alunecă spre baza mare și crește pe drum. La jumătatea drumului are exact cât MN.',
       }), 'Lm'),
       hitSeg((m) => [m.v.A, m.v.D], 'latura neparalelă AD', (m) => ({

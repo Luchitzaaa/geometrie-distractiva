@@ -26,6 +26,8 @@ const NAMES: Record<number, string> = { 3: 'triunghi echilateral', 4: 'pătrat',
 
 const proof: ProofDef = {
   intro: 'Arătăm că latura hexagonului regulat e egală cu raza cercului în care e înscris.',
+  hypothesis: 'Hexagon regulat înscris într-un cerc cu centrul {pt:O} și raza <i>R</i>.',
+  conclusion: 'Latura hexagonului este egală cu raza: <i>l</i>₆ = <i>R</i>.',
   otherLabel: 'pe alt hexagon',
   build(variant) {
     const r = [100, 90, 110, 95][variant % 4];
@@ -51,27 +53,32 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Hexagonul regulat are 6 laturi egale și e înscris în cercul cu centrul {pt:O} și raza <i>R</i>. Razele duse spre vârfuri îl împart în 6 triunghiuri.',
+          because: 'ipoteza e punctul de plecare: scriem ce se dă',
           apply: (sc, an) => sc.show(['hex', 'r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'O-dot', 'O-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl'], an),
         },
         {
           text: 'Laturile egale cuprind arce egale, deci și unghiurile la centru sunt egale: {ang:AOB} = 360° : 6 = <b>60°</b>.',
+          because: 'într-un cerc, coardele egale cuprind arce egale; cele 6 unghiuri la centru formează 360°',
           apply: (sc, an) => sc.show(['u', 'l60'], an),
         },
         {
           text: '{tri:AOB} are {seg:OA} = {seg:OB} = <i>R</i>, deci e isoscel. Unghiurile de la bază au împreună 180° − 60° = 120°, deci câte 60° fiecare.',
+          because: 'un triunghi cu două laturi egale e isoscel; suma unghiurilor unui triunghi e 180°',
           apply: (sc, an) => sc.show(['t', 'tOA', 'tOB', 'bA', 'bB'], an),
         },
         {
-          text: 'Un triunghi cu toate unghiurile de 60° e echilateral: <b>{seg:AB} = <i>R</i></b>. Rotit în jurul lui {pt:O}, triunghiul acoperă pe rând toate cele 6 felii.',
+          text: 'Un triunghi cu toate unghiurile de 60° e echilateral. Deci <b>{seg:AB} = <i>R</i></b>.',
+          because: 'un triunghi cu trei unghiuri egale are și laturile egale',
+          apply: (sc, an) => sc.show(['tAB'], an),
+        },
+        {
+          text: 'Rotit în jurul lui {pt:O}, triunghiul {tri:AOB} acoperă pe rând toate cele 6 felii. Deci toate laturile hexagonului sunt egale cu <i>R</i>: <b><i>l</i>₆ = <i>R</i></b>, iar perimetrul e 6<i>R</i>.',
+          because: 'cele 6 triunghiuri sunt congruente',
           apply: async (sc, an) => {
-            await sc.show(['tAB', 'mv'], an);
+            await sc.show(['mv'], an);
             await sc.move('mv', rot(-300), an, 1800);
             sc.hide(['mv']);
           },
-        },
-        {
-          text: 'Deci latura hexagonului regulat e egală cu raza: <b><i>l</i>₆ = <i>R</i></b>, iar perimetrul e 6<i>R</i>.',
-          apply: () => undefined,
         },
       ],
     };

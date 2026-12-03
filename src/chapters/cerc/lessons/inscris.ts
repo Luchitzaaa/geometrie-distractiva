@@ -18,6 +18,8 @@ const VARIANTS: [number, number][] = [
 
 const proof: ProofDef = {
   intro: 'Folosim triunghiul isoscel format de două raze și unghiul exterior al unui triunghi.',
+  hypothesis: '{pt:P}, {pt:A}, {pt:C} sunt pe un cerc cu centrul {pt:O}; {pt:O} e în interiorul unghiului {ang:APC}.',
+  conclusion: '{ang:APC} = (măsura arcului {arc:AC}) : 2. Arătăm cazul când {pt:O} e în interior; celelalte cazuri se fac asemănător.',
   otherLabel: 'pe alt unghi înscris',
   build(variant) {
     const [a, c] = VARIANTS[variant % VARIANTS.length];
@@ -52,24 +54,45 @@ const proof: ProofDef = {
       scene: S.sc,
       steps: [
         {
-          text: 'Unghiul {ang:APC} are vârful pe cerc: e un <b>unghi înscris</b>. Arcul dintre laturile lui e {arc:AC} (cel roșu). Vrem să arătăm că {ang:APC} = arcul {arc:AC} : 2.',
+          text: 'Unghiul {ang:APC} are vârful pe cerc și laturile sunt coarde: e un <b>unghi înscris</b>. Arcul dintre laturile lui e {arc:AC} (cel roșu). Vrem {ang:APC} = (măsura arcului {arc:AC}) : 2.',
+          because: 'un unghi cu vârful pe cerc și laturile coarde se numește înscris',
+          focus: ['PA', 'PC', 'arcAC'],
           apply: (s, an) => s.show(['P-dot', 'P-lbl', 'A-dot', 'A-lbl', 'C-dot', 'C-lbl', 'PA', 'PC', 'arcAC', 'aP'], an),
         },
         {
-          text: 'Ducem diametrul {seg:PD}, prin centrul {pt:O}. Dacă {pt:O} e în interiorul unghiului, {seg:PD} îl împarte în {ang:APD} și {ang:DPC}.',
+          text: 'Ducem diametrul {seg:PD}, prin centrul {pt:O}. Cum {pt:O} e în interiorul unghiului, {seg:PD} îl împarte în {ang:APD} și {ang:DPC}.',
+          because: 'un diametru dus din vârf împarte unghiul în două, când centrul e în interior',
+          focus: ['PD'],
           apply: (s, an) => s.show(['PD', 'O-dot', 'O-lbl', 'D-dot', 'D-lbl'], an),
         },
         {
-          text: 'Ducem raza {seg:OA}. {tri:AOP} e isoscel ({seg:OA} = {seg:OP}, raze), deci {ang:OAP} = {ang:OPA}. Notăm fiecare cu <i>x</i>.',
+          text: 'Ducem raza {seg:OA}. {tri:AOP} e isoscel ({seg:OA} = {seg:OP}). Deci {ang:OAP} = {ang:OPA}. Notăm fiecare unghi cu <i>x</i>.',
+          because: 'un triunghi cu două laturi egale e isoscel, iar unghiurile de la bază ale unui isoscel sunt egale',
+          focus: ['OA', 'PD'],
           apply: (s, an) => s.show(['OA', 'tOA', 'tOP', 'x1', 'x2', 'lx1', 'lx2'], an),
         },
         {
-          text: '{ang:AOD} e unghi exterior triunghiului {tri:AOP}, deci e suma celorlalte două: <i>x</i> + <i>x</i> = 2<i>x</i>. Dar {ang:AOD} e unghi la centru, egal cu arcul {arc:AD}. Așa că {ang:APD} = <i>x</i> = arcul {arc:AD} : 2.',
+          text: '{ang:AOD} e unghi exterior al triunghiului {tri:AOP}. Deci {ang:AOD} = <i>x</i> + <i>x</i> = 2<i>x</i>.',
+          because: 'unghiul exterior al unui triunghi e suma celor două unghiuri interioare neînvecinate',
+          focus: ['OA', 'PD'],
           apply: (s, an) => s.show(['ext', 'l2x'], an),
         },
         {
-          text: 'La fel, cu raza {seg:OC}: {ang:DPC} = arcul {arc:DC} : 2. Adunând: <b>{ang:APC} = arcul {arc:AC} : 2</b>.',
-          apply: (s, an) => s.show(['OC', 'ext2', 'form'], an),
+          text: '{ang:AOD} e unghi la centru, deci egal cu măsura arcului {arc:AD}. Așa că {ang:APD} = <i>x</i> = (măsura arcului {arc:AD}) : 2.',
+          because: 'unghiul la centru are măsura arcului dintre laturile lui',
+          apply: () => undefined,
+        },
+        {
+          text: 'La fel, cu raza {seg:OC}: {ang:DPC} = (măsura arcului {arc:DC}) : 2.',
+          because: 'e același raționament, pe cealaltă jumătate',
+          focus: ['OC', 'PD'],
+          apply: (s, an) => s.show(['OC', 'ext2'], an),
+        },
+        {
+          text: 'Adunăm cele două părți: <b>{ang:APC} = (măsura arcului {arc:AC}) : 2</b>.',
+          because: 'arcul {arc:AC} e format din arcele {arc:AD} și {arc:DC}',
+          focus: ['arcAC'],
+          apply: (s, an) => s.show(['form'], an),
         },
       ],
     };

@@ -56,7 +56,7 @@ export const popMediana = (p: Points): Explanation => {
     live: `Acum: AM ${eqCm(lenCm(p.A, M))}`,
     short: 'Unește vârful unghiului drept cu mijlocul ipotenuzei. E jumătate din ipotenuză.',
     long: `BC ${eqCm(lenCm(p.B, p.C))}, iar jumătatea ei este ${cmText(lenCm(p.B, p.C) / 2)}. Atât are și AM.`,
-    why: 'Pașii sunt la „De ce e adevărat”: se prelungește mediana cu o bucată egală cu ea și apar triunghiuri congruente.',
+    why: 'Pașii sunt la „Demonstrație”: se prelungește mediana cu o bucată egală cu ea și apar triunghiuri congruente.',
     alt: 'Mijlocul ipotenuzei e la aceeași distanță de toate cele trei vârfuri.',
   };
 };
