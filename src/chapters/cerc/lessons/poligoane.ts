@@ -38,7 +38,10 @@ const proof: ProofDef = {
     P.point('O', O, 'O', pt(O.x - 30, O.y - 30), 14).point('A', A, 'A', O, 16).point('B', B, 'B', O, 16);
     P.arc('u', O, A, B, 24, 'arc em');
     P.label('l60', bisectorPoint(O, A, B, 44), '60°', 'lbl val small em');
+    P.tag({ u: 'ang:AOB' });
+    for (const n of ['O', 'A', 'B']) P.tag({ [`${n}-dot`]: `pt:${n}`, [`${n}-lbl`]: `pt:${n}` });
     P.fill('t', [O, A, B], 'fill-piece blue');
+    P.tag({ t: 'tri:AOB' });
     P.ticks('tOA', O, A, 1).ticks('tOB', O, B, 1).ticks('tAB', A, B, 1, 'mark em');
     P.arc('bA', A, O, B, 22, 'arc').arc('bB', B, A, O, 22, 'arc');
     P.fill('mv', [O, A, B], 'fill-piece blue');
@@ -47,19 +50,19 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: 'Hexagonul regulat are 6 laturi egale și e înscris în cercul cu centrul <i>O</i> și raza <i>R</i>. Razele duse spre vârfuri îl împart în 6 triunghiuri.',
+          text: 'Hexagonul regulat are 6 laturi egale și e înscris în cercul cu centrul {pt:O} și raza <i>R</i>. Razele duse spre vârfuri îl împart în 6 triunghiuri.',
           apply: (sc, an) => sc.show(['hex', 'r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'O-dot', 'O-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl'], an),
         },
         {
-          text: 'Laturile egale cuprind arce egale, deci și unghiurile la centru sunt egale: ∢<i>AOB</i> = 360° : 6 = <b>60°</b>.',
+          text: 'Laturile egale cuprind arce egale, deci și unghiurile la centru sunt egale: {ang:AOB} = 360° : 6 = <b>60°</b>.',
           apply: (sc, an) => sc.show(['u', 'l60'], an),
         },
         {
-          text: 'Δ<i>AOB</i> are <i>OA</i> = <i>OB</i> = <i>R</i>, deci e isoscel. Unghiurile de la bază au împreună 180° − 60° = 120°, deci câte 60° fiecare.',
+          text: '{tri:AOB} are {seg:OA} = {seg:OB} = <i>R</i>, deci e isoscel. Unghiurile de la bază au împreună 180° − 60° = 120°, deci câte 60° fiecare.',
           apply: (sc, an) => sc.show(['t', 'tOA', 'tOB', 'bA', 'bB'], an),
         },
         {
-          text: 'Un triunghi cu toate unghiurile de 60° e echilateral: <b><i>AB</i> = <i>R</i></b>. Rotit în jurul lui <i>O</i>, triunghiul acoperă pe rând toate cele 6 felii.',
+          text: 'Un triunghi cu toate unghiurile de 60° e echilateral: <b>{seg:AB} = <i>R</i></b>. Rotit în jurul lui {pt:O}, triunghiul acoperă pe rând toate cele 6 felii.',
           apply: async (sc, an) => {
             await sc.show(['tAB', 'mv'], an);
             await sc.move('mv', rot(-300), an, 1800);

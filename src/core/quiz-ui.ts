@@ -1,7 +1,9 @@
 // Interfața pentru întrebări, exerciții cu indicii și mini-quiz.
 import { h, rich, clear, nextId, replaceInPlace } from './dom';
+import { expandShapes } from './shapes';
 import { checkNumeric } from './quiz';
 import { nudge, reducedMotion } from './motion';
+import { haptic } from './haptics';
 import { makeRng, freshSeed } from './rng';
 import { s } from './svg';
 import { withReplay } from './choreo';
@@ -42,7 +44,7 @@ function squiggle(): SVGSVGElement {
 /** Problemă fără desen: un buton care deschide atelierul peste lecție, cu enunțul afișat sus. */
 function drawFirstBox(prompt: string): HTMLElement {
   const d = document.createElement('div');
-  d.innerHTML = prompt;
+  d.innerHTML = expandShapes(prompt);
   const plain = d.textContent?.trim() ?? '';
   const b = h('button', { type: 'button', class: 'btn' }, 'Desenează în atelier');
   b.addEventListener('click', () => openDrawPad(plain));
@@ -115,6 +117,7 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
       btn.disabled = true;
       feedback.classList.add('ok');
       feedback.append(checkMark(), h('span', {}, attempts === 1 ? 'Corect.' : 'Corect, acum da.'));
+      haptic('success');
       solution.hidden = false;
       showSol.hidden = true;
       onAnswer?.({ firstTry: attempts === 1 });
@@ -124,6 +127,7 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
       field.querySelector('.squiggle')?.remove();
       field.appendChild(squiggle());
       nudge(field);
+      haptic('error');
       // După o greșeală, rezolvarea devine disponibilă, dar nu se arată singură.
       showSol.hidden = !solution.hidden;
       if (attempts === 1) onAnswer?.({ firstTry: false, mistake: v.msg });
@@ -157,12 +161,14 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
         b.appendChild(checkMark());
         list.querySelectorAll('button').forEach((x) => x.setAttribute('aria-disabled', 'true'));
         feedback.classList.add('ok');
+        haptic('success');
         feedback.appendChild(rich('div', opt.why ? `${opt.why} ${q.explain}` : q.explain));
         if (first) onAnswer?.({ firstTry: true });
       } else {
         b.classList.add('is-wrong');
         b.setAttribute('aria-disabled', 'true');
         feedback.classList.add('bad');
+        haptic('error');
         feedback.appendChild(rich('div', opt.why ?? 'Nu e asta. Mai încearcă.'));
         nudge(b);
         if (first) onAnswer?.({ firstTry: false, mistake: opt.why ?? `A ales „${opt.text}”.` });
@@ -214,10 +220,12 @@ export function renderFindError(q: FindErrorQuestion, seed: number, onAnswer?: (
         b.appendChild(squiggle());
         list.querySelectorAll('button').forEach((x) => x.setAttribute('aria-disabled', 'true'));
         reasonsBox.hidden = false;
+        haptic('select');
       } else {
         missed = true;
         feedback.classList.add('bad');
         feedback.textContent = 'Pasul ăsta e corect. Caută mai departe.';
+        haptic('error');
         nudge(b);
       }
     });
@@ -295,6 +303,7 @@ export function renderQuiz(
           h('p', {}, `Din prima: ${good} din ${chosen.length}. `, verdictLine(score)),
           h('button', { type: 'button', class: 'btn', onclick: again }, 'Încă o dată, cu alte numere'),
         );
+        haptic('complete');
         opts.onScore?.(score);
       }
     };

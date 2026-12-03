@@ -2650,3 +2650,40 @@ a.btn {
   stroke-width: 1.8;
   stroke-linecap: round;
 }
+
+/* ——— Text ↔ desen: ce atingi într-unul se face roșu în celălalt ——— */
+.shape-ref {
+  border-radius: 2px;
+  transition:
+    color 0.15s ease-out,
+    background-color 0.15s ease-out;
+}
+.shape-ref.shape-hi {
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+}
+svg :is(line, path):not(.hitline).shape-hi {
+  stroke: var(--red) !important;
+  stroke-width: 3.5px !important;
+  stroke-opacity: 1 !important;
+}
+svg :is(polygon, circle.trap).shape-hi {
+  stroke: var(--red) !important;
+}
+svg polygon.shape-hi {
+  fill: color-mix(in srgb, var(--red) 18%, transparent) !important;
+}
+svg circle.pt.shape-hi,
+svg .handle.shape-hi .hdot {
+  fill: var(--red) !important;
+}
+svg text.shape-hi {
+  fill: var(--red) !important;
+}
+
+/* Ținte de atingere pe desen: 20 px pe ecran la linii și arce, indiferent cât se micșorează desenul. Fără text. */
+.hitline {
+  stroke-width: 20px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: visibleStroke;
+}

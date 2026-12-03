@@ -1,4 +1,5 @@
 // Ajutoare mici pentru DOM, ca să nu avem nevoie de framework.
+import { expandShapes } from './shapes';
 
 type Attrs = Record<string, string | number | boolean | undefined | null | EventListener>;
 export type Child = Node | string | number | null | undefined | false;
@@ -26,7 +27,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 export function rich<K extends keyof HTMLElementTagNameMap>(tag: K, html: string, cls?: string): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
   if (cls) el.className = cls;
-  el.innerHTML = html;
+  el.innerHTML = expandShapes(html);
   return el;
 }
 

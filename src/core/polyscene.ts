@@ -27,6 +27,12 @@ export class PolyScene {
     for (const n of names) this.sc.add(`L${n}`, text(labelOutside(p[n], this.center, 16), n, 'lbl vlbl'), 'labels', true);
   }
 
+  /** Leagă piesele de notațiile din text: `P.tag({ AB: 'seg:AB', f1: 'tri:AOB' })`. Segmentele și arcele primesc țintă mai groasă. */
+  tag(map: Record<string, string>): this {
+    for (const [id, key] of Object.entries(map)) this.sc.tag(id, key, true);
+    return this;
+  }
+
   seg(id: string, a: Pt, b: Pt, cls = 'ink-line', layer: 'aux' | 'main' = 'main'): this {
     this.sc.add(id, line(a, b, cls), layer);
     return this;

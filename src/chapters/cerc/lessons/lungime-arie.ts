@@ -231,14 +231,14 @@ export const lungimeArieLesson: LessonDef = {
   },
   explore: {
     title: 'Încearcă pe cerc',
-    intro: 'Trage de punctul <i>A</i> ca să mărești sau să micșorezi raza.',
+    intro: 'Trage de punctul {pt:A} ca să mărești sau să micșorezi raza.',
     mount(host) {
       const fig = dragFig({
         start: { O: CO, A: pt(CO.x + 80, CO.y) },
         movable: ['A'],
         drag: (p, _n, to) => ({ ...p, A: pt(clamp(snap(to.x, SQUARE), CO.x + 40, CO.x + 120), CO.y) }),
         circle: ['O', 'A'],
-        overlays: [segOv((p) => [p.O, p.A], 'ink-line'), textOv((p) => ({ at: pt((p.O.x + p.A.x) / 2, p.O.y - 8), t: 'r' }))],
+        overlays: [segOv((p) => [p.O, p.A], 'ink-line', 'main', 'seg:OA'), textOv((p) => ({ at: pt((p.O.x + p.A.x) / 2, p.O.y - 8), t: 'r' }))],
         readout: (p) => {
           const r = lenCm(p.O, p.A);
           return [

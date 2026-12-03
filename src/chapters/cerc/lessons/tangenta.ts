@@ -31,8 +31,11 @@ const proof: ProofDef = {
     S.right('rA', A, O, P).right('rB', B, O, P);
     S.seg('OP', O, P, 'aux dashed', 'aux');
     S.ticks('tOA', O, A, 1).ticks('tOB', O, B, 1);
+    S.tag({ PA: 'seg:AP', PB: 'seg:BP', OA: 'seg:OA', OB: 'seg:OB', OP: 'seg:OP' });
+    for (const n of ['O', 'P', 'A', 'B']) S.tag({ [`${n}-dot`]: `pt:${n}`, [`${n}-lbl`]: `pt:${n}` });
     S.fill('f1', [O, A, P], 'fill-piece blue');
     S.fill('f2', [O, B, P], 'fill-piece');
+    S.tag({ f1: 'tri:OAP', f2: 'tri:OBP' });
     S.fill('mv', [O, A, P], 'fill-piece blue');
     S.ticks('tPA', P, A, 2, 'mark em').ticks('tPB', P, B, 2, 'mark em');
     S.arc('a1', P, A, O, 40, 'arc em').arc('a2', P, O, B, 40, 'arc em');
@@ -41,19 +44,19 @@ const proof: ProofDef = {
       scene: S.sc,
       steps: [
         {
-          text: 'Din punctul <i>P</i>, aflat în afara cercului, ducem cele două tangente. Ele ating cercul în <i>A</i> și în <i>B</i>.',
+          text: 'Din punctul {pt:P}, aflat în afara cercului, ducem cele două tangente. Ele ating cercul în {pt:A} și în {pt:B}.',
           apply: (s, an) => s.show(['O-dot', 'O-lbl', 'P-dot', 'P-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'PA', 'PB'], an),
         },
         {
-          text: 'Ducem razele <i>OA</i> și <i>OB</i>. Tangenta e perpendiculară pe raza din punctul de contact: ∢<i>OAP</i> = ∢<i>OBP</i> = 90°.',
+          text: 'Ducem razele {seg:OA} și {seg:OB}. Tangenta e perpendiculară pe raza din punctul de contact: {ang:OAP} = {ang:OBP} = 90°.',
           apply: (s, an) => s.show(['OA', 'OB', 'rA', 'rB', 'tOA', 'tOB'], an),
         },
         {
-          text: 'Triunghiurile <i>OAP</i> și <i>OBP</i> sunt dreptunghice, au ipotenuza <i>OP</i> comună și catetele <i>OA</i> = <i>OB</i> (raze). Deci Δ<i>OAP</i> ≡ Δ<i>OBP</i> (cazul ipotenuză-catetă).',
+          text: 'Triunghiurile {tri:OAP} și {tri:OBP} sunt dreptunghice, au ipotenuza {seg:OP} comună și catetele {seg:OA} = {seg:OB} (raze). Deci {tri:OAP} ≡ {tri:OBP} (cazul ipotenuză-catetă).',
           apply: (s, an) => s.show(['OP', 'f1', 'f2'], an),
         },
         {
-          text: 'Oglindit față de dreapta <i>OP</i>, primul triunghi cade exact peste al doilea.',
+          text: 'Oglindit față de dreapta {seg:OP}, primul triunghi cade exact peste al doilea.',
           apply: async (s, an) => {
             await s.show(['mv'], an);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(1, -1)' }], an, 1200);
@@ -61,7 +64,7 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Din congruență: <b><i>PA</i> = <i>PB</i></b>, iar ∢<i>APO</i> = ∢<i>BPO</i>: dreapta <i>PO</i> e bisectoarea unghiului dintre tangente.',
+          text: 'Din congruență: <b>{seg:PA} = {seg:PB}</b>, iar {ang:APO} = {ang:BPO}: dreapta {seg:PO} e bisectoarea unghiului dintre tangente.',
           apply: (s, an) => s.show(['tPA', 'tPB', 'a1', 'a2'], an),
         },
       ],
@@ -93,12 +96,12 @@ const tanSketch = (r: number, d: number, labels: { r?: string; OP?: string; PA?:
 };
 
 const ex = {
-  problem: '<p>Cercul cu centrul <i>O</i> are raza de 5 cm. Din punctul <i>P</i>, cu <i>OP</i> = 13 cm, se duc tangentele <i>PA</i> și <i>PB</i>. Află <i>PA</i> și <i>PB</i>.</p>',
+  problem: '<p>Cercul cu centrul {pt:O} are raza de 5 cm. Din punctul {pt:P}, cu {seg:OP} = 13 cm, se duc tangentele {seg:PA} și {seg:PB}. Află {seg:PA} și {seg:PB}.</p>',
   figure: () => tanSketch(5, 13, { r: '5', OP: '13 cm', PA: '?', em: 'PA' }),
   steps: [
-    'Raza dusă în punctul de contact e perpendiculară pe tangentă: Δ<i>OAP</i> e dreptunghic în <i>A</i>.',
-    `Ipotenuza e <i>OP</i>: ${calc('PA² = 13² − 5² = 169 − 25 = 144, PA = 12 cm')}`,
-    'Tangentele duse din același punct sunt egale: <i>PB</i> = <i>PA</i> = 12 cm.',
+    'Raza dusă în punctul de contact e perpendiculară pe tangentă: {tri:OAP} e dreptunghic în {pt:A}.',
+    `Ipotenuza e {seg:OP}: ${calc('PA² = 13² − 5² = 169 − 25 = 144, PA = 12 cm')}`,
+    'Tangentele duse din același punct sunt egale: {seg:PB} = {seg:PA} = 12 cm.',
   ],
   answer: 'Răspuns: <span class="mono">PA = PB = 12 cm</span>.',
 };
@@ -111,7 +114,7 @@ const exercises: ExerciseGen[] = [
       const [r, t] = rng.next() < 0.5 ? [x, y] : [y, x];
       return {
         type: 'numeric',
-        prompt: `<p>Un cerc are raza de ${r} cm. Punctul <i>P</i> e la ${d} cm de centru. Cât are tangenta <i>PA</i> dusă din <i>P</i> (<i>A</i> pe cerc)?</p>`,
+        prompt: `<p>Un cerc are raza de ${r} cm. Punctul {pt:P} e la ${d} cm de centru. Cât are tangenta {seg:PA} dusă din {pt:P} ({pt:A} pe cerc)?</p>`,
         answer: t,
         unit: 'cm',
         mistakes: [
@@ -130,7 +133,7 @@ const exercises: ExerciseGen[] = [
       const [r, t] = rng.next() < 0.5 ? [x, y] : [y, x];
       return {
         type: 'numeric',
-        prompt: `<p>Din punctul <i>P</i> se duce tangenta <i>PA</i> = ${t} cm la un cerc cu raza de ${r} cm. La ce distanță e <i>P</i> de centrul <i>O</i>?</p>`,
+        prompt: `<p>Din punctul {pt:P} se duce tangenta {seg:PA} = ${t} cm la un cerc cu raza de ${r} cm. La ce distanță e {pt:P} de centrul {pt:O}?</p>`,
         answer: d,
         unit: 'cm',
         mistakes: [
@@ -148,7 +151,7 @@ const exercises: ExerciseGen[] = [
       const x = rng.int(20, 150);
       return {
         type: 'numeric',
-        prompt: `<p>Din punctul <i>P</i> se duc tangentele <i>PA</i> și <i>PB</i> la cercul cu centrul <i>O</i>. Dacă ∢<i>APB</i> = ${x}°, cât are ∢<i>AOB</i>?</p>`,
+        prompt: `<p>Din punctul {pt:P} se duc tangentele {seg:PA} și {seg:PB} la cercul cu centrul {pt:O}. Dacă {ang:APB} = ${x}°, cât are {ang:AOB}?</p>`,
         answer: 180 - x,
         unit: '°',
         mistakes: [
@@ -168,7 +171,7 @@ const quiz: QuestionGen[] = [
     id: 'tan-q-unghi',
     make: () => ({
       type: 'numeric',
-      prompt: '<p>Dreapta <i>d</i> e tangentă în <i>T</i> la cercul cu centrul <i>O</i>. Cât are unghiul dintre raza <i>OT</i> și dreapta <i>d</i>? (în grade)</p>',
+      prompt: '<p>Dreapta <i>d</i> e tangentă în {pt:T} la cercul cu centrul {pt:O}. Cât are unghiul dintre raza {seg:OT} și dreapta <i>d</i>? (în grade)</p>',
       answer: 90,
       unit: '°',
       mistakes: [
@@ -184,11 +187,11 @@ const quiz: QuestionGen[] = [
       const t = rng.int(3, 20);
       return {
         type: 'numeric',
-        prompt: `<p>Din <i>P</i> se duc tangentele <i>PA</i> și <i>PB</i> la un cerc. <i>PA</i> = ${t} cm. Cât are <i>PB</i>?</p>`,
+        prompt: `<p>Din {pt:P} se duc tangentele {seg:PA} și {seg:PB} la un cerc. {seg:PA} = ${t} cm. Cât are {seg:PB}?</p>`,
         answer: t,
         unit: 'cm',
         mistakes: [{ value: 2 * t, msg: 'Tangentele duse din același punct sunt egale.' }],
-        explain: `<p>Tangentele dintr-un punct exterior sunt egale: <i>PB</i> = ${t} cm.</p>`,
+        explain: `<p>Tangentele dintr-un punct exterior sunt egale: {seg:PB} = ${t} cm.</p>`,
       };
     },
   },
@@ -200,7 +203,7 @@ const quiz: QuestionGen[] = [
       const [r, t] = [Math.min(x, y), Math.max(x, y)];
       return {
         type: 'numeric',
-        prompt: `<p>Raza cercului e ${r} cm, iar <i>OP</i> = ${d} cm. Cât are tangenta <i>PA</i>?</p>`,
+        prompt: `<p>Raza cercului e ${r} cm, iar {seg:OP} = ${d} cm. Cât are tangenta {seg:PA}?</p>`,
         figure: () => tanSketch(r, d, { r: `${r}`, OP: `${d} cm`, PA: '?', em: 'PA' }),
         answer: t,
         unit: 'cm',
@@ -234,7 +237,7 @@ export const tangentaLesson: LessonDef = {
   statement: `
     <p>O dreaptă poate avea cu un cerc două puncte comune (<b>secantă</b>), unul singur (<b>tangentă</b>) sau niciunul (<b>exterioară</b>). Tangenta e la distanța exact <i>r</i> de centru.</p>
     <p>Tangenta e <b>perpendiculară pe raza</b> dusă în punctul de contact.</p>
-    <p>Dintr-un punct <i>P</i> exterior se pot duce două tangente, <i>PA</i> și <i>PB</i>. Ele sunt <b>egale</b>, iar <i>PO</i> e bisectoarea unghiului dintre ele.</p>`,
+    <p>Dintr-un punct {pt:P} exterior se pot duce două tangente, {seg:PA} și {seg:PB}. Ele sunt <b>egale</b>, iar {seg:PO} e bisectoarea unghiului dintre ele.</p>`,
   formula: 'OT ⊥ d<br>PA = PB',
   margin: {
     statement: 'Perpendicularitatea pe rază o luăm ca proprietate. Ea se poate demonstra prin reducere la absurd.',
@@ -243,7 +246,7 @@ export const tangentaLesson: LessonDef = {
   },
   explore: {
     title: 'Încearcă pe cerc',
-    intro: 'Trage de punctul <i>T</i> pe cerc. Dreapta roșie e tangenta în <i>T</i>.',
+    intro: 'Trage de punctul {pt:T} pe cerc. Dreapta roșie e tangenta în {pt:T}.',
     mount(host) {
       const dir = (p: Record<string, { x: number; y: number }>) => perp(unit(sub(p.T, p.O)));
       const fig = dragFig({
@@ -253,7 +256,7 @@ export const tangentaLesson: LessonDef = {
         circle: ['O', 'T'],
         overlays: [
           segOv((p) => [add(p.T, scale(dir(p), -160)), add(p.T, scale(dir(p), 160))], 'em-line'),
-          segOv((p) => [p.O, p.T], 'ink-line'),
+          segOv((p) => [p.O, p.T], 'ink-line', 'main', 'seg:OT'),
           pathOv((p) => rightAnglePath(p.T, p.O, add(p.T, scale(dir(p), 50)), 9)),
           textOv((p) => ({ at: add(add(p.T, scale(dir(p), 120)), scale(unit(sub(p.T, p.O)), 14)), t: 'd' }), 'lbl val em'),
         ],

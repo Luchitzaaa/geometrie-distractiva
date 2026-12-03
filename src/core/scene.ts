@@ -3,6 +3,7 @@
 import { board, type Board, type LayerName } from './board';
 import { fadeIn, animate } from './motion';
 import { strokeReveal, writeOn } from './choreo';
+import { tagShape, hitCompanion } from './shapes';
 
 export class Scene {
   readonly b: Board;
@@ -25,6 +26,22 @@ export class Scene {
     return el;
   }
 
+  /**
+   * Leagă piesa de notația din text (vezi shapes.ts). Cu `hit`, segmentele și arcele primesc o țintă mai groasă,
+   * invizibilă, care apare și dispare odată cu ele.
+   */
+  tag(id: string, key: string, hit = false): this {
+    const el = this.get(id);
+    tagShape(el, key);
+    if (hit && (el.tagName === 'line' || el.tagName === 'path')) {
+      const c = hitCompanion(el, key);
+      c.style.visibility = el.style.visibility;
+      c.dataset.piece = `${id}~hit`;
+      this.els.set(`${id}~hit`, c);
+    }
+    return this;
+  }
+
   get(id: string): SVGElement {
     const el = this.els.get(id);
     if (!el) throw new Error(`Piesa „${id}” nu există în scenă`);
@@ -37,6 +54,8 @@ export class Scene {
     ids.forEach((id, i) => {
       const el = this.get(id);
       el.style.visibility = 'visible';
+      const hc = this.els.get(`${id}~hit`);
+      if (hc) hc.style.visibility = 'visible';
       if (!animated) return;
       jobs.push(reveal(el, i * stagger));
     });
@@ -44,7 +63,11 @@ export class Scene {
   }
 
   hide(ids: string[]): void {
-    for (const id of ids) this.get(id).style.visibility = 'hidden';
+    for (const id of ids) {
+      this.get(id).style.visibility = 'hidden';
+      const hc = this.els.get(`${id}~hit`);
+      if (hc) hc.style.visibility = 'hidden';
+    }
   }
 
   /** Evidențiază cu roșu (accentul unic al aplicației). */

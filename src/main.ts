@@ -12,11 +12,14 @@ import { progresPage } from './pages/progres';
 import { registerDrawPad } from './core/drawpad';
 import { dictionarPage } from './pages/dictionar';
 import { installExplain, setLessonTitles } from './core/explain';
+import { installShapeLinks } from './core/shapes';
+import { haptic, hapticsEnabled, hapticsSupported, setHapticsEnabled } from './core/haptics';
 
 // problemele fără desen deschid atelierul peste lecție
 registerDrawPad(openAtelierDialog);
 // „apasă ca să afli”: termenii din texte și elementele din desene
 installExplain();
+installShapeLinks();
 setLessonTitles(lessonTitle);
 const APP = 'Matematică distractivă';
 import { reducedMotion } from './core/motion';
@@ -106,6 +109,22 @@ function installButton(): HTMLElement {
   return box;
 }
 
+/** „vibrații: pornite/oprite”: apare doar pe dispozitivele care pot vibra (nu pe iPhone Safari sau calculator). */
+function hapticToggle(): Node {
+  if (!hapticsSupported()) return document.createDocumentFragment();
+  const b = h('button', { type: 'button', class: 'linkish', 'data-haptics': '' });
+  const paint = (): void => {
+    b.textContent = hapticsEnabled() ? 'vibrații: pornite' : 'vibrații: oprite';
+  };
+  b.addEventListener('click', () => {
+    setHapticsEnabled(!hapticsEnabled());
+    paint();
+    haptic('tap');
+  });
+  paint();
+  return h('span', {}, ' · ', b);
+}
+
 function footer(): HTMLElement {
   const btn = h('button', { type: 'button', class: 'linkish' }, 'șterge progresul');
   btn.addEventListener('click', () => {
@@ -127,6 +146,7 @@ function footer(): HTMLElement {
     h('a', { href: '#/despre' }, 'despre | termeni și condiții'),
     ' · ',
     btn,
+    hapticToggle(),
     installButton(),
   );
 }

@@ -27,6 +27,8 @@ const proof: ProofDef = {
     P.right('rM', M, O, B);
     P.seg('OA', O, A, 'ink-line').seg('OB', O, B, 'ink-line');
     P.ticks('tOA', O, A, 2).ticks('tOB', O, B, 2);
+    P.tag({ AB: 'seg:AB', OM: 'seg:OM', OA: 'seg:OA', OB: 'seg:OB' });
+    for (const n of ['O', 'A', 'B', 'M']) P.tag({ [`${n}-dot`]: `pt:${n}`, [`${n}-lbl`]: `pt:${n}` });
     P.fill('f1', [O, M, A], 'fill-piece blue');
     P.fill('f2', [O, M, B], 'fill-piece');
     P.fill('mv', [O, M, A], 'fill-piece blue');
@@ -40,15 +42,15 @@ const proof: ProofDef = {
       scene: P.sc,
       steps: [
         {
-          text: 'Avem coarda <i>AB</i> și ducem din centru perpendiculara <i>OM</i> pe ea. Vrem să arătăm că <i>M</i> e mijlocul coardei.',
+          text: 'Avem coarda {seg:AB} și ducem din centru perpendiculara {seg:OM} pe ea. Vrem să arătăm că {pt:M} e mijlocul coardei.',
           apply: (s, an) => s.show(['A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'O-dot', 'O-lbl', 'AB', 'OM', 'M-dot', 'M-lbl', 'rM'], an),
         },
         {
-          text: 'Ducem razele <i>OA</i> și <i>OB</i>. Sunt egale, deci Δ<i>OAB</i> e isoscel.',
+          text: 'Ducem razele {seg:OA} și {seg:OB}. Sunt egale, deci {tri:OAB} e isoscel.',
           apply: (s, an) => s.show(['OA', 'OB', 'tOA', 'tOB'], an),
         },
         {
-          text: 'Δ<i>OMA</i> și Δ<i>OMB</i> sunt dreptunghice în <i>M</i>, au ipotenuzele egale (<i>OA</i> = <i>OB</i>) și cateta <i>OM</i> comună: sunt congruente (cazul ipotenuză-catetă). Oglindit față de <i>OM</i>, primul cade peste al doilea.',
+          text: '{tri:OMA} și {tri:OMB} sunt dreptunghice în {pt:M}, au ipotenuzele egale ({seg:OA} = {seg:OB}) și cateta {seg:OM} comună: sunt congruente (cazul ipotenuză-catetă). Oglindit față de {seg:OM}, primul cade peste al doilea.',
           apply: async (s, an) => {
             await s.show(['f1', 'f2', 'mv'], an);
             await s.move('mv', [{ transform: 'scale(1, 1)' }, { transform: 'scale(-1, 1)' }], an, 1200);
@@ -56,11 +58,11 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Deci <b><i>AM</i> = <i>MB</i></b>: perpendiculara din centru împarte coarda în două părți egale.',
+          text: 'Deci <b>{seg:AM} = {seg:MB}</b>: perpendiculara din centru împarte coarda în două părți egale.',
           apply: (s, an) => s.show(['tAM', 'tMB'], an),
         },
         {
-          text: 'În Δ<i>OMA</i>, dreptunghic în <i>M</i>, teorema lui Pitagora leagă distanța <i>d</i> de la centru la coardă, jumătatea coardei și raza: <b><i>d</i>² + (<i>l</i> : 2)² = <i>r</i>²</b>.',
+          text: 'În {tri:OMA}, dreptunghic în {pt:M}, teorema lui Pitagora leagă distanța <i>d</i> de la centru la coardă, jumătatea coardei și raza: <b><i>d</i>² + (<i>l</i> : 2)² = <i>r</i>²</b>.',
           apply: (s, an) => s.show(['ld', 'lr', 'lh', 'form'], an),
         },
       ],
@@ -92,11 +94,11 @@ const chordSketch = (r: number, half: number, d: number, labels: { d?: string; A
 };
 
 const ex = {
-  problem: '<p>Cercul cu centrul <i>O</i> are raza de 10 cm. Coarda <i>AB</i> are 16 cm. Află distanța de la <i>O</i> la coardă.</p>',
+  problem: '<p>Cercul cu centrul {pt:O} are raza de 10 cm. Coarda {seg:AB} are 16 cm. Află distanța de la {pt:O} la coardă.</p>',
   figure: () => chordSketch(10, 8, 6, { r: '10', AB: '16 cm' }),
   steps: [
-    `Ducem <i>OM</i> ⊥ <i>AB</i>. <i>M</i> e mijlocul coardei: ${calc('AM = 16 : 2 = 8 cm')}`,
-    `În Δ<i>OMA</i>, dreptunghic în <i>M</i>, ipotenuza e raza <i>OA</i> = 10 cm.`,
+    `Ducem {seg:OM} ⊥ {seg:AB}. {pt:M} e mijlocul coardei: ${calc('AM = 16 : 2 = 8 cm')}`,
+    `În {tri:OMA}, dreptunghic în {pt:M}, ipotenuza e raza {seg:OA} = 10 cm.`,
     `${calc(`OM² = 10² − 8² = 36, OM = ${distantaCoarda(10, 16)} cm`)}`,
   ],
   answer: 'Răspuns: <span class="mono">6 cm</span>.',
@@ -170,7 +172,7 @@ const quiz: QuestionGen[] = [
       const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
       return {
         type: 'numeric',
-        prompt: `<p>Raza cercului e ${r} cm, iar coarda <i>AB</i> = ${2 * h} cm. Cât e <i>OM</i>, distanța de la centru la coardă?</p>`,
+        prompt: `<p>Raza cercului e ${r} cm, iar coarda {seg:AB} = ${2 * h} cm. Cât e {seg:OM}, distanța de la centru la coardă?</p>`,
         figure: () => chordSketch(r, h, d, { r: `${r}`, AB: `${2 * h} cm`, d: '?' }),
         answer: d,
         unit: 'cm',
@@ -185,7 +187,7 @@ const quiz: QuestionGen[] = [
       const ab = rng.int(4, 30);
       return {
         type: 'numeric',
-        prompt: `<p>Coarda <i>AB</i> are ${ab} cm, iar <i>OM</i> ⊥ <i>AB</i>, cu <i>M</i> pe coardă și <i>O</i> centrul cercului. Cât are <i>AM</i>?</p>`,
+        prompt: `<p>Coarda {seg:AB} are ${ab} cm, iar {seg:OM} ⊥ {seg:AB}, cu {pt:M} pe coardă și {pt:O} centrul cercului. Cât are {seg:AM}?</p>`,
         answer: ab / 2,
         unit: 'cm',
         mistakes: [{ value: ab, msg: 'M e mijlocul coardei.' }],
@@ -226,7 +228,7 @@ export const coardeLesson: LessonDef = {
   },
   explore: {
     title: 'Încearcă pe cerc',
-    intro: 'Trage de <i>A</i> sau de <i>B</i>. Linia punctată e perpendiculara din centru pe coardă.',
+    intro: 'Trage de {pt:A} sau de {pt:B}. Linia punctată e perpendiculara din centru pe coardă.',
     mount(host) {
       const M = (p: Record<string, { x: number; y: number }>) => mid(p.A, p.B);
       const fig = dragFig({
@@ -235,9 +237,9 @@ export const coardeLesson: LessonDef = {
         drag: dragOnCircle,
         circle: ['O', 'A'],
         overlays: [
-          segOv((p) => [p.A, p.B], 'ink-line'),
-          segOv((p) => [p.O, M(p)], 'aux dashed', 'aux'),
-          segOv((p) => [p.O, p.A], 'aux', 'aux'),
+          segOv((p) => [p.A, p.B], 'ink-line', 'main', 'seg:AB'),
+          segOv((p) => [p.O, M(p)], 'aux dashed', 'aux', 'seg:OM'),
+          segOv((p) => [p.O, p.A], 'aux', 'aux', 'seg:OA'),
           dotOv(M, 'M', pt(12, 14)),
           pathOv((p) => (lenCm(p.O, M(p)) < 0.05 ? '' : rightAnglePath(M(p), p.O, p.B, 8))),
           pathOv((p) => ticksPath(p.A, M(p), 1) + ' ' + ticksPath(M(p), p.B, 1), 'mark em'),

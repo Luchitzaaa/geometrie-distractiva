@@ -43,23 +43,25 @@ const proof: ProofDef = {
     P.path('arc1', minorArcD(O, CR, B, A), 'em-line no-fill');
     P.path('arc2', minorArcD(O, CR, D, C), 'em-line no-fill');
     pivotAt(P.sc.get('mv'), O);
+    P.tag({ AB: 'seg:AB', CD: 'seg:CD', OA: 'seg:OA', OB: 'seg:OB', OC: 'seg:OC', OD: 'seg:OD', f1: 'tri:AOB', f2: 'tri:COD', u1: 'ang:AOB', u2: 'ang:COD', arc1: 'arc:AB', arc2: 'arc:CD' });
+    for (const n of ['O', 'A', 'B', 'C', 'D']) P.tag({ [`${n}-dot`]: `pt:${n}`, [`${n}-lbl`]: `pt:${n}` });
     return {
       scene: P.sc,
       steps: [
         {
-          text: 'În cercul cu centrul <i>O</i> avem două coarde egale: <i>AB</i> = <i>CD</i>.',
+          text: 'În cercul cu centrul {pt:O} avem două coarde egale: {seg:AB} = {seg:CD}.',
           apply: (s, an) => s.show(['O-dot', 'O-lbl', 'A-dot', 'A-lbl', 'B-dot', 'B-lbl', 'C-dot', 'C-lbl', 'D-dot', 'D-lbl', 'AB', 'CD', 'tAB', 'tCD'], an),
         },
         {
-          text: 'Ducem razele spre capetele coardelor. Toate razele au aceeași lungime: <i>OA</i> = <i>OB</i> = <i>OC</i> = <i>OD</i>.',
+          text: 'Ducem razele spre capetele coardelor. Toate razele au aceeași lungime: {seg:OA} = {seg:OB} = {seg:OC} = {seg:OD}.',
           apply: (s, an) => s.show(['OA', 'OB', 'OC', 'OD', 't1', 't2', 't3', 't4'], an),
         },
         {
-          text: 'Triunghiurile <i>AOB</i> și <i>COD</i> au toate laturile egale două câte două, deci Δ<i>AOB</i> ≡ Δ<i>COD</i> (cazul LLL).',
+          text: 'Triunghiurile {tri:AOB} și {tri:COD} au toate laturile egale două câte două, deci {tri:AOB} ≡ {tri:COD} (cazul LLL).',
           apply: (s, an) => s.show(['f1', 'f2'], an),
         },
         {
-          text: 'Dacă rotim triunghiul <i>AOB</i> în jurul centrului, el cade exact peste <i>COD</i>.',
+          text: 'Dacă rotim triunghiul {tri:AOB} în jurul centrului, el cade exact peste {tri:COD}.',
           apply: async (s, an) => {
             await s.show(['mv'], an);
             await s.move('mv', rot(a - c), an, 1300);
@@ -67,7 +69,7 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Din congruență, <b>∢<i>AOB</i> = ∢<i>COD</i></b>. Unghiul la centru are măsura arcului dintre laturile lui, deci și <b>arcele <i>AB</i> și <i>CD</i> sunt egale</b>.',
+          text: 'Din congruență, <b>{ang:AOB} = {ang:COD}</b>. Unghiul la centru are măsura arcului dintre laturile lui, deci și <b>arcele {arc:AB} și {seg:CD} sunt egale</b>.',
           apply: (s, an) => s.show(['u1', 'u2', 'arc1', 'arc2'], an),
         },
       ],
@@ -94,7 +96,7 @@ const circSketch = (deg: number) => {
 };
 
 const ex = {
-  problem: '<p>Cercul cu centrul <i>O</i> are raza de 5 cm. Punctele <i>A</i> și <i>B</i> sunt pe cerc, iar ∢<i>AOB</i> = 70°. Află diametrul, arcul mic <i>AB</i> și arcul mare <i>AB</i>.</p>',
+  problem: '<p>Cercul cu centrul {pt:O} are raza de 5 cm. Punctele {pt:A} și {pt:B} sunt pe cerc, iar {ang:AOB} = 70°. Află diametrul, arcul mic {arc:AB} și arcul mare {arc:AB}.</p>',
   figure: () => circSketch(70),
   steps: [
     `Diametrul e dublul razei: ${calc('d = 2 · 5 = 10 cm')}`,
@@ -121,7 +123,7 @@ const exercises: ExerciseGen[] = [
       const u = rng.int(20, 170);
       return {
         type: 'numeric',
-        prompt: `<p>Punctele <i>A</i> și <i>B</i> sunt pe cercul cu centrul <i>O</i>, iar ∢<i>AOB</i> = ${u}°. Cât are arcul mare <i>AB</i>?</p>`,
+        prompt: `<p>Punctele {pt:A} și {pt:B} sunt pe cercul cu centrul {pt:O}, iar {ang:AOB} = ${u}°. Cât are arcul mare {arc:AB}?</p>`,
         answer: arcMare(u),
         unit: '°',
         mistakes: [
@@ -177,7 +179,7 @@ const quiz: QuestionGen[] = [
       const u = 10 * rng.int(3, 16);
       return {
         type: 'numeric',
-        prompt: `<p>∢<i>AOB</i> = ${u}°, unde <i>O</i> e centrul cercului. Cât are arcul mic <i>AB</i>?</p>`,
+        prompt: `<p>{ang:AOB} = ${u}°, unde {pt:O} e centrul cercului. Cât are arcul mic {arc:AB}?</p>`,
         figure: () => circSketch(u),
         answer: u,
         unit: '°',
@@ -209,14 +211,14 @@ const quiz: QuestionGen[] = [
       const u = 2 * rng.int(10, 80);
       return {
         type: 'numeric',
-        prompt: `<p><i>A</i> și <i>B</i> sunt pe cercul cu centrul <i>O</i>, iar ∢<i>AOB</i> = ${u}°. Cât are ∢<i>OAB</i>?</p>`,
+        prompt: `<p>{pt:A} și {pt:B} sunt pe cercul cu centrul {pt:O}, iar {ang:AOB} = ${u}°. Cât are {ang:OAB}?</p>`,
         answer: (180 - u) / 2,
         unit: '°',
         mistakes: [
           { value: 180 - u, msg: 'Triunghiul AOB e isoscel (OA = OB). Cele două unghiuri egale au împreună ' + (180 - u) + '°.' },
           { value: u / 2, msg: 'OA și OB sunt raze, deci triunghiul AOB e isoscel. Folosește suma unghiurilor.' },
         ],
-        explain: `<p><i>OA</i> = <i>OB</i> (raze), deci ${calc(`∢OAB = (180° − ${u}°) : 2 = ${(180 - u) / 2}°`)}</p>`,
+        explain: `<p>{seg:OA} = {seg:OB} (raze), deci ${calc(`∢OAB = (180° − ${u}°) : 2 = ${(180 - u) / 2}°`)}</p>`,
       };
     },
   },
@@ -229,9 +231,9 @@ export const elementeLesson: LessonDef = {
   kind: 'full',
   scope: 'orice cerc',
   statement: `
-    <p>Un <b>cerc</b> cu centrul <i>O</i> și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de <i>O</i>. Raza e segmentul <i>OA</i>, de la centru la un punct <i>A</i> de pe cerc: <i>r</i> = <i>OA</i>.</p>
+    <p>Un <b>cerc</b> cu centrul {pt:O} și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de {pt:O}. Raza e segmentul {seg:OA}, de la centru la un punct {pt:A} de pe cerc: <i>r</i> = {seg:OA}.</p>
     <p>O <b>coardă</b> unește două puncte de pe cerc. Coarda care trece prin centru e <b>diametrul</b>: d = 2r. O bucată de cerc dintre două puncte e un <b>arc</b>.</p>
-    <p>Un <b>unghi la centru</b> are vârful în <i>O</i>. Măsura lui e egală cu <b>măsura arcului</b> dintre laturile lui. Tot cercul are 360°.</p>
+    <p>Un <b>unghi la centru</b> are vârful în {pt:O}. Măsura lui e egală cu <b>măsura arcului</b> dintre laturile lui. Tot cercul are 360°.</p>
     <p>Coarde egale corespund unor arce egale (și invers).</p>`,
   formula: 'd = 2r<br>m(∢AOB) = m(arc AB)',
   margin: {
@@ -241,7 +243,7 @@ export const elementeLesson: LessonDef = {
   },
   explore: {
     title: 'Încearcă pe cerc',
-    intro: 'Trage de <i>A</i> sau de <i>B</i> pe cerc.',
+    intro: 'Trage de {pt:A} sau de {pt:B} pe cerc.',
     mount(host) {
       const fig = dragFig({
         start: { O: CO, A: at(150), B: at(40) },
@@ -249,12 +251,12 @@ export const elementeLesson: LessonDef = {
         drag: dragOnCircle,
         circle: ['O', 'A'],
         overlays: [
-          segOv((p) => [p.O, p.A], 'ink-line'),
-          segOv((p) => [p.O, p.B], 'ink-line'),
-          segOv((p) => [p.A, p.B], 'aux dashed', 'aux'),
+          segOv((p) => [p.O, p.A], 'ink-line', 'main', 'seg:OA'),
+          segOv((p) => [p.O, p.B], 'ink-line', 'main', 'seg:OB'),
+          segOv((p) => [p.A, p.B], 'aux dashed', 'aux', 'seg:AB'),
           textOv((p) => ({ at: labelBeside(p.O, p.A, p.B, 14), t: 'r' }), 'lbl vlbl'),
-          pathOv((p) => minorArcD(p.O, CR, p.A, p.B), 'em-line no-fill', 'main'),
-          pathOv((p) => arcPath(p.O, p.A, p.B, 22), 'arc em'),
+          pathOv((p) => minorArcD(p.O, CR, p.A, p.B), 'em-line no-fill', 'main', 'arc:AB'),
+          pathOv((p) => arcPath(p.O, p.A, p.B, 22), 'arc em', 'marks', 'ang:AOB'),
           textOv((p) => ({ at: bisectorPoint(p.O, p.A, p.B, 44), t: `${Math.round(minorArc(p.O, p.A, p.B))}°` }), 'lbl val small em'),
         ],
         readout: (p) => {
@@ -265,7 +267,7 @@ export const elementeLesson: LessonDef = {
             { label: 'arcul mare AB', value: `${360 - u}°` },
           ];
         },
-        check: (p) => (Math.round(minorArc(p.O, p.A, p.B)) === 180 ? 'Acum <i>AB</i> trece prin centru: e un <b>diametru</b>, iar arcele sunt semicercuri.' : 'Unghiul la centru și arcul mic au mereu aceeași măsură.'),
+        check: (p) => (Math.round(minorArc(p.O, p.A, p.B)) === 180 ? 'Acum {seg:AB} trece prin centru: e un <b>diametru</b>, iar arcele sunt semicercuri.' : 'Unghiul la centru și arcul mic au mereu aceeași măsură.'),
       });
       host.appendChild(fig.el);
     },

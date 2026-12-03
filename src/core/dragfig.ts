@@ -8,6 +8,7 @@ import { introFigure, prepareIntro, replayButton, type Playback } from './choreo
 import { type Pt, pt, mid, snap, clamp, dist, angleDeg } from './geometry';
 import { SQUARE, UNIT_PER_CM, num } from './format';
 import { explainable } from './explain';
+import { tagShape, hitCompanion, expandShapes } from './shapes';
 import type { Explanation } from './glossary';
 
 export type Points = Record<string, Pt>;
@@ -74,12 +75,13 @@ export function setDragExtras(list: Ov[]): void {
 }
 
 /** O linie groasă și invizibilă peste un segment: ținta pe care o apeși ca să afli ce e. */
-export function hitSegOv(get: (p: Points) => [Pt, Pt], label: string, explain: (p: Points) => Explanation): Ov {
+export function hitSegOv(get: (p: Points) => [Pt, Pt], label: string, explain: (p: Points) => Explanation, shape?: string): Ov {
   let el: SVGLineElement;
   let last: Points | null = null;
   return {
     create(L) {
       el = line(pt(0, 0), pt(0, 0), 'hitline');
+      if (shape) tagShape(el, shape);
       L.labels.appendChild(el);
       explainable(el, label, () => explain(last!));
     },
@@ -100,16 +102,22 @@ export function dragFig(o: DragFigOpts): DragFig {
   const shape = o.shape ? polygon([], 'trap') : null;
   if (shape) L.main.appendChild(shape);
   const circ = o.circle ? s('circle', { class: 'trap' }) : null;
-  if (circ) L.main.appendChild(circ);
+  if (circ) {
+    tagShape(circ, `circ:${o.circle![0]}`);
+    L.main.appendChild(circ);
+  }
   for (const ov of overlays) ov.create(L);
 
   const names = Object.keys(pts).filter((n) => !(o.noLabel ?? []).includes(n));
   const labels = new Map(names.map((n) => [n, text(pt(0, 0), n, 'lbl vlbl')] as const));
+  labels.forEach((t, n) => tagShape(t, `pt:${n}`));
   labels.forEach((t) => L.labels.appendChild(t));
   const handles = new Map<string, { g: SVGGElement; hit: SVGCircleElement; dot: SVGCircleElement }>();
   for (const n of o.movable) {
     const g = s('g', { class: 'handle', tabindex: 0, role: 'button', 'aria-roledescription': 'punct de tras', 'aria-label': `punctul ${n}, se mută cu săgețile` });
-    const hit = s('circle', { r: 22, class: 'hit' });
+    tagShape(g, `pt:${n}`);
+    // raza zonei de atingere: 20 px pe ecran (vezi sizeHits)
+    const hit = s('circle', { r: 20, class: 'hit' });
     const dot = s('circle', { r: 5, class: 'hdot' });
     g.append(hit, dot);
     bd.layer('handles').appendChild(g);
@@ -134,11 +142,11 @@ export function dragFig(o: DragFigOpts): DragFig {
     });
     for (const ov of overlays) ov.update(pts);
     if (o.readout) readout.replaceChildren(...o.readout(pts).flatMap((r) => [h('dt', { class: r.em ? 'em' : '' }, r.label), h('dd', { class: r.em ? 'em' : '' }, r.value)]));
-    if (o.check) check.innerHTML = o.check(pts);
+    if (o.check) check.innerHTML = expandShapes(o.check(pts));
   };
   const announce = () => (live.textContent = check.textContent ?? '');
   const sizeHits = () => {
-    const r = Math.max(14, 22 * unitsPerPx(bd.svg));
+    const r = Math.max(14, 20 * unitsPerPx(bd.svg));
     handles.forEach((hd) => setS(hd.hit, { r }));
   };
   let run: Playback | null = null;
@@ -231,18 +239,33 @@ export const ang = (a: Pt, v: Pt, b: Pt): number => angleDeg(a, v, b);
 
 // ——— piese de desen ———
 
-export function segOv(get: (p: Points) => [Pt, Pt], cls = 'ink-line', layer: keyof Layers = 'main'): Ov {
+/** `shape`: cheia din text (de ex. 'seg:AB'); cu ea, segmentul se aprinde la hover și primește țintă mai groasă. */
+export function segOv(get: (p: Points) => [Pt, Pt], cls = 'ink-line', layer: keyof Layers = 'main', shape?: string): Ov {
   let el: SVGLineElement;
+  let hit: SVGLineElement | null = null;
   return {
-    create: (L) => L[layer].appendChild((el = line(pt(0, 0), pt(0, 0), cls))),
-    update: (p) => setLine(el, ...get(p)),
+    create: (L) => {
+      L[layer].appendChild((el = line(pt(0, 0), pt(0, 0), cls)));
+      if (shape) {
+        tagShape(el, shape);
+        hit = hitCompanion(el, shape) as SVGLineElement;
+      }
+    },
+    update: (p) => {
+      const [a, b] = get(p);
+      setLine(el, a, b);
+      if (hit) setLine(hit, a, b);
+    },
   };
 }
 
-export function polyOv(get: (p: Points) => Pt[], cls = 'fill-piece blue', layer: keyof Layers = 'fill'): Ov {
+export function polyOv(get: (p: Points) => Pt[], cls = 'fill-piece blue', layer: keyof Layers = 'fill', shape?: string): Ov {
   let el: SVGPolygonElement;
   return {
-    create: (L) => L[layer].appendChild((el = polygon([], cls))),
+    create: (L) => {
+      L[layer].appendChild((el = polygon([], cls)));
+      if (shape) tagShape(el, shape);
+    },
     update: (p) => el.setAttribute('points', ptsAttr(get(p))),
   };
 }
@@ -254,6 +277,8 @@ export function dotOv(get: (p: Points) => Pt, name: string, off: Pt = pt(0, -13)
     create: (L) => {
       L.marks.appendChild((c = s('circle', { r: 3.5, class: cls })));
       L.labels.appendChild((t = text(pt(0, 0), name, 'lbl small')));
+      tagShape(c, `pt:${name}`);
+      tagShape(t, `pt:${name}`);
     },
     update: (p) => {
       const q = get(p);
@@ -274,21 +299,33 @@ export function textOv(get: (p: Points) => { at: Pt; t: string }, cls = 'lbl val
   };
 }
 
-export function pathOv(get: (p: Points) => string, cls = 'mark', layer: keyof Layers = 'marks'): Ov {
+export function pathOv(get: (p: Points) => string, cls = 'mark', layer: keyof Layers = 'marks', shape?: string): Ov {
   let el: SVGPathElement;
+  let hit: SVGElement | null = null;
   return {
-    create: (L) => L[layer].appendChild((el = s('path', { class: cls }))),
-    update: (p) => el.setAttribute('d', get(p)),
+    create: (L) => {
+      L[layer].appendChild((el = s('path', { class: cls })));
+      if (shape) {
+        tagShape(el, shape);
+        hit = hitCompanion(el, shape);
+      }
+    },
+    update: (p) => {
+      const d = get(p);
+      el.setAttribute('d', d);
+      hit?.setAttribute('d', d);
+    },
   };
 }
 
 /** Arc de unghi cu valoarea lui, în vârful V. */
-export function angleOv(v: string, a: string, b: string, cls = 'arc', r = 20, count = 1, fmt = (x: number) => `${Math.round(x)}°`): Ov {
+export function angleOv(v: string, a: string, b: string, cls = 'arc', r = 20, count = 1, fmt = (x: number) => `${Math.round(x)}°`, shape?: string): Ov {
   let path: SVGPathElement;
   let t: SVGTextElement;
   return {
     create: (L) => {
       L.marks.appendChild((path = s('path', { class: cls })));
+      if (shape) tagShape(path, shape);
       L.labels.appendChild((t = text(pt(0, 0), '', `lbl val small${cls.includes('em') ? ' em' : ''}`)));
     },
     update: (p) => {

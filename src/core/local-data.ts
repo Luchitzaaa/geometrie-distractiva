@@ -8,6 +8,9 @@ export const STUDENT_KEYS = {
   drawing: 'caiet-geometrie.atelier.v1',
 } as const;
 
+/** Preferințe ale dispozitivului (nu date ale elevului): rămân și după „șterge progresul”. */
+export const PREF_KEYS = { haptics: 'caiet-geometrie.vibratii.v1' } as const;
+
 /** Setarea centrului (nume și siglă): se șterge din pagina profesorului. */
 export const CENTER_KEY = 'caiet-geometrie.centru.v1';
 

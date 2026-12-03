@@ -44,29 +44,31 @@ const proof: ProofDef = {
     S.label('l2x', bisectorPoint(O, A, Dd, 38), '2x', 'lbl val small em');
     S.seg('OC', O, C, 'ink-line');
     S.arc('ext2', O, Dd, C, 22, 'arc', 2);
+    S.tag({ PA: 'seg:AP', PC: 'seg:CP', PD: 'seg:DP', OA: 'seg:OA', OC: 'seg:OC', arcAC: 'arc:AC', aP: 'ang:APC', x1: 'ang:APD', x2: 'ang:OAP', ext: 'ang:AOD', ext2: 'ang:COD' });
+    for (const [n, k] of [['P', 'P'], ['A', 'A'], ['C', 'C'], ['O', 'O'], ['D', 'D']]) S.tag({ [`${n}-dot`]: `pt:${k}`, [`${n}-lbl`]: `pt:${k}` });
     const arc = arcWithout(O, A, C, Pp);
     S.label('form', pt(200, 272), `∢APC = ${Math.round(arc)}° : 2 = ${Math.round(arc) / 2}°`, 'lbl hand-lbl em');
     return {
       scene: S.sc,
       steps: [
         {
-          text: 'Unghiul <i>APC</i> are vârful pe cerc: e un <b>unghi înscris</b>. Arcul dintre laturile lui e <i>AC</i> (cel roșu). Vrem să arătăm că ∢<i>APC</i> = arcul <i>AC</i> : 2.',
+          text: 'Unghiul {ang:APC} are vârful pe cerc: e un <b>unghi înscris</b>. Arcul dintre laturile lui e {arc:AC} (cel roșu). Vrem să arătăm că {ang:APC} = arcul {arc:AC} : 2.',
           apply: (s, an) => s.show(['P-dot', 'P-lbl', 'A-dot', 'A-lbl', 'C-dot', 'C-lbl', 'PA', 'PC', 'arcAC', 'aP'], an),
         },
         {
-          text: 'Ducem diametrul <i>PD</i>, prin centrul <i>O</i>. Dacă <i>O</i> e în interiorul unghiului, <i>PD</i> îl împarte în ∢<i>APD</i> și ∢<i>DPC</i>.',
+          text: 'Ducem diametrul {seg:PD}, prin centrul {pt:O}. Dacă {pt:O} e în interiorul unghiului, {seg:PD} îl împarte în {ang:APD} și {ang:DPC}.',
           apply: (s, an) => s.show(['PD', 'O-dot', 'O-lbl', 'D-dot', 'D-lbl'], an),
         },
         {
-          text: 'Ducem raza <i>OA</i>. Δ<i>AOP</i> e isoscel (<i>OA</i> = <i>OP</i>, raze), deci ∢<i>OAP</i> = ∢<i>OPA</i>. Notăm fiecare cu <i>x</i>.',
+          text: 'Ducem raza {seg:OA}. {tri:AOP} e isoscel ({seg:OA} = {seg:OP}, raze), deci {ang:OAP} = {ang:OPA}. Notăm fiecare cu <i>x</i>.',
           apply: (s, an) => s.show(['OA', 'tOA', 'tOP', 'x1', 'x2', 'lx1', 'lx2'], an),
         },
         {
-          text: '∢<i>AOD</i> e unghi exterior triunghiului <i>AOP</i>, deci e suma celorlalte două: <i>x</i> + <i>x</i> = 2<i>x</i>. Dar ∢<i>AOD</i> e unghi la centru, egal cu arcul <i>AD</i>. Așa că ∢<i>APD</i> = <i>x</i> = arcul <i>AD</i> : 2.',
+          text: '{ang:AOD} e unghi exterior triunghiului {tri:AOP}, deci e suma celorlalte două: <i>x</i> + <i>x</i> = 2<i>x</i>. Dar {ang:AOD} e unghi la centru, egal cu arcul {arc:AD}. Așa că {ang:APD} = <i>x</i> = arcul {arc:AD} : 2.',
           apply: (s, an) => s.show(['ext', 'l2x'], an),
         },
         {
-          text: 'La fel, cu raza <i>OC</i>: ∢<i>DPC</i> = arcul <i>DC</i> : 2. Adunând: <b>∢<i>APC</i> = arcul <i>AC</i> : 2</b>.',
+          text: 'La fel, cu raza {seg:OC}: {ang:DPC} = arcul {arc:DC} : 2. Adunând: <b>{ang:APC} = arcul {arc:AC} : 2</b>.',
           apply: (s, an) => s.show(['OC', 'ext2', 'form'], an),
         },
       ],
@@ -91,7 +93,7 @@ const inscSketch = (aDeg: number, cDeg: number, label: string, angle: string) =>
 };
 
 const ex = {
-  problem: '<p>Punctele <i>A</i>, <i>P</i>, <i>C</i> sunt pe un cerc, iar arcul <i>AC</i> pe care nu stă <i>P</i> are 100°. Cât are ∢<i>APC</i>? Dar un unghi înscris într-un semicerc?</p>',
+  problem: '<p>Punctele {pt:A}, {pt:P}, {pt:C} sunt pe un cerc, iar arcul {arc:AC} pe care nu stă {pt:P} are 100°. Cât are {ang:APC}? Dar un unghi înscris într-un semicerc?</p>',
   figure: () => inscSketch(220, 320, '100°', '?'),
   steps: [
     `Unghiul înscris e jumătate din arc: ${calc(`∢APC = 100° : 2 = ${unghiInscris(100)}°`)}`,
@@ -108,7 +110,7 @@ const exercises: ExerciseGen[] = [
       const arc = 2 * rng.int(20, 170);
       return {
         type: 'numeric',
-        prompt: `<p>Punctele <i>A</i>, <i>B</i>, <i>M</i> sunt pe un cerc. Arcul <i>AB</i> pe care nu stă <i>M</i> are ${arc}°. Cât are ∢<i>AMB</i>?</p>`,
+        prompt: `<p>Punctele {pt:A}, {pt:B}, {pt:M} sunt pe un cerc. Arcul {arc:AB} pe care nu stă {pt:M} are ${arc}°. Cât are {ang:AMB}?</p>`,
         answer: unghiInscris(arc),
         unit: '°',
         mistakes: [
@@ -127,7 +129,7 @@ const exercises: ExerciseGen[] = [
       const u = rng.int(15, 85);
       return {
         type: 'numeric',
-        prompt: `<p>Unghiul înscris ∢<i>APB</i> are ${u}°. Cât are arcul <i>AB</i> cuprins între laturile lui?</p>`,
+        prompt: `<p>Unghiul înscris {ang:APB} are ${u}°. Cât are arcul {arc:AB} cuprins între laturile lui?</p>`,
         answer: 2 * u,
         unit: '°',
         mistakes: [
@@ -145,7 +147,7 @@ const exercises: ExerciseGen[] = [
       const u = 2 * rng.int(20, 85);
       return {
         type: 'numeric',
-        prompt: `<p>Pe cercul cu centrul <i>O</i> sunt punctele <i>A</i>, <i>B</i>, <i>M</i>, cu ∢<i>AOB</i> = ${u}°, iar <i>M</i> nu e pe arcul mic <i>AB</i>. Cât are ∢<i>AMB</i>?</p>`,
+        prompt: `<p>Pe cercul cu centrul {pt:O} sunt punctele {pt:A}, {pt:B}, {pt:M}, cu {ang:AOB} = ${u}°, iar {pt:M} nu e pe arcul mic {arc:AB}. Cât are {ang:AMB}?</p>`,
         answer: u / 2,
         unit: '°',
         mistakes: [
@@ -167,7 +169,7 @@ const quiz: QuestionGen[] = [
       const a = 270 - arc / 2;
       return {
         type: 'numeric',
-        prompt: `<p>Arcul <i>AC</i> (pe care nu stă <i>P</i>) are ${arc}°. Cât are ∢<i>APC</i>?</p>`,
+        prompt: `<p>Arcul {arc:AC} (pe care nu stă {pt:P}) are ${arc}°. Cât are {ang:APC}?</p>`,
         figure: () => inscSketch(a, a + arc, `${arc}°`, '?'),
         answer: arc / 2,
         unit: '°',
@@ -180,21 +182,21 @@ const quiz: QuestionGen[] = [
     id: 'insc-q-semicerc',
     make: () => ({
       type: 'numeric',
-      prompt: '<p><i>AB</i> e diametru, iar <i>M</i> e un punct pe cerc, diferit de <i>A</i> și <i>B</i>. Cât are ∢<i>AMB</i>?</p>',
+      prompt: '<p>{seg:AB} e diametru, iar {pt:M} e un punct pe cerc, diferit de {pt:A} și {pt:B}. Cât are {ang:AMB}?</p>',
       answer: 90,
       unit: '°',
       mistakes: [
         { value: 180, msg: '180° are semicercul (arcul). Unghiul înscris e jumătate.' },
         { value: 45, msg: 'Arcul cuprins e un semicerc, de 180°; jumătate e 90°.' },
       ],
-      explain: '<p>Arcul <i>AB</i> e semicerc, de 180°, deci ∢<i>AMB</i> = 90°.</p>',
+      explain: '<p>Arcul {arc:AB} e semicerc, de 180°, deci {ang:AMB} = 90°.</p>',
     }),
   },
   {
     id: 'insc-q-egale',
     make: () => ({
       type: 'choice',
-      prompt: '<p>Punctele <i>M</i> și <i>N</i> sunt pe același arc al cercului, de aceeași parte a coardei <i>AB</i>. Ce relație e între ∢<i>AMB</i> și ∢<i>ANB</i>?</p>',
+      prompt: '<p>Punctele {pt:M} și {pt:N} sunt pe același arc al cercului, de aceeași parte a coardei {seg:AB}. Ce relație e între {ang:AMB} și {ang:ANB}?</p>',
       options: [
         { text: 'sunt egale', correct: true },
         { text: '∢AMB e dublul lui ∢ANB', why: 'Dublul ar fi unghiul la centru, nu alt unghi înscris.' },
@@ -224,7 +226,7 @@ export const inscrisLesson: LessonDef = {
   },
   explore: {
     title: 'Încearcă pe cerc',
-    intro: 'Trage de <i>P</i>, <i>A</i> sau <i>B</i>. Unghiul roșu are vârful pe cerc; cel albastru, în centru.',
+    intro: 'Trage de {pt:P}, {pt:A} sau {pt:B}. Unghiul roșu are vârful pe cerc; cel albastru, în centru.',
     mount(host) {
       const fig = dragFig({
         start: { O: CO, P: at(100), A: at(210), B: at(330) },
@@ -232,12 +234,12 @@ export const inscrisLesson: LessonDef = {
         drag: dragOnCircle,
         circle: ['O', 'A'],
         overlays: [
-          segOv((p) => [p.P, p.A], 'ink-line'),
-          segOv((p) => [p.P, p.B], 'ink-line'),
-          segOv((p) => [p.O, p.A], 'aux', 'aux'),
-          segOv((p) => [p.O, p.B], 'aux', 'aux'),
-          pathOv((p) => arcWithoutD(p.O, CR, p.A, p.B, p.P), 'em-line no-fill', 'main'),
-          pathOv((p) => arcPath(p.P, p.A, p.B, 26), 'arc em'),
+          segOv((p) => [p.P, p.A], 'ink-line', 'main', 'seg:AP'),
+          segOv((p) => [p.P, p.B], 'ink-line', 'main', 'seg:BP'),
+          segOv((p) => [p.O, p.A], 'aux', 'aux', 'seg:OA'),
+          segOv((p) => [p.O, p.B], 'aux', 'aux', 'seg:OB'),
+          pathOv((p) => arcWithoutD(p.O, CR, p.A, p.B, p.P), 'em-line no-fill', 'main', 'arc:AB'),
+          pathOv((p) => arcPath(p.P, p.A, p.B, 26), 'arc em', 'marks', 'ang:APB'),
           textOv((p) => ({ at: bisectorPoint(p.P, p.A, p.B, 46), t: `${Math.round(angleDeg(p.A, p.P, p.B) * 10) / 10}°`.replace('.', ',') }), 'lbl val small em'),
         ],
         readout: (p) => {
@@ -249,7 +251,7 @@ export const inscrisLesson: LessonDef = {
         },
         check: (p) =>
           Math.round(arcWithout(p.O, p.A, p.B, p.P)) === 180
-            ? '<i>AB</i> e acum diametru: unghiul înscris e <b>drept</b>.'
+            ? '{seg:AB} e acum diametru: unghiul înscris e <b>drept</b>.'
             : 'Unghiul înscris e mereu jumătate din arcul roșu.',
       });
       host.appendChild(fig.el);
@@ -260,13 +262,13 @@ export const inscrisLesson: LessonDef = {
     {
       title: 'Celelalte două cazuri: centrul pe o latură sau în afara unghiului',
       tag: 'în plus',
-      ipoteza: 'Unghiul înscris ∢<i>APC</i>, cu centrul <i>O</i> pe o latură sau în afara unghiului.',
-      concluzie: '∢<i>APC</i> = arcul <i>AC</i> : 2.',
+      ipoteza: 'Unghiul înscris {ang:APC}, cu centrul {pt:O} pe o latură sau în afara unghiului.',
+      concluzie: '{ang:APC} = arcul {arc:AC} : 2.',
       pasi: [
         'Demonstrația de mai sus e făcută pentru cazul în care centrul e în interiorul unghiului; celelalte două cazuri se reduc la ea.',
-        'Centrul pe o latură: dacă <i>PC</i> e diametru, ∢<i>APC</i> e chiar cazul din pașii 3 și 4 (triunghiul <i>OAP</i> e isoscel, iar ∢<i>AOC</i> e exterior), deci ∢<i>APC</i> = arcul <i>AC</i> : 2.',
-        'Centrul în afara unghiului: ducem diametrul <i>PD</i>. Dacă <i>A</i> e între <i>D</i> și <i>C</i> pe arc, ∢<i>APC</i> = ∢<i>DPC</i> − ∢<i>DPA</i>.',
-        'Fiecare dintre ele e jumătate din arcul lui (cazul precedent), deci ∢<i>APC</i> = (arcul <i>DC</i> − arcul <i>DA</i>) : 2 = arcul <i>AC</i> : 2.',
+        'Centrul pe o latură: dacă {seg:PC} e diametru, {ang:APC} e chiar cazul din pașii 3 și 4 (triunghiul {tri:OAP} e isoscel, iar {ang:AOC} e exterior), deci {ang:APC} = arcul {arc:AC} : 2.',
+        'Centrul în afara unghiului: ducem diametrul {seg:PD}. Dacă {pt:A} e între {pt:D} și {pt:C} pe arc, {ang:APC} = {ang:DPC} − {ang:DPA}.',
+        'Fiecare dintre ele e jumătate din arcul lui (cazul precedent), deci {ang:APC} = (arcul {arc:DC} − arcul {arc:DA}) : 2 = arcul {arc:AC} : 2.',
       ],
     },
   ],

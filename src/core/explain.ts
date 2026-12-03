@@ -18,11 +18,25 @@ export function setLessonTitles(fn: (chapter: string, lesson: string) => string 
 }
 let panel: HTMLElement | null = null;
 let opener: Element | null = null;
+/** Panoul s-a deschis singur, la hover. Pe el nu mutăm focusul și nu-l întoarcem la închidere. */
+let byHover = false;
+let openTimer: number | undefined;
+let closeTimer: number | undefined;
+/** Mica întârziere la deschidere (să nu se deschidă când treci cu mouse-ul) și la închidere (să nu clipească). */
+export const HOVER_OPEN_MS = 150;
+export const HOVER_CLOSE_MS = 280;
 
 const isOpen = () => !!panel && !panel.hidden;
 
 function build(): HTMLElement {
   const el = h('aside', { class: 'xp-panel', role: 'dialog', 'aria-modal': 'false', hidden: true, 'aria-labelledby': 'xp-title' });
+  // cât timp cursorul e pe panou, rămâne deschis; la plecare se închide cu întârziere
+  el.addEventListener('pointerenter', (e) => {
+    if ((e as PointerEvent).pointerType === 'mouse') cancelClose();
+  });
+  el.addEventListener('pointerleave', (e) => {
+    if ((e as PointerEvent).pointerType === 'mouse' && byHover) scheduleClose();
+  });
   document.body.appendChild(el);
   return el;
 }
@@ -41,13 +55,24 @@ export function closeExplain(): void {
     setTimeout(done, 140);
   }
   document.querySelectorAll('.xp-active').forEach((x) => x.classList.remove('xp-active'));
-  if (opener instanceof HTMLElement || opener instanceof SVGElement) (opener as HTMLElement).focus({ preventScroll: true });
+  if (!byHover && (opener instanceof HTMLElement || opener instanceof SVGElement)) (opener as HTMLElement).focus({ preventScroll: true });
   opener = null;
+  byHover = false;
 }
 
+const cancelClose = () => window.clearTimeout(closeTimer);
+const scheduleClose = () => {
+  window.clearTimeout(closeTimer);
+  closeTimer = window.setTimeout(() => {
+    if (byHover) closeExplain();
+  }, HOVER_CLOSE_MS);
+};
+
 /** Deschide explicația lângă elementul apăsat. */
-export function openExplain(exp: Explanation, anchor: Element): void {
+export function openExplain(exp: Explanation, anchor: Element, opts: { hover?: boolean } = {}): void {
   panel ??= build();
+  byHover = !!opts.hover;
+  cancelClose();
   document.querySelectorAll('.xp-active').forEach((x) => x.classList.remove('xp-active'));
   anchor.classList.add('xp-active');
   opener = anchor;
@@ -94,7 +119,7 @@ export function openExplain(exp: Explanation, anchor: Element): void {
   panel.hidden = false;
   panel.classList.toggle('as-note', matchMedia(WIDE).matches);
   place(anchor);
-  (panel.querySelector('.xp-title') as HTMLElement).focus({ preventScroll: true });
+  if (!opts.hover) (panel.querySelector('.xp-title') as HTMLElement).focus({ preventScroll: true });
 }
 
 /** Pe ecran lat, nota stă pe margine, la înălțimea elementului apăsat. Pe telefon, foaia e jos. */
@@ -141,10 +166,23 @@ export function explainable(el: Element, label: string, get: () => Explanation, 
   el.classList.add('xp');
   if (symName) el.setAttribute('data-sym', symName);
   const fire = () => {
+    window.clearTimeout(openTimer);
     if (symName) highlightSym(symName, el);
     openExplain(get(), el);
   };
   el.addEventListener('click', fire);
+  // mouse: explicația apare la hover, fără click; deget: ca până acum, la atingere
+  el.addEventListener('pointerenter', (e) => {
+    if ((e as PointerEvent).pointerType !== 'mouse') return;
+    cancelClose();
+    window.clearTimeout(openTimer);
+    openTimer = window.setTimeout(() => openExplain(get(), el, { hover: true }), HOVER_OPEN_MS);
+  });
+  el.addEventListener('pointerleave', (e) => {
+    if ((e as PointerEvent).pointerType !== 'mouse') return;
+    window.clearTimeout(openTimer);
+    if (byHover && opener === el) scheduleClose();
+  });
   el.addEventListener('keydown', (e) => {
     const k = (e as KeyboardEvent).key;
     if (k === 'Enter' || k === ' ') {

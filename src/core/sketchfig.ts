@@ -5,6 +5,7 @@ import { s, line, polygon, text, labelOutside, labelBeside, rightAnglePath, arcP
 import { whenVisible } from './motion';
 import { introFigure, registerReplay, prepareIntro, type Playback } from './choreo';
 import { pt, lerp, type Pt } from './geometry';
+import { shapeKey, tagShape, hitCompanion } from './shapes';
 
 export interface SideLabel {
   a: string;
@@ -66,26 +67,47 @@ export function sketchFig(o: SketchSpec): SVGSVGElement {
   const center = o.circle ? v[o.circle.c] : pt(named.reduce((a, n) => a + v[n].x, 0) / named.length, named.reduce((a, n) => a + v[n].y, 0) / named.length);
   const L = (layer: Parameters<typeof bd.layer>[0]) => bd.layer(layer);
 
-  if (o.circle) L('main').appendChild(s('circle', { cx: v[o.circle.c].x, cy: v[o.circle.c].y, r: o.circle.r * k, class: 'trap' }));
-  if (o.shape) L('main').appendChild(polygon(o.shape.map((n) => v[n]), o.circle ? 'ink-line no-fill' : 'trap'));
+  if (o.circle) {
+    const ce = s('circle', { cx: v[o.circle.c].x, cy: v[o.circle.c].y, r: o.circle.r * k, class: 'trap' });
+    tagShape(ce, shapeKey('circ', o.circle.c));
+    L('main').appendChild(ce);
+  }
+  if (o.shape) {
+    const po = polygon(o.shape.map((n) => v[n]), o.circle ? 'ink-line no-fill' : 'trap');
+    // cheile din text: triunghiul întreg și fiecare latură (laturile au țintă mai groasă mai jos)
+    if (o.shape.length === 3) tagShape(po, shapeKey('tri', o.shape.join('')));
+    L('main').appendChild(po);
+  }
   for (const sg of o.segs ?? []) {
     const cls = sg.cls ?? 'ink-line';
-    L(cls.includes('aux') ? 'aux' : 'main').appendChild(line(v[sg.a], v[sg.b], cls));
+    const le = line(v[sg.a], v[sg.b], cls);
+    L(cls.includes('aux') ? 'aux' : 'main').appendChild(le);
+    const key = shapeKey('seg', sg.a + sg.b);
+    tagShape(le, key);
+    hitCompanion(le, key);
   }
   for (const [a, b, n] of o.ticks ?? []) L('marks').appendChild(s('path', { d: ticksPath(v[a], v[b], n), class: 'mark' }));
   for (const [vx, a, b] of o.rights ?? []) L('marks').appendChild(s('path', { d: rightAnglePath(v[vx], v[a], v[b], 8), class: 'mark' }));
   for (const an of o.angles ?? []) {
     let d = '';
     for (let i = 0; i < (an.count ?? 1); i++) d += arcPath(v[an.v], v[an.a], v[an.b], 15 + i * 4) + ' ';
-    L('marks').appendChild(s('path', { d: d.trim(), class: an.em ? 'arc em' : 'arc' }));
+    const ap = s('path', { d: d.trim(), class: an.em ? 'arc em' : 'arc' });
+    tagShape(ap, shapeKey('ang', an.a + an.v + an.b));
+    L('marks').appendChild(ap);
     if (an.t) L('labels').appendChild(text(bisectorPoint(v[an.v], v[an.a], v[an.b], 30), an.t, `lbl val small${an.em ? ' em' : ''}`));
   }
-  for (const n of o.dots ?? []) L('marks').appendChild(s('circle', { cx: v[n].x, cy: v[n].y, r: 3, class: 'pt' }));
+  for (const n of o.dots ?? []) {
+    const dc = s('circle', { cx: v[n].x, cy: v[n].y, r: 3, class: 'pt' });
+    tagShape(dc, shapeKey('pt', n));
+    L('marks').appendChild(dc);
+  }
   for (const n of Object.keys(v)) {
     if (o.hide?.includes(n)) continue;
     // un punct chiar în centru (de exemplu centrul cercului) se scrie lângă el, nu „în afara” lui
     const p = Math.hypot(v[n].x - center.x, v[n].y - center.y) < 4 ? pt(v[n].x - 10, v[n].y + 16) : labelOutside(v[n], center, 15);
-    L('labels').appendChild(text(p, n, 'lbl vlbl'));
+    const lt = text(p, n, 'lbl vlbl');
+    tagShape(lt, shapeKey('pt', n));
+    L('labels').appendChild(lt);
   }
   for (const sl of o.sides ?? []) {
     const a = v[sl.a];
