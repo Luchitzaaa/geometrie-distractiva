@@ -7,7 +7,7 @@ import { lessonTitle } from '../chapters/catalog';
 import licenses from '../../LICENSES?raw';
 
 export const AUTHOR = 'Luchitzaaa';
-export const UPDATED = '1 decembrie 2026';
+export const UPDATED = '3 decembrie 2026';
 
 const section = (title: string, ...children: (Node | string)[]) => h('section', { class: 'sec' }, h('h2', {}, title), ...children);
 const p = (...children: (Node | string)[]) => h('p', {}, ...children);
@@ -68,7 +68,7 @@ export function privacyPage(): HTMLElement {
     ),
     section(
       'Când pleacă ceva de pe dispozitiv',
-      p(b('Când deschizi site-ul.'), ' Fișierele vin de pe serverul care găzduiește aplicația, acum GitHub Pages. Ca orice server, el vede adresa IP și date tehnice despre browser, iar GitHub spune că păstrează adresa IP pentru securitate. Vezi ', out('https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement', 'declarația de confidențialitate GitHub'), ' (în engleză).'),
+      p(b('Când deschizi site-ul.'), ' Fișierele vin de pe serverul care găzduiește aplicația, acum Cloudflare Pages. Ca orice server, el vede adresa IP și date tehnice despre browser. Vezi ', out('https://www.cloudflare.com/privacypolicy/', 'declarația de confidențialitate Cloudflare'), ' (în engleză).'),
       ...(ENABLE_AI_HELP || AI_HELP_LESSONS.length ? aiPrivacy() : []),
       p(b('Când salvezi progresul ca fișier.'), ' Fișierul se face numai la apăsare și rămâne pe dispozitiv. Conține data, progresul, greșelile și numele, doar dacă a fost scris. Ajunge la profesor numai dacă îl trimite cineva. Din acel moment, de păstrarea lui răspunde cel care l-a primit.'),
       p(b('Pe pagina profesorului'), ' fișierele elevilor sunt citite în browser. Nu se salvează și nu se trimit; dispar când pagina e închisă sau reîncărcată. Un rezumat printat rămâne în grija profesorului.'),

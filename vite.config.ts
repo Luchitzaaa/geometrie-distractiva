@@ -101,7 +101,7 @@ function serviceWorker(): Plugin {
   };
 }
 
-// base './' ca build-ul să meargă la fel pe GitHub Pages (subfolder) și pe Netlify (rădăcină).
+// base './' ca build-ul să meargă la fel într-un subfolder și în rădăcină (Cloudflare Pages, Netlify, GitHub Pages).
 // Cu `--mode single` (npm run share) totul ajunge într-un singur HTML: cod, stiluri și fonturi.
 export default defineConfig(({ mode }) => {
   const single = mode === 'single';

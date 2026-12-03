@@ -54,7 +54,7 @@ Scrie în `share/revizuire/` câte un PDF pe capitol, cu textele lecțiilor, cin
 npm run build
 ```
 
-Folderul `dist/` se poate urca pe orice găzduire statică; căile sunt relative. Pentru GitHub Pages publică workflow-ul din `.github/workflows/pages.yml`, la fiecare push pe `main`. Pentru Netlify e pregătit `netlify.toml`.
+Folderul `dist/` se poate urca pe orice găzduire statică; căile sunt relative. Site-ul e acum pe Cloudflare Pages (https://geometrie-distractiva.pages.dev/): comanda de build e `npm run build`, iar folderul publicat e `dist`. Workflow-ul din `.github/workflows/verificare.yml` rulează testele și build-ul la fiecare push pe `main`, dar nu publică nimic. GitHub Pages e oprit. Pentru Netlify e pregătit `netlify.toml`.
 
 Dacă schimbi găzduirea sau aplicația începe să salveze ori să trimită altceva, actualizează textul din `src/pages/legal.ts`.
 

@@ -1,5 +1,10 @@
 # Ce s-a schimbat
 
+## 3 decembrie 2026
+
+- Site-ul e găzduit pe Cloudflare Pages (https://geometrie-distractiva.pages.dev/); GitHub Pages e oprit, iar workflow-ul de publicare a fost înlocuit cu unul care doar rulează testele și build-ul.
+- „Confidențialitate” spune că găzduirea e la Cloudflare; codul QR din `share/` duce la adresa nouă.
+
 ## 2 decembrie 2026
 
 - Atelierul, refăcut: patru unelte (Segment, Mută, Unghi, Șterge) și un singur fel de a desena, tragând; bara de unelte stă lipită sub foaie; scrisul se vede de cel puțin 14 px pe telefon; provocările au lista și butonul de verificare deasupra foii.

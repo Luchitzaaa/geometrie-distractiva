@@ -33,7 +33,7 @@ describe('datele salvate în browser', () => {
   // chatgpt.com și openai.com țin de butonul „Întreabă un AI” (vezi core/flags)
   it('singurele adrese din afară sunt cele despre care vorbește pagina de confidențialitate', () => {
     const hosts = new Set(sources.flatMap(([, code]) => [...code.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1])));
-    expect([...hosts].sort()).toEqual(['chatgpt.com', 'docs.github.com', 'openai.com']);
+    expect([...hosts].sort()).toEqual(['chatgpt.com', 'openai.com', 'www.cloudflare.com']);
   });
 });
 
