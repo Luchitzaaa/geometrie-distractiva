@@ -41,7 +41,7 @@ test('lecția model: desenul spune valoarea de acum, „de ce?” la demonstraț
   for (let i = 0; i < 6; i++) {
     await expect(page.locator('#proof .why-btn')).toHaveCount(1);
     await page.locator('#proof .why-btn').click();
-    await expect(panel.locator('.xp-title')).toHaveText('De ce am făcut asta?');
+    await expect(panel.locator('.xp-title')).toHaveText('De ce?');
     await page.keyboard.press('Escape');
     if (i < 5) await page.locator('#proof .btn-main').click();
   }
@@ -76,4 +76,34 @@ test('telefon: foaia de jos stă în ecran și se închide la apăsare în afar�
   await expect(page.locator('#test-line')).toHaveClass(/sym-hi/);
   await page.mouse.click(180, 60);
   await expect(panel).toBeHidden();
+});
+
+test('„Închide” e un X încercuit de cel puțin 44 × 44 px, are nume și închide panoul; „De ce?” și raza r în lecția cercului', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/#/cerc/elementele-cercului');
+  await page.locator('#statement').scrollIntoViewIfNeeded();
+  await expect(page.locator('#statement')).toContainText('r = OA');
+  // raza e scrisă și pe desen
+  await page.locator('#explore svg').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('#explore svg text', { hasText: /^r$/ })).toHaveCount(1);
+  // popup: butonul de închidere
+  await page.locator('#statement .gl').first().click();
+  const panel = page.locator('.xp-panel');
+  const close = panel.getByRole('button', { name: 'Închide', exact: true });
+  await expect(close).toBeVisible();
+  await expect(close.locator('svg.xp-x circle')).toHaveCount(1);
+  const box = (await close.boundingBox())!;
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+  await close.click();
+  await expect(panel).toBeHidden();
+  // „De ce?”: textul butonului e doar „De ce?”
+  await page.locator('#proof').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  const why = page.locator('#proof .why-btn');
+  if (await why.count()) {
+    await expect(why).toHaveText('De ce?');
+    await why.click();
+    await expect(panel.locator('.xp-title')).toHaveText('De ce?');
+  }
 });

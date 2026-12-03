@@ -4,6 +4,7 @@ import { h, rich } from './dom';
 import { reducedMotion } from './motion';
 import { glossEntry, type Explanation } from './glossary';
 import { href } from './router';
+import { s } from './svg';
 
 const WIDE = '(min-width: 900px)';
 
@@ -77,7 +78,9 @@ export function openExplain(exp: Explanation, anchor: Element): void {
       return t ? h('a', { href: href.lesson(s.chapter, s.lesson) }, t) : null;
     })
     .filter((x): x is HTMLAnchorElement => !!x);
-  const close = h('button', { type: 'button', class: 'linkish xp-close' }, 'închide');
+  // X încercuit, desenat ca un semn de caiet; textul lipsește, deci eticheta vine din aria-label
+  const xIcon = s('svg', { viewBox: '0 0 24 24', class: 'xp-x', 'aria-hidden': 'true', focusable: 'false' }, s('circle', { cx: 12, cy: 12, r: 10 }), s('path', { d: 'M8 8 L16 16 M16 8 L8 16' }));
+  const close = h('button', { type: 'button', class: 'xp-close', 'aria-label': 'Închide' }, xIcon);
   close.addEventListener('click', closeExplain);
   panel.replaceChildren(
     h('div', { class: 'xp-head' }, h('p', { class: 'xp-title', id: 'xp-title', tabindex: -1 }, exp.title), close),

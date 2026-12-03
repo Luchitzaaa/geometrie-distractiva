@@ -2574,3 +2574,79 @@ a.btn {
     break-inside: avoid;
   }
 }
+
+/* ——— Apăsare: fiecare buton răspunde vizibil (150–250 ms) ——— */
+.btn,
+.linkish,
+.q-opt,
+.fe-step,
+.tool,
+.xp-close,
+.gl {
+  transition:
+    background-color 0.18s ease-out,
+    color 0.18s ease-out,
+    border-color 0.18s ease-out,
+    transform 0.15s ease-out;
+}
+.btn:active:not(:disabled),
+.q-opt:active:not([aria-disabled='true']),
+.fe-step:active:not([aria-disabled='true']),
+.tool:active:not(:disabled),
+.linkish:active,
+.xp-close:active {
+  transform: translateY(1px) scale(0.97);
+}
+.btn:active:not(:disabled) {
+  background: var(--ink-wash);
+}
+.btn-main:active:not(:disabled) {
+  background: var(--ink-2);
+}
+.q-opt:active:not([aria-disabled='true']),
+.fe-step:active:not([aria-disabled='true']) {
+  background: var(--ink-wash);
+  border-color: var(--ink);
+}
+.linkish:active,
+.gl:active {
+  color: var(--red);
+  background: var(--ink-wash);
+}
+/* răspunsul, indiciul și exercițiul nou apar cu un fade scurt, nu dintr-odată */
+.q-feedback:not(:empty),
+.hints > li,
+.exercise > .q {
+  animation: fade-in 0.2s ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ——— Butonul „Închide”: X încercuit ——— */
+.xp-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.xp-close:hover {
+  color: var(--red);
+}
+.xp-x {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}

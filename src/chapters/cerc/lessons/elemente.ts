@@ -3,7 +3,7 @@ import { dragFig, segOv, pathOv, textOv } from '../../../core/dragfig';
 import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { pt } from '../../../core/geometry';
-import { arcPath, bisectorPoint } from '../../../core/svg';
+import { arcPath, bisectorPoint, labelBeside } from '../../../core/svg';
 import { calc, minorArcD, minorArc } from '../../common';
 import { CO, CR, at, dragOnCircle } from '../kit';
 import { arcMare } from '../formulas';
@@ -75,6 +75,7 @@ const proof: ProofDef = {
   },
 };
 
+/** Schița cu unghi la centru. Raza OA e marcată cu r; Eticheta e doar „r”: cât e raza spune enunțul. */
 const circSketch = (deg: number) => {
   const r = 3;
   return sketchFig({
@@ -85,6 +86,8 @@ const circSketch = (deg: number) => {
       { a: 'O', b: 'B', cls: 'ink-line' },
     ],
     angles: [{ v: 'O', a: 'B', b: 'A', t: `${deg}°` }],
+    // sub raza OA, ca să nu se lovească de unghi și de numele punctelor
+    notes: [{ at: pt(cpt(200, r).x / 2 + 0.1, cpt(200, r).y / 2 - 0.62), t: 'r', cls: 'lbl vlbl' }],
     dots: ['O', 'A', 'B'],
     w: 240,
   });
@@ -226,7 +229,7 @@ export const elementeLesson: LessonDef = {
   kind: 'full',
   scope: 'orice cerc',
   statement: `
-    <p>Un <b>cerc</b> cu centrul <i>O</i> și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de <i>O</i>.</p>
+    <p>Un <b>cerc</b> cu centrul <i>O</i> și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de <i>O</i>. Raza e segmentul <i>OA</i>, de la centru la un punct <i>A</i> de pe cerc: <i>r</i> = <i>OA</i>.</p>
     <p>O <b>coardă</b> unește două puncte de pe cerc. Coarda care trece prin centru e <b>diametrul</b>: d = 2r. O bucată de cerc dintre două puncte e un <b>arc</b>.</p>
     <p>Un <b>unghi la centru</b> are vârful în <i>O</i>. Măsura lui e egală cu <b>măsura arcului</b> dintre laturile lui. Tot cercul are 360°.</p>
     <p>Coarde egale corespund unor arce egale (și invers).</p>`,
@@ -249,6 +252,7 @@ export const elementeLesson: LessonDef = {
           segOv((p) => [p.O, p.A], 'ink-line'),
           segOv((p) => [p.O, p.B], 'ink-line'),
           segOv((p) => [p.A, p.B], 'aux dashed', 'aux'),
+          textOv((p) => ({ at: labelBeside(p.O, p.A, p.B, 14), t: 'r' }), 'lbl vlbl'),
           pathOv((p) => minorArcD(p.O, CR, p.A, p.B), 'em-line no-fill', 'main'),
           pathOv((p) => arcPath(p.O, p.A, p.B, 22), 'arc em'),
           textOv((p) => ({ at: bisectorPoint(p.O, p.A, p.B, 44), t: `${Math.round(minorArc(p.O, p.A, p.B))}°` }), 'lbl val small em'),

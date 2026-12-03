@@ -32,8 +32,8 @@ const pitLabel = (text: string) => h('p', { class: 'pit-label' }, text);
 
 /** Butonul mic „de ce?” lângă un pas de rezolvare: deschide regula folosită. */
 export function whyButton(why: string, step: number): HTMLButtonElement {
-  const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `de ce am făcut pasul ${step}?` }, 'de ce?');
-  b.addEventListener('click', () => openExplain({ title: 'De ce am făcut asta?', short: why }, b));
+  const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `De ce? Pasul ${step}` }, 'De ce?');
+  b.addEventListener('click', () => openExplain({ title: 'De ce?', short: why }, b));
   return b;
 }
 

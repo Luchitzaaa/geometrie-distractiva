@@ -42,9 +42,9 @@ export function renderProof(
     const para = rich('p', steps[index].text);
     const why = steps[index].why;
     if (why) {
-      // „de ce am făcut asta?”: regula din spatele pasului, la cerere
-      const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `de ce am făcut pasul ${index + 1}?` }, 'de ce?');
-      b.addEventListener('click', () => openExplain({ title: 'De ce am făcut asta?', short: why }, b));
+      // „De ce?”: regula din spatele pasului, la cerere
+      const b = h('button', { type: 'button', class: 'gl why-btn', 'aria-label': `De ce? Pasul ${index + 1}` }, 'De ce?');
+      b.addEventListener('click', () => openExplain({ title: 'De ce?', short: why }, b));
       para.append(' ', b);
     }
     textBox.appendChild(para);

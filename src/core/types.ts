@@ -129,7 +129,7 @@ export interface Pitfall {
 
 export interface ProofStep {
   text: string;
-  /** „De ce am făcut asta?”: regula folosită și de ce e voie. Se deschide la apăsare. */
+  /** „De ce?”: regula folosită și de ce e voie. Se deschide la apăsare. */
   why?: string;
   /** Aplică pasul pe scenă; `animated` e fals când refacem pașii anteriori instant. */
   apply(scene: Scene, animated: boolean): Promise<void> | void;
@@ -149,7 +149,7 @@ export interface ExampleDef {
   problem: string;
   figure?: () => SVGSVGElement;
   steps: string[];
-  /** Pentru fiecare pas (pe aceeași poziție): „de ce am făcut asta?”. */
+  /** Pentru fiecare pas (pe aceeași poziție): „De ce?”. */
   why?: (string | undefined)[];
   answer: string;
 }

@@ -67,7 +67,7 @@ describe('textele lecțiilor', () => {
   }
 });
 
-describe('„de ce am făcut asta?” și legăturile', () => {
+describe('„De ce?” și legăturile', () => {
   for (const c of chapters) {
     for (const l of c.lessons) {
       it(`${c.id}/${l.id}`, () => {
