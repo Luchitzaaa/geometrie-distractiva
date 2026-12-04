@@ -122,13 +122,15 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
     // Desenul e pus imediat (pagina nu mai sare), dar animația pornește abia când ajunge pe ecran.
     const animated = renderProof(proofDef, { lazy: true, otherLabel: proofDef.otherLabel, onFinish: () => progress.markProof(chapter.id, lesson.id) });
     if (lesson.schoolProofs?.length || proofDef.academic?.length) {
-      // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet.
-      const written = lesson.schoolProofs?.length ? h('div', { class: 'school-proofs', hidden: true }, ...lesson.schoolProofs.map(renderSchoolProof)) : null;
-      const academic = proofDef.academic?.length ? h('div', { class: 'school-proofs academic', hidden: true }, ...proofDef.academic.map(renderSchoolProof)) : null;
+      // Două feluri de a citi aceeași demonstrație: animată sau scrisă ca în caiet, completă (cu ipoteză, concluzie și toți pașii).
+      const school = lesson.schoolProofs ?? [];
+      const rigorous = proofDef.academic ?? [];
+      // varianta riguroasă o înlocuiește pe cea scurtă; ce n-are pereche rămâne
+      const complete = rigorous.length ? [...rigorous, ...school.slice(rigorous.length)] : school;
+      const written = complete.length ? h('div', { class: 'school-proofs', hidden: true }, ...complete.map(renderSchoolProof)) : null;
       const tabs = h('div', { class: 'kind-switch', role: 'group', 'aria-label': 'cum vrei demonstrația' });
       const kinds: [string, HTMLElement][] = [['Animată', animated]];
       if (written) kinds.push(['Ca în caiet', written]);
-      if (academic) kinds.push(['Varianta academică', academic]);
       for (const [label, show] of kinds) {
         const b = h('button', { type: 'button', class: 'chip', 'aria-pressed': String(show === animated) }, label);
         b.addEventListener('click', () => {
@@ -137,7 +139,7 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
         });
         tabs.appendChild(b);
       }
-      host.append(tabs, animated, ...(written ? [written] : []), ...(academic ? [academic] : []));
+      host.append(tabs, animated, ...(written ? [written] : []));
     } else host.appendChild(animated);
     return [host];
     });

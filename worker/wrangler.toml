@@ -1,0 +1,18 @@
+name = "caiet-ai"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+# Domeniul site-ului, exact, fără „/” la sfârșit. Schimbă-l cu al tău.
+ALLOWED_ORIGIN = "https://CAIET.pages.dev"
+DAILY_PER_IP = "20"
+DAILY_GLOBAL = "2000"
+# Implicit: "openrouter/free" (model gratuit ales de OpenRouter). Poți fixa unul: AI_MODEL = "<model>:free"
+# AI_MODEL = "openrouter/free"
+
+# Rate limit durabil: creează cu `wrangler kv namespace create RATE`, apoi pune id-ul aici.
+# [[kv_namespaces]]
+# binding = "RATE"
+# id = "PUNE_ID_UL_AICI"
+
+# Cheia OpenRouter (gratuită) NU se scrie aici. Se pune ca secret: `wrangler secret put AI_API_KEY`

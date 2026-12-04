@@ -97,6 +97,7 @@ const exercises: ExerciseGen[] = [
           { value: a + b, msg: 'CD este o singură latură, nu suma a două laturi.' },
         ]),
         hints: ['Dreptunghiul este un paralelogram.', 'La paralelogram, laturile opuse sunt egale.', 'Care latură este opusă lui CD?'],
+        help: { words: `Dreptunghiul e un paralelogram. Laturile opuse sunt egale.`, life: `Ușa are două margini opuse la fel de înalte.`, steps: [`CD e opusă lui AB.`, `Laturile opuse sunt egale: CD = AB.`, `AB = ${a} cm.`, `CD = ${a} cm.`] },
         explain: `<p>${calc(`CD = AB = ${a} cm`)}</p>`,
       };
     },
@@ -116,6 +117,7 @@ const exercises: ExerciseGen[] = [
           { value: 4 * P, msg: 'Latura este mai mică decât perimetrul, deci împarți.' },
         ]),
         hints: ['Cum sunt laturile unui pătrat?', 'Sunt patru laturi egale care fac împreună perimetrul.', `${P} : 4 = ?`],
+        help: { words: `Pătratul are patru laturi egale. Perimetrul e suma lor.`, life: `Patru bețe egale formează un pătrat. Știi cât măsoară toate patru la un loc.`, steps: [`Cele patru laturi sunt egale.`, `O latură = perimetrul : 4.`, `${P} : 4 = ${l}.`, `Latura are ${l} cm.`] },
         explain: `<p>${calc(`latura = ${P} : 4 = ${l} cm`)}</p>`,
       };
     },
@@ -137,6 +139,7 @@ const exercises: ExerciseGen[] = [
           { value: 4 * s - 2 * a, msg: 'Ai aflat cele două laturi necunoscute la un loc. Mai împarte la 2.' },
         ]),
         hints: [`Perimetrul pătratului este 4 · ${s} cm.`, `Semiperimetrul dreptunghiului este ${4 * s} : 2 = ${2 * s} cm.`, `${2 * s} − ${a} = ?`],
+        help: { words: `Perimetrul pătratului e 4 · ${s} cm. Dreptunghiul are același perimetru.`, life: `Același gard se poate face în formă de pătrat sau de dreptunghi.`, steps: [`Perimetrul pătratului: 4 · ${s} = ${4 * s} cm.`, `Semiperimetrul dreptunghiului: ${4 * s} : 2 = ${2 * s} cm.`, `Latura alăturată: ${2 * s} − ${a}.`, `Latura are ${b} cm.`] },
         explain: `<p>${calc(`4 · ${s} : 2 = ${2 * s}`)}${calc(`${2 * s} − ${a} = ${b} cm`)}</p>`,
       };
     },

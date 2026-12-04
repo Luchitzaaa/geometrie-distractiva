@@ -136,6 +136,7 @@ const exercises: ExerciseGen[] = [
           { value: (d1 * d2) / 4, msg: 'Împarte doar la 2.' },
         ],
         hints: ['Aria rombului se poate calcula din diagonale.', 'aria = d₁ · d₂ : 2.', `${d1} · ${d2} : 2.`],
+        help: { words: `Aria rombului = d₁ · d₂ : 2. Diagonalele sunt perpendiculare.`, life: `Un zmeu cu două bețe încrucișate. Aria e jumătate din dreptunghiul bețelor.`, steps: [`Diagonalele sunt ${d1} cm și ${d2} cm.`, `Aria = d₁ · d₂ : 2.`, `${d1} · ${d2} : 2.`, `Aria este ${num(ariaRomb(d1, d2))} cm².`] },
         explain: `<p>${calc(`${d1} · ${d2} : 2 = ${num(ariaRomb(d1, d2))} cm²`)}</p>`,
       };
     },
@@ -156,6 +157,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * S, msg: 'Mai împarți la diagonala cunoscută.' },
         ],
         hints: ['aria = d₁ · d₂ : 2.', `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`],
+        help: { words: `Aria = d₁ · d₂ : 2. Cunoști aria și o diagonală.`, life: `Un zmeu cu un băț de ${d1} cm. Afli cât e celălalt băț.`, steps: [`${num(S)} = ${d1} · d₂ : 2.`, `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`, `Cealaltă diagonală are ${d2} cm.`] },
         explain: `<p>${calc(`d₂ = 2 · ${num(S)} : ${d1} = ${d2} cm`)}</p>`,
       };
     },
@@ -182,6 +184,7 @@ const exercises: ExerciseGen[] = [
             `Aria din diagonale: ${2 * a} · ${2 * b} : 2 = ${S} cm².`,
             `h = ${S} : ${c}.`,
           ],
+          help: { words: `Rombul e paralelogram: aria = latura · înălțimea. Aria o afli din diagonale.`, life: `Un covor în formă de romb. Aceeași suprafață, dar măsurată în două feluri.`, steps: [`Aria din diagonale: ${2 * a} · ${2 * b} : 2 = ${S} cm².`, `Aria = latura · h, cu latura ${c} cm.`, `h = ${S} : ${c}.`, `Înălțimea are ${num(h)} cm.`] },
           explain: `<p>${calc(`aria = ${2 * a} · ${2 * b} : 2 = ${S} cm²`)}${calc(`h = ${S} : ${c} = ${num(h)} cm`)}</p>`,
         };
       }

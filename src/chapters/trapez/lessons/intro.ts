@@ -136,6 +136,7 @@ const exercises: ExerciseGen[] = [
           { value: t.l2, msg: '<i>NP</i> nu e paralelă cu nicio altă latură, deci nu e bază.' },
         ]),
         hints: ['Bazele sunt laturile paralele. Caută semnul ∥ în enunț.', 'Paralele sunt <i>MN</i> și <i>PQ</i>.', `Compară ${n(MN)} cu ${n(PQ)}.`],
+        help: { words: `Bazele sunt laturile paralele. Baza mare e cea mai lungă dintre ele.`, life: `Două șine paralele. Una e mai lungă decât cealaltă.`, steps: [`Semnul ∥ arată bazele: MN și PQ.`, `Compari ${n(MN)} cu ${n(PQ)}.`, `Cea mai lungă e baza mare.`, `Baza mare are ${n(t.B)} cm.`] },
         explain: `<p>Bazele sunt <i>MN</i> și <i>PQ</i>. Cea mai lungă are ${calc(`${n(t.B)} cm`)}.</p>`,
       };
     },
@@ -158,6 +159,7 @@ const exercises: ExerciseGen[] = [
           { value: S / k, msg: `Suma are ${n(k + 1)} părți egale, nu ${n(k)}: baza mică e o parte, iar baza mare ${n(k)} părți.` },
         ]),
         hints: ['Desenează baza mică drept o bucată. Din câte bucăți e făcută baza mare?', `În total sunt ${n(k + 1)} bucăți egale, care fac ${n(S)} cm.`, `O bucată: ${n(S)} : ${n(k + 1)} = ${n(b)}.`],
+        help: { words: `Baza mare e de ${n(k)} ori baza mică. Împreună au ${n(S)} cm.`, life: `Baza mică e o bucată. Baza mare are ${n(k)} bucăți la fel.`, steps: [`Sunt ${n(k + 1)} bucăți egale în total.`, `O bucată = ${n(S)} : ${n(k + 1)} = ${n(b)} cm.`, `Baza mare = ${n(k)} · ${n(b)}.`, `Baza mare are ${n(B)} cm.`] },
         explain: `<p>${calc(`b = ${n(S)} : ${n(k + 1)} = ${n(b)} cm`)}${calc(`B = ${n(k)} · ${n(b)} = ${n(B)} cm`)}</p>`,
       };
     },
@@ -178,6 +180,7 @@ const exercises: ExerciseGen[] = [
           { value: P - t.b - t.l1, msg: 'Ai uitat să scazi baza mare.' },
         ],
         hints: ['Perimetrul e suma tuturor celor patru laturi.', 'Știi perimetrul și trei laturi.', `Adună ce știi: ${n(t.B)} + ${n(t.b)} + ${n(t.l1)} = ${n(t.B + t.b + t.l1)}.`],
+        help: { words: `Perimetrul e suma celor patru laturi. Trei laturi sunt cunoscute.`, life: `Un gard în jurul unui teren. Lipsește un singur segment de gard.`, steps: [`Cele trei laturi cunoscute fac ${n(t.B + t.b + t.l1)} cm.`, `BC = perimetrul − suma lor.`, `BC = ${n(P)} − ${n(t.B + t.b + t.l1)}.`, `BC = ${n(t.l2)} cm.`] },
         explain: `<p>${calc(`BC = ${n(P)} − (${n(t.B)} + ${n(t.b)} + ${n(t.l1)}) = ${n(t.l2)} cm`)}</p>`,
       };
     },

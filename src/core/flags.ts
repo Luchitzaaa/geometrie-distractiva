@@ -6,6 +6,9 @@
  */
 export const ENABLE_AI_HELP: boolean = false;
 
+/** Adresa Worker-ului AI (vezi worker/README.md), fără „/” la sfârșit. Goală = nicio cerere. Nu e secret; cheia API stă doar în Worker. */
+export const AI_ENDPOINT: string = '';
+
 /** Lecțiile („capitol/lecție”) care au butonul și când comutatorul de mai sus e oprit. */
 export const AI_HELP_LESSONS: readonly string[] = [];
 

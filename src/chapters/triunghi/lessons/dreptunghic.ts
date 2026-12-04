@@ -144,6 +144,7 @@ const exercises: ExerciseGen[] = [
           { value: x, msg: 'Unghiurile ascuțite sunt egale doar dacă triunghiul e și isoscel (45° și 45°).' },
         ],
         hints: ['Suma unghiurilor e 180°, iar unul dintre ele are 90°.', 'Cele două unghiuri ascuțite au împreună 90°.', `∢C = 90° − ${x}°.`],
+        help: { words: `Triunghiul are un unghi drept, de 90°. Celelalte două sunt ascuțite.`, life: `Colțul unei cărți are 90°. Restul până la 180° se împarte între celelalte două.`, steps: [`Suma unghiurilor e 180°. Scazi 90°: rămân 90°.`, `Cele două unghiuri ascuțite fac 90°.`, `∢C = 90° − ${x}°.`, `∢C = ${90 - x}°.`] },
         explain: `<p>${calc(`∢C = 180° − 90° − ${x}° = ${90 - x}°`)}</p>`,
       };
     },
@@ -171,6 +172,7 @@ const exercises: ExerciseGen[] = [
               { value: AM / 2, msg: 'Ai împărțit. Ipotenuza e mai lungă decât mediana: e dublul ei.' },
             ],
         hints: ['M e mijlocul ipotenuzei.', 'În triunghiul dreptunghic, mediana dusă din unghiul drept e jumătate din ipotenuză.', fromHyp ? `AM = ${BC} : 2.` : `BC = 2 · ${num(AM)}.`],
+        help: { words: `Mediana din unghiul drept merge la mijlocul ipotenuzei. Ea e cât jumătate din ipotenuză.`, life: `O scară sprijinită de perete. Mijlocul scării e la aceeași distanță de ambele capete. Aceeași distanță o are și față de colțul dintre perete și podea.`, steps: [`M e mijlocul ipotenuzei BC.`, `${fromHyp ? `AM = BC : 2.` : `AM = BC : 2, deci BC = 2 · AM.`}`, `${fromHyp ? `AM = ${BC} : 2.` : `BC = 2 · ${num(AM)}.`}`, `${fromHyp ? `AM = ${num(AM)} cm.` : `BC = ${BC} cm.`}`] },
         explain: fromHyp ? `<p>${calc(`AM = ${BC} : 2 = ${num(AM)} cm`)}</p>` : `<p>${calc(`BC = 2 · ${num(AM)} = ${BC} cm`)}</p>`,
       };
     },
@@ -200,6 +202,7 @@ const exercises: ExerciseGen[] = [
                 { value: AB, msg: 'AB e jumătate din BC, nu egală cu ea.' },
               ],
         hints: ['Cât are ∢C? Unghiurile ascuțite au împreună 90°.', '∢C = 30°. Cateta opusă lui ∢C este AB.', 'Cateta opusă unghiului de 30° e jumătate din ipotenuză.'],
+        help: { words: `Într-un triunghi dreptunghic, cateta opusă unghiului de 30° e jumătate din ipotenuză. Mai întâi afli ∢C.`, life: `O scară înclinată cu 30° față de pământ. Înălțimea ei e jumătate din lungimea scării.`, steps: [`∢C = 90° − 60° = 30°. AB e opusă lui ∢C.`, `AB = BC : 2.`, `${ask === 'AB' ? `AB = ${BC} : 2.` : `BC = 2 · ${AB}.`}`, `${ask === 'AB' ? `AB = ${AB} cm.` : `BC = ${BC} cm.`}`] },
         explain: `<p>∢<i>C</i> = 90° − 60° = 30°, iar <i>AB</i> e opusă lui ∢<i>C</i>, deci ${calc(`AB = BC : 2`)} ${ask === 'AB' ? calc(`AB = ${BC} : 2 = ${AB} cm`) : calc(`BC = 2 · ${AB} = ${BC} cm`)}</p>`,
       };
     },

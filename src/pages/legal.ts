@@ -2,7 +2,7 @@
 // Ce scrie aici trebuie să rămână adevărat: dacă aplicația începe să salveze sau să trimită altceva,
 // se schimbă și textul, împreună cu data de mai jos.
 import { h } from '../core/dom';
-import { ENABLE_AI_HELP, AI_HELP_LESSONS } from '../core/flags';
+import { ENABLE_AI_HELP, AI_HELP_LESSONS, AI_ENDPOINT } from '../core/flags';
 import { lessonTitle } from '../chapters/catalog';
 import licenses from '../../LICENSES?raw';
 
@@ -41,6 +41,13 @@ const aiPrivacy = () => [
   ),
 ];
 
+/** Apare numai când ajutorul AI din exerciții e pornit și are adresă (Worker spre OpenRouter). */
+const aiWorkerPrivacy = () =>
+  p(
+    b('Când ceri ajutor AI la un exercițiu.'),
+    ' Trimitem două lucruri: textul exercițiului și răspunsul scris de copil. Ele ajung la OpenRouter, un serviciu din afara aplicației, printr-un server al nostru care doar le transmite. Așa primești o explicație sau o problemă nouă. Nu trimitem numele, vârsta, progresul sau istoricul greșelilor. Serverul nostru nu păstrează textul și nu salvează adresa IP în clar. OpenRouter are propriile reguli de confidențialitate. Nu scrie date personale în răspuns (nume, adresă, școală). Folosește butonul doar cu acordul unui părinte sau tutore. Aplicația merge la fel de bine și fără AI.',
+  );
+
 export function privacyPage(): HTMLElement {
   return page(
     'Confidențialitate',
@@ -70,6 +77,7 @@ export function privacyPage(): HTMLElement {
       'Când pleacă ceva de pe dispozitiv',
       p(b('Când deschizi site-ul.'), ' Fișierele vin de pe serverul care găzduiește aplicația, acum Cloudflare Pages. Ca orice server, el vede adresa IP și date tehnice despre browser. Vezi ', out('https://www.cloudflare.com/privacypolicy/', 'declarația de confidențialitate Cloudflare'), ' (în engleză).'),
       ...(ENABLE_AI_HELP || AI_HELP_LESSONS.length ? aiPrivacy() : []),
+      ...(ENABLE_AI_HELP && AI_ENDPOINT ? [aiWorkerPrivacy()] : []),
       p(b('Când salvezi progresul ca fișier.'), ' Fișierul se face numai la apăsare și rămâne pe dispozitiv. Conține data, progresul, greșelile și numele, doar dacă a fost scris. Ajunge la profesor numai dacă îl trimite cineva. Din acel moment, de păstrarea lui răspunde cel care l-a primit.'),
       p(b('Pe pagina profesorului'), ' fișierele elevilor sunt citite în browser. Nu se salvează și nu se trimit; dispar când pagina e închisă sau reîncărcată. Un rezumat printat rămâne în grija profesorului.'),
     ),

@@ -3,7 +3,7 @@ import type { LessonLink } from '../../core/types';
 import type { Extra } from '../add-extras';
 import { hitSegOv, type Ov, type Points } from '../../core/dragfig';
 import { mid, pt } from '../../core/geometry';
-import { popLatura, popLaturaEgala, popBaza, popIpotenuza, popCateta, popMediana, popBazaArie, popInaltime } from './popups';
+import { popLatura, popLaturaEgala, popBaza, popIpotenuza, popCateta, popMediana, popBazaArie, popInaltime, popBisectoare } from './popups';
 import { hanger, ladder, screen, sail } from './scenes';
 
 const at = (lesson: string, why: string, chapter = 'triunghi'): LessonLink => ({ chapter, lesson, why: `: ${why}` });
@@ -95,6 +95,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
       hitSegOv((p) => [p.A, p.B], 'latura AB', (p) => popLaturaEgala(p, 'A', 'B')),
       hitSegOv((p) => [p.A, p.C], 'latura AC', (p) => popLaturaEgala(p, 'A', 'C')),
       hitSegOv((p) => [p.B, p.C], 'baza BC', popBaza),
+      hitSegOv((p) => [p.A, mid(p.B, p.C)], 'bisectoarea AM', popBisectoare),
     ],
     scene: hanger,
   },

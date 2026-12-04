@@ -5,7 +5,7 @@ import { sketchFig } from '../../../core/sketchfig';
 import { pt, add, scale, sub, unit, perp } from '../../../core/geometry';
 import { rightAnglePath } from '../../../core/svg';
 import { calc, scaledTriple } from '../../common';
-import { CO, at, dragOnCircle } from '../kit';
+import { CO, at, dragOnCircle, circFig } from '../kit';
 
 const DISTS = [200, 240, 170, 220];
 
@@ -22,12 +22,12 @@ const proof: ProofDef = {
   academic: [
     {
       title: 'Tangentele duse dintr-un punct exterior',
-      teorema: 'Segmentele tangente duse dintr-un punct exterior la un cerc sunt congruente, iar semidreapta care unește punctul cu centrul este bisectoarea unghiului lor.',
+      teorema: 'Segmentele tangente duse dintr-un punct exterior la un cerc sunt congruente. Semidreapta spre centru e bisectoarea unghiului lor.',
       ipoteza: '𝒞({pt:O}, r); {pt:P} exterior cercului; {seg:PA} și {seg:PB} tangente, {pt:A}, {pt:B} ∈ 𝒞 (puncte de contact).',
       concluzie: '{seg:PA} = {seg:PB} și {ang:APO} ≡ {ang:BPO}.',
       pasi: [
         'Tangenta este perpendiculară pe raza dusă în punctul de contact: {seg:OA} ⊥ {seg:PA} și {seg:OB} ⊥ PB.',
-        '{tri:OAP} și {tri:OBP} sunt dreptunghice (în {pt:A}, respectiv {pt:B}), cu [{seg:OP}] ipotenuză comună și {seg:OA} = {seg:OB} = r.',
+        '{tri:OAP} și {tri:OBP} sunt dreptunghice: unul în {pt:A}, celălalt în {pt:B}. Au [{seg:OP}] ipotenuză comună și {seg:OA} = {seg:OB} = r.',
         'Rezultă {tri:OAP} ≡ {tri:OBP} (I.C.).',
         'Deci {seg:PA} = {seg:PB} și {ang:APO} ≡ {ang:BPO}. Adică [{seg:PO} este bisectoarea {ang:APB}. ∎',
       ],
@@ -140,12 +140,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un cerc are raza de ${r} cm. Punctul {pt:P} e la ${d} cm de centru. Cât are tangenta {seg:PA} dusă din {pt:P} ({pt:A} pe cerc)?</p>`,
+        figure: () => tanSketch(r, d, { r: `${r}`, OP: `${d} cm`, PA: '?', em: 'PA' }),
         answer: t,
         unit: 'cm',
         mistakes: [
           { value: d - r, msg: 'Asta e distanța de la P până la cerc, pe dreapta OP. Tangenta e altă latură: folosește Pitagora.' },
           { value: Math.hypot(d, r), msg: 'OP e ipotenuza, deci se scade: PA² = OP² − r².' },
         ],
+        help: { words: `Tangenta atinge cercul într-un singur punct, A. Raza OA, dusă în A, e perpendiculară pe tangentă. Ni se dau raza și distanța OP.`, life: `O roată pe drum: drumul atinge roata într-un punct. Spița din acel punct stă dreaptă. Face 90° cu drumul.`, steps: [`Raza OA și tangenta PA fac 90°.`, `Triunghiul OAP e dreptunghic în A, cu ipotenuza OP = ${d} cm.`, `PA² = OP² − OA² = ${d}² − ${r}² = ${d * d} − ${r * r} = ${t * t}.`, `PA = ${t} cm.`] },
         hints: ['Ducem raza OA. Ce unghi face cu tangenta?', 'Triunghiul OAP e dreptunghic în A, cu ipotenuza OP.', `PA² = ${d}² − ${r}².`],
         explain: `<p>${calc(`PA² = ${d * d} − ${r * r} = ${t * t}, PA = ${t} cm`)}</p>`,
       };
@@ -159,12 +161,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Din punctul {pt:P} se duce tangenta {seg:PA} = ${t} cm la un cerc cu raza de ${r} cm. La ce distanță e {pt:P} de centrul {pt:O}?</p>`,
+        figure: () => tanSketch(r, d, { r: `${r}`, PA: `${t} cm`, OP: '?', em: 'OP' }),
         answer: d,
         unit: 'cm',
         mistakes: [
           { value: t + r, msg: 'Se adună pătratele, nu lungimile: OP² = PA² + r².' },
           ...(t !== r ? [{ value: Math.sqrt(Math.abs(t * t - r * r)), msg: 'OP e ipotenuza, deci aici se adună pătratele.' }] : []),
         ],
+        help: { words: `Tangenta atinge cercul în A. Raza OA e perpendiculară pe tangenta PA. Ni se dau PA și raza, cerem distanța OP.`, life: `O roată pe drum: drumul atinge roata într-un punct. Spița din acel punct stă dreaptă. Face 90° cu drumul.`, steps: [`Raza OA și tangenta PA fac 90°.`, `Triunghiul OAP e dreptunghic în A. OP e ipotenuza.`, `OP² = PA² + OA² = ${t}² + ${r}² = ${t * t} + ${r * r} = ${d * d}.`, `OP = ${d} cm.`] },
         hints: ['Raza OA e perpendiculară pe tangentă.', 'Triunghiul OAP e dreptunghic în A; OP e ipotenuza.', `OP² = ${t}² + ${r}².`],
         explain: `<p>${calc(`OP² = ${t * t} + ${r * r} = ${d * d}, OP = ${d} cm`)}</p>`,
       };
@@ -177,6 +181,18 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Din punctul {pt:P} se duc tangentele {seg:PA} și {seg:PB} la cercul cu centrul {pt:O}. Dacă {ang:APB} = ${x}°, cât are {ang:AOB}?</p>`,
+        figure: () =>
+          circFig({
+            on: { A: 53.13, B: -53.13 },
+            extra: { P: pt(5 / 3, 0) },
+            segs: [['P', 'A'], ['P', 'B'], ['O', 'A'], ['O', 'B']],
+            rights: [['A', 'O', 'P'], ['B', 'O', 'P']],
+            angles: [
+              { v: 'P', a: 'A', b: 'B', t: `${x}°` },
+              { v: 'O', a: 'B', b: 'A', t: '?', em: true },
+            ],
+            w: 300,
+          }),
         answer: 180 - x,
         unit: '°',
         mistakes: [
@@ -184,6 +200,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - x, msg: 'Ai uitat cele două unghiuri drepte din A și B.' },
           { value: 2 * x, msg: 'Nu e un unghi înscris. Folosește suma unghiurilor patrulaterului OAPB.' },
         ],
+        help: { words: `Din P duci tangentele PA și PB. Razele OA și OB sunt perpendiculare pe ele. Ni se dă ∢APB, cerem ∢AOB.`, life: `O roată stă între două drumuri care se întâlnesc într-un colț. Fiecare drum atinge roata într-un punct. Spițele spre ele stau drepte pe drum.`, steps: [`În A și în B, raza face 90° cu tangenta.`, `Patrulaterul OAPB are suma unghiurilor 360°.`, `∢AOB = 360° − 90° − 90° − ${x}°.`, `∢AOB = ${180 - x}°.`] },
         hints: ['Ce unghiuri sunt în A și în B? (rază și tangentă)', 'Patrulaterul OAPB are suma unghiurilor 360°, iar în A și B are câte 90°.', `∢AOB = 360° − 90° − 90° − ${x}°.`],
         explain: `<p>${calc(`∢AOB = 360° − 90° − 90° − ${x}° = ${180 - x}°`)}</p>`,
       };
@@ -196,6 +213,14 @@ const quiz: QuestionGen[] = [
     id: 'tan-q-unghi',
     make: () => ({
       type: 'numeric',
+      figure: () =>
+        circFig({
+          on: { T: 270 },
+          extra: { L: pt(-1.5, -1), R: pt(1.5, -1) },
+          segs: [['L', 'R']],
+          dashed: [['O', 'T']],
+          rights: [['T', 'O', 'R']],
+        }),
       prompt: '<p>Dreapta <i>d</i> e tangentă în {pt:T} la cercul cu centrul {pt:O}. Cât are unghiul dintre raza {seg:OT} și dreapta <i>d</i>? (în grade)</p>',
       answer: 90,
       unit: '°',
@@ -213,6 +238,17 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Din {pt:P} se duc tangentele {seg:PA} și {seg:PB} la un cerc. {seg:PA} = ${t} cm. Cât are {seg:PB}?</p>`,
+        figure: () =>
+          circFig({
+            on: { A: 53.13, B: -53.13 },
+            extra: { P: pt(5 / 3, 0) },
+            segs: [['P', 'A'], ['P', 'B'], ['O', 'A'], ['O', 'B']],
+            sides: [
+              { a: 'P', b: 'A', t: `${t} cm` },
+              { a: 'P', b: 'B', t: '?', em: true },
+            ],
+            w: 300,
+          }),
         answer: t,
         unit: 'cm',
         mistakes: [{ value: 2 * t, msg: 'Tangentele duse din același punct sunt egale.' }],
@@ -241,6 +277,14 @@ const quiz: QuestionGen[] = [
     id: 'tan-q-pozitii',
     make: () => ({
       type: 'choice',
+      figure: () =>
+        circFig({
+          on: { T: 270 },
+          extra: { L: pt(-1.5, -1), R: pt(1.5, -1) },
+          segs: [['L', 'R']],
+          dashed: [['O', 'T']],
+          sides: [{ a: 'O', b: 'T', t: 'd' }],
+        }),
       prompt: '<p>O dreaptă e la distanța <i>d</i> de centrul unui cerc cu raza <i>r</i>. Când e dreapta tangentă la cerc?</p>',
       options: [
         { text: 'când d = r', correct: true },

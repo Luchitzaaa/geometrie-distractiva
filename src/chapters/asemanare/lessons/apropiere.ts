@@ -10,6 +10,24 @@ import { slider, visual } from '../../numere-reale/kit';
 import { calc, numQ, ex, choiceQ, link } from '../kit';
 
 const proof: ProofDef = {
+  hypothesis: `copacul TF și bățul tf sunt verticale pe sol; razele soarelui sunt paralele (TS ∥ ts); TF = H, tf = h, FS = U, fs = u.`,
+  conclusion: `H = h · U : u.`,
+  academic: [
+    {
+      title: 'Aproximarea distanțelor',
+      teorema: `Dacă un copac și un băț vertical aruncă umbre pe același teren orizontal, în razele paralele ale soarelui, atunci H : h = U : u.`,
+      ipoteza: `TF ⊥ FS, tf ⊥ fs; TS ∥ ts; TF = H, tf = h, FS = U, fs = u.`,
+      concluzie: `H = h · U : u.`,
+      pasi: [
+        `ΔTFS și Δtfs au ∢TFS ≡ ∢tfs (ambele drepte).`,
+        `TS ∥ ts, iar solul (dreapta FS) este secantă. Punctele F, S, f, s sunt pe aceeași dreaptă a solului (ca în figură). Atunci ∢TSF ≡ ∢tsf (corespondente).`,
+        `ΔTFS ∼ Δtfs (UU).`,
+        `Laturile omoloage sunt proporționale: TF/tf = FS/fs, adică H/h = U/u.`,
+        `H · u = h · U, deci H = h · U : u. ∎`,
+        `Model: presupunem solul drept, copacul și bățul drepte, iar soarele foarte departe, deci razele sunt paralele.`,
+      ],
+    },
+  ],
   intro: 'Arătăm că triunghiul bățului și triunghiul copacului au aceleași unghiuri.',
   otherLabel: 'pe alt desen',
   build(variant) {
@@ -54,8 +72,8 @@ const proof: ProofDef = {
           apply: (sc, a) => sc.show(['fillTree', 'fillStick'], a),
         },
         {
-          text: 'Laturile corespunzătoare sunt proporționale: <i>H</i>/<i>h</i> = <i>U</i>/<i>u</i>.',
-          why: 'Din asemănare, rapoartele laturilor corespunzătoare sunt egale.',
+          text: 'Laturile omoloage sunt proporționale: <i>H</i>/<i>h</i> = <i>U</i>/<i>u</i>.',
+          why: 'Din asemănare, rapoartele laturilor omoloage sunt egale.',
           apply: (sc, a) => sc.show(['lH', 'lU', 'lh', 'lu'], a),
         },
         {
@@ -115,6 +133,7 @@ const exercises: ExerciseGen[] = [
         'Triunghiurile băț-umbră și copac-umbră sunt asemenea.',
         `Raportul umbrelor: ${num(u * k)} : ${num(u)}.`,
         `Înmulțește cu ${num(h)} m.`,
+        { words: `Bățul și copacul au umbre în același raport. Triunghiurile lor sunt asemenea.`, life: `Soarele face aceleași umbre pentru toți. Copacul e de ${k} ori mai înalt. Umbra lui e de ${k} ori mai lungă.`, steps: [`Raportul umbrelor: ${num(u * k)} : ${num(u)} = ${k}.`, `Copacul e de ${k} ori mai înalt decât bățul.`, `${num(h)} · ${k} = ${num(h * k)}.`, `Înălțimea copacului este ${num(h * k)} m.`] },
       );
     },
   },
@@ -138,6 +157,7 @@ const exercises: ExerciseGen[] = [
         'Înălțimile și umbrele sunt în același raport.',
         `Raportul înălțimilor: ${h * k} : ${h}.`,
         `Înmulțește umbra bățului, ${u} m, cu acest raport.`,
+        { words: `Înălțimile și umbrele sunt în același raport. Aflăm întâi raportul.`, life: `Același soare, aceleași umbre. Ce e mai înalt, are umbra mai lungă.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra stâlpului e de ${k} ori mai lungă decât a bățului.`, `${u} · ${k} = ${u * k}.`, `Umbra stâlpului are ${u * k} m.`] },
       );
     },
   },
@@ -161,6 +181,7 @@ const exercises: ExerciseGen[] = [
         'Bățul e mai scurt, deci și umbra lui e mai scurtă.',
         `Raportul înălțimilor: ${h * k} : ${h}.`,
         `Împarte umbra copacului, ${u * k} m, la acest raport.`,
+        { words: `Bățul e mai scurt decât copacul. Și umbra lui e mai scurtă, în același raport.`, life: `Același soare, aceleași umbre. Ce e mai scund, are umbra mai scurtă.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra bățului e de ${k} ori mai scurtă.`, `${u * k} : ${k} = ${u}.`, `Umbra bățului are ${u} m.`] },
       );
     },
   },
@@ -270,7 +291,7 @@ export const apropiereLesson: LessonDef = {
     ],
     why: [
       'Razele soarelui sunt paralele și ambele stau drepte, deci au aceleași unghiuri: UU.',
-      'Laturile corespunzătoare sunt proporționale.',
+      'Laturile omoloage sunt proporționale.',
       'Copacul e de 6 ori mai înalt decât bățul, ca și umbra lui.',
     ],
     answer: 'Răspuns: <span class="mono">9 m</span>, aproximativ.',

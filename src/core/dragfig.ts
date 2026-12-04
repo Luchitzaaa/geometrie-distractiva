@@ -117,7 +117,7 @@ export function dragFig(o: DragFigOpts): DragFig {
     const g = s('g', { class: 'handle', tabindex: 0, role: 'button', 'aria-roledescription': 'punct de tras', 'aria-label': `punctul ${n}, se mută cu săgețile` });
     tagShape(g, `pt:${n}`);
     // raza zonei de atingere: 20 px pe ecran (vezi sizeHits)
-    const hit = s('circle', { r: 20, class: 'hit' });
+    const hit = s('circle', { r: 22, class: 'hit' });
     const dot = s('circle', { r: 5, class: 'hdot' });
     g.append(hit, dot);
     bd.layer('handles').appendChild(g);
@@ -146,7 +146,7 @@ export function dragFig(o: DragFigOpts): DragFig {
   };
   const announce = () => (live.textContent = check.textContent ?? '');
   const sizeHits = () => {
-    const r = Math.max(14, 20 * unitsPerPx(bd.svg));
+    const r = Math.max(14, 22 * unitsPerPx(bd.svg));
     handles.forEach((hd) => setS(hd.hit, { r }));
   };
   let run: Playback | null = null;

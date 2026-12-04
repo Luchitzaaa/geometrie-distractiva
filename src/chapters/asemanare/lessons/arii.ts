@@ -10,6 +10,23 @@ import { slider, visual } from '../../numere-reale/kit';
 import { calc, numQ, ex, choiceQ, link, ratioText, gcd } from '../kit';
 
 const proof: ProofDef = {
+  hypothesis: `ΔABC ∼ ΔDEF, cu raportul de asemănare k; AM ⊥ BC, DN ⊥ EF.`,
+  conclusion: `𝒜(ABC)/𝒜(DEF) = k².`,
+  academic: [
+    {
+      title: 'Raportul ariilor',
+      teorema: `Raportul ariilor a două triunghiuri asemenea este pătratul raportului de asemănare.`,
+      ipoteza: `ΔABC ∼ ΔDEF cu AB/DE = BC/EF = CA/FD = k; AM ⊥ BC, DN ⊥ EF (M ∈ BC, N ∈ EF).`,
+      concluzie: `𝒜(ABC) : 𝒜(DEF) = k².`,
+      pasi: [
+        `ΔABM și ΔDEN au ∢M ≡ ∢N = 90° și ∢ABM ≡ ∢DEN. Ele sunt ∢B și ∢E sau suplementele lor, după cum M cade pe semidreapta [BC sau în afara ei; suplementele unor unghiuri congruente sunt congruente. Deci ΔABM ∼ ΔDEN (UU).`,
+        `Rezultă AM/DN = AB/DE = k.`,
+        `𝒜(ABC) = (BC · AM) : 2 și 𝒜(DEF) = (EF · DN) : 2.`,
+        `𝒜(ABC) : 𝒜(DEF) = (BC · AM)/(EF · DN) = (BC/EF) · (AM/DN) = k · k = k². ∎`,
+        `Dacă ∢B = ∢E = 90°, atunci M = B, N = E, AM = AB, DN = DE și raportul înălțimilor e tot k.`,
+      ],
+    },
+  ],
   intro: 'Comparăm și bazele, și înălțimile celor două triunghiuri.',
   otherLabel: 'pe alt desen',
   build(variant) {
@@ -38,7 +55,7 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Δ<i>ABC</i> ∼ Δ<i>DEF</i>, cu raportul de asemănare <i>k</i>: <i>AB</i>/<i>DE</i> = <i>BC</i>/<i>EF</i> = <i>k</i>.',
-          why: 'Din asemănare, toate laturile corespunzătoare au același raport.',
+          why: 'Din asemănare, toate laturile omoloage au același raport.',
           apply: (s, a) => s.show(['DEF', 'D-dot', 'D-lbl', 'E-dot', 'E-lbl', 'F-dot', 'F-lbl', 'k'], a),
         },
         {
@@ -111,6 +128,7 @@ const exercises: ExerciseGen[] = [
         'Află raportul de asemănare din laturile date.',
         `k = ${p}/${q}. Aria se înmulțește cu k².`,
         `Aria = ${q * q * m} · ${p * p} : ${q * q}.`,
+        { words: `La triunghiuri asemenea, aria se înmulțește cu pătratul raportului de asemănare.`, life: `O poză e mărită pe fiecare latură. Pe hârtie acoperă mult mai mult loc.`, steps: [`Raportul laturilor: k = ${p}/${q}.`, `Raportul ariilor: k² = ${p * p}/${q * q}.`, `Aria = ${q * q * m} · ${p * p} : ${q * q}.`, `Aria este ${big} cm².`] },
       );
     },
   },
@@ -122,7 +140,7 @@ const exercises: ExerciseGen[] = [
       const m = rng.int(1, 4);
       return ex(
         numQ(
-          `<p>Două triunghiuri asemenea au ariile ${p * p * m} cm² și ${q * q * m} cm². O latură a celui mic are ${q * u} cm. Cât are latura corespunzătoare din cel mare?</p>`,
+          `<p>Două triunghiuri asemenea au ariile ${p * p * m} cm² și ${q * q * m} cm². O latură a celui mic are ${q * u} cm. Cât are latura omoloagă din cel mare?</p>`,
           p * u,
           `<p>${calc(`k² = ${m > 1 ? `${p * p * m}/${q * q * m} = ` : ''}${p * p}/${q * q}, deci k = ${p}/${q}`)}<br>${calc(`${q * u} · ${p}/${q} = ${p * u} cm`)}</p>`,
           [[(q * u * p * p) / (q * q), 'Raportul ariilor este k². Pentru laturi îți trebuie k, adică radicalul lui.']],
@@ -130,6 +148,7 @@ const exercises: ExerciseGen[] = [
         `Scrie raportul ariilor, în ordinea în care sunt date: ${p * p * m}/${q * q * m}.`,
         `k² = ${p * p}/${q * q}, deci k = ${p}/${q}.`,
         `Latura = ${q * u} · ${p} : ${q}.`,
+        { words: `Raportul ariilor e k². Pentru laturi ai nevoie de k.`, life: `Două fotografii, una mai mare. Știi cât acoperă fiecare pe hârtie. Afli cât sunt de late.`, steps: [`Raportul ariilor: ${p * p * m}/${q * q * m} = ${p * p}/${q * q}.`, `k = ${p}/${q}.`, `Latura = ${q * u} · ${p} : ${q}.`, `Latura mare are ${p * u} cm.`] },
       );
     },
   },
@@ -150,6 +169,7 @@ const exercises: ExerciseGen[] = [
         'Ce raport au perimetrele a două triunghiuri asemenea?',
         `Perimetrele dau k = ${p}/${q}.`,
         `Aria = ${q * q * m} · ${p * p} : ${q * q}.`,
+        { words: `Perimetrele au raportul k. Ariile au raportul k².`, life: `Dacă dublezi laturile unui cadru, gardul se dublează, dar suprafața se împătrește.`, steps: [`Raportul perimetrelor: k = ${p}/${q}.`, `Raportul ariilor: k² = ${p * p}/${q * q}.`, `Aria = ${q * q * m} · ${p * p} : ${q * q}.`, `Aria celui mare este ${p * p * m} cm².`] },
       );
     },
   },
@@ -252,7 +272,7 @@ export const ariiLesson: LessonDef = {
     problem: '<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = 6 cm, <i>DE</i> = 4 cm, iar aria triunghiului <i>DEF</i> este 20 cm². Află aria triunghiului <i>ABC</i>.</p>',
     figure: () => twins('6 cm', '4 cm'),
     steps: [`${calc('k = AB/DE = 6/4 = 3/2')}`, `Raportul ariilor: ${calc('k² = 9/4')}`, `${calc('Aria(ABC) = 20 · 9 : 4 = 45 cm²')}`],
-    why: ['Raportul de asemănare se ia din două laturi corespunzătoare.', 'Raportul ariilor este pătratul raportului de asemănare.', 'Aria(ABC) : Aria(DEF) = 9/4, iar Aria(DEF) = 20, deci Aria(ABC) = 20 · 9/4.'],
+    why: ['Raportul de asemănare se ia din două laturi omoloage.', 'Raportul ariilor este pătratul raportului de asemănare.', 'Aria(ABC) : Aria(DEF) = 9/4, iar Aria(DEF) = 20, deci Aria(ABC) = 20 · 9/4.'],
     answer: 'Răspuns: <span class="mono">45 cm²</span>.',
   },
   pitfalls: [

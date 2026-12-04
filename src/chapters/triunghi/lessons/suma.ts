@@ -153,6 +153,7 @@ const exercises: ExerciseGen[] = [
           { value: a + b, msg: 'Asta e suma celor două unghiuri. Al treilea e cât le mai lipsește până la 180°.' },
         ],
         hints: ['Cât e suma unghiurilor unui triunghi?', 'Suma e 180°. Scazi din ea ce știi deja.', `180° − ${a}° − ${b}°.`],
+        help: { words: `Cele trei unghiuri ale unui triunghi au împreună 180°. Două sunt date.`, life: `O jumătate de pizza are 180°. O tai în trei felii. Știi două felii, afli a treia.`, steps: [`Suma celor trei unghiuri este 180°.`, `Cele două unghiuri date fac ${a}° + ${b}° = ${a + b}°.`, `Al treilea = 180° − ${a + b}°.`, `Al treilea unghi are ${c}°.`] },
         explain: `<p>${calc(`180° − ${a}° − ${b}° = ${c}°`)}</p>`,
       };
     },
@@ -176,6 +177,7 @@ const exercises: ExerciseGen[] = [
           'Afli întâi ∢C, apoi scazi din 180°. Sau direct: unghiul exterior e suma celor două unghiuri interioare neadiacente.',
           `${a}° + ${b}°.`,
         ],
+        help: { words: `Unghiul exterior din C e suma celorlalte două unghiuri: ∢A și ∢B.`, life: `Prelungești o latură a triunghiului, ca pe o rampă. Unghiul dintre rampă și cealaltă latură e cel exterior.`, steps: [`Unghiul exterior = suma celorlalte două unghiuri.`, `Ele sunt ∢A = ${a}° și ∢B = ${b}°.`, `${a}° + ${b}° = ${a + b}°.`, `Unghiul exterior are ${a + b}°.`] },
         explain: `<p>${calc(`∢C = 180° − ${a}° − ${b}° = ${180 - a - b}°`)}${calc(`unghiul exterior = 180° − ${180 - a - b}° = ${a + b}°`)} Adică exact ${a}° + ${b}°.</p>`,
       };
     },
@@ -201,6 +203,7 @@ const exercises: ExerciseGen[] = [
           `În total sunt ${p + q + r} părți, care fac 180°.`,
           `O parte = 180° : ${p + q + r} = ${part}°. Cel mai mare are ${r} părți.`,
         ],
+        help: { words: `Unghiurile sunt în raportul ${p} : ${q} : ${r}. Împreună au 180°.`, life: `Împarți o jumătate de pizza (180°) în ${p + q + r} părți egale. Eu iau ${p} părți, tu ${q}, el ${r}.`, steps: [`Numărul total de părți: ${p} + ${q} + ${r} = ${p + q + r}.`, `O parte = 180° : ${p + q + r} = ${part}°.`, `Cel mai mare unghi are ${r} părți.`, `${r} · ${part}° = ${big}°.`] },
         explain: `<p>${calc(`${p + q + r} părți = 180°, deci o parte = ${part}°`)}${calc(`cel mai mare unghi = ${r} · ${part}° = ${big}°`)}</p>`,
       };
     },

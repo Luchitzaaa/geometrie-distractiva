@@ -26,6 +26,8 @@ export interface SketchSpec {
   shape?: string[];
   /** Cerc: centrul și raza în cm. */
   circle?: { c: string; r: number };
+  /** Arc de pe cerc colorat, de la un unghi la altul (în grade, în sens trigonometric). */
+  hlArc?: { from: number; to: number };
   segs?: { a: string; b: string; cls?: string }[];
   sides?: SideLabel[];
   angles?: { v: string; a: string; b: string; t?: string; em?: boolean; count?: number }[];
@@ -71,6 +73,13 @@ export function sketchFig(o: SketchSpec): SVGSVGElement {
     const ce = s('circle', { cx: v[o.circle.c].x, cy: v[o.circle.c].y, r: o.circle.r * k, class: 'trap' });
     tagShape(ce, shapeKey('circ', o.circle.c));
     L('main').appendChild(ce);
+    if (o.hlArc) {
+      const R = o.circle.r * k;
+      const c = v[o.circle.c];
+      const at = (deg: number) => `${(c.x + R * Math.cos((deg * Math.PI) / 180)).toFixed(2)} ${(c.y - R * Math.sin((deg * Math.PI) / 180)).toFixed(2)}`;
+      const span = o.hlArc.to - o.hlArc.from;
+      L('main').appendChild(s('path', { d: `M ${at(o.hlArc.from)} A ${R} ${R} 0 ${span > 180 ? 1 : 0} 0 ${at(o.hlArc.to)}`, class: 'arc-hl' }));
+    }
   }
   if (o.shape) {
     const po = polygon(o.shape.map((n) => v[n]), o.circle ? 'ink-line no-fill' : 'trap');

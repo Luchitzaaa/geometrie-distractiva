@@ -29,7 +29,7 @@ const proof: LessonDef['proof'] = {
         '<i>CE</i> = <i>AD</i> = <i>BC</i>, deci Δ<i>CEB</i> este isoscel și ∢<i>CEB</i> ≡ ∢<i>CBE</i>.',
         '<i>CE</i> ∥ <i>AD</i>, secanta <i>AB</i>: ∢<i>A</i> ≡ ∢<i>CEB</i> (corespondente).',
         'Din 2 și 3: ∢<i>A</i> ≡ ∢<i>CBE</i> = ∢<i>B</i>.',
-        '∢<i>A</i> și ∢<i>D</i>, respectiv ∢<i>B</i> și ∢<i>C</i>, sunt suplementare (lecția 4). Cum ∢<i>A</i> ≡ ∢<i>B</i>, rezultă ∢<i>D</i> ≡ ∢<i>C</i>. ∎',
+        '∢<i>A</i> și ∢<i>D</i> sunt suplementare, la fel ∢<i>B</i> și ∢<i>C</i> (lecția 4). Cum ∢<i>A</i> ≡ ∢<i>B</i>, rezultă ∢<i>D</i> ≡ ∢<i>C</i>. ∎',
       ],
     },
   ],
@@ -129,6 +129,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - A, msg: 'Suma e 180°, nu 90°.' },
         ],
         hints: ['Unde stă ∢C? La baza mare sau la baza mică?', 'La isoscel, ∢C = ∢D. Iar ∢D se află din ∢A.', `∢D = 180° − ${A}°, deci și ∢C la fel.`],
+        help: { words: `La trapezul isoscel, unghiurile de la aceeași bază sunt egale. ∢C = ∢D.`, life: `O poartă simetrică. Cele două colțuri de sus sunt la fel.`, steps: [`∢C = ∢D.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢C = ${180 - A}°.`] },
         explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
       };
     },
@@ -147,6 +148,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - D, msg: 'Folosește perechea suplementară (180°), nu suma tuturor (360°).' },
         ],
         hints: ['Ce unghi e egal cu ∢D în trapezul isoscel?', '∢C = ∢D, iar ∢B + ∢C = 180°.', `∢B = 180° − ${D}°.`],
+        help: { words: `La trapezul isoscel, ∢C = ∢D. Iar ∢B + ∢C = 180°.`, life: `O poartă simetrică. Colțurile de sus sunt egale.`, steps: [`∢C = ∢D = ${D}°.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${D}°.`, `∢B = ${180 - D}°.`] },
         explain: `<p>${calc(`∢C = ∢D = ${D}°`)}${calc(`∢B = 180° − ${D}° = ${180 - D}°`)}</p>`,
       };
     },
@@ -171,6 +173,7 @@ const exercises: ExerciseGen[] = [
           `∢A + ∢D = 180°, adică ∢A + ∢A + ${d}° = 180°.`,
           `2 · ∢A = ${180 - d}°. Iar ∢B = ∢A.`,
         ],
+        help: { words: `∢C = ∢D și ∢A = ∢B. Unghiurile de pe o latură neparalelă fac 180°.`, life: `Două colțuri de sus egale și două de jos egale. Cele de sus sunt mai mari.`, steps: [`∢D = ∢A + ${d}°.`, `∢A + ∢D = 180°, deci 2 · ∢A + ${d}° = 180°.`, `∢A = (180° − ${d}°) : 2.`, `∢B = ∢A = ${A}°.`] },
         explain: `<p>${calc(`2 · ∢A + ${d}° = 180° ⇒ ∢A = ${A}°`)}${calc(`∢B = ∢A = ${A}°`)}</p>`,
       };
     },

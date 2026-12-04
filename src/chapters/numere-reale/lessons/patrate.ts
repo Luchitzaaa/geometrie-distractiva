@@ -6,6 +6,20 @@ import { g } from '../../../core/glossary';
 import { mm, calc, number, choice, slider, visual, square } from '../kit';
 
 const proof: ProofDef = {
+  hypothesis: `n număr natural.`,
+  conclusion: `√(n²) = n.`,
+  academic: [
+    {
+      title: 'Radicalul unui pătrat perfect',
+      teorema: `Pentru orice număr natural n, √(n²) = n.`,
+      ipoteza: `n ∈ ℕ.`,
+      concluzie: `√(n²) = n.`,
+      pasi: [
+        `n ≥ 0 și n² = n².`,
+        `√(n²) este singurul număr x ≥ 0 cu x² = n². Cum n ≥ 0 are pătratul n², rezultă √(n²) = n. ∎`,
+      ],
+    },
+  ],
   intro: 'Numărăm pătrățelele unui pătrat cu latura n.',
   otherLabel: 'cu alt pătrat',
   build(variant) {
@@ -92,7 +106,7 @@ export const patrateLesson: LessonDef = {
       id: 'pp-calc',
       make(rng) {
         const n = rng.int(11, 40);
-        return { ...number(`<p>Calculează ${mm(`√${n * n}`)}.</p>`, n, `<p>${mm(`${n}·${n} = ${n * n}`)}, deci ${mm(`√${n * n} = ${n}`)}.</p>`, [[(n * n) / 2, 'Radicalul nu e jumătatea numărului.'], [n * n, 'Ai lăsat numărul de sub radical.']]), hints: ['Cauți numărul care ridicat la pătrat dă numărul de sub radical.', `Încearcă numere între ${n - 3} și ${n + 3}.`, `Ultima cifră a răspunsului: pătratul ei se termină în ${(n * n) % 10}.`] };
+        return { ...number(`<p>Calculează ${mm(`√${n * n}`)}.</p>`, n, `<p>${mm(`${n}·${n} = ${n * n}`)}, deci ${mm(`√${n * n} = ${n}`)}.</p>`, [[(n * n) / 2, 'Radicalul nu e jumătatea numărului.'], [n * n, 'Ai lăsat numărul de sub radical.']]), hints: ['Cauți numărul care ridicat la pătrat dă numărul de sub radical.', `Încearcă numere între ${n - 3} și ${n + 3}.`, `Ultima cifră a răspunsului: pătratul ei se termină în ${(n * n) % 10}.`], help: { words: `Radicalul lui ${n * n} e numărul care, ridicat la pătrat, dă ${n * n}.`, life: `Un teren pătrat are aria ${n * n} m². Latura lui e radicalul ariei.`, steps: [`Cauți un număr cu pătratul ${n * n}.`, `Încearcă numere între ${n - 3} și ${n + 3}.`, `${n} · ${n} = ${n * n}.`, `√${n * n} = ${n}.`] } };
       },
     },
     {
@@ -100,14 +114,14 @@ export const patrateLesson: LessonDef = {
       make(rng) {
         const a = rng.int(2, 9);
         const b = rng.int(2, 9);
-        return { ...number(`<p>Calculează ${mm(`√(${a * a}·${b * b})`)}.</p>`, a * b, `<p>${mm(`√(${a * a}·${b * b}) = ${a}·${b} = ${a * b}`)}</p>`, [[a + b, 'Radicalii factorilor se înmulțesc, nu se adună.'], [a * a * b * b, 'Ai calculat numărul de sub radical, dar n-ai mai scos radicalul.']]), hints: ['Radicalul unui produs de pătrate se desface în produs.', `√${a * a} = ?`, `Înmulțește ${a} cu ${b}.`] };
+        return { ...number(`<p>Calculează ${mm(`√(${a * a}·${b * b})`)}.</p>`, a * b, `<p>${mm(`√(${a * a}·${b * b}) = ${a}·${b} = ${a * b}`)}</p>`, [[a + b, 'Radicalii factorilor se înmulțesc, nu se adună.'], [a * a * b * b, 'Ai calculat numărul de sub radical, dar n-ai mai scos radicalul.']]), hints: ['Radicalul unui produs de pătrate se desface în produs.', `√${a * a} = ?`, `Înmulțește ${a} cu ${b}.`], help: { words: `Radicalul unui produs de pătrate e produsul radicalilor.`, life: `Un teren pătrat are aria ${a * a * b * b} m². Latura lui e ${a} · ${b} metri.`, steps: [`√${a * a} = ${a} și √${b * b} = ${b}.`, `Radicalul produsului = produsul radicalilor.`, `${a} · ${b}.`, `Rezultatul este ${a * b}.`] } };
       },
     },
     {
       id: 'pp-latura',
       make(rng) {
         const l = rng.int(6, 30);
-        return { ...number(`<p>Un teren pătrat are aria ${l * l} m². Cât are latura?</p>`, l, `<p>Latura este ${mm(`√${l * l} = ${l}`)} m.</p>`, [[(l * l) / 4, 'Împărțirea la 4 ar ajuta dacă ai avea perimetrul, nu aria.']], 'm'), hints: ['Aria pătratului = latura · latura.', 'Latura este radicalul ariei.', `Caută numărul cu pătratul ${l * l}.`] };
+        return { ...number(`<p>Un teren pătrat are aria ${l * l} m². Cât are latura?</p>`, l, `<p>Latura este ${mm(`√${l * l} = ${l}`)} m.</p>`, [[(l * l) / 4, 'Împărțirea la 4 ar ajuta dacă ai avea perimetrul, nu aria.']], 'm'), hints: ['Aria pătratului = latura · latura.', 'Latura este radicalul ariei.', `Caută numărul cu pătratul ${l * l}.`], help: { words: `Aria pătratului = latura · latura. Latura e radicalul ariei.`, life: `Pe un teren pătrat de ${l * l} m² pui un gard. Afli cât are fiecare latură.`, steps: [`Aria = l · l = ${l * l}.`, `Cauți numărul cu pătratul ${l * l}.`, `${l} · ${l} = ${l * l}.`, `Latura are ${l} m.`] } };
       },
     },
   ],

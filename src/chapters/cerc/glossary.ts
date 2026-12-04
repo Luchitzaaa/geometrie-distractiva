@@ -45,8 +45,8 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     title: 'arce cuprinse între coarde paralele',
     short: 'Cele două arce rămase între două coarde paralele, de o parte și de alta. Sunt egale.',
     long: 'Dacă AB ∥ CD și arcul AC are 70°, atunci și arcul BD are 70°.',
-    why: 'Secanta AD face cu cele două coarde unghiuri alterne interne egale, iar fiecare este jumătate din unul dintre arce.',
-    alt: 'Tai o pizza cu două linii paralele: bucățile de margine rotunjită din stânga și din dreapta dintre tăieturi sunt la fel de lungi.',
+    why: 'Secanta AD face cu cele două coarde unghiuri alterne interne egale. Fiecare e jumătate din unul dintre arce.',
+    alt: 'Tai o pizza cu două tăieturi paralele. Cele două margini rotunjite dintre tăieturi sunt la fel de lungi.',
     see: [at('coarde-egale-paralele')],
   },
   {
@@ -69,6 +69,15 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     see: [at('elementele-cercului')],
   },
   {
+    id: 'raport-a-b-c',
+    title: 'raport / în raportul a : b : c',
+    aliases: ['raport', 'în raportul', 'raportul'],
+    short: 'Arată câte părți egale are fiecare bucată. Spui „în raportul a : b : c” când bucățile au a, b și c părți egale.',
+    long: 'Trei arce în raportul 1 : 2 : 3 au 1, 2 și 3 părți egale, deci 6 părți în total.',
+    alt: 'O pizza tăiată în 6 felii egale. Eu iau 1 felie, tu iei 2, fratele 3. Feliile sunt în raportul 1 : 2 : 3.',
+    see: [at('elementele-cercului')],
+  },
+  {
     id: 'unghi-la-centru',
     title: 'unghi la centru',
     short: 'Unghi cu vârful în centrul cercului. Măsura lui este egală cu măsura arcului dintre laturi.',
@@ -82,7 +91,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     short: 'Unghi cu vârful pe cerc și laturile tăind cercul. Are jumătate din măsura arcului cuprins între laturi.',
     long: 'Dacă arcul AB cuprins între laturi are 100°, unghiul înscris APB are 50°.',
     why: 'Cu diametrul dus prin vârf apar triunghiuri isoscele, iar unghiul la centru iese dublu față de cel înscris.',
-    alt: 'Te uiți la o poartă stând pe un cerc care trece prin stâlpii ei: ochii tăi sunt vârful unghiului, iar el e pe cerc.',
+    alt: 'Privești o poartă de pe un cerc care trece prin stâlpii ei. Ochii tăi sunt vârful unghiului, deci vârful e pe cerc.',
     see: [at('unghiul-inscris')],
   },
   {

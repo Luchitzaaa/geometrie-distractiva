@@ -136,6 +136,7 @@ const exercises: ExerciseGen[] = [
           { value: b + h, msg: 'Aria se calculează cu înmulțire: baza ori înălțimea, împărțit la 2.' },
         ],
         hints: ['Aria triunghiului = baza · înălțimea : 2.', `Baza e ${b} cm, înălțimea ${h} cm.`, `${b} · ${h} : 2.`],
+        help: { words: `Aria triunghiului = baza · înălțimea : 2. Înălțimea e perpendiculară pe bază.`, life: `Un dreptunghi tăiat pe diagonală dă două triunghiuri. Fiecare e jumătate din dreptunghi.`, steps: [`Baza e ${b} cm, înălțimea ${h} cm.`, `Dreptunghiul cu aceleași măsuri: ${b} · ${h} = ${b * h}.`, `Triunghiul are jumătate: ${b * h} : 2.`, `Aria este ${num(ariaTriunghi(b, h))} cm².`] },
         explain: `<p>${calc(`${b} · ${h} : 2 = ${num(ariaTriunghi(b, h))} cm²`)}</p>`,
       };
     },
@@ -155,6 +156,7 @@ const exercises: ExerciseGen[] = [
           { value: (b * c) / 2, msg: 'Ipotenuza nu e înălțimea niciunei catete. Folosește cele două catete.' },
         ],
         hints: ['La triunghiul dreptunghic, o catetă e înălțimea dusă pe cealaltă.', 'Aria = catetă · catetă : 2.', `Ipotenuza de ${c} cm nu-ți trebuie aici.`],
+        help: { words: `Într-un triunghi dreptunghic, catetele sunt perpendiculare. Una e înălțimea pentru cealaltă.`, life: `Colțul unei foi de hârtie, tăiat drept. Cele două margini ale colțului sunt catetele.`, steps: [`Folosești catetele ${a} cm și ${b} cm.`, `Ipotenuza nu intră în calcul.`, `${a} · ${b} : 2 = ${ariaTriunghi(a, b)}.`, `Aria este ${ariaTriunghi(a, b)} cm².`] },
         explain: `<p>${calc(`${a} · ${b} : 2 = ${ariaTriunghi(a, b)} cm²`)}</p>`,
       };
     },
@@ -175,6 +177,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * S, msg: `${num(2 * S)} e baza ori înălțimea. Mai împarți la baza de ${b} cm.` },
         ],
         hints: ['Scrie formula: aria = BC · h : 2.', `${num(S)} = ${b} · h : 2, deci ${b} · h = ${num(2 * S)}.`, `h = ${num(2 * S)} : ${b}.`],
+        help: { words: `Cunoști aria și baza. Cauți înălțimea dusă pe acea bază.`, life: `Știi cât acoperă o pânză triunghiulară și cât e baza. Afli cât de înaltă e.`, steps: [`Aria · 2 = baza · înălțimea: ${num(S)} · 2 = ${num(2 * S)}.`, `${b} · h = ${num(2 * S)}.`, `h = ${num(2 * S)} : ${b}.`, `Înălțimea are ${h} cm.`] },
         explain: `<p>${calc(`${b} · h = 2 · ${num(S)} = ${num(2 * S)}`)}${calc(`h = ${num(2 * S)} : ${b} = ${h} cm`)}</p>`,
       };
     },

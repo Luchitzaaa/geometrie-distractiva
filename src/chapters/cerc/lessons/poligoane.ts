@@ -13,6 +13,7 @@ import { UNIT_PER_CM, num } from '../../../core/format';
 import { arcPath, bisectorPoint } from '../../../core/svg';
 import { calc } from '../../common';
 import { unghiCentralPoligon, unghiInteriorPoligon } from '../formulas';
+import { circFig } from '../kit';
 
 /** Vârfurile poligonului regulat cu n laturi, înscris în cercul (o, r); primul vârf jos-stânga. */
 export function regularPolygon(o: Pt, r: number, n: number, start = 90 + 180 / n): Pt[] {
@@ -126,6 +127,27 @@ const ex = {
 
 const NS = [3, 4, 5, 6, 8, 9, 10, 12];
 
+/** Poligon regulat cu n laturi înscris în cerc; opțional unghiul la centru al primei laturi și mărimi pe latură/rază. */
+const polyFig = (n: number, o: { central?: string; interior?: string; side?: string; radius?: string; emSide?: boolean; emRadius?: boolean; emCentral?: boolean } = {}) => {
+  const names = 'ABCDEFGHIJKL'.slice(0, n).split('');
+  const on: Record<string, number> = {};
+  names.forEach((nm, i) => (on[nm] = 90 + (i * 360) / n));
+  const segs = names.map((nm, i) => [nm, names[(i + 1) % n]] as [string, string]);
+  const radii: [string, string][] = o.central || o.radius ? [['O', 'A'], ['O', 'B']] : [];
+  return circFig({
+    on,
+    segs: [...segs, ...radii],
+    sides: [
+      ...(o.side ? [{ a: 'A', b: 'B', t: o.side, em: o.emSide }] : []),
+      ...(o.radius ? [{ a: 'O', b: 'A', t: o.radius, em: o.emRadius }] : []),
+    ],
+    angles: [
+      ...(o.central ? [{ v: 'O', a: 'B', b: 'A', t: o.central, em: o.emCentral }] : []),
+      ...(o.interior ? [{ v: 'B', a: 'C', b: 'A', t: o.interior, em: true }] : []),
+    ],
+  });
+};
+
 const exercises: ExerciseGen[] = [
   {
     id: 'pol-central',
@@ -133,13 +155,15 @@ const exercises: ExerciseGen[] = [
       const n = rng.pick(NS);
       return {
         type: 'numeric',
-        prompt: `<p>Un poligon regulat cu ${n} laturi e înscris într-un cerc. Cât are unghiul la centru corespunzător unei laturi?</p>`,
+        prompt: `<p>Un poligon regulat cu ${n} laturi e înscris într-un cerc. Cât are unghiul la centru care cuprinde o latură?</p>`,
+        figure: () => polyFig(n, { central: '?', emCentral: true }),
         answer: unghiCentralPoligon(n),
         unit: '°',
         mistakes: [
           { value: 180 / n, msg: 'Unghiurile la centru umplu tot cercul: 360°, nu 180°.' },
           { value: unghiInteriorPoligon(n), msg: 'Acesta e unghiul poligonului (din vârf). Unghiul la centru are vârful în O.' },
         ],
+        help: { words: `Poligonul regulat are laturile egale, deci cuprinde ${n} arce egale. Unghiul la centru stă între două raze duse la capetele unei laturi.`, life: `O pizza cu ${n} felii egale. Fiecare felie are același unghi la vârf.`, steps: [`Cele ${n} unghiuri la centru umplu tot cercul: 360°.`, `Sunt toate egale.`, `360° : ${n} = ${unghiCentralPoligon(n)}°.`] },
         hints: ['Laturile egale cuprind arce egale.', `Cele ${n} unghiuri la centru sunt egale și umplu cercul.`, `360° : ${n}.`],
         explain: `<p>${calc(`360° : ${n} = ${unghiCentralPoligon(n)}°`)}</p>`,
       };
@@ -152,12 +176,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Cât are fiecare unghi al unui poligon regulat cu ${n} laturi?</p>`,
+        figure: () => polyFig(Math.max(n, 3), { interior: '?' }),
         answer: unghiInteriorPoligon(n),
         unit: '°',
         mistakes: [
           { value: unghiCentralPoligon(n), msg: 'Acesta e unghiul la centru. Unghiul poligonului e 180° minus el.' },
           { value: (180 * n) / n, msg: 'Suma unghiurilor unui poligon cu n laturi e 180° · (n − 2), nu 180° · n.' },
         ],
+        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Cerem un singur unghi.`, life: `Un colț de cameră are 90°. Un poligon cu mai multe laturi are colțurile mai deschise.`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
         hints: [
           'Suma unghiurilor unui poligon convex cu n laturi e 180° · (n − 2).',
           `Pentru n = ${n}: 180° · ${n - 2} = ${180 * (n - 2)}°.`,
@@ -177,6 +203,7 @@ const exercises: ExerciseGen[] = [
         prompt: fromR
           ? `<p>Un hexagon regulat e înscris într-un cerc cu raza de ${R} cm. Cât e perimetrul hexagonului?</p>`
           : `<p>Un hexagon regulat are perimetrul de ${6 * R} cm. Cât e raza cercului în care e înscris?</p>`,
+        figure: () => polyFig(6, fromR ? { radius: `${R} cm` } : { radius: '?', emRadius: true }),
         answer: fromR ? 6 * R : R,
         unit: 'cm',
         mistakes: fromR
@@ -185,6 +212,7 @@ const exercises: ExerciseGen[] = [
               { value: R, msg: `${R} cm e o singură latură.` },
             ]
           : [{ value: 6 * R * 6, msg: 'Latura e perimetrul : 6, iar raza e egală cu latura.' }],
+        help: { words: `${fromR ? 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. La hexagonul regulat, latura e egală cu raza cercului.' : 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. Ni se dă perimetrul, cerem raza, care e egală cu latura.'}`, life: `${fromR ? 'Pui gard în jurul unui teren cu 6 laturi egale. Cât gard ai nevoie? Atât e perimetrul.' : 'Împarți gardul din jurul terenului în 6 bucăți egale. O bucată e o latură.'}`, steps: [`${fromR ? `La hexagonul regulat, latura e egală cu raza: ${R} cm.` : `Perimetrul e ${6 * R} cm, cu 6 laturi egale.`}`, `${fromR ? 'Are 6 laturi egale.' : `Latura: ${6 * R} : 6 = ${R} cm.`}`, `${fromR ? `P = 6 · ${R} = ${6 * R} cm.` : `La hexagonul regulat, latura e egală cu raza: ${R} cm.`}`] },
         hints: ['La hexagonul regulat, latura e egală cu raza cercului.', fromR ? `Latura = ${R} cm.` : `Latura = ${6 * R} : 6.`, fromR ? `P = 6 · ${R}.` : 'Raza = latura.'],
         explain: fromR ? `<p>${calc(`P = 6 · ${R} = ${6 * R} cm`)}</p>` : `<p>${calc(`l = ${6 * R} : 6 = ${R} cm = R`)}</p>`,
       };
@@ -200,6 +228,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un hexagon regulat e înscris într-un cerc cu raza de ${R} cm. Cât are latura lui?</p>`,
+        figure: () => polyFig(6, { radius: `${R} cm`, side: '?', emSide: true }),
         answer: R,
         unit: 'cm',
         mistakes: [{ value: 2 * R, msg: 'Latura hexagonului regulat e egală cu raza, nu cu diametrul.' }],
@@ -211,6 +240,7 @@ const quiz: QuestionGen[] = [
     id: 'pol-q-unghi6',
     make: () => ({
       type: 'numeric',
+      figure: () => polyFig(6, { interior: '?' }),
       prompt: '<p>Cât are fiecare unghi al hexagonului regulat? (în grade)</p>',
       answer: 120,
       unit: '°',
@@ -228,6 +258,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Cât are unghiul la centru al unui poligon regulat cu ${n} laturi?</p>`,
+        figure: () => polyFig(n, { central: '?', emCentral: true }),
         answer: 360 / n,
         unit: '°',
         mistakes: [{ value: 180 / n, msg: 'Tot cercul are 360°.' }],
@@ -239,6 +270,7 @@ const quiz: QuestionGen[] = [
     id: 'pol-q-patrat',
     make: () => ({
       type: 'choice',
+      figure: () => polyFig(4, { radius: 'R' }),
       prompt: '<p>Un pătrat e înscris într-un cerc cu raza <i>R</i>. Cât are latura pătratului?</p>',
       options: [
         { text: 'R√2', correct: true },

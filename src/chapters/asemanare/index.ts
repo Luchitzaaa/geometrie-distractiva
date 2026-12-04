@@ -139,7 +139,7 @@ const enLul: ExamGen = {
           label: 'b)',
           task: 'Calculează lungimea segmentului <i>MN</i>.',
           barem: [
-            { text: 'Scrie laturile corespunzătoare: <i>MN</i> îi corespunde lui <i>CB</i>', points: 1 },
+            { text: 'Scrie perechile de laturi omoloage: <i>MN</i> și <i>BC</i>', points: 1 },
             { text: calc(`MN/CB = ${s}/${p}`), points: 1 },
             { text: calc(`MN = ${mn} cm`), points: 1 },
           ],

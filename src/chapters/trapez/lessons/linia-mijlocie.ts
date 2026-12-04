@@ -343,6 +343,7 @@ const exercises: ExerciseGen[] = [
           `Adună bazele: ${n(B)} + ${n(b)} = ${n(B + b)}.`,
           `Acum împarte suma la 2: ${n(B + b)} : 2 = ?`,
         ],
+        help: { words: `Linia mijlocie unește mijloacele laturilor neparalele. Are media bazelor.`, life: `O bară la jumătatea înălțimii unui trapez. Lungimea ei e media celor două baze.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm.`, `Lm = (B + b) : 2.`, `${n(B + b)} : 2.`, `Lm = ${n(Lm)} cm.`] },
         explain: `<p>${calc(`Lm = (${n(B)} + ${n(b)}) : 2 = ${n(B + b)} : 2 = ${n(Lm)} cm`)}</p>`,
       };
     },
@@ -367,6 +368,7 @@ const exercises: ExerciseGen[] = [
           `Dacă jumătate din (B + b) e ${n(Lm)}, atunci B + b = 2 · ${n(Lm)} = ${n(2 * Lm)}.`,
           `Scade baza mare: ${n(2 * Lm)} − ${n(B)} = ?`,
         ],
+        help: { words: `Lm = (B + b) : 2. Cunoști linia mijlocie și baza mare.`, life: `Știi media a două baze și una dintre ele. Afli cealaltă.`, steps: [`B + b = 2 · ${n(Lm)} = ${n(2 * Lm)}.`, `b = ${n(2 * Lm)} − B.`, `b = ${n(2 * Lm)} − ${n(B)}.`, `Baza mică are ${n(b)} cm.`] },
         explain: `<p>${calc(`B + b = 2 · ${n(Lm)} = ${n(2 * Lm)}`)}${calc(`b = ${n(2 * Lm)} − ${n(B)} = ${n(b)} cm`)}</p>`,
       };
     },
@@ -394,6 +396,7 @@ const exercises: ExerciseGen[] = [
           `Deci B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)}.`,
           'Linia mijlocie e jumătate din suma bazelor.',
         ],
+        help: { words: `Perimetrul = B + b + cele două laturi neparalele. Lm = (B + b) : 2.`, life: `Un gard în jurul unui teren. Scazi laturile oblice și rămân bazele.`, steps: [`B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)}.`, `Lm = (B + b) : 2.`, `${n(B + b)} : 2.`, `Lm = ${n(Lm)} cm.`] },
         explain: `<p>${calc(`B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)} cm`)}${calc(`Lm = ${n(B + b)} : 2 = ${n(Lm)} cm`)}</p>`,
       };
     },

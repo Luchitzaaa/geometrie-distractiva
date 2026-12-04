@@ -77,6 +77,7 @@ describe('triunghi: explicații în straturi', () => {
       popups.popMediana(p),
       popups.popBazaArie(p),
       popups.popInaltime(p),
+      popups.popBisectoare(p),
     ];
     for (const e of all) {
       expect(wordCount(e.short), e.title).toBeLessThanOrEqual(SHORT_MAX_WORDS);

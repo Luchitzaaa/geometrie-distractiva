@@ -5,7 +5,7 @@ import { sketchFig } from '../../../core/sketchfig';
 import { pt, snap, clamp } from '../../../core/geometry';
 import { SQUARE, num } from '../../../core/format';
 import { calc, lenCm } from '../../common';
-import { CO } from '../kit';
+import { CO, circFig } from '../kit';
 import { lungimeCercPi, ariaCercPi } from '../formulas';
 
 const NS = [12, 16, 8, 20];
@@ -93,13 +93,21 @@ const proof: ProofDef = {
         },
         {
           text: 'Cu felii tot mai subțiri, figura seamănă tot mai mult cu un dreptunghi cu laturile π · <i>r</i> și <i>r</i>. Deci <b>aria discului = π · <i>r</i> · <i>r</i> = π · <i>r</i>²</b>.',
-          because: 'cu cât feliile sunt mai subțiri, cu atât figura se apropie mai mult de un dreptunghi; aria dreptunghiului e lungime · lățime',
+          because: 'feliile devin tot mai subțiri, deci figura seamănă tot mai bine cu un dreptunghi. Aria lui e lungime · lățime',
           apply: (s, an) => s.show(['form'], an),
         },
       ],
     };
   },
 };
+
+/** Cerc cu raza sau diametrul scris pe desen (și, când se cere, necunoscuta). */
+const radiusFig = (t: string, diameter = false, em = false) =>
+  circFig(
+    diameter
+      ? { on: { A: 180, B: 0 }, dashed: [['A', 'B']], sides: [{ a: 'A', b: 'B', t, em }] }
+      : { on: { A: 0 }, dashed: [['O', 'A']], sides: [{ a: 'O', b: 'A', t, em }] },
+  );
 
 const PI_HINT = '<p class="hand-note">Scrie doar numărul din fața lui π. De exemplu, pentru 10π scrii 10.</p>';
 
@@ -129,13 +137,15 @@ const exercises: ExerciseGen[] = [
       const r = rng.int(2, 25);
       return {
         type: 'numeric',
-        prompt: `<p>Un cerc are raza de ${r} cm. Cât e lungimea lui?</p>${PI_HINT}`,
+        prompt: `<p>Un cerc are raza de ${r} cm. Cât e lungimea cercului?</p>${PI_HINT}`,
+        figure: () => radiusFig(`${r} cm`),
         answer: lungimeCercPi(r),
         unit: 'π cm',
         mistakes: [
           { value: r * r, msg: 'πr² e aria. Lungimea cercului e 2πr.' },
           { value: r, msg: 'Lungimea e 2πr: ai uitat de 2.' },
         ],
+        help: { words: `Lungimea cercului e cât un fir pus pe marginea lui. Se calculează cu raza. Scrii doar numărul din fața lui π.`, life: `Înfășori o sfoară pe marginea unei farfurii. Lungimea sforii e lungimea cercului.`, steps: [`Formula: L = 2 · π · r.`, `Raza e ${r} cm.`, `L = 2 · π · ${r} = ${2 * r}π cm.`, `Scrii doar numărul din fața lui π: ${2 * r}.`] },
         hints: ['Lungimea cercului = 2 · π · r.', `2 · π · ${r}.`],
         explain: `<p>${calc(`L = 2 · π · ${r} = ${2 * r}π cm`)}</p>`,
       };
@@ -148,12 +158,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un disc are diametrul de ${2 * r} cm. Cât e aria lui?</p>${PI_HINT}`,
+        figure: () => radiusFig(`${2 * r} cm`, true),
         answer: ariaCercPi(r),
         unit: 'π cm²',
         mistakes: [
           { value: 4 * r * r, msg: 'În formulă intră raza, nu diametrul. Raza e jumătate din diametru.' },
           { value: 2 * r, msg: 'Aceasta e lungimea cercului (2πr). Aria e πr².' },
         ],
+        help: { words: `Aria discului arată cât loc ocupă suprafața din interiorul cercului. Raza e jumătate din diametru. Ni se dă diametrul.`, life: `O față de masă rotundă acoperă o parte din masă. Cât loc acoperă, atât e aria.`, steps: [`Diametrul e ${2 * r} cm, deci raza e ${2 * r} : 2 = ${r} cm.`, `Formula: A = π · r².`, `A = π · ${r}² = ${r * r}π cm².`, `Scrii doar numărul din fața lui π: ${r * r}.`] },
         hints: ['Aria discului = π · r².', `Raza = ${2 * r} : 2 = ${r} cm.`, `π · ${r}².`],
         explain: `<p>${calc(`r = ${r} cm`)}${calc(`A = π · ${r}² = ${r * r}π cm²`)}</p>`,
       };
@@ -166,12 +178,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Lungimea unui cerc e ${2 * r}π cm. Cât e aria discului?</p>${PI_HINT}`,
+        figure: () => radiusFig('r = ?', false, true),
         answer: r * r,
         unit: 'π cm²',
         mistakes: [
           { value: 4 * r * r, msg: `${2 * r} e diametrul, nu raza. Din 2πr = ${2 * r}π rezultă r = ${r}.` },
           { value: 2 * r, msg: 'Asta e lungimea. Aria cere întâi raza.' },
         ],
+        help: { words: `Lungimea cercului e cât un fir pus pe marginea lui. Aria discului e cât loc ocupă suprafața din interior. Din lungime afli raza, apoi aria.`, life: `Știi cât e sfoara din jurul farfuriei. Din ea afli raza, apoi cât loc ocupă farfuria.`, steps: [`Lungimea: 2πr = ${2 * r}π.`, `Împarți la 2π: r = ${r} cm.`, `A = π · ${r}² = ${r * r}π cm².`, `Scrii doar numărul din fața lui π: ${r * r}.`] },
         hints: ['Din lungime afli raza: 2πr = L.', `2πr = ${2 * r}π, deci r = ${r} cm.`, `A = π · ${r}².`],
         explain: `<p>${calc(`r = ${2 * r} : 2 = ${r} cm`)}${calc(`A = ${r * r}π cm²`)}</p>`,
       };
@@ -187,6 +201,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Raza unui cerc e ${r} cm. Cât e lungimea cercului?</p>${PI_HINT}`,
+        figure: () => radiusFig(`${r} cm`),
         answer: 2 * r,
         unit: 'π cm',
         mistakes: [{ value: r * r, msg: 'Acesta e coeficientul ariei. Lungimea e 2πr.' }],
@@ -201,6 +216,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Raza unui disc e ${r} cm. Cât e aria lui?</p>${PI_HINT}`,
+        figure: () => radiusFig(`${r} cm`),
         answer: r * r,
         unit: 'π cm²',
         mistakes: [{ value: 2 * r, msg: 'Acesta e coeficientul lungimii. Aria e πr².' }],
@@ -212,6 +228,7 @@ const quiz: QuestionGen[] = [
     id: 'cerc-q-pi',
     make: () => ({
       type: 'choice',
+      figure: () => radiusFig('d', true),
       prompt: '<p>Ce înseamnă numărul π ≈ 3,14?</p>',
       options: [
         { text: 'de câte ori e mai lung cercul decât diametrul', correct: true },

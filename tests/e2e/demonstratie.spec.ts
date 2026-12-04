@@ -38,6 +38,8 @@ test('pasul se aprinde în figură, iar textul alunecă între pași', async ({ 
   const next = proof.locator('.proof-controls .btn-main');
   await next.click(); // pasul 2: razele OA, OB
   await expect(proof.locator('.proof-stage svg line.em').first()).toBeAttached({ timeout: 4000 });
+  await expect(proof.locator('.proof-text .pf-n')).toHaveText('2. ', { timeout: 3000 });
+  await page.waitForTimeout(700);
   // animația: pe parcurs, textul are un transform sau o opacitate între 0 și 1
   await next.click();
   const mid = await proof.locator('.proof-text').evaluate(async (el) => {
@@ -51,13 +53,13 @@ test('pasul se aprinde în figură, iar textul alunecă între pași', async ({ 
 });
 
 for (const id of ['elementele-cercului', 'unghiul-inscris', 'coardele', 'coarde-egale-paralele', 'tangenta-la-cerc', 'poligoane-regulate']) {
-  test(`${id}: comutatorul „Varianta academică” arată teorema, ipoteza, concluzia și pașii`, async ({ page }) => {
+  test(`${id}: comutatorul „Ca în caiet” arată teorema, ipoteza, concluzia și pașii`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(`/#/cerc/${id}`);
     await scrollThrough(page);
     const proof = page.locator('#proof');
-    await proof.getByRole('button', { name: 'Varianta academică' }).click();
-    const acad = proof.locator('.school-proofs.academic');
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    const acad = proof.locator('.school-proofs');
     await expect(acad).toBeVisible();
     await expect(proof.locator('.proof').first()).toBeHidden();
     await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
@@ -105,8 +107,8 @@ for (const id of TRI.slice(1)) {
     await page.goto(`/#/triunghi/${id}`);
     await scrollThrough(page);
     const proof = page.locator('#proof');
-    await proof.getByRole('button', { name: 'Varianta academică' }).click();
-    const acad = proof.locator('.school-proofs.academic');
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    const acad = proof.locator('.school-proofs');
     await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
     expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(3);
   });
@@ -151,8 +153,8 @@ for (const [id, steps] of Object.entries(TRAP)) {
       await page.waitForTimeout(50);
     }
     expect(n).toBe(steps - 1);
-    await proof.getByRole('button', { name: 'Varianta academică' }).click();
-    const acad = proof.locator('.school-proofs.academic');
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    const acad = proof.locator('.school-proofs');
     await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
     expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(3);
     expect(errors).toEqual([]);
@@ -190,9 +192,9 @@ for (const [id, steps] of Object.entries(PAR)) {
     }
     expect(n).toBe(steps - 1);
     await proof.getByRole('button', { name: 'Ca în caiet' }).click();
-    expect(await proof.locator('.school-proofs:not(.academic) .sp-steps li').count()).toBeGreaterThanOrEqual(3);
-    await proof.getByRole('button', { name: 'Varianta academică' }).click();
-    const acad = proof.locator('.school-proofs.academic');
+    expect(await proof.locator('.school-proofs .sp-steps li').count()).toBeGreaterThanOrEqual(3);
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    const acad = proof.locator('.school-proofs');
     await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
     expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(3);
     expect(errors).toEqual([]);
@@ -230,9 +232,9 @@ for (const [chapter, id, steps] of DR_ROMB) {
     }
     expect(n).toBe(steps - 1);
     await proof.getByRole('button', { name: 'Ca în caiet' }).click();
-    expect(await proof.locator('.school-proofs:not(.academic) .sp-steps li').count()).toBeGreaterThanOrEqual(2);
-    await proof.getByRole('button', { name: 'Varianta academică' }).click();
-    const acad = proof.locator('.school-proofs.academic');
+    expect(await proof.locator('.school-proofs .sp-steps li').count()).toBeGreaterThanOrEqual(2);
+    await proof.getByRole('button', { name: 'Ca în caiet' }).click();
+    const acad = proof.locator('.school-proofs');
     await expect(acad.locator('.sp-teorema')).toContainText('Teoremă.');
     expect(await acad.locator('.sp-steps li').count()).toBeGreaterThanOrEqual(2);
     expect(errors).toEqual([]);

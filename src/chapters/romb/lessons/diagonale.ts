@@ -138,6 +138,7 @@ const exercises: ExerciseGen[] = [
           `Triunghiul AOB e dreptunghic în O, cu catetele ${a} cm și ${b} cm.`,
           `AB² = ${a}² + ${b}².`,
         ],
+        help: { words: `Diagonalele rombului sunt perpendiculare și se înjumătățesc. Formează triunghiuri dreptunghice.`, life: `Un zmeu cu bețe încrucișate. Marginea zmeului e ipotenuza.`, steps: [`AO = ${a} cm, BO = ${b} cm, unghiul în O e drept.`, `AB² = AO² + BO² = ${a * a} + ${b * b} = ${c * c}.`, `AB = √${c * c}.`, `Latura are ${c} cm.`] },
         explain: `<p>${calc(`AO = ${a}, BO = ${b}`)}${calc(`AB² = ${a * a} + ${b * b} = ${c * c}, AB = ${c} cm`)}</p>`,
       };
     },
@@ -157,6 +158,7 @@ const exercises: ExerciseGen[] = [
           { value: 90, msg: '90° are unghiul din O, dintre diagonale.' },
         ]),
         hints: ['Diagonala rombului e bisectoarea unghiului din care pleacă.', `∢BAO = ∢BAD : 2.`, `${A}° : 2.`],
+        help: { words: `Diagonala rombului e bisectoarea unghiului din care pleacă. Îl împarte în două părți egale.`, life: `Tai un unghi în două felii egale cu un cuțit drept.`, steps: [`Diagonala AC împarte ∢BAD în două.`, `∢BAO = ∢BAD : 2.`, `${A}° : 2.`, `∢BAO = ${A / 2}°.`] },
         explain: `<p>${calc(`∢BAO = ${A}° : 2 = ${A / 2}°`)}</p>`,
       };
     },
@@ -179,6 +181,7 @@ const exercises: ExerciseGen[] = [
           `∢BAO = ${A}° : 2 = ${A / 2}°.`,
           `∢ABO = 90° − ${A / 2}°.`,
         ],
+        help: { words: `În triunghiul AOB, unghiul din O e drept. Suma unghiurilor e 180°.`, life: `Un colț de 90° în mijlocul zmeului. Restul unghiurilor fac împreună 90°.`, steps: [`∢BAO = ${A}° : 2 = ${A / 2}°.`, `În triunghiul AOB, ∢O = 90°.`, `∢ABO = 90° − ${A / 2}°.`, `∢ABO = ${unghiABO(A)}°.`] },
         explain: `<p>${calc(`∢BAO = ${A / 2}°`)}${calc(`∢ABO = 90° − ${A / 2}° = ${unghiABO(A)}°`)}</p>`,
       };
     },

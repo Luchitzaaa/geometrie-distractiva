@@ -18,7 +18,7 @@ export const lungimeCercPi = (r: number): number => 2 * r;
 /** Aria discului = πr²: întoarce r². */
 export const ariaCercPi = (r: number): number => r * r;
 
-/** Poligon regulat cu n laturi: unghiul la centru corespunzător unei laturi. */
+/** Poligon regulat cu n laturi: unghiul la centru care cuprinde o latură. */
 export const unghiCentralPoligon = (n: number): number => 360 / n;
 /** Poligon regulat cu n laturi: fiecare unghi al lui. */
 export const unghiInteriorPoligon = (n: number): number => (180 * (n - 2)) / n;

@@ -20,6 +20,21 @@ const VARIANTS: [number, number][] = [
 ];
 
 const proof: ProofDef = {
+  hypothesis: `n = k² · b, cu k, b naturale (b > 0).`,
+  conclusion: `√n = k√b.`,
+  academic: [
+    {
+      title: 'Scoaterea factorilor',
+      teorema: `Dacă n = k² · b (k, b naturale), atunci √n = k√b.`,
+      ipoteza: `n = k² · b (k, b naturale, b > 0).`,
+      concluzie: `√n = k√b.`,
+      pasi: [
+        `k√b ≥ 0.`,
+        `(k√b)² = k² · (√b)² = k² · b = n.`,
+        `√n este singurul număr ≥ 0 cu pătratul n, deci √n = k√b. ∎`,
+      ],
+    },
+  ],
   intro: 'Arătăm pe un pătrat de ce √12 și 2√3 sunt același număr.',
   otherLabel: 'cu alte numere',
   build(variant) {
@@ -124,6 +139,7 @@ const exercises: ExerciseGen[] = [
           `${n} = ${a * a} · ${b}.`,
           `√(${a * a} · ${b}) = √${a * a} · √${b}. Cât e √${a * a}?`,
         ],
+        help: { words: `Cauți un pătrat perfect care îl împarte pe ${n}. Scoți rădăcina lui în fața radicalului.`, life: `Un teren pătrat de ${n} m². Latura lui nu e întreagă, dar poate fi scrisă simplu.`, steps: [`${n} = ${a * a} · ${b}.`, `√${n} = √${a * a} · √${b}.`, `√${a * a} = ${a}.`, `Răspuns: ${root(a, b)}.`] },
         explain: extractSteps(a, b),
       };
     },
@@ -145,6 +161,7 @@ const exercises: ExerciseGen[] = [
           mistake(root(k * a * a, b), `De sub radical iese √${a * a} = ${a}, nu ${a * a}.`),
         ],
         hints: [`Scoate întâi factorul din ${mm(`√${n}`)}, ca și cum ${k} n-ar fi acolo.`, `${n} = ${a * a} · ${b}, deci √${n} = ${a}√${b}.`, `Acum înmulțește: ${k} · ${a}.`],
+        help: { words: `Scoți factorul din radical. Apoi îl înmulțești cu numărul din fața radicalului.`, life: `Un teren pătrat, de ${k} ori mai mare. Fiecare latură se înmulțește cu ${k}.`, steps: [`${n} = ${a * a} · ${b}, deci √${n} = ${a}√${b}.`, `Înmulțești ${k} cu ${a}.`, `${k} · ${a} = ${k * a}.`, `Răspuns: ${root(k * a, b)}.`] },
         explain: `<p>${mm(`${k}√${n} = ${k}·${a}√${b} = ${root(k * a, b)}`)}</p>`,
       };
     },
@@ -165,6 +182,7 @@ const exercises: ExerciseGen[] = [
           mistake(`√${a * a + b}`, `${a * a} se înmulțește cu ${b}, nu se adună cu el.`),
         ],
         hints: ['Orice număr pozitiv se poate scrie ca radicalul pătratului lui.', `${a} = √${a * a}.`, `√${a * a} · √${b} = √(${a * a} · ${b}).`],
+        help: { words: `Orice număr pozitiv e radicalul pătratului lui. Îl bagi sub radical ca ${a}².`, life: `Un teren de latură ${a}. Aria lui e ${a}², apoi o înmulțești cu ${b}.`, steps: [`${a} = √${a * a}.`, `√${a * a} · √${b} = √(${a * a} · ${b}).`, `${a * a} · ${b} = ${n}.`, `Răspuns: √${n}.`] },
         explain: `<p>${mm(`${root(a, b)} = √(${a}²·${b}) = √${n}`)}</p>`,
       };
     },

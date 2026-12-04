@@ -11,6 +11,23 @@ import { slider, visual } from '../../numere-reale/kit';
 import { calc, paramOf, dragCut, cutStart, cutSketch, side, numQ, ex, choiceQ, link } from '../kit';
 
 const fundProof: ProofDef = {
+  hypothesis: `ΔABC; M ∈ (AB), N ∈ (AC), MN ∥ BC.`,
+  conclusion: `ΔAMN ∼ ΔABC, adică AM/AB = AN/AC = MN/BC și unghiurile sunt egale.`,
+  academic: [
+    {
+      title: 'Teorema fundamentală',
+      teorema: `O paralelă la o latură a unui triunghi, care taie celelalte două laturi, formează cu ele un triunghi asemenea cu cel dat.`,
+      ipoteza: `ΔABC; M ∈ (AB), N ∈ (AC); MN ∥ BC.`,
+      concluzie: `ΔAMN ∼ ΔABC.`,
+      pasi: [
+        `∢A este comun. MN ∥ BC cu secanta AB: ∢AMN ≡ ∢ABC (corespondente). Cu secanta AC: ∢ANM ≡ ∢ACB.`,
+        `Thales: AM/MB = AN/NC. Atunci (AM + MB)/AM = (AN + NC)/AN, adică AB/AM = AC/AN, deci AM/AB = AN/AC.`,
+        `Fie P ∈ BC cu NP ∥ AB (P ∈ (BC), fiindcă N ∈ (AC)). Thales în ΔABC cu NP ∥ AB: CN/CA = CP/CB. Rezultă AN/AC = 1 − CN/CA = 1 − CP/CB = BP/BC.`,
+        `MNPB are MN ∥ BP și NP ∥ MB, deci este paralelogram; MN = BP.`,
+        `Din pașii 2–4: AM/AB = AN/AC = BP/BC = MN/BC. Cu unghiurile congruente din pasul 1: ΔAMN ∼ ΔABC. ∎`,
+      ],
+    },
+  ],
   intro: 'Arătăm că triunghiurile AMN și ABC au unghiurile egale și laturile proporționale.',
   otherLabel: 'pe alt desen',
   build(variant) {
@@ -31,7 +48,7 @@ const fundProof: ProofDef = {
       scene: P.sc,
       steps: [
         { text: '<i>MN</i> ∥ <i>BC</i>. Unghiul <i>A</i> este comun, ∢<i>AMN</i> = ∢<i>ABC</i> și ∢<i>ANM</i> = ∢<i>ACB</i>.', why: 'Sunt unghiuri corespondente formate de paralele cu o secantă.', apply: (s2, a) => s2.show(['small', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN', 'aM', 'aB', 'aN', 'aC'], a) },
-        { text: 'Thales: <i>AM</i>/<i>AB</i> = <i>AN</i>/<i>AC</i>.', why: 'MN este paralelă cu BC.', apply: () => undefined },
+        { text: 'Thales: <i>AM</i>/<i>AB</i> = <i>AN</i>/<i>AC</i>.', why: 'Thales dă AM/MB = AN/NC. Din proporții derivate rezultă AM/AB = AN/AC.', apply: () => undefined },
         { text: 'Ducem <i>NP</i> ∥ <i>AB</i>. Thales: <i>BP</i>/<i>BC</i> = <i>AN</i>/<i>AC</i>.', why: 'Acum paralela este la latura AB.', apply: (s2, a) => s2.show(['NP', 'P-dot', 'P-lbl'], a) },
         { text: '<i>MNPB</i> e paralelogram, deci <i>MN</i> = <i>BP</i>.', why: 'Are laturile opuse paralele două câte două.', apply: (s2, a) => s2.show(['par'], a) },
         { text: `Așadar ${calc('AM/AB = AN/AC = MN/BC')} și <b>Δ<i>AMN</i> ∼ Δ<i>ABC</i></b>.`, why: 'Unghiuri egale și laturi proporționale: aceasta e definiția asemănării.', apply: () => undefined },
@@ -73,7 +90,7 @@ export const fundamentalaLesson: LessonDef = {
   short: 'MN ∥ BC ⇒ ΔAMN ∼ ΔABC',
   kind: 'full',
   scope: 'paralelă la o latură',
-  statement: `<p>Două triunghiuri sunt ${g('triunghiuri-asemenea', 'asemenea')} dacă au unghiurile respectiv egale și laturile corespunzătoare proporționale. Valoarea comună a rapoartelor e ${g('raport-asemanare', 'raportul de asemănare')}.</p>
+  statement: `<p>Două triunghiuri sunt ${g('triunghiuri-asemenea', 'asemenea')} dacă au unghiurile egale două câte două și laturile omoloage proporționale. Laturile omoloage sunt cele din fața unghiurilor egale. Valoarea comună a rapoartelor e ${g('raport-asemanare', 'raportul de asemănare')}.</p>
     <p><b>Teorema fundamentală:</b> o paralelă la o latură formează, cu celelalte două, un triunghi asemenea cu cel dat.</p>`,
   formula: 'ΔAMN ∼ ΔABC: AM/AB = AN/AC = MN/BC',
   margin: { statement: 'Scrie vârfurile în ordinea în care își corespund. Teorema rămâne adevărată și dacă paralela taie prelungirile laturilor (acest caz nu e cerut).', pitfalls: 'MN se compară cu BC, iar AM cu tot AB.' },
@@ -104,13 +121,13 @@ export const fundamentalaLesson: LessonDef = {
     problem: '<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = 6 cm, <i>AB</i> = 10 cm, <i>BC</i> = 15 cm. Află <i>MN</i>.</p>',
     figure: () => cutSketch([side('A', 'M', '6'), side('M', 'N', '?', true), side('B', 'C', '15')], 0.6),
     steps: ['Δ<i>AMN</i> ∼ Δ<i>ABC</i>.', `${calc('AM/AB = MN/BC, adică 6/10 = MN/15')}`, `${calc('MN = 6 · 15 : 10 = 9 cm')}`],
-    why: ['Teorema fundamentală: MN este paralelă cu BC.', 'Laturile corespunzătoare sunt proporționale.', 'Înmulțim în cruce.'],
+    why: ['Teorema fundamentală: MN este paralelă cu BC.', 'Laturile omoloage sunt proporționale.', 'Înmulțim în cruce.'],
     answer: 'Răspuns: <span class="mono">MN = 9 cm</span>.',
   },
   pitfalls: [
     {
       wrong: 'MN ∥ BC, AM = 6, MB = 4, BC = 15, deci MN = 15 · 6 : 4 = 22,5.',
-      why: 'MB nu este latură a niciunuia dintre cele două triunghiuri. Latura corespunzătoare lui AM este AB.',
+      why: 'MB nu este latură a niciunuia dintre cele două triunghiuri. Latura omoloagă lui AM este AB.',
       right: 'AB = 6 + 4 = 10, deci MN = 15 · 6 : 10 = 9.',
     },
     {
@@ -120,14 +137,14 @@ export const fundamentalaLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'tf-mn', make: (rng) => { const m = rng.int(2, 5); const t = m + rng.int(1, 5); const u = rng.int(1, 4); const w = rng.int(2, 5); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>AB</i> = ${t * u} cm, <i>BC</i> = ${t * w} cm. Cât are <i>MN</i>?</p>`, m * w, `<p>${calc(`MN = ${t * w} · ${m * u} : ${t * u} = ${m * w} cm`)}</p>`, [[t * w - (t - m) * u, 'Nu scădea rapoartele: înmulțește cu raportul AM/AB.']], 'cm', () => cutSketch([side('A', 'M', m * u), side('M', 'N', '?', true), side('B', 'C', t * w)], m / t)), 'Triunghiurile AMN și ABC sunt asemenea.', 'AM/AB = MN/BC.', 'Înmulțește în cruce.'); } },
-    { id: 'tf-mb', make: (rng) => { const m = rng.int(2, 5); const n = rng.int(1, 5); const u = rng.int(1, 4); const w = rng.int(2, 5); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>MN</i> = ${m * w} cm. Cât are <i>BC</i>?</p>`, (m + n) * w, `<p><i>AB</i> = ${(m + n) * u} cm, iar <i>BC</i> = ${(m + n) * w} cm.</p>`, [[n * w, 'Ai folosit MB. În raportul de asemănare intră AB.']]), 'Află întâi AB.', 'AM/AB = MN/BC.', 'Înmulțește în cruce.'); } },
-    { id: 'tf-perimetru', make: (rng) => { const k = rng.int(2, 5); const p = rng.int(4, 15); return ex(numQ(`<p>Δ<i>AMN</i> ∼ Δ<i>ABC</i> cu raportul <i>AM</i>/<i>AB</i> = 1/${k}. Perimetrul lui <i>ABC</i> este ${k * p} cm. Cât este perimetrul lui <i>AMN</i>?</p>`, p, `<p>Fiecare latură se împarte la ${k}, deci și suma lor: ${p} cm.</p>`, [[k * k * p, 'Triunghiul mic are perimetrul mai mic.']]), 'Toate laturile sunt în același raport.', 'Și perimetrele sunt în acel raport.', `Împarte la ${k}.`); } },
+    { id: 'tf-mn', make: (rng) => { const m = rng.int(2, 5); const t = m + rng.int(1, 5); const u = rng.int(1, 4); const w = rng.int(2, 5); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>AB</i> = ${t * u} cm, <i>BC</i> = ${t * w} cm. Cât are <i>MN</i>?</p>`, m * w, `<p>${calc(`MN = ${t * w} · ${m * u} : ${t * u} = ${m * w} cm`)}</p>`, [[t * w - (t - m) * u, 'Nu scădea rapoartele: înmulțește cu raportul AM/AB.']], 'cm', () => cutSketch([side('A', 'M', m * u), side('M', 'N', '?', true), side('B', 'C', t * w)], m / t)), 'Triunghiurile AMN și ABC sunt asemenea.', 'AM/AB = MN/BC.', 'Înmulțește în cruce.', { words: `Triunghiul AMN e asemenea cu ABC. Laturile lor sunt în același raport.`, life: `O poză mare și una mică din aceeași imagine. Toate laturile se micșorează la fel.`, steps: [`AM/AB = MN/BC.`, `${m * u}/${t * u} = MN/${t * w}.`, `MN = ${t * w} · ${m * u} : ${t * u}.`, `MN = ${m * w} cm.`] }); } },
+    { id: 'tf-mb', make: (rng) => { const m = rng.int(2, 5); const n = rng.int(1, 5); const u = rng.int(1, 4); const w = rng.int(2, 5); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>MN</i> = ${m * w} cm. Cât are <i>BC</i>?</p>`, (m + n) * w, `<p><i>AB</i> = ${(m + n) * u} cm, iar <i>BC</i> = ${(m + n) * w} cm.</p>`, [[n * w, 'Ai folosit MB. În raportul de asemănare intră AB.']]), 'Află întâi AB.', 'AM/AB = MN/BC.', 'Înmulțește în cruce.', { words: `Raportul de asemănare folosește AB, nu MB. Aflăm întâi AB.`, life: `O poză mare și una mică din aceeași imagine. Folosești latura întreagă.`, steps: [`AB = AM + MB = ${m * u} + ${n * u} = ${(m + n) * u} cm.`, `AM/AB = MN/BC.`, `BC = ${(m + n) * u} · ${m * w} : ${m * u}.`, `BC = ${(m + n) * w} cm.`] }); } },
+    { id: 'tf-perimetru', make: (rng) => { const k = rng.int(2, 5); const p = rng.int(4, 15); return ex(numQ(`<p>Δ<i>AMN</i> ∼ Δ<i>ABC</i> cu raportul <i>AM</i>/<i>AB</i> = 1/${k}. Perimetrul lui <i>ABC</i> este ${k * p} cm. Cât este perimetrul lui <i>AMN</i>?</p>`, p, `<p>Fiecare latură se împarte la ${k}, deci și suma lor: ${p} cm.</p>`, [[k * k * p, 'Triunghiul mic are perimetrul mai mic.']]), 'Toate laturile sunt în același raport.', 'Și perimetrele sunt în acel raport.', `Împarte la ${k}.`, { words: `Laturile sunt în raportul 1/${k}. Deci și perimetrele.`, life: `Poza mică are laturile de ${k} ori mai mici. Rama ei e de ${k} ori mai scurtă.`, steps: [`Fiecare latură se împarte la ${k}.`, `Și suma laturilor se împarte la ${k}.`, `${k * p} : ${k}.`, `Perimetrul lui AMN este ${p} cm.`] }); } },
   ],
   quiz: [
     { id: 'tf-q-def', make: () => choiceQ('<p>Triunghiurile asemenea au:</p>', 'unghiuri egale și laturi proporționale', [['laturi egale', 'Acelea sunt congruente.'], ['aceeași arie', 'Pot avea arii diferite.']], 'Aceeași formă, mărimi poate diferite.') },
     { id: 'tf-q-raport', make: (rng) => { const k = rng.int(2, 6); const a = rng.int(2, 9); return numQ(`<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = ${a} cm, <i>DE</i> = ${k * a} cm. De câte ori e mai mare <i>EF</i> decât <i>BC</i>?</p>`, k, `<p>${calc(`DE/AB = ${k}`)}</p>`, [[a, 'Se cere raportul, nu lungimea.']], ''); } },
-    { id: 'tf-q-cong', make: () => choiceQ('<p>Dacă raportul de asemănare este 1, triunghiurile sunt:</p>', 'congruente', [['isoscele', 'Forma lor poate fi oricare.'], ['dreptunghice', 'Nu rezultă un unghi drept.']], 'Laturile corespunzătoare sunt egale.') },
+    { id: 'tf-q-cong', make: () => choiceQ('<p>Dacă raportul de asemănare este 1, triunghiurile sunt:</p>', 'congruente', [['isoscele', 'Forma lor poate fi oricare.'], ['dreptunghice', 'Nu rezultă un unghi drept.']], 'Laturile omoloage sunt egale.') },
   ],
   lifeScene: shadow,
   links: { needs: [link('teorema-lui-thales', ': demonstrația o folosește de două ori.')], next: [link('criterii-de-asemanare', ': asemănare fără paralelă.')] },
@@ -136,6 +153,23 @@ export const fundamentalaLesson: LessonDef = {
 // ——— criterii ———
 
 const critProof: ProofDef = {
+  hypothesis: `ΔABC, ΔDEF; ∢A = ∢D, ∢B = ∢E.`,
+  conclusion: `ΔDEF ∼ ΔABC (criteriul UU).`,
+  academic: [
+    {
+      title: 'Criteriul UU',
+      teorema: `Dacă două triunghiuri au două unghiuri ale unuia egale cu două unghiuri ale celuilalt, ele sunt asemenea.`,
+      ipoteza: `ΔABC, ΔDEF; ∢A ≡ ∢D, ∢B ≡ ∢E.`,
+      concluzie: `ΔDEF ∼ ΔABC.`,
+      pasi: [
+        `Cazul DE < AB. Fie M ∈ (AB) cu AM = DE și N ∈ (AC) cu MN ∥ BC.`,
+        `Teorema fundamentală: ΔAMN ∼ ΔABC.`,
+        `În ΔAMN și ΔDEF: AM = DE, ∢A ≡ ∢D, ∢AMN ≡ ∢ABC ≡ ∢E (corespondente, MN ∥ BC). Rezultă ΔAMN ≡ ΔDEF (U.L.U.).`,
+        `Congruența păstrează unghiurile și laturile: ΔDEF ∼ ΔABC, cu același raport ca ΔAMN față de ΔABC.`,
+        `Cazul DE > AB: aplicăm pașii 1–4 cu rolurile inversate; ΔABC ∼ ΔDEF, deci și ΔDEF ∼ ΔABC (raportul e inversul). Cazul DE = AB: ΔABC ≡ ΔDEF (U.L.U.), deci asemenea cu raportul 1. ∎`,
+      ],
+    },
+  ],
   intro: 'Demonstrăm criteriul unghi-unghi: așezăm triunghiul mic peste cel mare.',
   otherLabel: 'pe alt desen',
   build(variant) {
@@ -203,7 +237,7 @@ export const criteriiLesson: LessonDef = {
   kind: 'full',
   scope: 'orice două triunghiuri',
   statement: `<p>Ca să arăți că două triunghiuri sunt asemenea, ajunge unul dintre ${g('criteriu-asemanare', 'criteriile de asemănare')}:</p>
-    <p><b>UU:</b> două unghiuri respectiv egale.<br><b>LUL:</b> două laturi proporționale și unghiul dintre ele egal.<br><b>LLL:</b> toate cele trei laturi proporționale.</p>
+    <p><b>UU:</b> două unghiuri ale unui triunghi egale cu două unghiuri ale celuilalt.<br><b>LUL:</b> două laturi proporționale și unghiul dintre ele egal.<br><b>LLL:</b> toate cele trei laturi proporționale.</p>
     <p>Mai jos demonstrăm criteriul UU. LUL și LLL sunt doar enunțate, fără demonstrație.</p>`,
   formula: 'UU · LUL · LLL',
   margin: { statement: 'La UU nu ai nevoie de nicio lungime.', pitfalls: 'La LUL, unghiul e între cele două laturi.' },
@@ -268,9 +302,9 @@ export const criteriiLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'cr-lll', make: (rng) => { const k = rng.int(2, 5); const a = rng.int(3, 6); const b = a + 1; const c = a + 2; return ex(numQ(`<p>Triunghiuri asemenea: unul cu laturile ${a}, ${b}, ${c} cm, celălalt cu cea mai mică latură ${k * a} cm. Cât are cea mai mare latură a lui?</p>`, k * c, `<p>Raportul este ${k}: ${k} · ${c} = ${k * c} cm.</p>`, [[c + (k - 1) * a, 'Laturile se înmulțesc cu același număr.']]), 'Află raportul din laturile mici.', `Raportul este ${k}.`, 'Înmulțește latura mare.'); } },
-    { id: 'cr-uu', make: (rng) => { const a = rng.int(35, 80); const b = rng.int(30, 70); return ex(numQ(`<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>. ∢<i>A</i> = ${a}° și ∢<i>B</i> = ${b}°. Cât are ∢<i>F</i>?</p>`, 180 - a - b, `<p>∢<i>F</i> = ∢<i>C</i> = 180° − ${a}° − ${b}° = ${180 - a - b}°.</p>`, [[a, 'F îi corespunde lui C, nu lui A.'], [a + b, 'Suma celor trei unghiuri e 180°.']], '°'), 'F corespunde lui C.', 'Suma unghiurilor e 180°.', 'Scade din 180°.'); } },
-    { id: 'cr-lul', make: (rng) => { const k = rng.int(2, 4); const x = rng.int(3, 8); const y = rng.int(3, 8); const z = rng.int(Math.max(2, Math.abs(x - y) + 1), x + y - 1); return ex(numQ(`<p>∢<i>A</i> = ∢<i>D</i>, <i>AB</i> = ${x}, <i>AC</i> = ${y}, <i>DE</i> = ${k * x}, <i>DF</i> = ${k * y} (cm). Dacă <i>BC</i> = ${z} cm, cât are <i>EF</i>?</p>`, k * z, `<p>LUL: raportul este ${k}, deci <i>EF</i> = ${k * z} cm.</p>`, [[z + (k - 1) * x, 'Se înmulțește cu raportul.']]), 'Compară laturile care mărginesc unghiurile egale.', 'Triunghiurile sunt asemenea (LUL).', 'Folosește același raport pentru a treia latură.'); } },
+    { id: 'cr-lll', make: (rng) => { const k = rng.int(2, 5); const a = rng.int(3, 6); const b = a + 1; const c = a + 2; return ex(numQ(`<p>Triunghiuri asemenea: unul cu laturile ${a}, ${b}, ${c} cm, celălalt cu cea mai mică latură ${k * a} cm. Cât are cea mai mare latură a lui?</p>`, k * c, `<p>Raportul este ${k}: ${k} · ${c} = ${k * c} cm.</p>`, [[c + (k - 1) * a, 'Laturile se înmulțesc cu același număr.']]), 'Află raportul din laturile mici.', `Raportul este ${k}.`, 'Înmulțește latura mare.', { words: `Dacă triunghiurile sunt asemenea, laturile se înmulțesc cu același număr.`, life: `O poză mărită de ${k} ori. Fiecare latură e de ${k} ori mai lungă.`, steps: [`Cea mai mică latură: ${a} → ${k * a}. Raportul e ${k}.`, `Cea mai mare latură: ${c} cm.`, `${k} · ${c}.`, `Cea mai mare latură are ${k * c} cm.`] }); } },
+    { id: 'cr-uu', make: (rng) => { const a = rng.int(35, 80); const b = rng.int(30, 70); return ex(numQ(`<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>. ∢<i>A</i> = ${a}° și ∢<i>B</i> = ${b}°. Cât are ∢<i>F</i>?</p>`, 180 - a - b, `<p>∢<i>F</i> = ∢<i>C</i> = 180° − ${a}° − ${b}° = ${180 - a - b}°.</p>`, [[a, 'F îi corespunde lui C, nu lui A.'], [a + b, 'Suma celor trei unghiuri e 180°.']], '°'), 'F corespunde lui C.', 'Suma unghiurilor e 180°.', 'Scade din 180°.', { words: `Triunghiurile asemenea au unghiurile egale. ∢F corespunde lui ∢C.`, life: `Două poze cu aceeași formă. Colțurile sunt la fel, doar laturile se schimbă.`, steps: [`Suma unghiurilor lui ABC e 180°.`, `∢C = 180° − ${a}° − ${b}°.`, `∢F = ∢C.`, `∢F = ${180 - a - b}°.`] }); } },
+    { id: 'cr-lul', make: (rng) => { const k = rng.int(2, 4); const x = rng.int(3, 8); const y = rng.int(3, 8); const z = rng.int(Math.max(2, Math.abs(x - y) + 1), x + y - 1); return ex(numQ(`<p>∢<i>A</i> = ∢<i>D</i>, <i>AB</i> = ${x}, <i>AC</i> = ${y}, <i>DE</i> = ${k * x}, <i>DF</i> = ${k * y} (cm). Dacă <i>BC</i> = ${z} cm, cât are <i>EF</i>?</p>`, k * z, `<p>LUL: raportul este ${k}, deci <i>EF</i> = ${k * z} cm.</p>`, [[z + (k - 1) * x, 'Se înmulțește cu raportul.']]), 'Compară laturile care mărginesc unghiurile egale.', 'Triunghiurile sunt asemenea (LUL).', 'Folosește același raport pentru a treia latură.', { words: `Triunghiurile cu două laturi proporționale și unghiul dintre ele egal sunt asemenea.`, life: `Două poze cu aceeași formă. Dacă două laturi se măresc la fel, și a treia.`, steps: [`Raportul laturilor: DE/AB = ${k * x}/${x} = ${k}.`, `Triunghiurile sunt asemenea (LUL).`, `EF = ${k} · BC = ${k} · ${z}.`, `EF = ${k * z} cm.`] }); } },
   ],
   quiz: [
     { id: 'cr-q-uu', make: (rng) => { const a = rng.int(40, 70); const b = rng.int(30, 60); return choiceQ(`<p>Un triunghi are unghiurile ${a}° și ${b}°, altul ${b}° și ${180 - a - b}°. Sunt asemenea?</p>`, 'da, UU', [['nu', 'Al treilea unghi al celui de-al doilea este ' + a + '°.'], ['nu se poate ști fără laturi', 'La UU nu ai nevoie de laturi.']], 'Au aceleași trei unghiuri.'); } },

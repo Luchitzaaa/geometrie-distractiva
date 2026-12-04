@@ -5,7 +5,7 @@ import { sketchFig } from '../../../core/sketchfig';
 import { pt, angleDeg } from '../../../core/geometry';
 import { arcPath, bisectorPoint } from '../../../core/svg';
 import { calc, arcWithout, arcWithoutD } from '../../common';
-import { CO, CR, at, dragOnCircle } from '../kit';
+import { CO, CR, at, dragOnCircle, circFig } from '../kit';
 import { unghiInscris } from '../formulas';
 import { cpt } from './elemente';
 
@@ -125,6 +125,7 @@ const inscSketch = (aDeg: number, cDeg: number, label: string, angle: string) =>
       { a: 'P', b: 'C', cls: 'ink-line' },
     ],
     angles: [{ v: 'P', a: 'A', b: 'C', t: angle, em: angle === '?' }],
+    hlArc: { from: aDeg, to: cDeg },
     dots: ['O', 'P', 'A', 'C'],
     notes: [{ at: cpt((aDeg + cDeg) / 2, r + 0.7), t: label, cls: 'lbl val small' }],
     w: 260,
@@ -132,7 +133,7 @@ const inscSketch = (aDeg: number, cDeg: number, label: string, angle: string) =>
 };
 
 const ex = {
-  problem: '<p>Punctele {pt:A}, {pt:P}, {pt:C} sunt pe un cerc, iar arcul {arc:AC} pe care nu stă {pt:P} are 100°. Cât are {ang:APC}? Dar un unghi înscris într-un semicerc?</p>',
+  problem: '<p>Punctele {pt:A}, {pt:P}, {pt:C} sunt pe un cerc, iar arcul {arc:AC} de pe partea opusă lui {pt:P} (colorat în figură) are 100°. Cât are {ang:APC}? Dar un unghi înscris într-un semicerc?</p>',
   figure: () => inscSketch(220, 320, '100°', '?'),
   steps: [
     `Unghiul înscris e jumătate din arc: ${calc(`∢APC = 100° : 2 = ${unghiInscris(100)}°`)}`,
@@ -149,7 +150,8 @@ const exercises: ExerciseGen[] = [
       const arc = 2 * rng.int(20, 170);
       return {
         type: 'numeric',
-        prompt: `<p>Punctele {pt:A}, {pt:B}, {pt:M} sunt pe un cerc. Arcul {arc:AB} pe care nu stă {pt:M} are ${arc}°. Cât are {ang:AMB}?</p>`,
+        prompt: `<p>Punctele {pt:A}, {pt:B}, {pt:M} sunt pe un cerc. Arcul {arc:AB} de pe partea opusă lui {pt:M} (colorat în figură) are ${arc}°. Cât are {ang:AMB}?</p>`,
+        figure: () => inscSketch(270 - arc / 2, 270 + arc / 2, `${arc}°`, '?'),
         answer: unghiInscris(arc),
         unit: '°',
         mistakes: [
@@ -157,6 +159,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * arc, msg: 'Unghiul înscris e jumătate din arc, nu dublul lui.' },
           { value: (360 - arc) / 2, msg: 'Ai luat arcul pe care stă M. Arcul cuprins între laturile unghiului e celălalt.' },
         ],
+        help: { words: `Punctul M e pe cerc, deci ∢AMB e unghi înscris. Arcul cuprins între laturile lui e arcul AB. M nu stă pe el. Aici are ${arc}°.`, life: `Stai pe marginea unei piste rotunde și privești o bucată din ea. Unghiul privirii tale are jumătate din măsura bucății văzute.`, steps: [`Arcul AB (fără M) are ${arc}°.`, `Unghiul înscris e jumătate din arcul cuprins între laturile lui.`, `∢AMB = ${arc}° : 2 = ${arc / 2}°.`] },
         hints: ['∢AMB are vârful pe cerc: e unghi înscris.', 'Unghiul înscris = arcul dintre laturile lui : 2.', `${arc}° : 2.`],
         explain: `<p>${calc(`∢AMB = ${arc}° : 2 = ${arc / 2}°`)}</p>`,
       };
@@ -169,12 +172,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Unghiul înscris {ang:APB} are ${u}°. Cât are arcul {arc:AB} cuprins între laturile lui?</p>`,
+        figure: () => inscSketch(270 - u, 270 + u, '?', `${u}°`),
         answer: 2 * u,
         unit: '°',
         mistakes: [
           { value: u / 2, msg: 'Arcul e dublul unghiului înscris, nu jumătatea.' },
           { value: u, msg: 'Arcul e egal cu unghiul la centru, nu cu cel înscris.' },
         ],
+        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Ni se dă unghiul, cerem arcul.`, life: `Ai doar jumătate dintr-o felie de tort, de ${u}°. Felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
         hints: ['Unghiul înscris = arcul : 2.', 'Deci arcul = 2 · unghiul înscris.', `2 · ${u}°.`],
         explain: `<p>${calc(`arcul AB = 2 · ${u}° = ${2 * u}°`)}</p>`,
       };
@@ -186,13 +191,23 @@ const exercises: ExerciseGen[] = [
       const u = 2 * rng.int(20, 85);
       return {
         type: 'numeric',
-        prompt: `<p>Pe cercul cu centrul {pt:O} sunt punctele {pt:A}, {pt:B}, {pt:M}, cu {ang:AOB} = ${u}°, iar {pt:M} nu e pe arcul mic {arc:AB}. Cât are {ang:AMB}?</p>`,
+        prompt: `<p>Pe cercul cu centrul {pt:O} sunt punctele {pt:A}, {pt:B}, {pt:M}, cu {ang:AOB} = ${u}°, iar {pt:M} e pe arcul mare {arc:AB}. Cât are {ang:AMB}?</p>`,
+        figure: () =>
+          circFig({
+            on: { A: 270 - u / 2, B: 270 + u / 2, M: 90 },
+            segs: [['O', 'A'], ['O', 'B'], ['M', 'A'], ['M', 'B']],
+            angles: [
+              { v: 'O', a: 'A', b: 'B', t: `${u}°` },
+              { v: 'M', a: 'A', b: 'B', t: '?', em: true },
+            ],
+          }),
         answer: u / 2,
         unit: '°',
         mistakes: [
           { value: u, msg: 'Unghiul înscris e jumătate din unghiul la centru care cuprinde același arc.' },
           { value: 2 * u, msg: 'Invers: unghiul înscris e mai mic, jumătate.' },
         ],
+        help: { words: `∢AOB are vârful în O, centrul cercului: e unghi la centru. ∢AMB are vârful M pe cerc: e unghi înscris. Amândouă privesc același arc AB.`, life: `Doi copii privesc aceeași bucată din marginea unei farfurii. Cel din mijloc o vede sub un unghi dublu. Cel de pe margine, sub jumătate din el.`, steps: [`Unghiul la centru are ${u}°, deci arcul AB are ${u}°.`, `Unghiul înscris AMB privește același arc, deci e jumătate din el.`, `∢AMB = ${u}° : 2 = ${u / 2}°.`] },
         hints: ['∢AOB e unghi la centru: arcul AB are tot ' + u + '°.', '∢AMB e unghi înscris în același arc.', `${u}° : 2.`],
         explain: `<p>${calc(`arcul AB = ${u}°`)}${calc(`∢AMB = ${u}° : 2 = ${u / 2}°`)}</p>`,
       };
@@ -208,7 +223,7 @@ const quiz: QuestionGen[] = [
       const a = 270 - arc / 2;
       return {
         type: 'numeric',
-        prompt: `<p>Arcul {arc:AC} (pe care nu stă {pt:P}) are ${arc}°. Cât are {ang:APC}?</p>`,
+        prompt: `<p>Arcul {arc:AC} de pe partea opusă lui {pt:P} (colorat în figură) are ${arc}°. Cât are {ang:APC}?</p>`,
         figure: () => inscSketch(a, a + arc, `${arc}°`, '?'),
         answer: arc / 2,
         unit: '°',
@@ -222,6 +237,12 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'numeric',
       prompt: '<p>{seg:AB} e diametru, iar {pt:M} e un punct pe cerc, diferit de {pt:A} și {pt:B}. Cât are {ang:AMB}?</p>',
+      figure: () =>
+        circFig({
+          on: { A: 180, B: 0, M: 70 },
+          segs: [['A', 'B'], ['M', 'A'], ['M', 'B']],
+          angles: [{ v: 'M', a: 'A', b: 'B', t: '?', em: true }],
+        }),
       answer: 90,
       unit: '°',
       mistakes: [
@@ -236,6 +257,15 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Punctele {pt:M} și {pt:N} sunt pe același arc al cercului, de aceeași parte a coardei {seg:AB}. Ce relație e între {ang:AMB} și {ang:ANB}?</p>',
+      figure: () =>
+        circFig({
+          on: { A: 215, B: 325, M: 75, N: 120 },
+          segs: [['M', 'A'], ['M', 'B'], ['N', 'A'], ['N', 'B']],
+          angles: [
+            { v: 'M', a: 'A', b: 'B' },
+            { v: 'N', a: 'A', b: 'B' },
+          ],
+        }),
       options: [
         { text: 'sunt egale', correct: true },
         { text: '∢AMB e dublul lui ∢ANB', why: 'Dublul ar fi unghiul la centru, nu alt unghi înscris.' },
@@ -284,7 +314,7 @@ export const inscrisLesson: LessonDef = {
         readout: (p) => {
           const arc = Math.round(arcWithout(p.O, p.A, p.B, p.P));
           return [
-            { label: 'arcul AB (fără P)', value: `${arc}°` },
+            { label: 'arcul AB de pe partea opusă lui P', value: `${arc}°` },
             { label: '∢APB', value: `${arc / 2}°`.replace('.', ','), em: true },
           ];
         },
@@ -304,8 +334,8 @@ export const inscrisLesson: LessonDef = {
       ipoteza: 'Unghiul înscris {ang:APC}, cu centrul {pt:O} pe o latură sau în afara unghiului.',
       concluzie: '{ang:APC} = arcul {arc:AC} : 2.',
       pasi: [
-        'Demonstrația de mai sus e făcută pentru cazul în care centrul e în interiorul unghiului; celelalte două cazuri se reduc la ea.',
-        'Centrul pe o latură: dacă {seg:PC} e diametru, {ang:APC} e chiar cazul din pașii 3 și 4 (triunghiul {tri:OAP} e isoscel, iar {ang:AOC} e exterior), deci {ang:APC} = arcul {arc:AC} : 2.',
+        'Demonstrația e făcută cu centrul în interiorul unghiului. Celelalte două cazuri se reduc la ea.',
+        'Centrul pe o latură: {seg:PC} e diametru. Atunci {ang:APC} e cazul din pașii 3 și 4 (triunghiul {tri:OAP} e isoscel, iar {ang:AOC} e exterior). Deci {ang:APC} = arcul {arc:AC} : 2.',
         'Centrul în afara unghiului: ducem diametrul {seg:PD}. Dacă {pt:A} e între {pt:D} și {pt:C} pe arc, {ang:APC} = {ang:DPC} − {ang:DPA}.',
         'Fiecare dintre ele e jumătate din arcul lui (cazul precedent), deci {ang:APC} = (arcul {arc:DC} − arcul {arc:DA}) : 2 = arcul {arc:AC} : 2.',
       ],
@@ -320,7 +350,7 @@ export const inscrisLesson: LessonDef = {
     },
     {
       wrong: 'P este pe arcul AB de 260°, deci ∢APB = 260° : 2 = 130°.',
-      why: 'Contează arcul dintre laturile unghiului, adică cel pe care nu stă P.',
+      why: 'Contează arcul dintre laturile unghiului, adică cel de pe partea opusă lui P.',
       right: 'Arcul cuprins are 360° − 260° = 100°, deci ∢APB = 50°.',
     },
     {

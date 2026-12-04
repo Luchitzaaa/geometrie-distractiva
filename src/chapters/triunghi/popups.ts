@@ -84,3 +84,18 @@ export const popInaltime = (p: Points): Explanation => {
     alt: 'Cât de sus stă vârful A față de dreapta pe care e baza, măsurat drept în jos.',
   };
 };
+
+/** Mediana din vârful isoscelului: și bisectoare, și înălțime. */
+export const popBisectoare = (p: Points): Explanation => {
+  const M = mid(p.B, p.C);
+  const ang = (Math.abs(Math.atan2(p.B.y - p.A.y, p.B.x - p.A.x) - Math.atan2(p.C.y - p.A.y, p.C.x - p.A.x)) * 180) / Math.PI;
+  const full = ang > 180 ? 360 - ang : ang;
+  const half = Math.round((full / 2) * 10) / 10;
+  return {
+    title: 'Bisectoarea AM',
+    live: `Acum: AM ${eqCm(lenCm(p.A, M))}, iar ∢BAM = ∢MAC = ${num(half)}°`,
+    short: 'Bisectoarea împarte unghiul A în două unghiuri egale. În triunghiul isoscel, AM e și mediană, și înălțime.',
+    long: `Unghiul A are ${num(Math.round(full * 10) / 10)}°. AM îl taie în două părți egale, de câte ${num(half)}° fiecare.`,
+    alt: 'Îndoaie triunghiul pe AM. Latura AB se suprapune peste AC, iar cele două jumătăți ale unghiului se suprapun și ele.',
+  };
+};

@@ -122,6 +122,7 @@ const exercises: ExerciseGen[] = [
           { value: B * hh, msg: 'Ai folosit doar baza mare. În formulă intră suma bazelor, împărțită la 2.' },
         ],
         hints: ['Care latură e perpendiculară pe baze?', `AD e chiar înălțimea, deci h = ${n(hh)}.`, `(${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ?`],
+        help: { words: `Trapezul dreptunghic are două unghiuri drepte. Latura AD e perpendiculară pe baze.`, life: `O rampă cu un perete drept. Peretele drept e înălțimea.`, steps: [`AD e perpendiculară pe baze, deci h = ${n(hh)} cm.`, `Aria = (B + b) · h : 2.`, `(${n(B)} + ${n(b)}) · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`h = AD = ${n(hh)}`)}${calc(`aria = (${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },
@@ -142,6 +143,7 @@ const exercises: ExerciseGen[] = [
           { value: t.h, msg: 'AD e înălțimea. BC e latura oblică, mai lungă.' },
         ],
         hints: ['Ducem CF ⊥ AB. Ce lungime are FB?', `FB = ${n(t.B)} − ${n(t.b)} = ${n(t.B - t.b)}, iar CF = AD = ${n(t.h)}.`, `BC² = ${n(t.h)}² + ${n(t.B - t.b)}².`],
+        help: { words: `Ducem CF perpendiculară pe AB. Se formează un triunghi dreptunghic CFB.`, life: `O rampă înclinată lângă un perete drept. Rampa e ipotenuza.`, steps: [`FB = ${n(t.B)} − ${n(t.b)} = ${n(t.B - t.b)}. CF = AD = ${n(t.h)}.`, `BC² = CF² + FB² = ${n(t.h * t.h)} + ${n((t.B - t.b) ** 2)}.`, `BC² = ${n(t.c * t.c)}.`, `BC = ${n(t.c)} cm.`] },
         explain: `<p>${calc(`BC² = ${n(t.h * t.h)} + ${n((t.B - t.b) ** 2)} = ${n(t.c * t.c)}, BC = ${n(t.c)} cm`)}</p>`,
       };
     },
@@ -165,6 +167,7 @@ const exercises: ExerciseGen[] = [
           `În triunghiul CFB: FB = ${n(t.B - t.b)}, BC = ${n(t.c)}, deci CF² = ${n(t.c)}² − ${n(t.B - t.b)}².`,
           `h = ${n(t.h)}. Acum aplică formula ariei.`,
         ],
+        help: { words: `Lipsește înălțimea. O afli din triunghiul dreptunghic CFB.`, life: `O rampă înclinată de ${n(t.c)} cm. Afli cât de sus urcă.`, steps: [`FB = ${n(t.B)} − ${n(t.b)} = ${n(t.B - t.b)}.`, `CF² = BC² − FB² = ${n(t.c * t.c)} − ${n((t.B - t.b) ** 2)} = ${n(t.h * t.h)}.`, `CF = h = ${n(t.h)}. Aria = (B + b) · h : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`h² = ${n(t.c * t.c)} − ${n((t.B - t.b) ** 2)} = ${n(t.h * t.h)}, h = ${n(t.h)}`)}${calc(`aria = (${n(t.B)} + ${n(t.b)}) · ${n(t.h)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },

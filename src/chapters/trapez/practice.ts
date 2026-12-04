@@ -423,7 +423,7 @@ const enLmLs: ExamGen = {
     const Lm = linieMijlocie(B, b);
     const Ls = segmentDiagonale(B, b);
     return {
-      prompt: `<p>În trapezul ABCD (AB ∥ CD), AB = ${n(B)} cm și CD = ${n(b)} cm. M și N sunt mijloacele laturilor AD și BC, iar dreapta MN intersectează diagonalele AC și BD în Q, respectiv P.</p>`,
+      prompt: `<p>În trapezul ABCD (AB ∥ CD), AB = ${n(B)} cm și CD = ${n(b)} cm. M și N sunt mijloacele laturilor AD și BC, iar dreapta MN intersectează diagonala AC în Q și diagonala BD în P.</p>`,
       figure: () => sketch({ kind: 'oarecare', B, b, h: Math.max(3, B / 3), midline: true, Ls: true, labels: { AB: `${n(B)} cm`, CD: `${n(b)} cm` } }),
       parts: [
         {

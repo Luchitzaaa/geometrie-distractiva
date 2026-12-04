@@ -131,6 +131,7 @@ const exercises: ExerciseGen[] = [
           { value: B + b, msg: 'Ai adunat bazele. Aici se scad, apoi se împarte la 2.' },
         ],
         hints: ['Formula seamănă cu cea a liniei mijlocii, dar cu minus.', `Scade bazele: ${n(B)} − ${n(b)} = ${n(B - b)}.`, 'Împarte rezultatul la 2.'],
+        help: { words: `Segmentul dintre mijloacele diagonalelor = (B − b) : 2. Se scad bazele.`, life: `Două bețe se încrucișează între baze. Mijloacele lor sunt mai aproape decât capetele.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm.`, `B − b = ${n(B - b)}.`, `Ls = (B − b) : 2.`, `Ls = ${n(Ls)} cm.`] },
         explain: `<p>${calc(`Ls = (${n(B)} − ${n(b)}) : 2 = ${n(Ls)} cm`)}</p>`,
       };
     },
@@ -156,6 +157,7 @@ const exercises: ExerciseGen[] = [
           'Adună-le: b se reduce cu −b.',
           `Lm + Ls = (B + b + B − b) : 2 = 2B : 2 = B. Deci B = ${n(Lm)} + ${n(Ls)}.`,
         ],
+        help: { words: `Lm = (B + b) : 2 și Ls = (B − b) : 2. Le aduni.`, life: `Media bazelor plus jumătate din diferență dă baza mare.`, steps: [`Lm + Ls = (B + b + B − b) : 2.`, `Termenii cu b se reduc.`, `Lm + Ls = B = ${n(Lm)} + ${n(Ls)}.`, `Baza mare are ${n(B)} cm.`] },
         explain: `<p>${calc(`B = Lm + Ls = ${n(Lm)} + ${n(Ls)} = ${n(B)} cm`)} (și <i>b</i> = Lm − Ls = ${n(b)} cm).</p>`,
       };
     },
@@ -180,6 +182,7 @@ const exercises: ExerciseGen[] = [
           `B − b = 2 · ${n(Ls)} = ${n(2 * Ls)}.`,
           `Deci b = ${n(B)} − ${n(2 * Ls)}.`,
         ],
+        help: { words: `Ls = (B − b) : 2. Cunoști Ls și baza mare B.`, life: `Știi cât se pierde între baze. Afli baza mică.`, steps: [`B − b = 2 · ${n(Ls)} = ${n(2 * Ls)}.`, `b = B − ${n(2 * Ls)}.`, `b = ${n(B)} − ${n(2 * Ls)}.`, `Baza mică are ${n(b)} cm.`] },
         explain: `<p>${calc(`B − b = 2 · ${n(Ls)} = ${n(2 * Ls)}`)}${calc(`b = ${n(B)} − ${n(2 * Ls)} = ${n(b)} cm`)}</p>`,
       };
     },

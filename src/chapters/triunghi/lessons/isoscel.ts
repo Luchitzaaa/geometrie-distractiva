@@ -142,6 +142,7 @@ const exercises: ExerciseGen[] = [
           { value: v / 2, msg: 'Ai împărțit ∢A la 2. Din 180° scazi ∢A, apoi împarți la 2.' },
         ],
         hints: ['Care sunt unghiurile egale? Cele de la baza BC.', `∢B + ∢C = 180° − ${v}°.`, `∢B = (180° − ${v}°) : 2.`],
+        help: { words: `AB = AC, deci baza e BC. Unghiurile de la bază, ∢B și ∢C, sunt egale.`, life: `Un acoperiș de casă: cele două pante se înclină la fel. Vârful e sus.`, steps: [`∢B + ∢C = 180° − ${v}° = ${180 - v}°.`, `∢B = ∢C, deci împarți la 2.`, `${180 - v}° : 2 = ${unghiBaza(v)}°.`, `∢B = ${unghiBaza(v)}°.`] },
         explain: `<p>${calc(`∢B = (180° − ${v}°) : 2 = ${unghiBaza(v)}°`)}</p>`,
       };
     },
@@ -160,6 +161,7 @@ const exercises: ExerciseGen[] = [
           { value: (180 - b) / 2, msg: 'Aici știi unghiul de la bază, nu pe cel din vârf. Scazi din 180° de două ori unghiul de la bază.' },
         ],
         hints: ['Triunghiul isoscel are două unghiuri egale: cele de la bază.', `Unghiurile de la bază au împreună 2 · ${b}° = ${2 * b}°.`, `180° − ${2 * b}°.`],
+        help: { words: `Unghiurile de la bază sunt egale. Împreună cu cel din vârf fac 180°.`, life: `Un acoperiș de casă: două pante egale și un vârf. Toate trei unghiurile fac 180°.`, steps: [`Cele două unghiuri de la bază fac 2 · ${b}° = ${2 * b}°.`, `Unghiul din vârf = 180° − ${2 * b}°.`, `180° − ${2 * b}° = ${unghiVarf(b)}°.`, `Unghiul din vârf are ${unghiVarf(b)}°.`] },
         explain: `<p>${calc(`180° − 2 · ${b}° = ${unghiVarf(b)}°`)}</p>`,
       };
     },
@@ -181,6 +183,7 @@ const exercises: ExerciseGen[] = [
           { value: (P - 2 * b), msg: 'Baza apare o singură dată în perimetru, nu de două ori.' },
         ],
         hints: ['Perimetrul = latura + latura + baza.', `Cele două laturi egale au împreună ${P} − ${b} cm.`, `Fiecare latură = (${P} − ${b}) : 2.`],
+        help: { words: `Perimetrul e suma laturilor. Scazi baza și rămân cele două laturi egale.`, life: `Un gard în jurul unui teren. Două laturi egale și una mai scurtă, baza.`, steps: [`Cele două laturi egale fac ${P} − ${b} = ${P - b} cm.`, `Sunt două laturi egale, deci împarți la 2.`, `${P - b} : 2 = ${l}.`, `Fiecare latură egală are ${l} cm.`] },
         explain: `<p>${calc(`${P} − ${b} = ${P - b} cm`)}${calc(`${P - b} : 2 = ${l} cm`)}</p>`,
       };
     },

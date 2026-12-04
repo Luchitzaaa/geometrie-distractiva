@@ -126,6 +126,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * d, msg: 'AO e jumătate din AC, nu dublul ei.' },
         ],
         hints: ['Ce face punctul O cu diagonala AC?', 'Diagonalele paralelogramului se înjumătățesc: O e mijlocul lui AC.', `AO = ${d} : 2.`],
+        help: { words: `Diagonalele paralelogramului se înjumătățesc. O e mijlocul lui AC.`, life: `Două bețe se încrucișează la mijloc. Fiecare e tăiat în două părți egale.`, steps: [`O e mijlocul diagonalei AC.`, `AO = AC : 2.`, `AO = ${d} : 2.`, `AO = ${num(d / 2)} cm.`] },
         explain: `<p>${calc(`AO = ${d} : 2 = ${num(d / 2)} cm`)}</p>`,
       };
     },
@@ -144,6 +145,7 @@ const exercises: ExerciseGen[] = [
           { value: od / 2, msg: 'Diagonala e mai lungă decât OD: e dublul lui.' },
         ],
         hints: ['O e mijlocul diagonalei BD.', 'BO = OD.', `BD = 2 · ${od}.`],
+        help: { words: `Diagonalele se înjumătățesc. O e mijlocul lui BD.`, life: `Două bețe se încrucișează la mijloc. Fiecare e tăiat în două părți egale.`, steps: [`O e mijlocul lui BD, deci BO = OD = ${od} cm.`, `BD = BO + OD.`, `BD = ${od} + ${od}.`, `BD = ${2 * od} cm.`] },
         explain: `<p>${calc(`BD = 2 · ${od} = ${2 * od} cm`)}</p>`,
       };
     },
@@ -166,6 +168,7 @@ const exercises: ExerciseGen[] = [
           { value: ac / 2 + bd / 2, msg: 'Ai uitat latura AB.' },
         ],
         hints: ['Laturile triunghiului AOB sunt AB, AO și BO.', `AO = ${ac} : 2 și BO = ${bd} : 2.`, `P = ${ab} + ${ac / 2} + ${bd / 2}.`],
+        help: { words: `Perimetrul triunghiului AOB e AB + AO + BO. O e mijlocul diagonalelor.`, life: `Ocolești triunghiul AOB pe jos. Aduni cele trei drumuri.`, steps: [`AO = ${ac} : 2 = ${ac / 2} cm.`, `BO = ${bd} : 2 = ${bd / 2} cm.`, `P = ${ab} + ${ac / 2} + ${bd / 2}.`, `P = ${ab + ac / 2 + bd / 2} cm.`] },
         explain: `<p>${calc(`AO = ${ac / 2} cm, BO = ${bd / 2} cm`)}${calc(`P = ${ab} + ${ac / 2} + ${bd / 2} = ${ab + ac / 2 + bd / 2} cm`)}</p>`,
       };
     },

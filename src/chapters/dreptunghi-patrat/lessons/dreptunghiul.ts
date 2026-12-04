@@ -125,6 +125,7 @@ const exercises: ExerciseGen[] = [
           { value: (L * l) / 2, msg: 'Fără împărțire la 2: aceea e aria unui triunghi, jumătate din dreptunghi.' },
         ]),
         hints: ['Aria dreptunghiului = lungimea · lățimea.', `${L} · ${l}.`],
+        help: { words: `Aria dreptunghiului = lungimea · lățimea. Aria măsoară suprafața.`, life: `Câte plăci de 1 cm pe 1 cm acoperă podeaua. Pe fiecare rând sunt ${L}, iar rândurile sunt ${l}.`, steps: [`Lungimea e ${L} cm, lățimea ${l} cm.`, `Aria = L · l.`, `${L} · ${l} = ${L * l}.`, `Aria este ${L * l} cm².`] },
         explain: `<p>${calc(`${L} · ${l} = ${L * l} cm²`)}</p>`,
       };
     },
@@ -145,6 +146,7 @@ const exercises: ExerciseGen[] = [
           { value: (2 * S) / L, msg: 'Nu se dublează aria: la dreptunghi nu există împărțire la 2.' },
         ]),
         hints: ['Aria = L · l.', `${S} = ${L} · l.`, `l = ${S} : ${L}.`],
+        help: { words: `Aria = L · l. Cunoști aria și lungimea, cauți lățimea.`, life: `Podeaua are plăci pătrate, ${S} în total. Pe un rând sunt ${L}. Afli câte rânduri sunt.`, steps: [`Aria = L · l, deci ${S} = ${L} · l.`, `l = aria : L.`, `l = ${S} : ${L}.`, `Lățimea are ${l} cm.`] },
         explain: `<p>${calc(`l = ${S} : ${L} = ${l} cm`)}</p>`,
       };
     },
@@ -166,6 +168,7 @@ const exercises: ExerciseGen[] = [
           { value: P / 2, msg: 'Acesta e semiperimetrul, adică L + l. Mai scazi lungimea.' },
         ]),
         hints: ['P = 2 · (L + l).', `L + l = ${P} : 2 = ${P / 2}.`, `l = ${P / 2} − ${L}.`],
+        help: { words: `Perimetrul = 2 · (L + l). Jumătate din perimetru e L + l.`, life: `Un gard în jurul unui teren dreptunghiular. Jumătate din gard e o lungime plus o lățime.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = L + l.`, `l = ${P / 2} − ${L}.`, `Lățimea are ${l} cm.`] },
         explain: `<p>${calc(`${P} : 2 = ${P / 2}`)}${calc(`l = ${P / 2} − ${L} = ${l} cm`)}</p>`,
       };
     },

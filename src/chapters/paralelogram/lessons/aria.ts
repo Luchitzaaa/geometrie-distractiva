@@ -124,6 +124,7 @@ const exercises: ExerciseGen[] = [
           { value: (b * h) / 2, msg: 'Fără împărțire la 2: aceea e formula triunghiului.' },
         ],
         hints: ['Aria paralelogramului = baza · înălțimea dusă pe ea.', `Baza e ${b} cm. Înălțimea pe ea are ${h} cm.`, `Latura de ${l} cm nu-ți trebuie.`],
+        help: { words: `Aria paralelogramului = baza · înălțimea dusă pe ea. Latura oblică nu intră în calcul.`, life: `Un covor în formă de paralelogram. Aria e cât un dreptunghi cu aceeași bază și înălțime.`, steps: [`Baza e ${b} cm, înălțimea pe ea ${h} cm.`, `Aria = baza · înălțimea.`, `${b} · ${h} = ${b * h}.`, `Aria este ${b * h} cm².`] },
         explain: `<p>${calc(`${b} · ${h} = ${b * h} cm²`)}</p>`,
       };
     },
@@ -144,6 +145,7 @@ const exercises: ExerciseGen[] = [
           { value: S - b, msg: 'Aria e un produs, nu o sumă: înălțimea = aria : bază.' },
         ],
         hints: ['Aria = AB · h.', `${S} = ${b} · h.`, `h = ${S} : ${b}.`],
+        help: { words: `Cunoști aria și baza. Cauți înălțimea dusă pe acea bază.`, life: `Știi cât acoperă un covor și cât e lat. Afli cât de înalt e.`, steps: [`Aria = AB · h, deci ${S} = ${b} · h.`, `h = aria : AB.`, `h = ${S} : ${b}.`, `Înălțimea are ${h} cm.`] },
         explain: `<p>${calc(`h = ${S} : ${b} = ${h} cm`)}</p>`,
       };
     },
@@ -167,6 +169,7 @@ const exercises: ExerciseGen[] = [
             { value: (ad * h1) / ab, msg: 'Ai inversat laturile. Aria = AB · h₁ = AD · h₂.' },
           ],
           hints: ['Calculează întâi aria, cu baza AB.', `Aria = ${ab} · ${h1} = ${ab * h1} cm².`, `Aceeași arie = AD · h₂, deci h₂ = ${ab * h1} : ${ad}.`],
+          help: { words: `Aria e aceeași, oricare latură o iei bază. Fiecare bază are înălțimea ei.`, life: `Același covor se poate așeza pe două laturi. Suprafața rămâne aceeași.`, steps: [`Aria = ${ab} · ${h1} = ${ab * h1} cm².`, `Cu baza AD: aria = ${ad} · h₂.`, `h₂ = ${ab * h1} : ${ad}.`, `h₂ = ${num(h2)} cm.`] },
           explain: `<p>${calc(`aria = ${ab} · ${h1} = ${ab * h1} cm²`)}${calc(`h₂ = ${ab * h1} : ${ad} = ${num(h2)} cm`)}</p>`,
         };
       }

@@ -18,7 +18,8 @@ test('quiz: greșeala „B + b fără :2” e recunoscută, iar progresul se sal
   await q.locator('input').fill(String(B + b));
   await q.getByRole('button', { name: 'Verifică' }).click();
   await expect(q.locator('.q-feedback.bad')).toContainText('n-ai împărțit la 2');
-  await expect(q.getByRole('button', { name: 'Arată rezolvarea' })).toBeVisible();
+  await expect(q.getByRole('button', { name: 'Arată rezolvarea' })).toHaveCount(0);
+  await expect(q.locator('.q-solution')).toBeHidden();
 
   // acum corect, scris cu virgulă
   await q.locator('input').fill(String((B + b) / 2).replace('.', ','));

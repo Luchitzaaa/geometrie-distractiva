@@ -145,6 +145,7 @@ const exercises: ExerciseGen[] = [
           { value: a * a + b * b, msg: `${a * a + b * b} e BC². Mai trebuie extras radicalul.` },
         ],
         hints: ['BC e ipotenuza, opusă unghiului drept.', 'BC² = AB² + AC².', `BC² = ${a * a} + ${b * b} = ${a * a + b * b}.`],
+        help: { words: `Ipotenuza e latura opusă unghiului drept, cea mai lungă. Pitagora: ipotenuza² = cateta² + cateta².`, life: `O scară sprijinită de un perete. Peretele și podeaua fac 90°. Scara e ipotenuza.`, steps: [`BC² = AB² + AC² = ${a}² + ${b}².`, `BC² = ${a * a} + ${b * b} = ${c * c}.`, `BC = √${c * c}.`, `BC = ${c} cm.`] },
         explain: `<p>${calc(`BC² = ${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c}`)}${calc(`BC = √${c * c} = ${c} cm`)}</p>`,
       };
     },
@@ -164,6 +165,7 @@ const exercises: ExerciseGen[] = [
           { value: Math.sqrt(c * c + a * a), msg: 'Ai adunat pătratele. Când cauți o catetă, din ipotenuză² scazi cealaltă catetă².' },
         ],
         hints: ['Care latură e ipotenuza? Cea opusă unghiului drept: BC.', 'AB² + AC² = BC², deci AC² = BC² − AB².', `AC² = ${c * c} − ${a * a}.`],
+        help: { words: `Pitagora: ipotenuza² = cateta² + cateta². Știi ipotenuza și o catetă, deci scazi.`, life: `O scară de jucărie, de ${c} cm, stă lângă un perete. Afli cât de sus ajunge.`, steps: [`AC² = BC² − AB² = ${c}² − ${a}².`, `AC² = ${c * c} − ${a * a} = ${b * b}.`, `AC = √${b * b}.`, `AC = ${b} cm.`] },
         explain: `<p>${calc(`AC² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b}`)}${calc(`AC = √${b * b} = ${b} cm`)}</p>`,
       };
     },
@@ -187,6 +189,7 @@ const exercises: ExerciseGen[] = [
           `Triunghiul ABM e dreptunghic în M, cu ipotenuza AB = ${l} și cateta BM = ${p}.`,
           `AM² = ${l}² − ${p}².`,
         ],
+        help: { words: `Înălțimea din A cade în mijlocul bazei BC. Se formează două triunghiuri dreptunghice.`, life: `Un acoperiș în două ape. Înălțimea îl taie în două triunghiuri dreptunghice egale.`, steps: [`Triunghiul e isoscel, deci AM e mediană. BM = ${2 * p} : 2 = ${p} cm.`, `În triunghiul ABM: AM² = ${l}² − ${p}².`, `AM² = ${l * l} − ${p * p} = ${h * h}.`, `AM = ${h} cm.`] },
         explain: `<p><i>BM</i> = ${2 * p} : 2 = ${p} cm. ${calc(`AM² = ${l}² − ${p}² = ${l * l} − ${p * p} = ${h * h}`)}${calc(`AM = ${h} cm`)}</p>`,
       };
     },

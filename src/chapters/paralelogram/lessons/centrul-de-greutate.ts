@@ -244,6 +244,7 @@ export const centrulDeGreutateLesson: LessonDef = {
             { value: 1.5 * k, msg: 'G nu e la mijlocul medianei.' },
           ],
           hints: ['G împarte mediana în trei părți egale.', `O parte are ${k} cm.`, 'AG are două părți.'],
+          help: { words: `G împarte mediana în 3 părți egale. AG are 2 părți, iar GD are 1.`, life: `O riglă tăiată în trei bucăți egale. Punctul G e după două bucăți.`, steps: [`Mediana are ${3 * k} cm.`, `O parte = ${3 * k} : 3 = ${k} cm.`, `AG are 2 părți: 2 · ${k}.`, `AG = ${2 * k} cm.`] },
           explain: `<p>${calc(`AG = ⅔ · ${3 * k} = ${2 * k} cm`)}</p>`,
         };
       },
@@ -262,6 +263,7 @@ export const centrulDeGreutateLesson: LessonDef = {
             { value: 1.5 * k, msg: 'Mediana e de trei ori GD.' },
           ],
           hints: ['GD e o treime din mediană.', `AG = 2 · ${k}.`, 'Adună cele două bucăți.'],
+          help: { words: `GD e o treime din mediană. Mediana are trei astfel de părți.`, life: `O riglă din trei bucăți egale. Cunoști o bucată.`, steps: [`GD = ${k} cm e o treime din mediană.`, `Mediana = 3 · GD.`, `3 · ${k}.`, `Mediana are ${3 * k} cm.`] },
           explain: `<p>${calc(`AD = 3 · ${k} = ${3 * k} cm`)}</p>`,
         };
       },
@@ -280,6 +282,7 @@ export const centrulDeGreutateLesson: LessonDef = {
             { value: 2 * k, msg: 'GD nu e egală cu AG.' },
           ],
           hints: ['AG = 2 · GD.', `${2 * k} = 2 · GD.`, 'Împarte la 2.'],
+          help: { words: `AG e de două ori GD. G e centrul de greutate.`, life: `O riglă din trei bucăți egale. AG are două, GD una.`, steps: [`AG = 2 · GD.`, `${2 * k} = 2 · GD.`, `GD = ${2 * k} : 2.`, `GD = ${k} cm.`] },
           explain: `<p>${calc(`GD = ${2 * k} : 2 = ${k} cm`)}</p>`,
         };
       },

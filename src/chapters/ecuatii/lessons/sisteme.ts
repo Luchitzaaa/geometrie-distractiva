@@ -1,10 +1,12 @@
 // Sisteme de două ecuații cu două necunoscute: substituție și reducere; probleme rezolvate cu ecuații.
 import { cuNumar } from '../../../core/format';
-import type { LessonDef, QuestionGen, ExerciseGen, LifeScene } from '../../../core/types';
+import type { LessonDef, QuestionGen, ExerciseGen, LifeScene, HelpLayers, ProofDef } from '../../../core/types';
 import { h, rich } from '../../../core/dom';
 import { g } from '../../../core/glossary';
 import { mm, calc, choice, expr, slider, visual, linesProof } from '../../numere-reale/kit';
 import { lin, system, sysHtml, type Sys } from '../generators';
+
+const withMeta = (p: ProofDef, extra: Partial<ProofDef>): ProofDef => ({ ...p, ...extra });
 
 /** Verifică o pereche în ambele ecuații (pentru desen și teste). */
 export const holds = (s: Sys, x: number, y: number): [boolean, boolean] => [s.a1 * x + s.b1 * y === s.c1, s.a2 * x + s.b2 * y === s.c2];
@@ -32,7 +34,7 @@ function pairExplore(s: Sys) {
 }
 
 /** Un exercițiu cu sistem: răspunsul se dă separat pentru x și pentru y (printr-un calcul cerut). */
-function sysExercise(id: string, shape: 'substitution' | 'reduction' | 'general', ask: 'x' | 'y' | 'sum', hints: (s: Sys) => string[]): ExerciseGen {
+function sysExercise(id: string, shape: 'substitution' | 'reduction' | 'general', ask: 'x' | 'y' | 'sum', hints: (s: Sys) => string[], help?: (s: Sys) => HelpLayers): ExerciseGen {
   return {
     id,
     make(rng) {
@@ -55,6 +57,7 @@ function sysExercise(id: string, shape: 'substitution' | 'reduction' | 'general'
           'any',
         ),
         hints: hints(s),
+        ...(help ? { help: help(s) } : {}),
       };
     },
   };
@@ -96,15 +99,32 @@ export const substitutieLesson: LessonDef = {
   formula: `${mm('y = c − ax')}, apoi înlocuiești în a doua ecuație`,
   margin: { statement: 'Alege necunoscuta care are coeficientul 1 sau −1: ies calcule fără fracții.', pitfalls: 'La înlocuire pune paranteze.' },
   explore: { title: 'Caută perechea', intro: 'Mută <i>x</i> și <i>y</i> până când ambele ecuații devin adevărate.', mount: pairExplore(SYS_SUB) },
-  proof: linesProof('Rezolvăm un sistem și vedem de ce fiecare pas păstrează soluțiile.', [
+  proof: withMeta(linesProof('Rezolvăm un sistem și vedem de ce fiecare pas păstrează soluțiile.', [
     [
       { show: '2x + y = 11,  3x − 2y = 6', text: 'Sistemul de rezolvat.', why: 'Soluția trebuie să verifice ambele egalități.' },
       { show: 'y = 11 − 2x', text: 'Din prima ecuație scoatem y.', why: 'Scădem 2x din ambii membri: egalitate echivalentă.' },
       { show: '3x − 2(11 − 2x) = 6', text: 'Îl înlocuim pe y în a doua.', why: 'Pentru o soluție, y și 11 − 2x sunt același număr.' },
-      { show: '7x − 22 = 6, deci x = 4', text: 'Rămâne o ecuație cu o necunoscută.', why: 'Desfacem paranteza și rezolvăm.' },
+      { show: '7x − 22 = 6, deci 7x = 28, deci x = 4', text: 'Rămâne o ecuație cu o necunoscută.', why: 'Desfacem paranteza și rezolvăm.' },
       { show: 'y = 11 − 2·4 = 3', text: 'Revenim la y. Soluția: (4; 3).', why: 'Folosim relația de la pasul 2. Verificare: 3·4 − 2·3 = 6.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `${mm('2x + y = 11')} și ${mm('3x − 2y = 6')}.`,
+  conclusion: `${mm('x = 4')}, ${mm('y = 3')}, deci S = {(4; 3)}.`,
+  academic: [
+    {
+      title: 'Metoda substituției',
+      teorema: `Sistemul {y = f(x); E(x, y) = 0} este echivalent cu {y = f(x); E(x, f(x)) = 0}.`,
+      ipoteza: `(x₀; y₀) verifică ${mm('2x + y = 11')} și ${mm('3x − 2y = 6')}.`,
+      concluzie: `y₀ = 11 − 2x₀, apoi 3x₀ − 2(11 − 2x₀) = 6, deci x₀ = 4 și y₀ = 3.`,
+      pasi: [
+        `Din 2x₀ + y₀ = 11 rezultă y₀ = 11 − 2x₀.`,
+        `Dacă y₀ = 11 − 2x₀, atunci 3x₀ − 2y₀ = 3x₀ − 2(11 − 2x₀): cele două numere sunt egale.`,
+        `A doua ecuație devine o ecuație doar în x: 7x − 22 = 6, deci 7x = 28, deci x₀ = 4.`,
+        `Reciproc: pentru x₀ = 4 și y₀ = 11 − 2·4 = 3, ambele ecuații sunt adevărate.`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: `<p>Rezolvă sistemul ${mm('x + 3y = 10')}, ${mm('2x − y = 6')}.</p>`,
     steps: [`Din prima: ${calc('x = 10 − 3y')}`, `Înlocuim în a doua: ${calc('2(10 − 3y) − y = 6')}`, `Calculăm: ${calc('20 − 7y = 6, deci y = 2')}`, `Atunci ${calc('x = 10 − 3·2 = 4')}`],
@@ -116,9 +136,9 @@ export const substitutieLesson: LessonDef = {
     { wrong: 'soluția este x = 4', right: 'soluția este perechea (4; 2)', why: 'Un sistem cu două necunoscute are ca soluție o pereche.' },
   ],
   exercises: [
-    sysExercise('sub-x', 'substitution', 'x', (s) => [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, 'Înlocuiește în a doua.', 'Desfă paranteza și rezolvă pentru x.']),
-    sysExercise('sub-y', 'substitution', 'y', (s) => [`Scoate y din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, 'Rezolvă întâi pentru x.', 'Apoi calculează y din relația scoasă.']),
-    sysExercise('sub-suma', 'substitution', 'sum', () => ['Rezolvă sistemul prin substituție.', 'Află x, apoi y.', 'Adună cele două valori.']),
+    sysExercise('sub-x', 'substitution', 'x', (s) => [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, 'Înlocuiește în a doua.', 'Desfă paranteza și rezolvă pentru x.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim substituția.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, `Înlocuiești y în a doua ecuație.`, `Rezolvi ecuația pentru x.`, `x = ${s.x}.`] })),
+    sysExercise('sub-y', 'substitution', 'y', (s) => [`Scoate y din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, 'Rezolvă întâi pentru x.', 'Apoi calculează y din relația scoasă.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim substituția.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, `Înlocuiești în a doua și afli x = ${s.x}.`, `Revii la relația pentru y.`, `y = ${s.y}.`] })),
+    sysExercise('sub-suma', 'substitution', 'sum', () => ['Rezolvă sistemul prin substituție.', 'Află x, apoi y.', 'Adună cele două valori.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Cerem suma x + y.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Rezolvi sistemul prin substituție.`, `Afli x = ${s.x}.`, `Afli y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
   ],
   quiz: [
     sysChoice('sub-q-pereche', 'substitution'),
@@ -142,15 +162,32 @@ export const reducereLesson: LessonDef = {
   formula: `${mm('A = B')} și ${mm('C = D')} ⇒ ${mm('A + C = B + D')}`,
   margin: { statement: 'Cauți necunoscuta ai cărei coeficienți se fac ușor opuși.', pitfalls: 'Înmulțești ambii membri ai ecuației, nu doar o parte.' },
   explore: { title: 'Caută perechea', intro: 'Mută <i>x</i> și <i>y</i> până când ambele ecuații sunt adevărate. Apoi vezi cât de repede o găsești prin reducere.', mount: pairExplore(SYS_RED) },
-  proof: linesProof('Adunăm două egalități adevărate și obținem tot una adevărată.', [
+  proof: withMeta(linesProof('Adunăm două egalități adevărate și obținem tot una adevărată.', [
     [
       { show: '3x + 2y = 16', text: 'Prima ecuație.', why: 'O notăm (1).' },
       { show: 'x − 2y = 0', text: 'A doua ecuație.', why: 'Coeficienții lui y sunt opuși: 2 și −2.' },
       { show: '4x + 0y = 16', text: 'Adunăm membru cu membru.', why: 'La numere egale adunăm numere egale, deci sumele sunt egale.' },
       { show: 'x = 4', text: 'Împărțim la 4.', why: 'y a dispărut și a rămas o ecuație cu o necunoscută.' },
-      { show: '4 − 2y = 0, deci y = 2', text: 'Înlocuim în a doua. Soluția: (4; 2).', why: 'Verificare în prima: 12 + 4 = 16.' },
+      { show: '4 − 2y = 0, deci y = 2', text: 'Înlocuim în a doua. Soluția: (4; 2).', why: 'Rămâne o ecuație doar în y, fiindcă x = 4 e deja aflat. Verificare în prima: 3·4 + 2·2 = 16.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `${mm('3x + 2y = 16')} (1) și ${mm('x − 2y = 0')} (2).`,
+  conclusion: `${mm('x = 4')}, ${mm('y = 2')}, deci S = {(4; 2)}.`,
+  academic: [
+    {
+      title: 'Metoda reducerii',
+      teorema: `Dacă A = B și C = D (numere), atunci A + C = B + D.`,
+      ipoteza: `3x₀ + 2y₀ = 16 și x₀ − 2y₀ = 0.`,
+      concluzie: `4x₀ = 16, deci x₀ = 4, apoi y₀ = 2.`,
+      pasi: [
+        `Adunăm membru cu membru: (3x₀ + 2y₀) + (x₀ − 2y₀) = 16 + 0, adică 4x₀ = 16.`,
+        `Deci x₀ = 4. Din x₀ − 2y₀ = 0 rezultă 4 − 2y₀ = 0, deci y₀ = 2.`,
+        `Suma (1) + (2) e o consecință. Dar (2) se reface scăzând (1) din sumă. Deci sistemul e echivalent cu {(1); 4x = 16}.`,
+        `Verificare: 3·4 + 2·2 = 16 și 4 − 2·2 = 0.`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: `<p>Rezolvă sistemul ${mm('2x + 3y = 13')}, ${mm('3x − y = 3')}.</p>`,
     steps: [`Înmulțim a doua cu 3: ${calc('9x − 3y = 9')}`, `Adunăm cu prima: ${calc('11x = 22')}`, `Deci ${calc('x = 2')}`, `Din a doua: ${calc('3·2 − y = 3, deci y = 3')}`],
@@ -162,9 +199,9 @@ export const reducereLesson: LessonDef = {
     { wrong: 'scazi ecuațiile și semnul lui −2y rămâne', right: '(3x + 2y) − (x − 2y) = 2x + 4y', why: 'La scădere se schimbă semnul fiecărui termen din a doua.' },
   ],
   exercises: [
-    sysExercise('red-x', 'reduction', 'x', (s) => ['Uită-te la coeficienții lui y.', `Sunt opuși: ${s.b1} și ${s.b2}. Adună ecuațiile.`, `Obții ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`]),
-    sysExercise('red-y', 'reduction', 'y', (s) => ['Adună ecuațiile și află x.', `${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, 'Înlocuiește x într-una dintre ecuații.']),
-    sysExercise('red-general', 'general', 'sum', (s) => ['Alege o necunoscută de eliminat.', `De exemplu, înmulțește prima ecuație cu ${s.b2} și a doua cu ${s.b1}, apoi scade.`, 'După x, află y și adună-le.']),
+    sysExercise('red-x', 'reduction', 'x', (s) => ['Uită-te la coeficienții lui y.', `Sunt opuși: ${s.b1} și ${s.b2}. Adună ecuațiile.`, `Obții ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Două indicii se adună ca două greutăți. Dispare ce se anulează.`, steps: [`Coeficienții lui y sunt opuși: ${s.b1} și ${s.b2}.`, `Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Împarți la ${s.a1 + s.a2}.`, `x = ${s.x}.`] })),
+    sysExercise('red-y', 'reduction', 'y', (s) => ['Adună ecuațiile și află x.', `${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, 'Înlocuiește x într-una dintre ecuații.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Două indicii se adună ca două greutăți. Dispare ce se anulează.`, steps: [`Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Afli x = ${s.x}.`, `Înlocuiești x într-una dintre ecuații.`, `y = ${s.y}.`] })),
+    sysExercise('red-general', 'general', 'sum', (s) => ['Alege o necunoscută de eliminat.', `De exemplu, înmulțește prima ecuație cu ${s.b2} și a doua cu ${s.b1}, apoi scade.`, 'După x, află y și adună-le.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Cerem suma x + y.`, life: `Înmulțești ecuațiile ca să se anuleze o necunoscută. Apoi aduni sau scazi.`, steps: [`Alegi o necunoscută de eliminat.`, `Înmulțești ecuațiile ca să aibă același coeficient.`, `Afli x = ${s.x}, apoi y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
   ],
   quiz: [
     sysChoice('red-q-pereche', 'reduction'),
@@ -220,7 +257,7 @@ export const problemeLesson: LessonDef = {
   formula: 'notez → scriu → rezolv → verific',
   margin: { statement: 'Scrie cu cuvinte ce înseamnă fiecare literă.', pitfalls: 'Verifică pe textul problemei, nu doar pe ecuație.' },
   explore: { title: 'Ghicește, apoi calculează', intro: 'O problemă: suma a două numere este 13, iar de două ori primul minus al doilea este 11. Caută perechea.', mount: pairExplore({ a1: 1, b1: 1, c1: 13, a2: 2, b2: -1, c2: 11, x: 8, y: 5 }) },
-  proof: linesProof('Din cuvinte în ecuații: biletele.', [
+  proof: withMeta(linesProof('Din cuvinte în ecuații: biletele.', [
     [
       { show: 'x = bilete de elev, y = de adult', text: 'Notăm necunoscutele.', why: 'Fără notații clare nu putem scrie relații.' },
       { show: 'x + y = 20', text: 'În total sunt 20 de bilete.', why: 'Prima informație din enunț.' },
@@ -228,7 +265,25 @@ export const problemeLesson: LessonDef = {
       { show: 'y = 20 − x, deci 15x + 25(20 − x) = 360', text: 'Aplicăm substituția.', why: 'Prima ecuație dă y imediat.' },
       { show: 'x = 14, y = 6', text: 'Verificare: 14·15 + 6·25 = 360.', why: 'Numerele sunt naturale și verifică enunțul.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `${mm('x + y = 20')} și ${mm('15x + 25y = 360')} (x = bilete de elev, y = de adult, numere naturale).`,
+  conclusion: `${mm('x = 14')}, ${mm('y = 6')}.`,
+  academic: [
+    {
+      title: 'Din cuvinte în ecuații',
+      ipoteza: `x, y ∈ ℕ; x + y = 20; 15x + 25y = 360.`,
+      concluzie: `S = {(14; 6)}.`,
+      pasi: [
+        `Metodă: o problemă cu două necunoscute și două informații din enunț se rezolvă cu un sistem de două ecuații.`,
+        `Din x + y = 20 rezultă y = 20 − x.`,
+        `Înlocuim: 15x + 25(20 − x) = 360 ⇔ 15x + 500 − 25x = 360 ⇔ −10x = −140 ⇔ x = 14.`,
+        `y = 20 − 14 = 6.`,
+        `Verificare pe enunț: 14 + 6 = 20 și 14·15 + 6·25 = 210 + 150 = 360. Ambele sunt numere naturale, deci convin.`,
+        `Dacă x ar fi ieșit negativ sau cu zecimale, respingeam soluția: nu există −2 bilete sau 2,5 bilete.`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: '<p>Suma a două numere este 40, iar unul este cu 8 mai mare decât celălalt. Află numerele.</p>',
     steps: [`Notăm numărul mic cu ${mm('x')}; cel mare este ${mm('x + 8')}.`, `Suma: ${calc('x + (x + 8) = 40')}`, `Rezolvăm: ${calc('2x = 32, deci x = 16')}`, `Numerele: ${calc('16 și 24')}`],
@@ -246,7 +301,7 @@ export const problemeLesson: LessonDef = {
         const child = rng.int(6, 16);
         const k = rng.int(2, 4);
         const sum = child * (k + 1);
-        return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, `În sumă intră și vârsta copilului: x + ${k}x.`], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`] };
+        return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, `În sumă intră și vârsta copilului: x + ${k}x.`], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`], help: { words: `Notezi vârsta copilului cu x. Părintele are de ${k} ori mai mult.`, life: `Un copil și un părinte la masă. Împreună au ${cuNumar(sum, 'ani')}.`, steps: [`Copilul are x, părintele ${k}x.`, `x + ${k}x = ${sum}.`, `${k + 1}x = ${sum}.`, `x = ${child}.`] } };
       },
     },
     {
@@ -256,7 +311,7 @@ export const problemeLesson: LessonDef = {
         const ten = rng.int(2, 12);
         const n = five + ten;
         const sum = 5 * five + 10 * ten;
-        return { ...expr(`<p>Ana are ${cuNumar(n, 'bancnote')}, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, 'Înlocuiește x = ${n} − y.'] };
+        return { ...expr(`<p>Ana are ${cuNumar(n, 'bancnote')}, de 5 lei și de 10 lei, în total ${cuNumar(sum, 'lei')}. Câte bancnote de 10 lei are?</p>`, `(${sum} - 5·${n})/5`, `${ten}`, `<p>${mm(`5(${n} − y) + 10y = ${sum}`)}, deci ${mm(`y = ${ten}`)}.</p>`, [...(five === ten ? [] : ([[`${five}`, 'Acestea sunt bancnotele de 5 lei.']] as [string, string][]))], 'any'), hints: ['Două necunoscute: x de 5 lei și y de 10 lei.', `x + y = ${n} și 5x + 10y = ${sum}.`, `Înlocuiește x = ${n} − y.`], help: { words: `Două necunoscute: câte bancnote de 5 lei și câte de 10 lei.`, life: `În portofel ai bancnote mici și mari. Știi câte sunt și cât fac.`, steps: [`x de 5 lei, y de 10 lei: x + y = ${n}.`, `5(${n} − y) + 10y = ${sum}.`, `5y = ${sum - 5 * n}.`, `y = ${ten}.`] } };
       },
     },
     {
@@ -265,7 +320,7 @@ export const problemeLesson: LessonDef = {
         const w = rng.int(3, 15);
         const d = rng.int(2, 12);
         const P = 2 * (w + w + d);
-        return { ...expr(`<p>Un dreptunghi are lungimea cu ${d} cm mai mare decât lățimea și perimetrul de ${P} cm. Cât este lățimea (în cm)?</p>`, `(${P}/2 - ${d})/2`, `${w}`, `<p>${mm(`2(x + x + ${d}) = ${P}`)}, deci ${mm(`x = ${w}`)}.</p>`, [[`${w + d}`, 'Aceasta este lungimea.'], [`(${P} - ${d})/2`, 'Perimetrul cuprinde două lățimi și două lungimi.']], 'any'), hints: ['Lățimea este x, lungimea x + diferența.', `Semiperimetrul este ${P / 2}.`, `x + x + ${d} = ${P / 2}.`] };
+        return { ...expr(`<p>Un dreptunghi are lungimea cu ${d} cm mai mare decât lățimea și perimetrul de ${P} cm. Cât este lățimea (în cm)?</p>`, `(${P}/2 - ${d})/2`, `${w}`, `<p>${mm(`2(x + x + ${d}) = ${P}`)}, deci ${mm(`x = ${w}`)}.</p>`, [[`${w + d}`, 'Aceasta este lungimea.'], [`(${P} - ${d})/2`, 'Perimetrul cuprinde două lățimi și două lungimi.']], 'any'), hints: ['Lățimea este x, lungimea x + diferența.', `Semiperimetrul este ${P / 2}.`, `x + x + ${d} = ${P / 2}.`], help: { words: `Lățimea e x. Lungimea e x + ${d}. Perimetrul e dublul semiperimetrului.`, life: `Un gard în jurul unui teren dreptunghiular. Știi gardul întreg și cu cât e mai lung.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2}.`, `x + x + ${d} = ${P / 2}.`, `2x = ${P / 2 - d}.`, `x = ${w}.`] } };
       },
     },
   ],

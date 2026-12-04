@@ -137,6 +137,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - a, msg: 'Suma lor trebuie să fie 180°, nu 90°.' },
         ]),
         hints: ['AB taie dreptele AD și BC.', '∢A și ∢B sunt interne de aceeași parte a secantei AB: dreptele sunt paralele când cele două fac 180°.', `∢B = 180° − ${a}°.`],
+        help: { words: `AB taie dreptele AD și BC. Ele sunt paralele dacă ∢A + ∢B = 180°.`, life: `Două șine de tren drepte, tăiate de o potecă. Unghiurile de aceeași parte a potecii fac 180°.`, steps: [`Dreapta AB e secanta dreptelor AD și BC.`, `Unghiurile de aceeași parte, ∢A și ∢B, fac 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${ans}°.`] },
         explain: `<p>${calc(`∢B = 180° − ${a}° = ${ans}°`)}</p>`,
       };
     },
@@ -156,6 +157,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - a - b, msg: 'Mai trebuie scăzut și ∢C.' },
         ]),
         hints: ['Cât este suma unghiurilor unui patrulater?', `∢A + ∢B + ∢C + ∢D = 360°.`, `∢D = 360° − ${a}° − ${b}° − ${a}°.`],
+        help: { words: `Unghiurile unui patrulater au suma 360°. Trei dintre ele sunt date.`, life: `Patru colțuri ale unei camere. Împreună fac 360°.`, steps: [`Suma celor patru unghiuri este 360°.`, `Cele trei date fac ${a}° + ${b}° + ${a}° = ${2 * a + b}°.`, `∢D = 360° − ${2 * a + b}°.`, `∢D = ${b}°.`] },
         explain: `<p>${calc(`∢D = 360° − ${a}° − ${b}° − ${a}° = ${b}°`)}</p>`,
       };
     },
@@ -175,6 +177,7 @@ const exercises: ExerciseGen[] = [
           { value: ab + bc, msg: 'Distanța este un singur segment, perpendicular pe cele două laturi, nu o sumă.' },
         ]),
         hints: ['Distanța dintre două drepte paralele se măsoară perpendicular pe ele.', 'Care latură a dreptunghiului este perpendiculară și pe AB, și pe CD?', 'Latura BC.'],
+        help: { words: `Distanța dintre două drepte paralele se măsoară pe perpendiculară. În dreptunghi, BC e perpendiculară pe AB și pe CD.`, life: `Distanța dintre două șine paralele. O măsori drept, nu pieziș.`, steps: [`AB și CD sunt paralele.`, `BC e perpendiculară pe amândouă.`, `Distanța e lungimea lui BC.`, `Distanța este ${bc} cm.`] },
         explain: `<p><i>BC</i> este perpendiculară pe <i>AB</i> și pe <i>CD</i>, deci distanța este ${calc(`BC = ${bc} cm`)}.</p>`,
       };
     },

@@ -150,12 +150,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un cerc are raza de ${r} cm, iar o coardă are ${2 * h} cm. La ce distanță e coarda de centru?</p>`,
+        figure: () => chordSketch(r, h, d, { r: `${r}`, AB: `${2 * h} cm`, d: '?' }),
         answer: d,
         unit: 'cm',
         mistakes: [
           ...(r > 2 * h ? [{ value: Math.sqrt(r * r - 4 * h * h), msg: 'În triunghiul dreptunghic intră jumătatea coardei, nu toată coarda.' }] : []),
           { value: r - h, msg: 'Nu se scad lungimile, ci pătratele lor (Pitagora).' },
         ],
+        help: { words: `Coarda e un segment cu capetele pe cerc. Distanța de la centru la coardă se măsoară pe perpendiculara din centru. Ni se dau raza și coarda.`, life: `Tai un tort rotund cu un cuțit drept: tăietura e coarda. Distanța de la mijlocul tortului la tăietură e distanța la centru.`, steps: [`Perpendiculara din centru taie coarda în două: ${h} cm și ${h} cm.`, `Se formează un triunghi dreptunghic. Ipotenuza e raza ${r}, o catetă e ${h}, cealaltă e distanța d.`, `d² = ${r}² − ${h}² = ${r * r} − ${h * h} = ${d * d}.`, `d = ${d} cm.`] },
         hints: ['Perpendiculara din centru taie coarda în două jumătăți egale.', `Jumătatea coardei: ${h} cm. Raza e ipotenuza.`, `d² = ${r}² − ${h}².`],
         explain: `<p>${calc(`d² = ${r * r} − ${h * h} = ${d * d}, d = ${d} cm`)}</p>`,
       };
@@ -169,12 +171,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un cerc are raza de ${r} cm. O coardă e la ${d} cm de centru. Cât e de lungă coarda?</p>`,
+        figure: () => chordSketch(r, h, d, { r: `${r}`, AB: '?', d: `${d}` }),
         answer: 2 * h,
         unit: 'cm',
         mistakes: [
           { value: h, msg: `${h} cm e doar jumătate din coardă.` },
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
+        help: { words: `Coarda are capetele pe cerc. Distanța la centru se măsoară pe perpendiculara din centru pe coardă. Ni se dau raza și distanța, cerem lungimea coardei.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât de departe de mijloc ai tăiat. Din asta afli cât de lungă e tăietura.`, steps: [`Perpendiculara din centru taie coarda în două părți egale.`, `Se formează un triunghi dreptunghic. Ipotenuza e raza ${r}, o catetă e distanța ${d}.`, `(jumătatea coardei)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea coardei e ${h} cm.`, `Coarda întreagă: 2 · ${h} = ${2 * h} cm.`] },
         hints: ['Desenează perpendiculara din centru pe coardă.', `Jumătatea coardei e o catetă: (l : 2)² = ${r}² − ${d}².`, 'Nu uita să dublezi la final.'],
         explain: `<p>${calc(`(l : 2)² = ${r * r} − ${d * d} = ${h * h}, l : 2 = ${h}`)}${calc(`l = ${2 * h} cm`)}</p>`,
       };
@@ -188,12 +192,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>O coardă de ${2 * h} cm se află la ${d} cm de centrul cercului. Cât are raza?</p>`,
+        figure: () => chordSketch(r, h, d, { r: '?', AB: `${2 * h} cm`, d: `${d}` }),
         answer: r,
         unit: 'cm',
         mistakes: [
           { value: Math.hypot(2 * h, d), msg: 'Folosește jumătatea coardei, nu toată coarda.' },
           { value: h + d, msg: 'Se adună pătratele, nu lungimile.' },
         ],
+        help: { words: `Ni se dau coarda și distanța ei la centru. Cerem raza. Raza spre capătul coardei e ipotenuza unui triunghi dreptunghic.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât e tăietura și cât de departe e de mijloc. Din ele afli raza tortului.`, steps: [`Jumătatea coardei: ${2 * h} : 2 = ${h} cm.`, `Raza e ipotenuza triunghiului cu catetele ${d} și ${h}.`, `r² = ${d}² + ${h}² = ${d * d} + ${h * h} = ${d * d + h * h}.`, `r = ${r} cm.`] },
         hints: ['Raza spre capătul coardei e ipotenuza.', `Catetele: ${d} cm și jumătatea coardei, ${h} cm.`, `r² = ${d}² + ${h}².`],
         explain: `<p>${calc(`r² = ${d * d} + ${h * h} = ${r * r}, r = ${r} cm`)}</p>`,
       };
@@ -225,6 +231,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Coarda {seg:AB} are ${ab} cm, iar {seg:OM} ⊥ {seg:AB}, cu {pt:M} pe coardă și {pt:O} centrul cercului. Cât are {seg:AM}?</p>`,
+        figure: () => chordSketch(Math.hypot(ab / 2, ab / 3), ab / 2, ab / 3, { AB: `${ab} cm` }),
         answer: ab / 2,
         unit: 'cm',
         mistakes: [{ value: ab, msg: 'M e mijlocul coardei.' }],
@@ -237,6 +244,7 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Ce face perpendiculara dusă din centrul cercului pe o coardă?</p>',
+      figure: () => chordSketch(5, 4, 3, {}),
       options: [
         { text: 'împarte coarda în două părți egale', correct: true },
         { text: 'are lungimea razei', why: 'E mai scurtă decât raza (e o catetă, raza e ipotenuza).' },

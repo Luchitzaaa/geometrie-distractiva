@@ -130,6 +130,7 @@ const exercises: ExerciseGen[] = [
           { value: (B + b) / 2, msg: 'Asta e linia mijlocie. Proiecția se obține din diferența bazelor.' },
         ],
         hints: ['Baza mare = proiecția din stânga + baza mică + proiecția din dreapta.', `Cele două proiecții împreună: ${n(B)} − ${n(b)} = ${n(B - b)}.`, 'Sunt egale, deci împarte la 2.'],
+        help: { words: `În trapezul isoscel, cele două proiecții sunt egale. Baza mare le conține pe amândouă.`, life: `Un acoperiș simetric. Cele două capete ale bazei mari ies la fel de mult.`, steps: [`Cele două proiecții fac ${n(B)} − ${n(b)} = ${n(B - b)} cm.`, `Sunt egale, deci împarți la 2.`, `${n(B - b)} : 2.`, `Proiecția are ${n(p)} cm.`] },
         explain: `<p>${calc(`AE = (${n(B)} − ${n(b)}) : 2 = ${n(p)} cm`)}</p>`,
       };
     },
@@ -154,6 +155,7 @@ const exercises: ExerciseGen[] = [
           'Triunghiul ADE e dreptunghic: AD e ipotenuza, AE și DE sunt catetele.',
           `h² = ${n(t.l)}² − ${n(t.p)}² = ${n(t.l * t.l)} − ${n(t.p * t.p)}.`,
         ],
+        help: { words: `Proiecția AE se află din baze. Apoi triunghiul ADE e dreptunghic.`, life: `O scară sprijinită de perete. Scara e latura neparalelă.`, steps: [`AE = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`, `h² = AD² − AE² = ${n(t.l * t.l)} − ${n(t.p * t.p)}.`, `h² = ${n(t.h * t.h)}.`, `h = ${n(t.h)} cm.`] },
         explain: `<p>${calc(`AE = ${n(t.p)}`)}${calc(`h² = ${n(t.l * t.l)} − ${n(t.p * t.p)} = ${n(t.h * t.h)}, h = ${n(t.h)} cm`)}</p>`,
       };
     },
@@ -173,6 +175,7 @@ const exercises: ExerciseGen[] = [
           { value: (t.B + t.b) * t.h, msg: 'Ai găsit bine înălțimea, dar ai uitat împărțirea la 2 din formula ariei.' },
         ],
         hints: ['Lipsește înălțimea. O afli din triunghiul dreptunghic de la colț.', `Proiecția e ${n(t.p)}, deci h² = ${n(t.l)}² − ${n(t.p)}².`, `h = ${n(t.h)}. Acum (B + b) · h : 2.`],
+        help: { words: `Lipsește înălțimea. O afli dintr-un triunghi dreptunghic de la colț.`, life: `Un teren trapezoidal. Mai întâi măsori înălțimea, apoi suprafața.`, steps: [`Proiecția = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`, `h² = ${n(t.l)}² − ${n(t.p)}², deci h = ${n(t.h)}.`, `Aria = (B + b) · h : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`h = ${n(t.h)} cm`)}${calc(`aria = (${n(t.B)} + ${n(t.b)}) · ${n(t.h)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },

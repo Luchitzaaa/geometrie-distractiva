@@ -114,6 +114,7 @@ const exercises: ExerciseGen[] = [
           { value: 3 * leg, msg: 'Doar la triunghiul echilateral toate laturile sunt egale.' },
         ]),
         hints: ['Perimetrul e suma celor trei laturi.', `Laturile sunt ${leg}, ${leg} și ${base}.`, `2 · ${leg} + ${base} = ?`],
+        help: { words: `Perimetrul e suma celor trei laturi. Triunghiul isoscel are două laturi egale.`, life: `Un gard în jurul unui teren cu trei laturi. Măsori gardul pe toate laturile.`, steps: [`Laturile sunt ${leg} cm, ${leg} cm și ${base} cm.`, `Le aduni pe toate trei.`, `P = ${leg} + ${leg} + ${base}.`, `P = ${P} cm.`] },
         explain: `<p>${calc(`P = 2 · ${leg} + ${base} = ${P} cm`)}</p>`,
       };
     },
@@ -134,6 +135,7 @@ const exercises: ExerciseGen[] = [
           { value: 3 * P, msg: 'Latura e mai mică decât perimetrul, deci împarți, nu înmulțești.' },
         ]),
         hints: ['Cum sunt laturile unui triunghi echilateral?', 'Sunt trei laturi egale care fac împreună perimetrul.', `${P} : 3 = ?`],
+        help: { words: `Triunghiul echilateral are trei laturi egale. Perimetrul e suma lor.`, life: `Trei bețe egale formează un triunghi. Știi cât măsoară toate trei la un loc.`, steps: [`Cele trei laturi sunt egale.`, `O latură = perimetrul : 3.`, `${P} : 3 = ${side}.`, `Latura are ${side} cm.`] },
         explain: `<p>${calc(`latura = ${P} : 3 = ${side} cm`)}</p>`,
       };
     },
@@ -155,6 +157,7 @@ const exercises: ExerciseGen[] = [
           { value: a, msg: `A treia latură poate trece de ${a} cm. Se oprește abia sub ${a + b} cm, suma celorlalte două.` },
         ]),
         hints: ['A treia latură trebuie să fie mai mică decât suma celorlalte două.', `Suma lor este ${a} + ${b} = ${a + b}.`, 'Care e cel mai mare număr întreg mai mic decât suma?'],
+        help: { words: `Într-un triunghi, o latură e mai mică decât suma celorlalte două. Altfel laturile nu se închid.`, life: `Ai două bețe, de ${a} cm și ${b} cm. Al treilea băț închide triunghiul. Dacă ar avea ${a + b} cm, bețele s-ar întinde pe o linie dreaptă.`, steps: [`Suma celor două laturi: ${a} + ${b} = ${a + b}.`, `A treia latură trebuie să fie mai mică decât ${a + b}.`, `Numărul întreg imediat mai mic este ${max}.`, `Cel mult ${max} cm.`] },
         explain: `<p>Latura a treia e mai mică decât ${a} + ${b} = ${a + b}, deci cel mult ${calc(`${max} cm`)}.</p>`,
       };
     },

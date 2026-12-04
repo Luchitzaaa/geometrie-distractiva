@@ -1,11 +1,13 @@
 // Modulul unui număr real; operații cu numere reale.
-import type { LessonDef } from '../../../core/types';
+import type { LessonDef, ProofDef } from '../../../core/types';
 import { line, text } from '../../../core/svg';
 import { pt } from '../../../core/geometry';
 import { g } from '../../../core/glossary';
 import { explainable } from '../../../core/explain';
 import { mm, calc, expr, number, choice, slider, visual, axis, axisPoint, linesProof } from '../kit';
 import { SQUAREFREE, root } from '../generators';
+
+const withMeta = (p: ProofDef, extra: Partial<ProofDef>): ProofDef => ({ ...p, ...extra });
 
 export const modulLesson: LessonDef = {
   id: 'modulul',
@@ -38,7 +40,7 @@ export const modulLesson: LessonDef = {
       });
     },
   },
-  proof: linesProof('De ce modulul unei diferențe se scrie cu numărul mare în față.', [
+  proof: withMeta(linesProof('De ce modulul unei diferențe se scrie cu numărul mare în față.', [
     [
       { show: '|√2 − 3|', text: 'Vrem să scriem modulul fără bare.', why: 'Trebuie să știm semnul expresiei dintre bare.' },
       { show: '√2 < √9 = 3', text: 'Comparăm cele două numere.', why: 'Introducem 3 sub radical: 3 = √9.' },
@@ -51,7 +53,23 @@ export const modulLesson: LessonDef = {
       { show: '4 − √7 > 0', text: 'Expresia este pozitivă.', why: 'Scădem un număr mai mic.' },
       { show: '|4 − √7| = 4 − √7', text: 'Barele se pot șterge.', why: 'Pentru număr pozitiv, |x| = x.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `a, b numere reale.`,
+  conclusion: `dacă a < b, |a − b| = b − a; dacă a ≥ b, |a − b| = a − b.`,
+  academic: [
+    {
+      title: 'Modulul unei diferențe',
+      teorema: `Pentru a, b ∈ ℝ: |a − b| = b − a dacă a < b și |a − b| = a − b dacă a ≥ b.`,
+      ipoteza: `a, b ∈ ℝ.`,
+      concluzie: `|a − b| = b − a dacă a < b și |a − b| = a − b dacă a ≥ b.`,
+      pasi: [
+        `|x| este distanța de la x la 0: |x| = x pentru x ≥ 0 și |x| = −x pentru x < 0.`,
+        `Dacă a < b: a − b < 0, deci |a − b| = −(a − b) = b − a.`,
+        `Dacă a ≥ b: a − b ≥ 0, deci |a − b| = a − b. ∎`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: `<p>Calculează ${mm('|√5 − 3| + |√5 − 1|')}.</p>`,
     steps: [`Semnele: ${calc('√5 < 3, √5 > 1')}`, `Primul modul: ${calc('|√5 − 3| = 3 − √5')}`, `Al doilea: ${calc('|√5 − 1| = √5 − 1')}`, `Adunăm: ${calc('3 − √5 + √5 − 1 = 2')}`],
@@ -68,14 +86,14 @@ export const modulLesson: LessonDef = {
       make(rng) {
         const b = rng.pick(SQUAREFREE);
         const k = rng.int(Math.ceil(Math.sqrt(b)) + 0, Math.ceil(Math.sqrt(b)) + 4);
-        return { ...expr(`<p>Scrie fără modul: ${mm(`|√${b} − ${k}|`)}.</p>`, `|√${b} - ${k}|`, `${k} - √${b}`, `<p>${mm(`√${b} < ${k}`)}, deci modulul este ${mm(`${k} − √${b}`)}.</p>`, [[`√${b} - ${k}`, 'Expresia aceasta este negativă. Modulul este opusul ei.'], [`${k} + √${b}`, 'Schimbi semnul întregii diferențe: rămâne tot o diferență.']]), hints: [`Compară √${b} cu ${k}.`, `${k} = √${k * k}.`, 'Expresia dintre bare este negativă, deci îi iei opusul.'] };
+        return { ...expr(`<p>Scrie fără modul: ${mm(`|√${b} − ${k}|`)}.</p>`, `|√${b} - ${k}|`, `${k} - √${b}`, `<p>${mm(`√${b} < ${k}`)}, deci modulul este ${mm(`${k} − √${b}`)}.</p>`, [[`√${b} - ${k}`, 'Expresia aceasta este negativă. Modulul este opusul ei.'], [`${k} + √${b}`, 'Schimbi semnul întregii diferențe: rămâne tot o diferență.']]), hints: [`Compară √${b} cu ${k}.`, `${k} = √${k * k}.`, 'Expresia dintre bare este negativă, deci îi iei opusul.'], help: { words: `Modulul face numărul pozitiv. Dacă expresia e negativă, îi iei opusul.`, life: `Distanța pe axă nu e niciodată negativă. Contează cât ești de departe de zero.`, steps: [`Compari √${b} cu ${k}: ${k} = √${k * k}.`, `√${b} < ${k}, deci √${b} − ${k} e negativ.`, `Modulul = opusul expresiei.`, `Răspuns: ${k} − √${b}.`] } };
       },
     },
     {
       id: 'mod-ecuatie',
       make(rng) {
         const k = rng.int(2, 15);
-        return { ...expr(`<p>Care sunt numerele cu ${mm(`|x| = ${k}`)}? Scrie ambele soluții.</p>`, `${k}`, `±${k}`, `<p>Două numere sunt la distanța ${k} de zero: ${k} și −${k}.</p>`, [[`${k}`, `Și −${k} este la distanța ${k} de zero.`]], 'any'), hints: ['Gândește-te la distanțe pe axă.', 'Poți merge spre dreapta sau spre stânga.', 'Folosește ± sau scrie ambele numere separate prin „;”.'] };
+        return { ...expr(`<p>Care sunt numerele cu ${mm(`|x| = ${k}`)}? Scrie ambele soluții.</p>`, `${k}`, `±${k}`, `<p>Două numere sunt la distanța ${k} de zero: ${k} și −${k}.</p>`, [[`${k}`, `Și −${k} este la distanța ${k} de zero.`]], 'any'), hints: ['Gândește-te la distanțe pe axă.', 'Poți merge spre dreapta sau spre stânga.', 'Folosește ± sau scrie ambele numere separate prin „;”.'], help: { words: `|x| = ${k} înseamnă că x e la distanța ${k} de zero.`, life: `Stai la ${k} pași de casă. Poți fi în fața ei sau în spatele ei.`, steps: [`Pe axă, mergi ${k} spre dreapta.`, `Sau ${k} spre stânga.`, `Cele două numere sunt opuse.`, `x = ${k} sau x = −${k}.`] } };
       },
     },
     {
@@ -85,7 +103,7 @@ export const modulLesson: LessonDef = {
         const b = rng.int(5, 20);
         const c = rng.int(1, 9);
         const v = a + b - c;
-        return { ...number(`<p>Calculează ${mm(`|−${a}| + |${b}| − |−${c}|`)}.</p>`, v, `<p>${a} + ${b} − ${c} = ${v}.</p>`, [[-a + b + c, 'Fiecare modul este pozitiv: |−x| = x.'], [a + b + c, 'Ultimul modul se scade.']]), hints: ['Scoate fiecare modul separat.', `|−${a}| = ${a}.`, 'Apoi fă operațiile în ordine.'] };
+        return { ...number(`<p>Calculează ${mm(`|−${a}| + |${b}| − |−${c}|`)}.</p>`, v, `<p>${a} + ${b} − ${c} = ${v}.</p>`, [[-a + b + c, 'Fiecare modul este pozitiv: |−x| = x.'], [a + b + c, 'Ultimul modul se scade.']]), hints: ['Scoate fiecare modul separat.', `|−${a}| = ${a}.`, 'Apoi fă operațiile în ordine.'], help: { words: `Modulul unui număr e distanța lui de la zero. E mereu pozitiv.`, life: `Distanțele nu pot fi negative. Le aduni sau le scazi după semnul dintre ele.`, steps: [`|−${a}| = ${a}, |${b}| = ${b}, |−${c}| = ${c}.`, `Expresia devine ${a} + ${b} − ${c}.`, `${a + b} − ${c}.`, `Rezultatul este ${v}.`] } };
       },
     },
   ],
@@ -142,7 +160,7 @@ export const operatiiLesson: LessonDef = {
       });
     },
   },
-  proof: linesProof('Aducem radicalii la aceeași formă, apoi adunăm.', [
+  proof: withMeta(linesProof('Aducem radicalii la aceeași formă, apoi adunăm.', [
     [
       { show: '√12 + √27', text: 'Numerele de sub radical sunt diferite.', why: 'Nu putem aduna direct radicali care nu sunt asemenea.' },
       { show: '2√3 + 3√3', text: 'Scoatem factorii de sub radical.', why: '12 = 4 · 3 și 27 = 9 · 3, iar acum avem radicali asemenea.' },
@@ -155,7 +173,22 @@ export const operatiiLesson: LessonDef = {
       { show: '(5 − 2)·√2', text: 'Factor comun √2.', why: 'Distributivitatea merge și la scădere.' },
       { show: '3√2', text: 'Rezultatul.', why: 'Se scad doar numerele din față.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `m, n, b naturale (b > 0).`,
+  conclusion: `√(m²b) + √(n²b) = (m + n)√b.`,
+  academic: [
+    {
+      title: 'Adunarea radicalilor asemenea',
+      teorema: `Pentru m, n, b naturale, b > 0: √(m²b) + √(n²b) = (m + n)√b.`,
+      ipoteza: `m, n, b naturale, b > 0.`,
+      concluzie: `√(m²b) + √(n²b) = (m + n)√b.`,
+      pasi: [
+        `Lecția 3: √(m²b) = m√b și √(n²b) = n√b.`,
+        `Distributivitatea: m√b + n√b = (m + n)√b. ∎`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: `<p>Calculează ${mm('√6·√24 − 2^−2·√64')}.</p>`,
     steps: [`Produsul: ${calc('√6·√24 = √144 = 12')}`, `Puterea: ${calc('2^−2 = 1/4')}`, `Radicalul: ${calc('√64 = 8')}`, `Rezultatul: ${calc('12 − 1/4·8 = 12 − 2 = 10')}`],
@@ -174,7 +207,7 @@ export const operatiiLesson: LessonDef = {
         const a = rng.int(2, 5);
         const c = rng.int(2, 5);
         const d = rng.int(1, a + c - 1);
-        return { ...expr(`<p>Calculează ${mm(`√${a * a * b} + √${c * c * b} − ${root(d, b)}`)}.</p>`, `√${a * a * b} + √${c * c * b} - ${root(d, b)}`, root(a + c - d, b), `<p>${mm(`${root(a, b)} + ${root(c, b)} − ${root(d, b)} = ${root(a + c - d, b)}`)}</p>`, [[root(a + c + d, b), 'Ultimul termen se scade.']]), hints: ['Scoate factorii de sub fiecare radical.', `Toți devin radicali de forma …√${b}.`, `Calculează ${a} + ${c} − ${d}.`] };
+        return { ...expr(`<p>Calculează ${mm(`√${a * a * b} + √${c * c * b} − ${root(d, b)}`)}.</p>`, `√${a * a * b} + √${c * c * b} - ${root(d, b)}`, root(a + c - d, b), `<p>${mm(`${root(a, b)} + ${root(c, b)} − ${root(d, b)} = ${root(a + c - d, b)}`)}</p>`, [[root(a + c + d, b), 'Ultimul termen se scade.']]), hints: ['Scoate factorii de sub fiecare radical.', `Toți devin radicali de forma …√${b}.`, `Calculează ${a} + ${c} − ${d}.`], help: { words: `Scoți factorii de sub fiecare radical. Radicalii asemenea se adună ca termenii.`, life: `Trei bețe de lungimi cu același tip de număr. Le aduni ca pe mere cu mere.`, steps: [`√${a * a * b} = ${a}√${b} și √${c * c * b} = ${c}√${b}.`, `Toți au √${b}.`, `Calculezi ${a} + ${c} − ${d}.`, `Răspuns: ${root(a + c - d, b)}.`] } };
       },
     },
     {
@@ -185,7 +218,7 @@ export const operatiiLesson: LessonDef = {
         const y = rng.int(2, 5);
         const m = rng.int(2, 5);
         const v = m * x * y * b;
-        return { ...expr(`<p>Calculează ${mm(`${m}√${x * x * b}·√${y * y * b}`)}.</p>`, `${m}√${x * x * b}·√${y * y * b}`, `${v}`, `<p>${mm(`${m}·√(${x * x * b}·${y * y * b}) = ${m}·${x * y * b} = ${v}`)}</p>`, [[`${m * x * y}√${b}`, `√${b}·√${b} = ${b}, un număr natural: radicalul dispare.`]]), hints: ['Pune cele două numere sub același radical.', 'Sau scoate factorii și folosește √b · √b = b.', `Rezultatul este un număr natural multiplu de ${m}.`] };
+        return { ...expr(`<p>Calculează ${mm(`${m}√${x * x * b}·√${y * y * b}`)}.</p>`, `${m}√${x * x * b}·√${y * y * b}`, `${v}`, `<p>${mm(`${m}·√(${x * x * b}·${y * y * b}) = ${m}·${x * y * b} = ${v}`)}</p>`, [[`${m * x * y}√${b}`, `√${b}·√${b} = ${b}, un număr natural: radicalul dispare.`]]), hints: ['Pune cele două numere sub același radical.', 'Sau scoate factorii și folosește √b · √b = b.', `Rezultatul este un număr natural multiplu de ${m}.`], help: { words: `Pui cele două radicale sub același radical. Apoi scoți factorii.`, life: `Aria unui dreptunghi cu laturile √ și √. Produsul dă un număr întreg.`, steps: [`√${x * x * b} · √${y * y * b} = √(${x * x * b} · ${y * y * b}).`, `√${b} · √${b} = ${b}, deci radicalul dispare.`, `${m} · ${x * y * b}.`, `Rezultatul este ${v}.`] } };
       },
     },
     {
@@ -194,7 +227,7 @@ export const operatiiLesson: LessonDef = {
         const a = rng.int(2, 5);
         const e = rng.int(1, a > 3 ? 2 : 3);
         const d = a ** e;
-        return { ...expr(`<p>Scrie ca fracție ${mm(`${a}^−${e}`)}.</p>`, `${a}^-${e}`, `1/${d}`, `<p>${mm(`${a}^−${e} = 1/${d}`)}</p>`, [[`-${d}`, 'Exponentul negativ nu schimbă semnul numărului.'], [`${d}`, 'La exponent negativ iei inversul.']]), hints: [`Calculează întâi ${a} la puterea ${e}.`, 'Exponentul negativ înseamnă inversul.', `Răspunsul este 1 supra ${a}^${e}.`] };
+        return { ...expr(`<p>Scrie ca fracție ${mm(`${a}^−${e}`)}.</p>`, `${a}^-${e}`, `1/${d}`, `<p>${mm(`${a}^−${e} = 1/${d}`)}</p>`, [[`-${d}`, 'Exponentul negativ nu schimbă semnul numărului.'], [`${d}`, 'La exponent negativ iei inversul.']]), hints: [`Calculează întâi ${a} la puterea ${e}.`, 'Exponentul negativ înseamnă inversul.', `Răspunsul este 1 supra ${a}^${e}.`], help: { words: `Exponentul negativ înseamnă inversul numărului. Nu schimbă semnul.`, life: `O pizza tăiată în ${d} felii. O felie e 1/${d} din ea.`, steps: [`${a}^${e} = ${a ** e}.`, `Exponent negativ: iei inversul.`, `${a}^−${e} = 1/${a}^${e}.`, `Răspuns: 1/${d}.`] } };
       },
     },
   ],

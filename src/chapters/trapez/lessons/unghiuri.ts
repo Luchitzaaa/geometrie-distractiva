@@ -116,6 +116,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - A, msg: '360° e suma tuturor celor patru unghiuri. Doar ∢A și ∢D fac 180°.' },
         ],
         hints: ['∢A și ∢D sunt la capetele aceleiași laturi neparalele.', 'Unghiurile alăturate unei laturi neparalele au suma 180°.', `∢D = 180° − ${A}°.`],
+        help: { words: `Unghiurile de pe aceeași latură neparalelă au suma 180°. AD e o astfel de latură.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte fac 180°.`, steps: [`AD e secanta bazelor AB și CD.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢D = ${180 - A}°.`] },
         explain: `<p>${calc(`∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
       };
     },
@@ -136,6 +137,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - A - C, msg: 'Din 360° mai trebuia scăzut și ∢D. Mai simplu: ∢B + ∢C = 180°.' },
         ],
         hints: ['Care unghi stă pe aceeași latură neparalelă cu ∢B?', '∢B și ∢C sunt la capetele laturii BC.', `∢B = 180° − ${C}°. ∢A e o dată în plus.`],
+        help: { words: `∢B și ∢C stau pe latura BC. Ele fac împreună 180°.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte fac 180°.`, steps: [`BC e secanta bazelor AB și CD.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${C}°.`, `∢B = ${180 - C}°.`] },
         explain: `<p>${calc(`∢B = 180° − ∢C = 180° − ${C}° = ${180 - C}°`)} ∢<i>A</i> nu ne-a trebuit.</p>`,
       };
     },
@@ -160,6 +162,7 @@ const exercises: ExerciseGen[] = [
           `Dacă ∢A e o parte, ∢D are ${k} părți. Împreună: ${k + 1} părți = 180°.`,
           `O parte = 180° : ${k + 1} = ${num(A)}°. ∢D = ${k} părți.`,
         ],
+        help: { words: `∢A + ∢D = 180°. ∢D e de ${k} ori ∢A.`, life: `O pizza de 180° tăiată în felii egale. ∢A ia o felie, ∢D ia ${k}.`, steps: [`Împreună sunt ${k + 1} părți egale, cât 180°.`, `O parte = 180° : ${k + 1} = ${num(A)}°.`, `∢D are ${k} părți: ${k} · ${num(A)}°.`, `∢D = ${num(k * A)}°.`] },
         explain: `<p>${calc(`∢A = 180° : ${k + 1} = ${num(A)}°`)}${calc(`∢D = ${k} · ${num(A)}° = ${num(k * A)}°`)}</p>`,
       };
     },

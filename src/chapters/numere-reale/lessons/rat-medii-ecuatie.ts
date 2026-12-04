@@ -1,5 +1,5 @@
 // Raționalizarea numitorului; media ponderată și media geometrică; ecuația x² = a.
-import type { LessonDef, LifeScene } from '../../../core/types';
+import type { LessonDef, LifeScene, ProofDef } from '../../../core/types';
 import { line, polygon, text, s, rightAnglePath } from '../../../core/svg';
 import { pt } from '../../../core/geometry';
 import { g } from '../../../core/glossary';
@@ -10,6 +10,8 @@ import { mm, num, calc, expr, number, choice, slider, visual, axis, axisPoint, l
 import { SQUAREFREE } from '../generators';
 
 /** Media ponderată: suma produselor valoare · pondere, împărțită la suma ponderilor. */
+const withMeta = (p: ProofDef, extra: Partial<ProofDef>): ProofDef => ({ ...p, ...extra });
+
 export const weightedMean = (values: number[], weights: number[]): number => values.reduce((t, v, i) => t + v * weights[i], 0) / weights.reduce((a, b) => a + b, 0);
 /** a / (c·√b) cu numitor rațional, scris simplu. */
 export const rationalized = (a: number, c: number, b: number): string => X.show(X.div(X.rational(a), X.surd(c, b)));
@@ -45,7 +47,7 @@ export const rationalizareLesson: LessonDef = {
       });
     },
   },
-  proof: linesProof('Înmulțim fracția cu 1, scris într-un fel convenabil.', [
+  proof: withMeta(linesProof('Înmulțim fracția cu 1, scris într-un fel convenabil.', [
     [
       { show: '6/√3', text: 'La numitor avem un radical.', why: 'Vrem un numitor număr natural.' },
       { show: '(6·√3)/(√3·√3)', text: 'Amplificăm fracția cu √3.', why: 'Înmulțind numărătorul și numitorul cu același număr nenul, valoarea nu se schimbă.' },
@@ -58,7 +60,22 @@ export const rationalizareLesson: LessonDef = {
       { show: '5√5/10', text: 'Numitorul devine 2 · 5.', why: '√5 · √5 = 5.' },
       { show: '√5/2', text: 'Simplificăm cu 5.', why: '5 și 10 au divizorul comun 5.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `a real, b > 0.`,
+  conclusion: `a/√b = a√b/b.`,
+  academic: [
+    {
+      title: 'Raționalizarea numitorului',
+      teorema: `Pentru a ∈ ℝ, b > 0: a/√b = (a√b)/b.`,
+      ipoteza: `a ∈ ℝ, b > 0.`,
+      concluzie: `a/√b = (a√b)/b.`,
+      pasi: [
+        `√b > 0, deci amplificarea cu √b e permisă: a/√b = (a · √b)/(√b · √b).`,
+        `√b · √b = (√b)² = b. Rezultă a/√b = (a√b)/b. ∎`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: `<p>Raționalizează numitorul: ${mm('10/(3√2)')}.</p>`,
     steps: [`Amplificăm cu ${mm('√2')}: ${calc('10√2/(3·2)')}`, `Calculăm numitorul: ${calc('10√2/6')}`, `Simplificăm cu 2: ${calc('5√2/3')}`],
@@ -80,6 +97,7 @@ export const rationalizareLesson: LessonDef = {
       return {
         ...expr(`<p>Raționalizează numitorul și scrie cât mai simplu: ${mm(src)}.</p>`, src, ans, `<p>${mm(`${src} = ${a}√${b}/${c * b} = ${ans}`)}</p>`, [[`${a}/${c * b}`, `Ai pierdut radicalul: amplifici și numărătorul cu √${b}.`], [`${a}√${b}/${c}`, `√${b} · √${b} = ${b} trebuie să apară la numitor.`]]),
         hints: [`Amplifică fracția cu √${b}.`, `La numitor obții ${c === 1 ? '' : `${c} · `}${b}.`, 'Simplifică numerele din afara radicalului.'],
+        help: { words: `Numitorul nu trebuie să aibă radical. Amplifici fracția cu √${b}.`, life: `Ca la fracții: înmulțești sus și jos cu același număr. Valoarea nu se schimbă.`, steps: [`Amplifici cu √${b}: ${src} = ${a}√${b} / ${c === 1 ? '' : `${c} · `}${b}.`, `√${b} · √${b} = ${b}, deci radicalul dispare jos.`, `Simplifici numerele din afara radicalului.`, `Răspuns: ${ans}.`] },
       };
     },
   })),
@@ -171,6 +189,22 @@ export const mediiLesson: LessonDef = {
   },
   lifeScene: noteScene,
   proof: {
+  hypothesis: `triunghi dreptunghic înscris în semicercul cu diametrul a + b; înălțimea h cade pe diametru și îl împarte în segmentele a și b. c și d sunt catetele triunghiului.`,
+    conclusion: `h = √(ab).`,
+    academic: [
+      {
+        title: 'Media geometrică',
+        teorema: `Într-un triunghi dreptunghic, înălțimea dusă din vârful unghiului drept este media geometrică a proiecțiilor catetelor pe ipotenuză.`,
+        ipoteza: `ΔABC, ∢A = 90°, AH ⊥ BC, H ∈ (BC), BH = a, HC = b, AH = h; AB = c, AC = d.`,
+        concluzie: `h = √(ab).`,
+        pasi: [
+          `ΔABC dreptunghic în A: (a + b)² = c² + d² (Pitagora).`,
+          `ΔAHB și ΔAHC sunt dreptunghice în H: c² = h² + a², d² = h² + b².`,
+          `Adunând: c² + d² = 2h² + a² + b². Cu pasul 1: a² + 2ab + b² = 2h² + a² + b², deci h² = ab.`,
+          `h > 0, deci h = √(ab). ∎`,
+        ],
+      },
+    ],
     ...linesProof('În triunghiul din semicerc (unghiul din vârf este drept) aplicăm Pitagora de trei ori.', [
       [
         { show: '(a + b)² = c² + d²', text: 'Triunghiul mare este dreptunghic, cu ipotenuza a + b. Catetele lui, cele care pleacă din vârful de sus, le notăm c și d.', why: 'Unghiul înscris într-un semicerc este drept.' },
@@ -202,7 +236,7 @@ export const mediiLesson: LessonDef = {
           if (![4, 5].includes(tot)) continue;
           const m = weightedMean(v, p);
           const plain = Math.round(((v[0] + v[1] + v[2]) / 3) * 100) / 100;
-          return { ...number(`<p>Numerele ${v.join(', ')} au ponderile ${p.join(', ')}. Cât este media ponderată?</p>`, m, `<p>(${v.map((x, i) => `${x}·${p[i]}`).join(' + ')}) : ${tot} = ${num(m)}.</p>`, [[plain, 'Ai ignorat ponderile.'], [Math.round(((v[0] * p[0] + v[1] * p[1] + v[2] * p[2]) / 3) * 100) / 100, 'Împarte la suma ponderilor, nu la 3.']]), hints: ['Înmulțește fiecare număr cu ponderea lui.', 'Adună produsele.', `Împarte la ${tot}.`] };
+          return { ...number(`<p>Numerele ${v.join(', ')} au ponderile ${p.join(', ')}. Cât este media ponderată?</p>`, m, `<p>(${v.map((x, i) => `${x}·${p[i]}`).join(' + ')}) : ${tot} = ${num(m)}.</p>`, [[plain, 'Ai ignorat ponderile.'], [Math.round(((v[0] * p[0] + v[1] * p[1] + v[2] * p[2]) / 3) * 100) / 100, 'Împarte la suma ponderilor, nu la 3.']]), hints: ['Înmulțește fiecare număr cu ponderea lui.', 'Adună produsele.', `Împarte la ${tot}.`], help: { words: `Media ponderată: înmulțești fiecare număr cu ponderea lui. Apoi împarți la suma ponderilor.`, life: `La școală, un test valorează mai mult decât o temă. Notele nu cântăresc la fel.`, steps: [`Produsele: ${v.map((x, i) => `${x}·${p[i]}`).join(' + ')}.`, `Le aduni.`, `Împarți la suma ponderilor, ${tot}.`, `Media ponderată este ${num(m)}.`] } };
         }
       },
     },
@@ -216,7 +250,7 @@ export const mediiLesson: LessonDef = {
           b = rng.int(2, 32);
         } while (a === b);
         const ans = X.show(X.sqrt(X.rational(a * b)));
-        return { ...expr(`<p>Află media geometrică a numerelor ${a} și ${b}.</p>`, `√(${a}·${b})`, ans, `<p>${mm(`√(${a}·${b}) = √${a * b}${ans === `√${a * b}` ? '' : ` = ${ans}`}`)}</p>`, [[`${a * b}`, 'Mai trebuie radicalul.']]), hints: ['Înmulțește numerele.', `Produsul este ${a * b}.`, 'Scoate factorii de sub radical.'] };
+        return { ...expr(`<p>Află media geometrică a numerelor ${a} și ${b}.</p>`, `√(${a}·${b})`, ans, `<p>${mm(`√(${a}·${b}) = √${a * b}${ans === `√${a * b}` ? '' : ` = ${ans}`}`)}</p>`, [[`${a * b}`, 'Mai trebuie radicalul.']]), hints: ['Înmulțește numerele.', `Produsul este ${a * b}.`, 'Scoate factorii de sub radical.'], help: { words: `Media geometrică a lui a și b e √(a · b). Înmulțești numerele, apoi iei radicalul.`, life: `Un pătrat cu aceeași arie ca un dreptunghi a × b. Latura lui e media geometrică.`, steps: [`Înmulțești: ${a} · ${b} = ${a * b}.`, `Iei radicalul: √${a * b}.`, `Scoți factorii pătrați de sub radical.`, `Răspuns: ${ans}.`] } };
       },
     },
     {
@@ -227,7 +261,7 @@ export const mediiLesson: LessonDef = {
         const a = x;
         const b = x * k * k;
         const mg = x * k;
-        return { ...number(`<p>Media geometrică a numerelor ${a} și <i>y</i> este ${mg}. Cât este <i>y</i>?</p>`, b, `<p>${mg}² = ${a} · y, deci y = ${mg * mg} : ${a} = ${b}.</p>`, [[2 * mg - a, 'Aceasta ar fi pentru media aritmetică.'], [mg * mg, 'Mai împarte la numărul cunoscut.']]), hints: ['Ridică la pătrat media geometrică.', `${a} · y = ${mg * mg}.`, `Împarte la ${a}.`] };
+        return { ...number(`<p>Media geometrică a numerelor ${a} și <i>y</i> este ${mg}. Cât este <i>y</i>?</p>`, b, `<p>${mg}² = ${a} · y, deci y = ${mg * mg} : ${a} = ${b}.</p>`, [[2 * mg - a, 'Aceasta ar fi pentru media aritmetică.'], [mg * mg, 'Mai împarte la numărul cunoscut.']]), hints: ['Ridică la pătrat media geometrică.', `${a} · y = ${mg * mg}.`, `Împarte la ${a}.`], help: { words: `Media geometrică la pătrat e produsul numerelor. Din el afli y.`, life: `Un pătrat cu latura ${mg} are aria ${mg * mg}. Ea e produsul laturilor dreptunghiului.`, steps: [`${mg}² = ${a} · y.`, `${mg * mg} = ${a} · y.`, `y = ${mg * mg} : ${a}.`, `y = ${b}.`] } };
       },
     },
   ],
@@ -280,7 +314,7 @@ export const ecuatiaLesson: LessonDef = {
       });
     },
   },
-  proof: linesProof('Arătăm de ce sunt exact două soluții când a > 0.', [
+  proof: withMeta(linesProof('Arătăm de ce sunt exact două soluții când a > 0.', [
     [
       { show: 'x² = 25', text: 'Căutăm numerele cu pătratul 25.', why: 'Acesta este sensul ecuației.' },
       { show: '|x|² = 25', text: 'Pătratul unui număr este pătratul modulului său.', why: 'x² și (−x)² sunt egale.' },
@@ -292,7 +326,25 @@ export const ecuatiaLesson: LessonDef = {
       { show: '|x| = √7', text: 'Modulul soluției este √7.', why: '√7 este singurul număr pozitiv cu pătratul 7.' },
       { show: 'x = ±√7', text: 'Soluțiile sunt opuse.', why: 'Au aceeași distanță față de zero.' },
     ],
-  ]),
+  ]), {
+  hypothesis: `a > 0.`,
+  conclusion: `x² = a ⟺ x = √a sau x = −√a.`,
+  academic: [
+    {
+      title: 'Ecuația x² = a',
+      teorema: `Pentru a > 0, ecuația x² = a are în ℝ exact două soluții: √a și −√a.`,
+      ipoteza: `a > 0.`,
+      concluzie: `x² = a ⟺ x = √a sau x = −√a.`,
+      pasi: [
+        `x² = |x|² (dacă x ≥ 0, |x| = x; dacă x < 0, |x|² = (−x)² = x²).`,
+        `Deci |x|² = a. Cum |x| ≥ 0, unicitatea radicalului dă |x| = √a.`,
+        `Dacă x ≥ 0: x = √a; dacă x < 0: x = −√a.`,
+        `Reciproc, (√a)² = a și (−√a)² = a, deci ambele sunt soluții.`,
+        `Notă: dacă a = 0, singura soluție e x = 0. Dacă a < 0, nu există nicio soluție reală, pentru că x² ≥ 0. ∎`,
+      ],
+    },
+  ]
+  }),
   example: {
     problem: `<p>Rezolvă în ℝ ecuația ${mm('3·x² = 60')}.</p>`,
     steps: [`Împărțim la 3: ${calc('x² = 20')}`, `Cum 20 este pozitiv: ${calc('x = ±√20')}`, `Scoatem factorul: ${calc('√20 = 2√5')}`, `Soluțiile: ${calc('x = ±2√5')}`],
@@ -308,7 +360,7 @@ export const ecuatiaLesson: LessonDef = {
       id: 'ec-patrat',
       make(rng) {
         const k = rng.int(2, 20);
-        return { ...expr(`<p>Rezolvă: ${mm(`x² = ${k * k}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x = ±√${k * k} = ±${k}`)}</p>`, [[`${k}`, 'Mai e o soluție, cea negativă.'], ...(k === 2 ? [] : [[`±${(k * k) / 2}`, 'Radicalul nu e jumătatea.'] as [string, string]])]), hints: ['Sunt două soluții.', `Una este radicalul lui ${k * k}.`, 'Cealaltă este opusul ei.'] };
+        return { ...expr(`<p>Rezolvă: ${mm(`x² = ${k * k}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x = ±√${k * k} = ±${k}`)}</p>`, [[`${k}`, 'Mai e o soluție, cea negativă.'], ...(k === 2 ? [] : [[`±${(k * k) / 2}`, 'Radicalul nu e jumătatea.'] as [string, string]])]), hints: ['Sunt două soluții.', `Una este radicalul lui ${k * k}.`, 'Cealaltă este opusul ei.'], help: { words: `Ecuația x² = ${k * k} are două soluții. Una pozitivă și una negativă.`, life: `Un teren pătrat are aria ${k * k}. Latura e ${k}, dar apare și −${k}.`, steps: [`x = √${k * k} sau x = −√${k * k}.`, `√${k * k} = ${k}.`, `Cele două soluții sunt opuse.`, `x = ${k} sau x = −${k}.`] } };
       },
     },
     {
@@ -318,7 +370,7 @@ export const ecuatiaLesson: LessonDef = {
         const b = rng.pick(SQUAREFREE);
         const k = rng.int(2, 5);
         const ans = `${k}√${b}`;
-        return { ...expr(`<p>Rezolvă: ${mm(`${q}·x² = ${q * k * k * b}`)}.</p>`, ans, `±${ans}`, `<p>${mm(`x² = ${k * k * b}`)}, deci ${mm(`x = ±${ans}`)}.</p>`, [[ans, 'Mai e soluția negativă.'], [`±√${q * k * k * b}`, `Împarte întâi la ${q}.`]]), hints: [`Împarte ambii membri la ${q}.`, `Obții x² = ${k * k * b}.`, 'Scoate factorii de sub radical și pune ±.'] };
+        return { ...expr(`<p>Rezolvă: ${mm(`${q}·x² = ${q * k * k * b}`)}.</p>`, ans, `±${ans}`, `<p>${mm(`x² = ${k * k * b}`)}, deci ${mm(`x = ±${ans}`)}.</p>`, [[ans, 'Mai e soluția negativă.'], [`±√${q * k * k * b}`, `Împarte întâi la ${q}.`]]), hints: [`Împarte ambii membri la ${q}.`, `Obții x² = ${k * k * b}.`, 'Scoate factorii de sub radical și pune ±.'], help: { words: `Împarți întâi ambii membri la ${q}. Apoi iei radicalul, cu ±.`, life: `Ai ${q} terenuri pătrate la fel. Împarți aria totală la ${q}.`, steps: [`${q} · x² = ${q * k * k * b}, deci x² = ${k * k * b}.`, `x = ±√${k * k * b}.`, `Scoți factorii pătrați de sub radical.`, `x = ±${ans}.`] } };
       },
     },
     {
@@ -326,7 +378,7 @@ export const ecuatiaLesson: LessonDef = {
       make(rng) {
         const k = rng.int(2, 12);
         const c = rng.int(1, 30);
-        return { ...expr(`<p>Rezolvă: ${mm(`x² + ${c} = ${k * k + c}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x² = ${k * k}`)}, deci ${mm(`x = ±${k}`)}.</p>`, [[`${k}`, 'Lipsește soluția negativă.']]), hints: ['Izolează x².', `Scade ${c} din ambii membri.`, `x² = ${k * k}.`] };
+        return { ...expr(`<p>Rezolvă: ${mm(`x² + ${c} = ${k * k + c}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x² = ${k * k}`)}, deci ${mm(`x = ±${k}`)}.</p>`, [[`${k}`, 'Lipsește soluția negativă.']]), hints: ['Izolează x².', `Scade ${c} din ambii membri.`, `x² = ${k * k}.`], help: { words: `Izolezi x². Treci numărul de lângă el în partea cealaltă, cu semn schimbat.`, life: `Ca la o balanță: scazi aceeași greutate din ambele părți.`, steps: [`x² + ${c} = ${k * k + c}.`, `Scazi ${c} din ambele părți: x² = ${k * k}.`, `x = ±√${k * k}.`, `x = ${k} sau x = −${k}.`] } };
       },
     },
   ],

@@ -107,6 +107,7 @@ const exercises: ExerciseGen[] = [
           { value: 4 * P, msg: 'Latura este mai mică decât perimetrul, deci împarți.' },
         ]),
         hints: ['Cum sunt laturile unui romb?', 'Sunt patru laturi egale care fac împreună perimetrul.', `${P} : 4 = ?`],
+        help: { words: `Rombul are patru laturi egale. Perimetrul e suma lor.`, life: `Patru bețe egale formează un romb. Știi cât măsoară toate patru la un loc.`, steps: [`Cele patru laturi sunt egale.`, `O latură = perimetrul : 4.`, `${P} : 4 = ${l}.`, `Latura are ${l} cm.`] },
         explain: `<p>${calc(`latura = ${P} : 4 = ${l} cm`)}</p>`,
       };
     },
@@ -125,6 +126,7 @@ const exercises: ExerciseGen[] = [
           { value: l * l, msg: 'Perimetrul este suma laturilor, nu produsul a două laturi.' },
         ]),
         hints: ['Perimetrul este suma celor patru laturi.', 'La romb toate laturile sunt egale.', `4 · ${l} = ?`],
+        help: { words: `Rombul are patru laturi egale. Perimetrul e suma lor.`, life: `Un gard în jurul unui teren în formă de romb. Toate laturile au aceeași lungime.`, steps: [`AB = ${l} cm, iar celelalte laturi la fel.`, `P = 4 · AB.`, `4 · ${l} = ${4 * l}.`, `Perimetrul este ${4 * l} cm.`] },
         explain: `<p>${calc(`P = 4 · ${l} = ${4 * l} cm`)}</p>`,
       };
     },
@@ -144,6 +146,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - a, msg: '360° este suma tuturor unghiurilor. ∢A și ∢B fac împreună 180°.' },
         ]),
         hints: ['Rombul este un paralelogram.', '∢A și ∢B sunt alăturate laturii AB, deci suplementare.', `∢B = 180° − ${a}°.`],
+        help: { words: `Rombul e un paralelogram. Unghiurile alăturate unei laturi fac 180°.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte completează 180°.`, steps: [`∢A și ∢B sunt alăturate laturii AB.`, `∢A + ∢B = 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${b}°.`] },
         explain: `<p>${calc(`∢B = 180° − ${a}° = ${b}°`)}</p>`,
       };
     },

@@ -125,6 +125,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - a, msg: 'Suma lor e 180°, nu 90°.' },
         ],
         hints: ['∢A și ∢B sunt la capetele laturii AB.', 'AD ∥ BC, iar AB e secantă: ∢A și ∢B sunt interne de aceeași parte, deci suplementare.', `∢B = 180° − ${a}°.`],
+        help: { words: `În paralelogram, AD ∥ BC. Unghiurile ∢A și ∢B de aceeași parte fac 180°.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte completează 180°.`, steps: [`AB e secanta dreptelor AD și BC.`, `∢A + ∢B = 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${180 - a}°.`] },
         explain: `<p>${calc(`∢B = 180° − ${a}° = ${180 - a}°`)}</p>`,
       };
     },
@@ -144,6 +145,7 @@ const exercises: ExerciseGen[] = [
           { value: a * b, msg: 'Perimetrul e suma laturilor, nu produsul lor.' },
         ],
         hints: ['Laturile opuse ale paralelogramului sunt egale.', `CD = ${a} cm și AD = ${b} cm.`, `P = ${a} + ${b} + ${a} + ${b}.`],
+        help: { words: `Laturile opuse ale paralelogramului sunt egale. Perimetrul e suma tuturor laturilor.`, life: `Un gard în jurul unui teren. Laturile opuse au aceeași lungime.`, steps: [`CD = ${a} cm și AD = ${b} cm.`, `P = ${a} + ${b} + ${a} + ${b}.`, `P = 2 · (${a} + ${b}).`, `P = ${perimetruPar(a, b)} cm.`] },
         explain: `<p>${calc(`P = 2 · (${a} + ${b}) = ${perimetruPar(a, b)} cm`)}</p>`,
       };
     },
@@ -165,6 +167,7 @@ const exercises: ExerciseGen[] = [
           { value: P / 2, msg: 'Acesta e semiperimetrul. Mai scazi latura cunoscută.' },
         ],
         hints: ['Paralelogramul are două laturi de câte ' + a + ' cm și două laturi necunoscute, egale.', `Semiperimetrul: ${P} : 2 = ${P / 2} cm = ${a} + latura necunoscută.`, `${P / 2} − ${a}.`],
+        help: { words: `Laturile opuse sunt egale. Perimetrul are două laturi de fiecare fel.`, life: `Un gard în jurul unui teren. Știi gardul întreg și o latură.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = ${a} + latura căutată.`, `${P / 2} − ${a}.`, `Latura are ${b} cm.`] },
         explain: `<p>${calc(`${P} : 2 = ${P / 2}`)}${calc(`${P / 2} − ${a} = ${b} cm`)}</p>`,
       };
     },

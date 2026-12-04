@@ -23,7 +23,7 @@ const proof: ProofDef = {
       pasi: [
         'Dacă {seg:OM} = {seg:ON} = 0, ambele coarde trec prin O. Sunt diametre, deci {seg:AB} = {seg:CD} = 2r.',
         'Altfel, {seg:OA} = {seg:OC} = r.',
-        '{tri:OMA} și {tri:ONC} sunt dreptunghice (în {pt:M}, respectiv {pt:N}), cu {seg:OA} = {seg:OC} (ipotenuze) și {seg:OM} = {seg:ON} (catete).',
+        '{tri:OMA} și {tri:ONC} sunt dreptunghice: unul în {pt:M}, celălalt în {pt:N}. Au {seg:OA} = {seg:OC} (ipotenuze) și {seg:OM} = {seg:ON} (catete).',
         'Rezultă {tri:OMA} ≡ {tri:ONC} (I.C.), deci {seg:AM} = CN.',
         '{pt:M} și {pt:N} sunt mijloacele coardelor (teorema din lecția „Coardele"). Deci {seg:AB} = 2·{seg:AM} = 2·{seg:CN} = CD. ∎',
       ],
@@ -91,6 +91,9 @@ const proof: ProofDef = {
   },
 };
 
+/** Jumătatea arcului (în grade) pentru o coardă aflată la distanța d de centrul unui cerc de rază r. */
+const halfArc = (d: number, r: number) => (Math.acos(Math.min(d / r, 0.99)) * 180) / Math.PI;
+
 /** Două coarde paralele, orizontale. `up` și `down`: jumătatea arcului de sus și a celui de jos, în grade. */
 function parallelSketch(up: number, down: number, notes: { AB?: string; CD?: string; AC?: string; BD?: string }, diagonal = false): SVGSVGElement {
   const R = 5;
@@ -147,12 +150,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Într-un cerc cu raza de ${r} cm, coardele {seg:AB} și {seg:CD} sunt la câte ${d} cm de centru. Cât are {seg:CD}?</p>`,
+        figure: () => parallelSketch(halfArc(d, r), halfArc(d, r), { AB: `d = ${d} cm`, CD: `d = ${d} cm` }),
         answer: 2 * h,
         unit: 'cm',
         mistakes: [
           { value: h, msg: `${h} cm este jumătatea coardei.` },
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
+        help: { words: `Coardele egal depărtate de centru au aceeași lungime. AB și CD sunt la câte ${d} cm de centru. Deci sunt egale, iar noi cerem lungimea lui CD.`, life: `Două tăieturi drepte într-un tort rotund. Sunt la aceeași distanță de mijloc. Deci au aceeași lungime.`, steps: [`AB și CD sunt la ${d} cm de centru. Deci au aceeași lungime.`, `Triunghi dreptunghic: ipotenuza ${r} (raza), o catetă ${d}. (CD : 2)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea lui CD e ${h} cm.`, `CD = 2 · ${h} = ${2 * h} cm.`] },
         hints: ['Ce știi despre coardele egal depărtate de centru?', `Află jumătatea coardei: (CD : 2)² = ${r}² − ${d}².`, `Jumătatea este ${h} cm.`],
         explain: `<p>${calc(`(CD : 2)² = ${r * r} − ${d * d} = ${h * h}`)}<br>${calc(`CD = ${2 * h} cm`)}<br>La fel are și {seg:AB}.</p>`,
       };
@@ -165,13 +170,15 @@ const exercises: ExerciseGen[] = [
       const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
       return {
         type: 'numeric',
-        prompt: `<p>Într-un cerc cu raza de ${r} cm, două coarde paralele de câte ${2 * h} cm stau de o parte și de alta a centrului. Ce distanță este între ele?</p>`,
+        prompt: `<p>Un cerc are raza de ${r} cm. Două coarde paralele, de câte ${2 * h} cm, stau de o parte și de alta a centrului. Ce distanță este între ele?</p>`,
+        figure: () => parallelSketch(halfArc(d, r), halfArc(d, r), { AB: `${2 * h} cm`, CD: `${2 * h} cm` }),
         answer: 2 * d,
         unit: 'cm',
         mistakes: [
           { value: d, msg: 'Aceasta este distanța de la centru la o singură coardă.' },
           { value: 2 * (r - h), msg: 'Se scad pătratele, nu lungimile.' },
         ],
+        help: { words: `Coardele paralele și egale sunt la aceeași distanță de centru. Una stă de o parte a centrului, cealaltă de partea cealaltă. Cerem distanța dintre ele.`, life: `Două tăieturi drepte, egale și paralele. Una e de fiecare parte a mijlocului tortului. Distanța dintre ele trece prin mijloc.`, steps: [`Fiecare coardă are jumătatea ${h} cm.`, `Distanța de la centru la una: d² = ${r}² − ${h}² = ${r * r} − ${h * h} = ${d * d}. Deci d = ${d} cm.`, `Coardele sunt de o parte și de alta a centrului.`, `Distanța dintre ele: ${d} + ${d} = ${2 * d} cm.`] },
         hints: ['Coardele egale sunt la aceeași distanță de centru.', `Distanța la o coardă: d² = ${r}² − ${h}².`, `d = ${d} cm. Coardele sunt de o parte și de alta a centrului, deci adună cele două distanțe.`],
         explain: `<p>${calc(`d² = ${r * r} − ${h * h} = ${d * d}, d = ${d} cm`)}<br>Între coarde: ${calc(`2 · ${d} = ${2 * d} cm`)}</p>`,
       };
@@ -191,6 +198,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - x - y, msg: 'Atât au arcele AC și BD la un loc. Sunt egale, deci împarte la 2.' },
           { value: (x + y) / 2, msg: 'Întâi scade arcele AB și CD din 360°.' },
         ],
+        help: { words: `Coardele paralele AB și CD taie cercul în patru arce. Arcele AB și CD sunt date. Arcele dintre coarde, AC și BD, sunt egale.`, life: `Tai o pizza cu două tăieturi paralele. Bucățile de pe margine, din stânga și din dreapta, sunt la fel.`, steps: [`Tot cercul are 360°.`, `Arcele AB și CD au ${x}° și ${y}°.`, `Pentru AC și BD rămân 360° − ${x}° − ${y}° = ${360 - x - y}°.`, `Coardele sunt paralele, deci AC și BD sunt egale: ${360 - x - y}° : 2 = ${side}°.`] },
         hints: ['Tot cercul are 360°.', `Pentru AC și BD rămân 360° − ${x}° − ${y}°.`, 'Cele două arce dintre coarde sunt egale.'],
         explain: `<p>${calc(`AC = BD = (360° − ${x}° − ${y}°) : 2 = ${side}°`)}</p>`,
       };
@@ -239,6 +247,7 @@ const quiz: QuestionGen[] = [
       const far = near + rng.int(1, 4);
       return {
         type: 'choice',
+        figure: () => parallelSketch(halfArc(near, far + 1), halfArc(far, far + 1), { AB: `${near} cm`, CD: `${far} cm` }),
         prompt: `<p>În același cerc, coarda {seg:AB} este la ${near} cm de centru, iar coarda {seg:CD} la ${far} cm. Care este mai lungă?</p>`,
         options: reasons('AB', ['CD', 'Cu cât coarda e mai departe de centru, cu atât e mai scurtă.'], ['sunt egale', 'Egale ar fi dacă ar fi la aceeași distanță de centru.']),
         explain: 'Din d² + (l : 2)² = r²: distanța mai mică lasă o coardă mai lungă.',
@@ -263,7 +272,7 @@ export const coardeEgaleLesson: LessonDef = {
   margin: {
     statement: 'Amândouă proprietățile se aplică în același cerc (prima merge și în cercuri cu raze egale).',
     explore: 'Coardele rămân paralele oricum ai trage.',
-    pitfalls: 'Arcele „dintre” coarde sunt cele din stânga și din dreapta, nu cele de sus și de jos, care sunt tăiate de câte o coardă.',
+    pitfalls: 'Arcele dintre coarde sunt cele din stânga și din dreapta. Cele de sus și de jos nu sunt între coarde.',
   },
   explore: {
     title: 'Două coarde paralele',
@@ -314,7 +323,7 @@ export const coardeEgaleLesson: LessonDef = {
       concluzie: 'arcul {arc:AC} = arcul {arc:BD}.',
       pasi: [
         'Ducem coarda {seg:AD}.',
-        '{ang:BAD} = {ang:ADC} (unghiuri alterne interne: {seg:AB} ∥ {seg:CD}, secanta {seg:AD}; {pt:B} și {pt:C} sunt de o parte și de alta a lui {seg:AD}).',
+        '{ang:BAD} = {ang:ADC} (unghiuri alterne interne: {seg:AB} ∥ {seg:CD}, secanta {seg:AD}). {pt:B} și {pt:C} sunt de o parte și de alta a lui {seg:AD}.',
         '{ang:BAD} este unghi înscris și cuprinde arcul {arc:BD}, deci este jumătate din el.',
         '{ang:ADC} este unghi înscris și cuprinde arcul {arc:AC}, deci este jumătate din el.',
         'Unghiurile fiind egale, arcul {arc:AC} = arcul {arc:BD}.',
@@ -345,7 +354,7 @@ export const coardeEgaleLesson: LessonDef = {
       right: 'Arcul AC = arcul BD.',
     },
     {
-      wrong: 'Într-un cerc cu raza 5 cm și în altul cu raza 10 cm, două coarde sunt la 3 cm de centru, deci sunt egale.',
+      wrong: 'Un cerc are raza 5 cm, altul 10 cm. În fiecare, o coardă e la 3 cm de centru. Deci coardele sunt egale.',
       why: 'Proprietatea cere același cerc (sau cercuri cu raze egale).',
       right: 'Prima coardă are 8 cm, a doua 2√91 cm, adică aproximativ 19,08 cm.',
     },

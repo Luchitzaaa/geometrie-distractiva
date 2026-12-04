@@ -145,6 +145,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * l, msg: 'l² înseamnă l · l, nu 2 · l.' },
         ]),
         hints: ['Aria pătratului = latura · latura.', `${l} · ${l}.`],
+        help: { words: `Aria pătratului = latura · latura. Aria măsoară suprafața.`, life: `O podea pătrată. Fiecare rând are ${l}, iar rândurile sunt tot ${l}.`, steps: [`Latura are ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
         explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
       };
     },
@@ -165,6 +166,7 @@ const exercises: ExerciseGen[] = [
           { value: l, msg: `${l} cm e latura. Aria e latura la pătrat.` },
         ]),
         hints: ['Din perimetru afli latura.', `l = ${P} : 4 = ${l} cm.`, `aria = ${l}².`],
+        help: { words: `Întâi afli latura din perimetru. Apoi calculezi aria.`, life: `Un gard în jurul unei grădini pătrate. Din gard afli latura, apoi suprafața.`, steps: [`Perimetrul = 4 · l, deci l = ${P} : 4 = ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
         explain: `<p>${calc(`l = ${P} : 4 = ${l} cm`)}${calc(`aria = ${l}² = ${l * l} cm²`)}</p>`,
       };
     },
@@ -183,6 +185,7 @@ const exercises: ExerciseGen[] = [
           { value: (d * d) / 4, msg: 'Pătratul e format din 4 triunghiuri cu catetele d : 2, deci aria e d² : 2.' },
         ],
         hints: ['Diagonalele pătratului sunt egale și perpendiculare.', 'Pătratul e făcut din 4 triunghiuri dreptunghice cu catetele d : 2.', `aria = ${d}² : 2.`],
+        help: { words: `Diagonalele pătratului sunt egale. Aria = produsul diagonalelor : 2, adică d · d : 2.`, life: `Un zmeu în formă de pătrat. Cele două bețe sunt diagonalele.`, steps: [`Diagonala are ${d} cm.`, `Aria = d · d : 2.`, `${d} · ${d} : 2 = ${d * d} : 2.`, `Aria este ${(d * d) / 2} cm².`] },
         explain: `<p>${calc(`aria = ${d}² : 2 = ${d * d} : 2 = ${(d * d) / 2} cm²`)}</p>`,
       };
     },

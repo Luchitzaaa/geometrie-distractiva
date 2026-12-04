@@ -34,6 +34,8 @@ export interface NumericQuestion {
   mistakes: Mistake[];
   /** Rezolvarea pe scurt, arătată după răspuns. */
   explain: string;
+  /** Explicația ideii, fără rezultat: două formulări diferite, arătate pe rând după o greșeală. */
+  idea?: [string, string?];
   /** Problemă fără desen dat: elevul își face singur desenul în atelier, apoi răspunde. */
   drawFirst?: boolean;
 }
@@ -68,8 +70,18 @@ export interface QuestionGen {
   make(rng: Rng): Question;
 }
 
+/** „Tot nu înțeleg”: trei straturi, scrise de mână pentru fiecare tip de exercițiu și adaptate la numerele lui. */
+export interface HelpLayers {
+  /** 1. Cuvintele din enunț, pe înțelesul tuturor. */
+  words: string;
+  /** 2. O comparație din viața de zi cu zi. */
+  life: string;
+  /** 3. Rezolvarea pas cu pas, câte un pas pe rând. */
+  steps: string[];
+}
+
 /** Exercițiu: o întrebare cu răspuns, plus indicii de la vag la aproape-rezolvare, deblocate pe rând. */
-export type Exercise = (NumericQuestion | ExprQuestion) & { hints: string[] };
+export type Exercise = (NumericQuestion | ExprQuestion) & { hints: string[]; help?: HelpLayers };
 
 /** Răspuns exact (fracții, radicali), scris cu tastatura matematică. */
 export interface ExprQuestion {
@@ -84,6 +96,7 @@ export interface ExprQuestion {
   form?: 'any' | 'simplest' | 'entire';
   mistakes: { expr: string; msg: string }[];
   explain: string;
+  idea?: [string, string?];
 }
 
 export interface ExerciseGen {

@@ -9,6 +9,8 @@ import { shareLinkButton } from './pages';
 import type { Chapter, Question, ExamProblem, QuestionGen, LessonDef } from '../core/types';
 import { num } from '../core/format';
 import { mm } from '../math/mathml';
+import { aiExplainAvailable, requestProblem, AiError } from '../ai/client';
+import { SHEET_NOTE, type AiSheet } from '../ai/sheet-types';
 
 /** Problemele care merg pe hârtie: exerciții numerice, probleme în pași, probleme fără desen. */
 export function paperPool(c: Chapter): QuestionGen[] {
@@ -168,7 +170,63 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
     );
   }
 
-  const root = h('div', { class: 'fisa' }, controls, page, barem);
+  // Fișă cu AI (oprită implicit): probleme noi, verificate cu solvere și cu verificări de formulare.
+  const aiBox = h('div', { class: 'ai-sheet', 'aria-live': 'polite' });
+  if (aiExplainAvailable()) {
+    const aiBtn = h('button', { type: 'button', class: 'btn' }, 'Fișă cu AI') as HTMLButtonElement;
+    aiBtn.addEventListener('click', async () => {
+      aiBtn.disabled = true;
+      aiBox.replaceChildren(h('p', { class: 'muted no-print' }, 'Se generează fișa. Fiecare problemă e verificată, poate dura puțin…'));
+      try {
+        const { buildAiSheet } = await import('../ai/sheet');
+        const ai = await buildAiSheet(c, n, seed, (tip, example) => requestProblem(tip, example), level);
+        page.hidden = true;
+        barem.hidden = true;
+        aiBox.replaceChildren(...renderAiSheet(c, seed, ai));
+      } catch (e) {
+        aiBox.replaceChildren(h('p', { class: 'hand-note red no-print' }, e instanceof AiError ? e.message : 'Fișa cu AI nu merge acum. Folosește fișa obișnuită.'));
+      } finally {
+        aiBtn.disabled = false;
+      }
+    });
+    controls.appendChild(h('p', { class: 'no-print' }, aiBtn, ' ', h('span', { class: 'muted' }, 'Folosește din limita zilnică de cereri AI.')));
+  }
+
+  const root = h('div', { class: 'fisa' }, controls, page, barem, aiBox);
   return root;
 }
 
+
+/** Fișa generată cu AI: enunțurile, baremul și raportul (raportul nu se tipărește). */
+function renderAiSheet(c: Chapter, seed: number, ai: AiSheet): HTMLElement[] {
+  const sheet = h('article', { class: 'sheet' });
+  sheet.append(
+    h(
+      'header',
+      { class: 'sheet-head' },
+      centerBadge(),
+      h('p', { class: 'sheet-meta' }, h('span', {}, 'Nume: ______________________'), h('span', {}, `Fișa nr. ${seed}`)),
+      h('h1', {}, `Fișă de lucru: ${c.title}`),
+      h('p', { class: 'muted' }, 'Scrie rezolvarea completă, cu desen și justificări. Un pătrățel are 0,5 cm.'),
+    ),
+  );
+  for (const it of ai.items) {
+    sheet.append(h('section', { class: 'sheet-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`), h('div', { class: 'sheet-prompt' }, h('p', {}, it.enunt)), h('p', { class: 'hand-note' }, 'Fă desenul singur, pe pătrățele.'), h('div', { class: 'sheet-work', 'aria-hidden': 'true' })));
+  }
+  sheet.append(h('p', { class: 'sheet-note' }, SHEET_NOTE));
+  const barem = h('article', { class: 'sheet sheet-barem' });
+  barem.append(h('header', { class: 'sheet-head' }, centerBadge(), h('p', { class: 'sheet-meta' }, h('span', {}, `Barem · fișa nr. ${seed}`)), h('h1', {}, 'Răspunsuri')));
+  for (const it of ai.items) barem.append(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, h('span', { class: 'barem-answer' }, ` ${num(it.answer)} ${it.unit}`))));
+  barem.append(h('p', { class: 'sheet-note' }, SHEET_NOTE));
+  const reasons = new Map<string, number>();
+  for (const r of ai.rejected) reasons.set(r.reason, (reasons.get(r.reason) ?? 0) + 1);
+  const report = h(
+    'div',
+    { class: 'ai-report no-print' },
+    h('p', {}, h('b', {}, `Raport: ${ai.items.length} probleme acceptate, ${ai.rejected.length} respinse.`)),
+    reasons.size ? h('ul', {}, ...[...reasons].map(([why, k]) => h('li', {}, `${k} × ${why}`))) : null,
+    ai.noSolver ? h('p', { class: 'muted' }, `${ai.noSolver} tipuri de exerciții din capitol n-au solver și n-au intrat în fișă.`) : null,
+    !ai.items.length ? h('p', { class: 'hand-note red' }, 'Nicio problemă nu a trecut verificarea. Folosește fișa obișnuită.') : null,
+  );
+  return [report, sheet, barem];
+}

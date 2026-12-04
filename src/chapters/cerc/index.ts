@@ -10,6 +10,7 @@ import { coardeEgaleLesson } from './lessons/coarde-egale';
 import { lungimeArieLesson } from './lessons/lungime-arie';
 import { tangentaLesson } from './lessons/tangenta';
 import { poligoaneLesson } from './lessons/poligoane';
+import { circFig } from './kit';
 import { addExtras } from '../add-extras';
 import { CERC_EXTRAS } from './extras';
 import { CERC_GLOSSARY } from './glossary';
@@ -21,6 +22,15 @@ const feInscris: QuestionGen = {
     return {
       type: 'find-error',
       prompt: `<p>Pe cercul cu centrul <i>O</i>, ∢<i>AOB</i> = ${u}°, iar <i>M</i> e pe arcul mare <i>AB</i>. Radu caută ∢<i>AMB</i>.</p>`,
+      figure: () =>
+        circFig({
+          on: { A: 270 - u / 2, B: 270 + u / 2, M: 90 },
+          segs: [['O', 'A'], ['O', 'B'], ['M', 'A'], ['M', 'B']],
+          angles: [
+            { v: 'O', a: 'A', b: 'B', t: `${u}°` },
+            { v: 'M', a: 'A', b: 'B', t: '?', em: true },
+          ],
+        }),
       steps: [
         `Unghiul la centru are măsura arcului: ${calc(`arcul mic AB = ${u}°`)}`,
         '∢<i>AMB</i> are vârful pe cerc, deci e unghi înscris.',
@@ -44,6 +54,7 @@ const feArie: QuestionGen = {
     return {
       type: 'find-error',
       prompt: `<p>Un disc are diametrul de ${2 * r} cm. Ana îi caută aria.</p>`,
+      figure: () => circFig({ on: { A: 180, B: 0 }, dashed: [['A', 'B']], sides: [{ a: 'A', b: 'B', t: `${2 * r} cm` }] }),
       steps: ['Aria discului e π · r².', `Pun numerele: ${calc(`A = π · ${2 * r}² = ${4 * r * r}π cm²`)}`, `Răspuns: ${4 * r * r}π cm².`],
       wrongIndex: 1,
       reasons: reasons(
@@ -64,6 +75,16 @@ const feParalele: QuestionGen = {
     return {
       type: 'find-error',
       prompt: `<p>În cerc, <i>AB</i> ∥ <i>CD</i>, arcul <i>AB</i> are ${ab}°, iar arcul <i>AC</i> are ${ac}°. Matei caută arcul <i>BD</i>.</p>`,
+      figure: () =>
+        circFig({
+          on: { A: 130, B: 50, C: 215, D: 325 },
+          segs: [['A', 'B'], ['C', 'D']],
+          arcs: [
+            { from: 50, to: 130, t: `${ab}°` },
+            { from: 130, to: 215, t: `${ac}°` },
+            { from: 215, to: 325, t: '' },
+          ].filter((a) => a.t),
+        }),
       steps: ['Coardele <i>AB</i> și <i>CD</i> sunt paralele.', `Arcele sunt egale, deci arcul <i>BD</i> = arcul <i>AB</i> = ${ab}°.`, `Răspunde: ${ab}°.`],
       wrongIndex: 1,
       reasons: reasons(
@@ -83,6 +104,16 @@ const multiCoarda: QuestionGen = {
     const [d, h] = rng.next() < 0.5 ? [x, y] : [y, x];
     return {
       type: 'multi',
+      figure: () => {
+        const a = (Math.asin(h / r) * 180) / Math.PI;
+        return circFig({
+          on: { A: 270 - a, B: 270 + a },
+          extra: { M: pt(0, -d / r) },
+          segs: [['A', 'B'], ['O', 'A'], ['O', 'B']],
+          dashed: [['O', 'M']],
+          sides: [{ a: 'O', b: 'A', t: `${r} cm` }, { a: 'A', b: 'B', t: `${2 * h} cm` }],
+        });
+      },
       prompt: `<p>Cercul cu centrul <i>O</i> are raza de ${r} cm. Coarda <i>AB</i> are ${2 * h} cm, iar <i>M</i> e mijlocul ei.</p>`,
       parts: [
         { label: 'a)', prompt: 'Află OM.', answer: d, unit: 'cm', mistakes: [{ value: r - h, msg: 'Folosește teorema lui Pitagora în triunghiul OMA.' }], explain: calc(`OM² = ${r * r} − ${h * h} = ${d * d}, OM = ${d} cm`) },

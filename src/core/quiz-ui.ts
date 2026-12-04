@@ -11,6 +11,7 @@ import type { Question, NumericQuestion, ChoiceQuestion, FindErrorQuestion, Mult
 import { openDrawPad } from './drawpad';
 import { checkExpr } from '../math/check';
 import { mathInput } from '../math/keyboard';
+import { aiBar, plainPrompt } from '../ai/exercise-ai';
 
 export interface AnswerEvent {
   /** Corect din prima încercare. */
@@ -57,7 +58,23 @@ function mountFigure(holder: HTMLElement, q: Question): void {
   holder.appendChild(h('div', { class: 'q-figure' }, withReplay(fig)));
 }
 
-export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
+export interface NumericOpts {
+  /** O problemă la fel, cu alte numere: după 3 greșeli se arată rezolvată, ca model. */
+  twin?: () => Question;
+  /** Apelat la fiecare răspuns greșit, cu ce a scris elevul. */
+  onWrongValue?: (value: string) => void;
+}
+
+/** Alte numere, dar nu aceleași: încearcă de câteva ori până iese un enunț diferit de cel de dinainte. */
+export function freshQuestion<T extends { prompt: string }>(make: () => T, previous: string[]): T {
+  let q = make();
+  for (let i = 0; i < 12 && previous.includes(q.prompt); i++) q = make();
+  previous.push(q.prompt);
+  if (previous.length > 6) previous.shift();
+  return q;
+}
+
+export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: AnswerEvent) => void, opts: NumericOpts = {}): HTMLElement {
   const id = nextId('q');
   const root = h('div', { class: q.type === 'expr' ? 'q q-numeric q-expr' : 'q q-numeric' });
   root.appendChild(rich('div', q.prompt, 'q-prompt'));
@@ -79,11 +96,21 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
   const feedback = h('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
   const solution = h('div', { class: 'q-solution', hidden: true });
   solution.appendChild(rich('div', q.explain));
-  const showSol = h('button', { type: 'button', class: 'linkish', hidden: true }, 'Arată rezolvarea');
-  showSol.addEventListener('click', () => {
-    solution.hidden = false;
-    showSol.hidden = true;
+  // După o greșeală: explicația ideii (fără rezultat), în două formulări. Rezolvarea apare doar după răspuns bun.
+  const idea = h('div', { class: 'q-idea', hidden: true });
+  let ideaShown = 0;
+  const ideaBtn = h('button', { type: 'button', class: 'linkish q-idea-btn', hidden: true }, 'Explică-mi ideea');
+  ideaBtn.addEventListener('click', () => {
+    const list = q.idea;
+    if (!list) return;
+    const variants = list.filter(Boolean) as string[];
+    clear(idea);
+    idea.hidden = false;
+    idea.appendChild(rich('div', variants[ideaShown % variants.length]));
+    ideaShown++;
+    if (variants.length > 1) ideaBtn.textContent = 'Explică-mi altfel';
   });
+  const twinBox = h('div', { class: 'q-twin', hidden: true });
 
   // câmpul de răspuns, cu loc pentru sublinierea roșie de dedesubt
   const field = math?.row ?? h('span', { class: 'q-field' }, input);
@@ -119,7 +146,7 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
       feedback.append(checkMark(), h('span', {}, attempts === 1 ? 'Corect.' : 'Corect, acum da.'));
       haptic('success');
       solution.hidden = false;
-      showSol.hidden = true;
+      ideaBtn.hidden = true;
       onAnswer?.({ firstTry: attempts === 1 });
     } else {
       feedback.classList.add('bad');
@@ -128,13 +155,29 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
       field.appendChild(squiggle());
       nudge(field);
       haptic('error');
-      // După o greșeală, rezolvarea devine disponibilă, dar nu se arată singură.
-      showSol.hidden = !solution.hidden;
+      if (q.idea) ideaBtn.hidden = false;
+      if (attempts >= 3 && twinBox.hidden) showTwin();
+      opts.onWrongValue?.(input.value);
       if (attempts === 1) onAnswer?.({ firstTry: false, mistake: v.msg });
     }
   });
 
-  root.append(form, feedback, showSol, solution);
+  const showTwin = () => {
+    const tq = opts.twin?.();
+    if (!tq || (tq.type !== 'numeric' && tq.type !== 'expr')) {
+      // fără problemă geamănă: după 3 greșeli nu-l lăsăm blocat, arătăm rezolvarea
+      solution.hidden = false;
+      return;
+    }
+    twinBox.hidden = false;
+    twinBox.append(
+      h('p', { class: 'hand' }, 'Uite una la fel, rezolvată. Vezi cum se face, apoi încearcă iar la a ta.'),
+      rich('div', tq.prompt, 'q-prompt'),
+      rich('div', tq.explain, 'q-twin-sol'),
+    );
+  };
+
+  root.append(form, feedback, ideaBtn, idea, twinBox, solution);
   return root;
 }
 
@@ -180,11 +223,11 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
   return root;
 }
 
-export function renderQuestion(q: Question, seed: number, onAnswer?: (e: AnswerEvent) => void): HTMLElement {
+export function renderQuestion(q: Question, seed: number, onAnswer?: (e: AnswerEvent) => void, twin?: () => Question): HTMLElement {
   switch (q.type) {
     case 'numeric':
     case 'expr':
-      return renderNumeric(q, onAnswer);
+      return renderNumeric(q, onAnswer, { twin });
     case 'choice':
       return renderChoice(q, seed, onAnswer);
     case 'find-error':
@@ -311,13 +354,18 @@ export function renderQuiz(
       const q = g.make(makeRng(rng.int(1, 2 ** 31)));
       const li = h('li', { class: 'quiz-item' });
       li.appendChild(
-        renderQuestion(q, rng.int(1, 2 ** 31), (e) => {
-          if (results[i] === undefined) {
-            results[i] = e.firstTry;
-            if (!e.firstTry) opts.onWrong?.(g, e.mistake ?? 'Greșit din prima.');
-          }
-          updateStatus();
-        }),
+        renderQuestion(
+          q,
+          rng.int(1, 2 ** 31),
+          (e) => {
+            if (results[i] === undefined) {
+              results[i] = e.firstTry;
+              if (!e.firstTry) opts.onWrong?.(g, e.mistake ?? 'Greșit din prima.');
+            }
+            updateStatus();
+          },
+          () => g.make(makeRng(freshSeed())),
+        ),
       );
       ol.appendChild(li);
     });
@@ -342,8 +390,9 @@ function verdictLine(score: number): string {
 /** Un exercițiu cu indicii care se deblochează pe rând. */
 export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => void, onWrong?: (what: string) => void): HTMLElement {
   const root = h('div', { class: 'exercise' });
+  const seen: string[] = [];
   const draw = () => {
-    const ex: Exercise = gen.make(makeRng(freshSeed()));
+    const ex: Exercise = freshQuestion(() => gen.make(makeRng(freshSeed())), seen);
     const head = h(
       'div',
       { class: 'ex-head' },
@@ -366,16 +415,61 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
       refresh();
     });
     refresh();
-    const q = renderNumeric(ex, (e) => {
-      if (!e.firstTry) onWrong?.(e.mistake ?? 'Greșit din prima.');
-    });
+    const helpBox = h('div', { class: 'help-layers', 'aria-live': 'polite' });
+    const helpBtn = h('button', { type: 'button', class: 'btn btn-quiet help-btn' }, 'Tot nu înțeleg');
+    helpBtn.hidden = !ex.help;
+    let presses = 0;
+    let layer = 0;
+    let ai: ReturnType<typeof aiBar> = null;
+    let q = renderNumeric(
+      ex,
+      (e) => {
+        if (!e.firstTry) onWrong?.(e.mistake ?? 'Greșit din prima.');
+      },
+      { twin: () => gen.make(makeRng(freshSeed())) as Question, onWrongValue: (v) => ai?.noteWrong(v) },
+    );
     // Exercițiul se consideră rezolvat când răspunsul e bun, indiferent de încercări.
     q.querySelector('form')?.addEventListener('submit', () => {
       queueMicrotask(() => {
         if (q.querySelector('.q-feedback.ok')) onSolved?.();
       });
     });
-    replaceInPlace(root, head, q, hintsBox, hintBtn);
+    // „Tot nu înțeleg”: 1) cuvintele, 2) comparația, 3) pașii. Pașii (stratul 3) se deschid doar după două apăsări
+    // sau după ce elevul a încercat măcar o dată să răspundă, ca să nu fie rezolvarea la un clic distanță.
+    helpBtn.addEventListener('click', () => {
+      const help = ex.help;
+      if (!help) return;
+      presses++;
+      const tried = !!q.querySelector('.q-feedback.bad, .q-feedback.ok');
+      const next = layer + 1;
+      if (next === 3 && presses < 3 && !tried) return;
+      if (next > 3) return;
+      layer = next;
+      if (layer === 1) helpBox.appendChild(h('div', { class: 'help-layer' }, h('p', { class: 'hand' }, 'Ce spune enunțul'), rich('p', help.words)));
+      if (layer === 2) helpBox.appendChild(h('div', { class: 'help-layer' }, h('p', { class: 'hand' }, 'Ca în viața de zi cu zi'), rich('p', help.life)));
+      if (layer === 3) {
+        const ol = h('ol', { class: 'help-steps' });
+        help.steps.forEach((st) => ol.appendChild(rich('li', st)));
+        helpBox.appendChild(h('div', { class: 'help-layer' }, h('p', { class: 'hand' }, 'Pas cu pas'), ol));
+      }
+      helpBtn.textContent = layer === 3 ? 'Asta e tot' : layer === 2 ? 'Arată pașii' : 'Încă o explicație';
+      helpBtn.disabled = layer === 3;
+      haptic('select');
+    });
+    const actions = h('div', { class: 'ex-actions' }, hintBtn, helpBtn);
+    // Funcțiile AI (oprite implicit): problemă nouă verificată cu cod și explicarea greșelii.
+    ai = aiBar({
+      tip: gen.id,
+      prompt: () => plainPrompt(ex.prompt),
+      correct: () => String(ex.answer),
+      show: (nq) => {
+        const nxt = renderNumeric(nq);
+        q.replaceWith(nxt);
+        q = nxt;
+        for (const el of [hintsBox, actions, helpBox]) el.hidden = true;
+      },
+    });
+    replaceInPlace(root, head, q, hintsBox, actions, helpBox, ...(ai ? [ai.el] : []));
   };
   draw();
   return root;
@@ -384,13 +478,14 @@ export function renderExercise(gen: ExerciseGen, n: number, onSolved?: () => voi
 /** O problemă de antrenament, cu buton „alte numere”. Raportează dacă a ieșit din prima. */
 export function practiceItem(gen: QuestionGen, n: number, onFirst?: (firstTry: boolean, mistake?: string) => void): HTMLElement {
   const root = h('div', { class: 'exercise' });
+  const seen: string[] = [];
   const draw = () => {
     const seed = freshSeed();
-    const q = gen.make(makeRng(seed));
+    const q = freshQuestion(() => gen.make(makeRng(freshSeed())), seen);
     replaceInPlace(
       root,
       h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
-      renderQuestion(q, seed + 1, (e) => onFirst?.(e.firstTry, e.mistake)),
+      renderQuestion(q, seed + 1, (e) => onFirst?.(e.firstTry, e.mistake), () => gen.make(makeRng(freshSeed()))),
     );
   };
   draw();

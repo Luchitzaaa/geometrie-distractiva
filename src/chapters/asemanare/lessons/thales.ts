@@ -14,6 +14,21 @@ import { calc, ratioText, paramOf, dragCut, cutStart, cutSketch, side, numQ, ex,
 // ——— segmente proporționale ———
 
 const ratioProof: ProofDef = {
+  hypothesis: `segmentele AB și CD au lungimile a și b, în aceeași unitate; d este un divizor comun al lui a și b.`,
+  conclusion: `AB/CD = (a : d)/(b : d), adică fracția a/b simplificată cu d.`,
+  academic: [
+    {
+      title: 'Raportul nu depinde de unitate',
+      teorema: `Raportul a două segmente nu depinde de unitatea de măsură.`,
+      ipoteza: `AB = a·u, CD = b·u, unde u este o unitate de măsură; v = u : d este altă unitate (d natural nenul).`,
+      concluzie: `AB/CD are aceeași valoare în ambele unități.`,
+      pasi: [
+        `În unitatea u: AB/CD = (a·u)/(b·u) = a/b.`,
+        `În unitatea v: AB = (a·d)·v, CD = (b·d)·v, deci AB/CD = (a·d)/(b·d) = a/b.`,
+        `Cele două valori coincid. ∎`,
+      ],
+    },
+  ],
   intro: 'Măsurăm cele două segmente cu aceeași unitate.',
   otherLabel: 'cu alte segmente',
   build(variant) {
@@ -124,9 +139,9 @@ export const segmenteLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'sp-proportie', make: (rng) => { const m = rng.int(2, 6); let n = rng.int(2, 9); if (n === m) n++; const u = rng.int(2, 5); const v = u + rng.int(1, 4); return ex(numQ(`<p><i>AB</i>/<i>CD</i> = <i>MN</i>/<i>PQ</i>, cu <i>AB</i> = ${m * u} cm, <i>CD</i> = ${n * u} cm, <i>MN</i> = ${m * v} cm. Cât are <i>PQ</i>?</p>`, n * v, `<p>${calc(`PQ = ${n * u} · ${m * v} : ${m * u} = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Se înmulțește, nu se adună diferența.']]), 'Scrie proporția.', 'Produsul extremilor = produsul mezilor.', 'Împarte la AB.'); } },
-    { id: 'sp-unitati', make: (rng) => { const k = rng.int(2, 8); const c = rng.int(2, 9); return ex(numQ(`<p><i>AB</i> = ${num((k * c) / 10)} dm și <i>CD</i> = ${c} cm. Cât este raportul <i>AB</i>/<i>CD</i>?</p>`, k, `<p><i>AB</i> = ${k * c} cm, deci raportul e ${k * c} : ${c} = ${k}.</p>`, [[k / 10, 'Transformă întâi decimetrii în centimetri.']], ''), 'Aceeași unitate.', '1 dm = 10 cm.', `AB = ${k * c} cm.`); } },
-    { id: 'sp-parti', make: (rng) => { const m = rng.int(1, 5); const n = m + rng.int(1, 5); const u = rng.int(2, 6); return ex(numQ(`<p>Punctul <i>M</i> e pe segmentul <i>AB</i> = ${(m + n) * u} cm, cu <i>AM</i>/<i>MB</i> = ${m}/${n}. Cât are <i>AM</i>?</p>`, m * u, `<p>Împărțim segmentul în ${m + n} părți egale de ${u} cm. <i>AM</i> are ${m === 1 ? 'o parte' : `${m} părți`}.</p>`, [[n * u, 'Aceasta e MB.'], [(((m + n) * u) * m) / n, 'Raportul compară AM cu MB, nu cu tot segmentul.']]), `Segmentul are ${m} + ${n} părți.`, 'Află cât are o parte.', m === 1 ? 'AM este o parte.' : `AM are ${m} părți.`); } },
+    { id: 'sp-proportie', make: (rng) => { const m = rng.int(2, 6); let n = rng.int(2, 9); if (n === m) n++; const u = rng.int(2, 5); const v = u + rng.int(1, 4); return ex(numQ(`<p><i>AB</i>/<i>CD</i> = <i>MN</i>/<i>PQ</i>, cu <i>AB</i> = ${m * u} cm, <i>CD</i> = ${n * u} cm, <i>MN</i> = ${m * v} cm. Cât are <i>PQ</i>?</p>`, n * v, `<p>${calc(`PQ = ${n * u} · ${m * v} : ${m * u} = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Se înmulțește, nu se adună diferența.']]), 'Scrie proporția.', 'Produsul extremilor = produsul mezilor.', 'Împarte la AB.', { words: `Dintr-o proporție, produsul extremilor e egal cu produsul mezilor.`, life: `O rețetă pentru 2 persoane. Pentru 4 persoane dublezi toate cantitățile.`, steps: [`Scrii proporția: AB/CD = MN/PQ.`, `${m * u} · PQ = ${n * u} · ${m * v}.`, `PQ = ${n * u} · ${m * v} : ${m * u}.`, `PQ = ${n * v} cm.`] }); } },
+    { id: 'sp-unitati', make: (rng) => { const k = rng.int(2, 8); const c = rng.int(2, 9); return ex(numQ(`<p><i>AB</i> = ${num((k * c) / 10)} dm și <i>CD</i> = ${c} cm. Cât este raportul <i>AB</i>/<i>CD</i>?</p>`, k, `<p><i>AB</i> = ${k * c} cm, deci raportul e ${k * c} : ${c} = ${k}.</p>`, [[k / 10, 'Transformă întâi decimetrii în centimetri.']], ''), 'Aceeași unitate.', '1 dm = 10 cm.', `AB = ${k * c} cm.`, { words: `Raportul se face între lungimi în aceeași unitate. Trece dm în cm.`, life: `Nu compari metri cu centimetri. Treci totul în aceeași unitate.`, steps: [`1 dm = 10 cm.`, `AB = ${k * c} cm.`, `Raportul = ${k * c} : ${c}.`, `Raportul este ${k}.`] }); } },
+    { id: 'sp-parti', make: (rng) => { const m = rng.int(1, 5); const n = m + rng.int(1, 5); const u = rng.int(2, 6); return ex(numQ(`<p>Punctul <i>M</i> e pe segmentul <i>AB</i> = ${(m + n) * u} cm, cu <i>AM</i>/<i>MB</i> = ${m}/${n}. Cât are <i>AM</i>?</p>`, m * u, `<p>Împărțim segmentul în ${m + n} părți egale de ${u} cm. <i>AM</i> are ${m === 1 ? 'o parte' : `${m} părți`}.</p>`, [[n * u, 'Aceasta e MB.'], [(((m + n) * u) * m) / n, 'Raportul compară AM cu MB, nu cu tot segmentul.']]), `Segmentul are ${m} + ${n} părți.`, 'Află cât are o parte.', m === 1 ? 'AM este o parte.' : `AM are ${m} părți.`, { words: `Raportul AM/MB arată părți egale. Împarți segmentul în ${m + n} părți.`, life: `O ciocolată tăiată în felii egale. Eu iau ${m}, tu ${n}.`, steps: [`Segmentul are ${m} + ${n} = ${m + n} părți.`, `O parte = ${(m + n) * u} : ${m + n} = ${u} cm.`, `${m === 1 ? 'AM are o parte' : `AM are ${m} părți`}: ${m} · ${u}.`, `AM = ${m * u} cm.`] }); } },
   ],
   quiz: [
     { id: 'sp-q-raport', make: (rng) => { const m = rng.int(2, 6); const u = rng.int(2, 7); const n = m + 1; return choiceQ(`<p><i>AB</i> = ${m * u} cm, <i>CD</i> = ${n * u} cm. Raportul <i>AB</i>/<i>CD</i> este:</p>`, `${m}/${n}`, [[`${n}/${m}`, 'Ai inversat segmentele.'], [`${u} cm`, 'Raportul nu e diferența și nu are unitate.']], `Simplificăm cu ${u}.`); } },
@@ -146,6 +161,23 @@ const T_VARIANTS = [
 ];
 
 const thalesProof: ProofDef = {
+  hypothesis: `ΔABC; M ∈ (AB), N ∈ (AC), MN ∥ BC; AB e împărțit în n părți egale, M la m părți de A.`,
+  conclusion: `AM/MB = AN/NC = m/(n − m).`,
+  academic: [
+    {
+      title: 'Verificare pe un caz',
+      teorema: `Dacă MN ∥ BC, M ∈ (AB), N ∈ (AC), atunci AM/MB = AN/NC (se admite fără demonstrație).`,
+      ipoteza: `ΔABC, M ∈ (AB) cu AM/AB = m/n (m < n naturale), MN ∥ BC, N ∈ (AC).`,
+      concluzie: `AM/MB = AN/NC = m/(n − m).`,
+      pasi: [
+        `Împărțim [AB] în n segmente congruente cu punctele A = P₀, P₁, …, Pₙ = B; M = Pₘ.`,
+        `Ducem prin fiecare Pᵢ paralela Dᵢ la BC.`,
+        `Dᵢ taie [AB] în segmente congruente. Prin teorema paralelelor echidistante (admisă), taie și [AC] în n segmente congruente.`,
+        `N = Dₘ ∩ AC este al m-lea punct de diviziune: AN : NC = m : (n − m) = AM : MB. ∎`,
+        `Verificarea acoperă doar cazul AM/AB rațional. Cazul general nu e demonstrat aici: în gimnaziu teorema se admite.`,
+      ],
+    },
+  ],
   intro: 'Teorema se folosește fără demonstrație. O putem totuși verifica cu paralele echidistante, o proprietate pe care o luăm ca adevărată.',
   otherLabel: 'cu alt raport',
   build(variant) {
@@ -169,8 +201,8 @@ const thalesProof: ProofDef = {
       scene: P.sc,
       steps: [
         { text: `Împărțim <i>AB</i> în ${n} părți egale.`, why: 'Alegem un M care cade exact într-un punct de diviziune.', apply: (s2, a) => s2.show(idx.map((i) => `d${i}`), a) },
-        { text: 'Prin fiecare punct ducem o paralelă la <i>BC</i>.', why: 'Aceste paralele sunt echidistante.', apply: (s2, a) => s2.show(idx.filter((i) => i !== m).map((i) => `q${i}`), a) },
-        { text: `Ele împart și <i>AC</i> în ${n} părți egale.`, why: 'Paralele echidistante determină pe orice secantă segmente egale (proprietate din programă, fără demonstrație).', apply: (s2, a) => s2.show(idx.map((i) => `e${i}`), a) },
+        { text: 'Prin fiecare punct ducem o paralelă la <i>BC</i>.', why: 'Prin fiecare punct trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(idx.filter((i) => i !== m).map((i) => `q${i}`), a) },
+        { text: `Ele împart și <i>AC</i> în ${n} părți egale.`, why: 'Paralelele taie AB în segmente egale, deci (teorema paralelelor echidistante, din programă, fără demonstrație) taie și AC în segmente egale.', apply: (s2, a) => s2.show(idx.map((i) => `e${i}`), a) },
         { text: `Paralela prin <i>M</i> lasă ${m} ${m === 1 ? 'parte' : 'părți'} sus și ${n - m} jos, pe ambele laturi: ${calc(`AM/MB = AN/NC = ${m}/${n - m}`)}`, why: 'Numărăm părțile egale de fiecare latură.', apply: (s2, a) => s2.show(['MN', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl'], a) },
       ],
     };
@@ -265,9 +297,9 @@ export const thalesLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'th-nc', make: (rng) => { const m = rng.int(2, 5); let n = rng.int(2, 7); if (n === m) n++; const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>AN</i> = ${m * v} cm. Cât are <i>NC</i>?</p>`, n * v, `<p>${calc(`${m * u}/${n * u} = ${m * v}/NC ⇒ NC = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Nu aduna diferența: lucrează cu rapoarte.']], 'cm', () => cutSketch([side('A', 'M', m * u), side('M', 'B', n * u), side('A', 'N', m * v), side('N', 'C', '?', true)])), 'Scrie teorema lui Thales.', 'AM/MB = AN/NC.', 'Înmulțește în cruce.'); } },
-    { id: 'th-ac', make: (rng) => { const m = rng.int(2, 5); const t = m + rng.int(1, 5); const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>AB</i> = ${t * u} cm, <i>AN</i> = ${m * v} cm. Cât are <i>AC</i>?</p>`, t * v, `<p>${calc(`AM/AB = AN/AC ⇒ AC = ${t * v} cm`)}</p>`, [[(t - m) * v, 'Aceasta e NC. Se cere toată latura.']]), 'Aici ai laturile întregi.', 'AM/AB = AN/AC.', 'Înmulțește în cruce.'); } },
-    { id: 'th-paralele', make: (rng) => { const k = rng.int(3, 7); const u = rng.int(2, 9); return ex(numQ(`<p>${k + 1} paralele echidistante taie o secantă în ${k} segmente. Pe secanta <i>d</i> primul segment are ${u} cm. Cât are pe <i>d</i> distanța dintre prima și ultima paralelă?</p>`, k * u, `<p>Toate cele ${k} segmente sunt egale: ${k} · ${u} = ${k * u} cm.</p>`, [[(k + 1) * u, 'Între ' + (k + 1) + ' paralele sunt ' + k + ' segmente.']]), 'Segmentele de pe aceeași secantă sunt egale.', `Sunt ${k} segmente.`, 'Înmulțește.'); } },
+    { id: 'th-nc', make: (rng) => { const m = rng.int(2, 5); let n = rng.int(2, 7); if (n === m) n++; const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>AN</i> = ${m * v} cm. Cât are <i>NC</i>?</p>`, n * v, `<p>${calc(`${m * u}/${n * u} = ${m * v}/NC ⇒ NC = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Nu aduna diferența: lucrează cu rapoarte.']], 'cm', () => cutSketch([side('A', 'M', m * u), side('M', 'B', n * u), side('A', 'N', m * v), side('N', 'C', '?', true)])), 'Scrie teorema lui Thales.', 'AM/MB = AN/NC.', 'Înmulțește în cruce.', { words: `Dacă MN ∥ BC, segmentele de pe laturi sunt proporționale: AM/MB = AN/NC.`, life: `Două scări paralele sprijinite de colț. Treptele se taie în același raport.`, steps: [`Scrii teorema lui Thales: AM/MB = AN/NC.`, `${m * u}/${n * u} = ${m * v}/NC.`, `NC = ${n * u} · ${m * v} : ${m * u}.`, `NC = ${n * v} cm.`] }); } },
+    { id: 'th-ac', make: (rng) => { const m = rng.int(2, 5); const t = m + rng.int(1, 5); const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${m * u} cm, <i>AB</i> = ${t * u} cm, <i>AN</i> = ${m * v} cm. Cât are <i>AC</i>?</p>`, t * v, `<p>${calc(`AM/AB = AN/AC ⇒ AC = ${t * v} cm`)}</p>`, [[(t - m) * v, 'Aceasta e NC. Se cere toată latura.']]), 'Aici ai laturile întregi.', 'AM/AB = AN/AC.', 'Înmulțește în cruce.', { words: `Cu MN ∥ BC, avem AM/AB = AN/AC. Aici folosești laturile întregi.`, life: `Un triunghi mic tăiat dintr-unul mare, cu paralela MN. Raportul e același pe ambele laturi.`, steps: [`Scrii: AM/AB = AN/AC.`, `${m * u}/${t * u} = ${m * v}/AC.`, `AC = ${t * u} · ${m * v} : ${m * u}.`, `AC = ${t * v} cm.`] }); } },
+    { id: 'th-paralele', make: (rng) => { const k = rng.int(3, 7); const u = rng.int(2, 9); return ex(numQ(`<p>${k + 1} paralele echidistante taie o secantă în ${k} segmente. Pe secanta <i>d</i> primul segment are ${u} cm. Cât are pe <i>d</i> distanța dintre prima și ultima paralelă?</p>`, k * u, `<p>Toate cele ${k} segmente sunt egale: ${k} · ${u} = ${k * u} cm.</p>`, [[(k + 1) * u, 'Între ' + (k + 1) + ' paralele sunt ' + k + ' segmente.']]), 'Segmentele de pe aceeași secantă sunt egale.', `Sunt ${k} segmente.`, 'Înmulțește.', { words: `Paralele echidistante taie secanta în segmente egale.`, life: `Treptele unei scări sunt la fel de late. Câte trepte, atâtea bucăți egale.`, steps: [`Sunt ${k} segmente egale.`, `Fiecare are ${u} cm.`, `${k} · ${u}.`, `Distanța este ${k * u} cm.`] }); } },
   ],
   quiz: [
     { id: 'th-q-egal', make: () => choiceQ('<p><i>MN</i> ∥ <i>BC</i>. Care egalitate e adevărată?</p>', 'AM/AB = AN/AC', [['AM/MB = NC/AN', 'Ordinea e inversată pe a doua latură.'], ['AM/AB = NC/AC', 'AM e sus, NC e jos: nu corespund.']], 'Segmente de la A pe ambele laturi.') },
@@ -281,6 +313,22 @@ export const thalesLesson: LessonDef = {
 // ——— reciproca ———
 
 const reciprocalProof: ProofDef = {
+  hypothesis: `ΔABC; M ∈ (AB), N ∈ (AC); AM/MB = AN/NC.`,
+  conclusion: `MN ∥ BC.`,
+  academic: [
+    {
+      title: 'Reciproca lui Thales',
+      teorema: `Dacă M ∈ (AB), N ∈ (AC) și AM/MB = AN/NC, atunci MN ∥ BC.`,
+      ipoteza: `ΔABC; M ∈ (AB), N ∈ (AC); AM/MB = AN/NC.`,
+      concluzie: `MN ∥ BC.`,
+      pasi: [
+        `Fie d paralela prin M la BC (unică, axioma paralelelor). d taie (AC) în N′.`,
+        `Teorema lui Thales în ΔABC cu MN′ ∥ BC: AM/MB = AN′/N′C. Cu ipoteza: AN′/N′C = AN/NC.`,
+        `Din AN′/N′C = AN/NC, adunăm 1: (AN′ + N′C)/N′C = (AN + NC)/NC, adică AC/N′C = AC/NC.`,
+        `Deci N′C = NC. N și N′ sunt pe (AC), la aceeași distanță de C, deci N′ = N și MN = d ∥ BC. ∎`,
+      ],
+    },
+  ],
   intro: 'Ducem paralela prin M și arătăm că ajunge chiar în N.',
   otherLabel: 'pe alt desen',
   build(variant) {
@@ -302,7 +350,7 @@ const reciprocalProof: ProofDef = {
         { text: 'Știm că <i>AM</i>/<i>MB</i> = <i>AN</i>/<i>NC</i>. Vrem să arătăm că <i>MN</i> ∥ <i>BC</i>.', why: 'Scriem ce știm și ce vrem să obținem.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
         { text: "Ducem prin <i>M</i> paralela la <i>BC</i>; ea taie <i>AC</i> în <i>N'</i>. În desen o punem, de probă, în alt loc, ca să vedem de ce asta nu se poate.", why: 'Prin M trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(['MQ', 'Q-dot', 'Q-lbl'], a) },
         { text: "Thales pentru <i>MN'</i>: <i>AM</i>/<i>MB</i> = <i>AN'</i>/<i>N'C</i>. Deci <i>AN'</i>/<i>N'C</i> = <i>AN</i>/<i>NC</i>.", why: 'Ambele rapoarte sunt egale cu AM/MB.', apply: () => undefined },
-        { text: "Pe segmentul <i>AC</i> un singur punct îl împarte într-un raport dat, deci <i>N'</i> = <i>N</i> și <b><i>MN</i> ∥ <i>BC</i></b>.", why: "Dacă mergi de la A spre C, raportul AN'/N'C crește mereu, deci nu ia de două ori aceeași valoare.", apply: async (s2, a) => { s2.hide(['MQ', 'Q-dot', 'Q-lbl', 'MN']); await s2.show(['ok'], a); } },
+        { text: "Pe segmentul <i>AC</i> un singur punct îl împarte într-un raport dat, deci <i>N'</i> = <i>N</i> și <b><i>MN</i> ∥ <i>BC</i></b>.", why: "Din AN'/N'C = AN/NC, adunăm 1 în fiecare membru: AC/N'C = AC/NC, deci N'C = NC. N și N' sunt pe [AC], la aceeași distanță de C, deci N' = N.", apply: async (s2, a) => { s2.hide(['MQ', 'Q-dot', 'Q-lbl', 'MN']); await s2.show(['ok'], a); } },
       ],
     };
   },
@@ -384,9 +432,9 @@ export const reciprocaLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'rt-nc', make: (rng) => { const m = rng.int(2, 5); let n = rng.int(2, 7); if (n === m) n++; const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>AN</i> = ${m * v} cm. Cât trebuie să aibă <i>NC</i> ca <i>MN</i> ∥ <i>BC</i>?</p>`, n * v, `<p>${calc(`${m * u}/${n * u} = ${m * v}/NC ⇒ NC = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Rapoartele trebuie să fie egale, nu diferențele.']]), 'Pune condiția de egalitate a rapoartelor.', 'AM/MB = AN/NC.', 'Înmulțește în cruce.'); } },
-    { id: 'rt-ab', make: (rng) => { const m = rng.int(2, 5); const n = rng.int(2, 6); const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> trebuie să fie paralelă cu <i>BC</i>. <i>AN</i> = ${m * v} cm, <i>NC</i> = ${n * v} cm, <i>AM</i> = ${m * u} cm. Cât are <i>AB</i>?</p>`, (m + n) * u, `<p><i>MB</i> = ${n * u} cm, deci <i>AB</i> = ${(m + n) * u} cm.</p>`, [[n * u, 'Aceasta e MB. Se cere AB.']]), 'Află întâi MB.', 'AM/MB = AN/NC.', 'AB = AM + MB.'); } },
-    { id: 'rt-raport', make: (rng) => { const m = rng.int(2, 6); const u = rng.int(2, 6); return ex(numQ(`<p><i>AN</i> = ${m * u} cm și <i>NC</i> = ${u} cm. Dacă <i>MN</i> ∥ <i>BC</i>, cât este raportul <i>AM</i>/<i>MB</i>?</p>`, m, `<p>Este egal cu <i>AN</i>/<i>NC</i> = ${m * u}/${u} = ${m}.</p>`, [[1 / m, 'Raportul e în aceeași ordine: AN la NC.']], ''), 'Rapoartele pe cele două laturi sunt egale.', 'Calculează AN/NC.', 'Simplifică.'); } },
+    { id: 'rt-nc', make: (rng) => { const m = rng.int(2, 5); let n = rng.int(2, 7); if (n === m) n++; const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>AM</i> = ${m * u} cm, <i>MB</i> = ${n * u} cm, <i>AN</i> = ${m * v} cm. Cât trebuie să aibă <i>NC</i> ca <i>MN</i> ∥ <i>BC</i>?</p>`, n * v, `<p>${calc(`${m * u}/${n * u} = ${m * v}/NC ⇒ NC = ${n * v} cm`)}</p>`, [[m * v + (n - m) * u, 'Rapoartele trebuie să fie egale, nu diferențele.']]), 'Pune condiția de egalitate a rapoartelor.', 'AM/MB = AN/NC.', 'Înmulțește în cruce.', { words: `MN ∥ BC doar dacă rapoartele sunt egale: AM/MB = AN/NC.`, life: `Două scări sunt paralele dacă treptele se taie în același raport.`, steps: [`Condiția: AM/MB = AN/NC.`, `${m * u}/${n * u} = ${m * v}/NC.`, `NC = ${n * u} · ${m * v} : ${m * u}.`, `NC = ${n * v} cm.`] }); } },
+    { id: 'rt-ab', make: (rng) => { const m = rng.int(2, 5); const n = rng.int(2, 6); const u = rng.int(1, 4); const v = u + rng.int(1, 3); return ex(numQ(`<p><i>MN</i> trebuie să fie paralelă cu <i>BC</i>. <i>AN</i> = ${m * v} cm, <i>NC</i> = ${n * v} cm, <i>AM</i> = ${m * u} cm. Cât are <i>AB</i>?</p>`, (m + n) * u, `<p><i>MB</i> = ${n * u} cm, deci <i>AB</i> = ${(m + n) * u} cm.</p>`, [[n * u, 'Aceasta e MB. Se cere AB.']]), 'Află întâi MB.', 'AM/MB = AN/NC.', 'AB = AM + MB.', { words: `MN ∥ BC doar dacă AM/MB = AN/NC. Aflăm MB, apoi AB.`, life: `Două scări paralele. Cunoști treptele de sus și o parte din cele de jos.`, steps: [`AM/MB = AN/NC: ${m * u}/MB = ${m * v}/${n * v}.`, `MB = ${n * u} cm.`, `AB = AM + MB = ${m * u} + ${n * u}.`, `AB = ${(m + n) * u} cm.`] }); } },
+    { id: 'rt-raport', make: (rng) => { const m = rng.int(2, 6); const u = rng.int(2, 6); return ex(numQ(`<p><i>AN</i> = ${m * u} cm și <i>NC</i> = ${u} cm. Dacă <i>MN</i> ∥ <i>BC</i>, cât este raportul <i>AM</i>/<i>MB</i>?</p>`, m, `<p>Este egal cu <i>AN</i>/<i>NC</i> = ${m * u}/${u} = ${m}.</p>`, [[1 / m, 'Raportul e în aceeași ordine: AN la NC.']], ''), 'Rapoartele pe cele două laturi sunt egale.', 'Calculează AN/NC.', 'Simplifică.', { words: `Dacă MN ∥ BC, AM/MB = AN/NC. Calculăm raportul AN/NC.`, life: `Două scări paralele taie treptele în același raport.`, steps: [`AM/MB = AN/NC.`, `AN/NC = ${m * u}/${u}.`, `Simplifici cu ${u}.`, `Raportul este ${m}.`] }); } },
   ],
   quiz: [
     { id: 'rt-q-da', make: (rng) => { const u = rng.int(2, 6); return choiceQ(`<p><i>AM</i> = ${u}, <i>MB</i> = ${2 * u}, <i>AN</i> = ${u + 1}, <i>NC</i> = ${2 * u + 2}. Este <i>MN</i> ∥ <i>BC</i>?</p>`, 'da', [['nu', 'Ambele rapoarte sunt 1/2.'], ['nu se poate ști', 'Datele ajung: compară rapoartele.']], 'Ambele rapoarte sunt 1/2.'); } },

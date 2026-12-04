@@ -134,6 +134,7 @@ const exercises: ExerciseGen[] = [
           'BC = AD, pentru că trapezul e isoscel.',
           `BD = AC = ${n(t.d)} cm, diagonalele fiind egale.`,
         ],
+        help: { words: `Trapezul isoscel are laturile neparalele egale și diagonalele egale.`, life: `O poartă simetrică. Ambele părți sunt la fel, deci și diagonalele.`, steps: [`BC = AD = ${n(t.l)} cm.`, `BD = AC = ${n(t.d)} cm.`, `P = BC + CD + BD = ${n(t.l)} + ${n(t.b)} + ${n(t.d)}.`, `Perimetrul este ${n(P)} cm.`] },
         explain: `<p>${calc(`BC + CD + BD = ${n(t.l)} + ${n(t.b)} + ${n(t.d)} = ${n(P)} cm`)}</p>`,
       };
     },
@@ -149,6 +150,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [{ value: 2 * d, msg: 'Asta e suma ambelor diagonale. Fiind egale, fiecare e jumătate.' }],
         hints: ['Cum sunt diagonalele unui trapez isoscel, una față de alta?', 'Sunt egale, deci suma lor e de două ori o diagonală.', `BD = ${n(2 * d)} : 2.`],
+        help: { words: `La trapezul isoscel, diagonalele sunt egale. Suma lor e de două ori una.`, life: `Două bețe la fel de lungi, puse în X. Împreună au ${n(2 * d)} cm.`, steps: [`Cele două diagonale sunt egale.`, `BD = suma : 2.`, `${n(2 * d)} : 2.`, `BD = ${n(d)} cm.`] },
         explain: `<p>${calc(`BD = ${n(2 * d)} : 2 = ${n(d)} cm`)}</p>`,
       };
     },
@@ -172,6 +174,7 @@ const exercises: ExerciseGen[] = [
           `AD = BC = ${n(t.l)}, deci BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)}.`,
           'Iar AC = BD, la trapezul isoscel.',
         ],
+        help: { words: `Trapezul isoscel are diagonalele egale: AC = BD. Aflăm întâi BD.`, life: `O poartă simetrică. Ambele diagonale sunt la fel de lungi.`, steps: [`AD = BC = ${n(t.l)} cm.`, `BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)}.`, `BD = ${n(t.d)} cm.`, `AC = BD = ${n(t.d)} cm.`] },
         explain: `<p>${calc(`BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)} = ${n(t.d)} cm`)}${calc(`AC = BD = ${n(t.d)} cm`)}</p>`,
       };
     },

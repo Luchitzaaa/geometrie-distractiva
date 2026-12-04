@@ -4,7 +4,7 @@ import { num } from '../../core/format';
 import { sketchFig, type SideLabel } from '../../core/sketchfig';
 import { dragTriangle, calc } from '../common';
 import type { Points } from '../../core/dragfig';
-import type { Exercise, NumericQuestion, ChoiceQuestion, Mistake, LessonLink } from '../../core/types';
+import type { Exercise, NumericQuestion, ChoiceQuestion, Mistake, LessonLink, HelpLayers } from '../../core/types';
 import { reasons } from '../common';
 
 export { calc };
@@ -75,7 +75,13 @@ export const numQ = (prompt: string, answer: number, explain: string, mistakes: 
   mistakes: mistakes.filter(([v]) => Math.abs(v - answer) > 0.01).map(([value, msg]): Mistake => ({ value, msg })),
   explain,
 });
-export const ex = (q: NumericQuestion, ...hints: string[]): Exercise => ({ ...q, hints });
+// ultimul argument poate fi „Tot nu înțeleg” (cuvinte, din viață, pași)
+export const ex = (q: NumericQuestion, ...rest: (string | HelpLayers)[]): Exercise => {
+  const last = rest[rest.length - 1];
+  const help = typeof last === 'object' ? last : undefined;
+  const hints = rest.filter((x): x is string => typeof x === 'string');
+  return help ? { ...q, hints, help } : { ...q, hints };
+};
 export const choiceQ = (prompt: string, good: string, bad: [string, string][], explain: string): ChoiceQuestion => ({ type: 'choice', prompt, options: reasons(good, ...bad), explain });
 
 export const link = (lesson: string, why: string, chapter = 'asemanare'): LessonLink => ({ chapter, lesson, why });
