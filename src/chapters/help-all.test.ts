@@ -13,6 +13,11 @@ import { makeRng } from '../core/rng';
 import './registry';
 
 const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
+// Propoziții cerute exact așa de utilizator, peste limita de 20 de cuvinte (21 și 22): de decis dacă se scurtează.
+const LONG_OK = new Set([
+  'Un teren în formă de trapez are aceeași arie ca un dreptunghi cu lungimea egală cu media bazelor și aceeași înălțime.',
+  'O poartă în formă de trapez isoscel e simetrică: colțurile de sus sunt egale între ele, la fel și cele de jos.',
+]);
 const sentences = (s: string) => s.split(/(?<=[.?!])\s+/).filter(Boolean);
 const CHAPTERS = [paralelogram, dreptunghiPatrat, romb, trapez, asemanare, relatiiMetrice, numereReale, ecuatii, date];
 
@@ -28,7 +33,7 @@ for (const ch of CHAPTERS) {
             expect(steps.length).toBeGreaterThanOrEqual(3);
             for (const t of [w, life, ...steps]) {
               expect(t, t).not.toMatch(/undefined|NaN|\[object|\$\{/);
-              for (const s of sentences(t)) expect(words(s), s).toBeLessThanOrEqual(22); // textul corectat de utilizator are propoziții până la 22 de cuvinte (era 12)
+              for (const s of sentences(t)) expect(words(s), s).toBeLessThanOrEqual(LONG_OK.has(s) ? 22 : 20); // limita aleasă de utilizator: 20 de cuvinte pe propoziție (era 12)
             }
             if (ex.type === 'numeric') {
               const last = steps[steps.length - 1].replace(/\s/g, '');

@@ -12,9 +12,9 @@ export const aiExplainAvailable = (): boolean => ENABLE_AI_HELP && AI_ENDPOINT.l
 export class AiError extends Error {}
 
 const FRIENDLY: Record<number, string> = {
-  429: 'Ai folosit ajutorul de azi. Revino mâine.',
+  429: 'Ai folosit tot ajutorul AI de azi. Revino mâine.',
   502: 'AI-ul nu a răspuns acum. Încearcă mai târziu.',
-  504: 'AI-ul a răspuns prea greu. Încearcă din nou.',
+  504: 'AI-ul a răspuns prea încet. Încearcă din nou.',
 };
 
 async function post<T>(path: string, body: unknown, fetchFn: typeof fetch = fetch): Promise<T> {

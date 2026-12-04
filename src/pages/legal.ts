@@ -44,10 +44,10 @@ const aiPrivacy = () => [
 /** Apare numai când ajutorul AI din exerciții e pornit și are adresă (Worker spre OpenRouter). */
 const aiWorkerPrivacy = () =>
   p(
-    b('Când ceri ajutor AI la un exercițiu.'),
-    ' Trimitem două lucruri: textul exercițiului și răspunsul scris de copil. Ele ajung la OpenRouter, un serviciu din afara aplicației, printr-un server al nostru care doar le transmite. Așa primești o explicație sau o problemă nouă. Nu trimitem numele, vârsta, progresul sau istoricul greșelilor. Serverul nostru nu păstrează textul și nu salvează adresa IP în clar. OpenRouter are propriile reguli de confidențialitate (',
+    b('Când ceri ajutor AI la un exercițiu,'),
+    ' trimitem două lucruri: textul exercițiului și răspunsul scris de copil. Ele ajung la OpenRouter, un serviciu din afara aplicației. Trec printr-un server al nostru, care doar le transmite. Serviciul și modelul AI pot păstra textele trimise. Nu scrie nume, adrese sau alte date personale în răspuns. Folosește butonul doar cu acordul unui părinte sau tutore. Nu trimitem numele, vârsta, progresul sau istoricul greșelilor. Serverul nostru nu păstrează textul și nu salvează adresa IP în clar. Regulile OpenRouter: ',
     out('https://openrouter.ai/privacy', 'vezi aici'),
-    ', în engleză). Nu scrie date personale în răspuns (nume, adresă, școală). Folosește butonul doar cu acordul unui părinte sau tutore. Aplicația merge la fel de bine și fără AI.',
+    ' (în engleză). Aplicația merge la fel de bine și fără AI.',
   );
 
 export function privacyPage(): HTMLElement {

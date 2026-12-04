@@ -18,7 +18,7 @@ describe('triunghi: „Tot nu înțeleg” are trei straturi la fiecare tip de e
           expect(steps.length).toBeGreaterThanOrEqual(3);
           for (const t of [w, life, ...steps]) {
             expect(t, t).not.toMatch(/undefined|NaN|\[object|\$\{/);
-            for (const s of sentences(t)) expect(words(s), s).toBeLessThanOrEqual(22); // textul corectat de utilizator are propoziții până la 22 de cuvinte (era 12)
+            for (const s of sentences(t)) expect(words(s), s).toBeLessThanOrEqual(20); // limita aleasă de utilizator: 20 de cuvinte pe propoziție; textul corectat de utilizator are propoziții până la 22 (era 12)
           }
           // ultimul pas conține răspunsul exercițiului
           if (ex.type === 'numeric') {

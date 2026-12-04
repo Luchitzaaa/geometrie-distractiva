@@ -39,10 +39,10 @@ const DEFAULT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 const MSG = {
   badRequest: 'Cererea nu e validă.',
   origin: 'Cererea nu vine de pe site-ul aplicației.',
-  limitIp: 'Ai folosit ajutorul de azi. Revino mâine.',
+  limitIp: 'Ai folosit tot ajutorul AI de azi. Revino mâine.',
   limitGlobal: 'Ajutorul AI a ajuns la limita de azi. Revino mâine.',
   upstream: 'AI-ul nu a răspuns acum. Încearcă mai târziu.',
-  timeout: 'AI-ul a răspuns prea greu. Încearcă din nou.',
+  timeout: 'AI-ul a răspuns prea încet. Încearcă din nou.',
   notFound: 'Adresă necunoscută.',
   method: 'Metodă nepermisă.',
   config: 'Serviciul nu e configurat.',

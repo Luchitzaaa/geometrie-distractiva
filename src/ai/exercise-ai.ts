@@ -53,7 +53,7 @@ export function aiBar(o: AiBarOpts): AiBar | null {
   const fresh = async (): Promise<void> => {
     const v = await newProblem(o.tip, o.prompt(), seen);
     if (!v) {
-      out.replaceChildren(h('p', { class: 'muted' }, 'Nu am găsit acum o problemă bună. Folosește „alte numere”.'));
+      out.replaceChildren(h('p', { class: 'muted' }, 'Nu am găsit acum o problemă potrivită. Apasă „Alte numere”.'));
       return;
     }
     seen.push(v.enunt);

@@ -7,3 +7,8 @@ tests/e2e/shots
 dist-single
 share/test-offline.png
 share/revizuire/
+
+# Fișiere de lucru, nu pentru repo public
+share/
+caiet-de-geometrie.html
+scripts/verificare.mjs
