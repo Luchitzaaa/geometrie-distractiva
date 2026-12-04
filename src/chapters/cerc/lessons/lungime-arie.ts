@@ -204,7 +204,7 @@ const quiz: QuestionGen[] = [
         figure: () => radiusFig(`${r} cm`),
         answer: 2 * r,
         unit: 'π cm',
-        mistakes: [{ value: r * r, msg: 'Acesta e coeficientul ariei. Lungimea e 2πr.' }],
+        mistakes: [{ value: r * r, msg: 'Acesta e numărul din fața lui π la arie. Lungimea e 2πr.' }],
         explain: `<p>${calc(`2 · π · ${r} = ${2 * r}π cm`)}</p>`,
       };
     },
@@ -219,7 +219,7 @@ const quiz: QuestionGen[] = [
         figure: () => radiusFig(`${r} cm`),
         answer: r * r,
         unit: 'π cm²',
-        mistakes: [{ value: 2 * r, msg: 'Acesta e coeficientul lungimii. Aria e πr².' }],
+        mistakes: [{ value: 2 * r, msg: 'Acesta e numărul din fața lui π la lungime. Aria e πr².' }],
         explain: `<p>${calc(`π · ${r}² = ${r * r}π cm²`)}</p>`,
       };
     },

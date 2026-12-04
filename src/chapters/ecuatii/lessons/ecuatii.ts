@@ -9,6 +9,8 @@ import { mm, num, calc, expr, choice, slider, visual, axis, axisPoint, linesProo
 import { lin, linearBoth, fraction } from '../generators';
 import { balanceExplore, balanceScene } from '../balance';
 
+const sgn = (v: number) => (v < 0 ? `−${-v}` : `${v}`);
+
 const withMeta = (p: ProofDef, extra: Partial<ProofDef>): ProofDef => ({ ...p, ...extra });
 
 const proofBalance: ProofDef = {
@@ -35,7 +37,7 @@ const proofBalance: ProofDef = {
       pasi: [
         `${mm('2(x + 3) = 2·x + 2·3 = 2x + 6')}, prin distributivitate.`,
         `Egalitatea e adevărată pentru orice x, deci e identitate.`,
-        `Contra-exemplu: ${mm('3x + 2 = x + 8')} nu e identitate. Pentru x = 0 dă 2 = 8, fals.`,
+        `Contraexemplu: ${mm('3x + 2 = x + 8')} nu e identitate. Pentru x = 0 dă 2 = 8, fals.`,
       ],
     },
   ],
@@ -80,14 +82,14 @@ export const egalitatiLesson: LessonDef = {
   margin: { statement: 'Săgeata ⇔ se citește „este echivalent cu”.', explore: 'Încearcă și operația făcută pe un singur taler.', pitfalls: 'Niciodată împărțire la zero.' },
   explore: {
     title: 'Balanța',
-    intro: 'Fiecare buton face o operație pe talere. Ajunge la o singură cutie pe un taler și numai bile pe celălalt.',
+    intro: 'Fiecare buton face o operație pe talere. Ajungi la o singură cutie pe un taler și numai bile pe celălalt.',
     mount: (host) => balanceExplore(host, { a: 3, b: 2, c: 1, d: 8 }, 3),
   },
   proof: proofBalance,
   example: {
     problem: `<p>Arată că egalitățile ${mm('5x − 4 = 2x + 8')} și ${mm('x = 4')} sunt echivalente.</p>`,
     steps: [`Scădem ${mm('2x')} din ambii membri: ${calc('3x − 4 = 8')}`, `Adunăm 4 în ambii membri: ${calc('3x = 12')}`, `Împărțim la 3: ${calc('x = 4')}`],
-    why: ['Mutăm toți termenii cu x într-un singur membru, prin aceeași scădere în ambele părți.', 'Adunarea anulează pe −4 din stânga și apare în dreapta.', '3 este diferit de zero, deci împărțirea păstrează echivalența.'],
+    why: ['Mutăm toți termenii cu x într-un singur membru, prin aceeași scădere în ambele părți.', 'Adunăm 4: dispare −4 din stânga, iar în dreapta apare + 4.', '3 este diferit de zero, deci împărțirea păstrează echivalența.'],
     answer: 'Fiecare pas se poate face și invers, deci egalitățile sunt echivalente.',
   },
   pitfalls: [
@@ -108,7 +110,7 @@ export const egalitatiLesson: LessonDef = {
       make(rng) {
         const k = rng.int(2, 9);
         const x = rng.int(-9, 9) || 4;
-        return { ...expr(`<p>Din ${mm(`${k}x = ${k * x < 0 ? `−${-k * x}` : k * x}`)}, ce valoare are <i>x</i>?</p>`, `${k * x}/${k}`, `${x}`, `<p>Împarți ambii membri la ${k}.</p>`, [[`${k * x - k}`, 'Înmulțirea se desface prin împărțire, nu prin scădere.'], [`${k * x * k}`, 'Împarte, nu înmulți.']], 'any'), hints: [`x este înmulțit cu ${k}.`, `Operația inversă este împărțirea la ${k}.`, 'Fă-o în ambii membri.'], help: { words: `x e înmulțit cu ${k}. Anulezi înmulțirea împărțind la ${k}.`, life: `${k} cutii la fel cântăresc ${k * x} kg. Împarți ca să afli o cutie.`, steps: [`${k}x = ${k * x}.`, `Împarți ambii membri la ${k}.`, `x = ${k * x} : ${k}.`, `x = ${x}.`] } };
+        return { ...expr(`<p>Din ${mm(`${k}x = ${k * x < 0 ? `−${-k * x}` : k * x}`)}, ce valoare are <i>x</i>?</p>`, `${k * x}/${k}`, `${x}`, `<p>Împarți ambii membri la ${k}: x = ${sgn(k * x)} : ${k} = ${sgn(x)}.</p>`, [[`${k * x - k}`, 'Înmulțirea se desface prin împărțire, nu prin scădere.'], [`${k * x * k}`, 'Împarte, nu înmulți.']], 'any'), hints: [`x este înmulțit cu ${k}.`, `Operația inversă este împărțirea la ${k}.`, 'Fă-o în ambii membri.'], help: { words: `x e înmulțit cu ${k}. Anulezi înmulțirea împărțind la ${k}.`, life: x < 0 ? `Ai ${k} datorii egale care fac împreună ${sgn(k * x)} de lei. Împarți ca să afli o datorie.` : `${k} cutii la fel cântăresc ${k * x} kg. Împarți ca să afli o cutie.`, steps: [`${k}x = ${sgn(k * x)}.`, `Împarți ambii membri la ${k}.`, `x = ${sgn(k * x)} : ${k}.`, `x = ${sgn(x)}.`] } };
       },
     },
     {
@@ -116,14 +118,14 @@ export const egalitatiLesson: LessonDef = {
       make(rng) {
         const a = rng.int(2, 9);
         const b = rng.int(2, 9);
-        return { ...expr(`<p>Pentru ce număr <i>m</i> este identitate egalitatea ${mm(`${a}(x + ${b}) = ${a}x + m`)}?</p>`, `${a}·${b}`, `${a * b}`, `<p>${mm(`${a}(x + ${b}) = ${a}x + ${a * b}`)}</p>`, [[`${b}`, `${a} înmulțește ambii termeni din paranteză.`], [`${a + b}`, 'În paranteză se distribuie înmulțirea, nu adunarea.']], 'any'), hints: ['Desfă paranteza.', `Înmulțește ${a} cu x și cu ${b}.`, 'Compară termenii fără x.'], help: { words: `Desfaci paranteza: înmulțești numărul din fața ei cu fiecare termen.`, life: `${a} pachete, în fiecare un x și ${b} bomboane. Câte bomboane sunt în plus?`, steps: [`${a}(x + ${b}) = ${a} · x + ${a} · ${b}.`, `Compari cu ${a}x + m.`, `Termenii fără x trebuie să fie egali.`, `m = ${a} · ${b} = ${a * b}.`] } };
+        return { ...expr(`<p>Pentru ce număr <i>m</i> este identitate egalitatea ${mm(`${a}(x + ${b}) = ${a}x + m`)}?</p>`, `${a}·${b}`, `${a * b}`, `<p>${mm(`${a}(x + ${b}) = ${a}x + ${a * b}`)}</p>`, [[`${b}`, `${a} înmulțește ambii termeni din paranteză.`], [`${a + b}`, 'În paranteză se distribuie înmulțirea, nu adunarea.']], 'any'), hints: ['Desfă paranteza.', `Înmulțește ${a} cu x și cu ${b}.`, 'Compară termenii fără x.'], help: { words: `Desfaci paranteza: înmulțești numărul din fața ei cu fiecare termen.`, life: `${a} pachete, în fiecare x bomboane și încă ${b}. Câte bomboane sunt în plus față de cele ${a}x?`, steps: [`${a}(x + ${b}) = ${a} · x + ${a} · ${b}.`, `Compari cu ${a}x + m.`, `Termenii fără x trebuie să fie egali.`, `m = ${a} · ${b} = ${a * b}.`] } };
       },
     },
   ],
   quiz: [
     { id: 'eg-q-op', make: () => choice('<p>Care operație NU păstrează mereu echivalența?</p>', 'înmulțirea ambilor membri cu 0', [['adunarea aceluiași număr', 'Se poate anula prin scădere, deci păstrează echivalența.'], ['împărțirea la 7', '7 este diferit de zero.'], ['scăderea lui x din ambii membri', 'Se poate aduna la loc.']], 'După înmulțirea cu 0 obții 0 = 0 și nu mai poți reveni.') },
-    { id: 'eg-q-ident', make: (rng) => { const a = rng.int(2, 8); return choice('<p>Care egalitate este identitate?</p>', mm(`${a}x + x = ${a + 1}x`), [[mm(`x + ${a} = ${2 * a}`), `Este adevărată doar pentru x = ${a}.`], [mm(`${a}x = ${a}`), 'Este adevărată doar pentru x = 1.']], 'Adevărată pentru orice x.'); } },
-    { id: 'eg-q-val', make: (rng) => { const x = rng.int(2, 12); return expr(`<p>Dacă ${mm(`2x = ${2 * x}`)}, cât este <i>x</i>?</p>`, `${2 * x}/2`, `${x}`, '<p>Împarți la 2.</p>', [[`${4 * x}`, 'Împarte, nu înmulți.']], 'any'); } },
+    { id: 'eg-q-ident', make: (rng) => { const a = rng.int(2, 8); return choice('<p>Care egalitate este identitate?</p>', mm(`${a}x + x = ${a + 1}x`), [[mm(`x + ${a} = ${2 * a}`), `Este adevărată doar pentru x = ${a}.`], [mm(`${a}x = ${a}`), 'Este adevărată doar pentru x = 1.']], `${a}x + x = ${a + 1}x e adevărată pentru orice x.`); } },
+    { id: 'eg-q-val', make: (rng) => { const x = rng.int(2, 12); return expr(`<p>Dacă ${mm(`2x = ${2 * x}`)}, cât este <i>x</i>?</p>`, `${2 * x}/2`, `${x}`, `<p>Împarți la 2: x = ${x}.</p>`, [[`${4 * x}`, 'Împarte, nu înmulți.']], 'any'); } },
   ],
   links: { next: [{ chapter: 'ecuatii', lesson: 'ecuatia-de-gradul-intai', why: ': aceleași operații rezolvă ecuații.' }] },
 };
@@ -240,14 +242,14 @@ export const gradulIntaiLesson: LessonDef = {
         let b = 0;
         while (b === 0) b = rng.int(-20, 20);
         const ans = solveLinear(a, b);
-        return { ...expr(`<p>Rezolvă: ${mm(`${lin(a, b)} = 0`)}.</p>`, `${-b}/(${a})`, ans, `<p>${mm(`x = ${ans}`)}</p>`, [[fraction(b, a), 'Semn greșit: când treci termenul în celălalt membru, semnul se schimbă.']]), hints: ['Lasă termenul cu x singur.', `Obții ${a}x = ${-b}.`, `Împarte la ${a}.`], help: { words: `Lași termenul cu x singur. Treci numărul în partea cealaltă, cu semn schimbat.`, life: `O balanță în echilibru. Muți o greutate de pe un taler pe celălalt, cu semn opus.`, steps: [`${lin(a, b)} = 0.`, `Treci ${b} în dreapta: ${a}x = ${-b}.`, `Împarți la ${a}.`, `x = ${ans}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${lin(a, b)} = 0`)}.</p>`, `${-b}/(${a})`, ans, `<p>${mm(`x = ${ans}`)}</p>`, [[fraction(b, a), 'Semn greșit: când treci termenul în celălalt membru, semnul se schimbă.']]), hints: ['Lasă termenul cu x singur.', `Obții ${a}x = ${-b}.`, `Împarte la ${a}.`], help: { words: `Lași termenul cu x singur. Treci numărul în partea cealaltă, cu semn schimbat.`, life: b < 0 ? `O balanță în echilibru. Ca să scapi de „− ${-b}” din stânga, adaugi ${-b} pe ambele talere.` : `O balanță în echilibru. Ca să scapi de „+ ${b}” din stânga, scazi ${b} de pe ambele talere.`, steps: [`${lin(a, b)} = 0.`, `Treci ${sgn(b)} în dreapta: ${a}x = ${sgn(-b)}.`, `Împarți la ${a}.`, `x = ${ans}.`] } };
       },
     },
     {
       id: 'g1-doi-membri',
       make(rng) {
         const e = linearBoth(rng);
-        return { ...expr(`<p>Rezolvă: ${mm(`${lin(e.a, e.b)} = ${lin(e.c, e.d)}`)}.</p>`, `(${e.d} - (${e.b}))/(${e.a} - ${e.c})`, `${e.x}`, `<p>${mm(`${lin(e.a - e.c, 0)} = ${e.d - e.b}`)}, deci ${mm(`x = ${e.x}`)}.</p>`, [[fraction(e.d - e.b, e.a + e.c), 'Termenii cu x se scad când îi aduci în același membru.'], [fraction(e.d + e.b, e.a - e.c), 'Verifică semnul termenului liber mutat.']]), hints: ['Adu termenii cu x în stânga.', 'Adu numerele în dreapta, cu semnul schimbat.', `Împarte la ${e.a - e.c}.`], help: { words: `Adu termenii cu x într-o parte și numerele în cealaltă. Schimbi semnul când muți.`, life: `Două balanțe cu greutăți pe ambele talere. Le aduni pe aceeași parte.`, steps: [`${lin(e.a, e.b)} = ${lin(e.c, e.d)}.`, `Termenii cu x în stânga: ${lin(e.a - e.c, 0)} = ${e.d - e.b}.`, `Împarți la ${e.a - e.c}.`, `x = ${e.x}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${lin(e.a, e.b)} = ${lin(e.c, e.d)}`)}.</p>`, `(${e.d} - (${e.b}))/(${e.a} - ${e.c})`, `${e.x}`, `<p>${mm(`${lin(e.a - e.c, 0)} = ${e.d - e.b}`)}, deci ${mm(`x = ${e.x}`)}.</p>`, [[fraction(e.d - e.b, e.a + e.c), 'Termenii cu x se scad când îi aduci în același membru.'], [fraction(e.d + e.b, e.a - e.c), 'Verifică semnul termenului liber mutat.']]), hints: ['Adu termenii cu x în stânga.', 'Adu numerele în dreapta, cu semnul schimbat.', `Împarte la ${e.a - e.c}.`], help: { words: `Adu termenii cu x într-o parte și numerele în cealaltă. Schimbi semnul când muți.`, life: `O balanță cu cutii și bile pe ambele talere. Scoți aceleași lucruri de pe ambele părți, până rămân cutiile într-o parte și bilele în cealaltă.`, steps: [`${lin(e.a, e.b)} = ${lin(e.c, e.d)}.`, `Termenii cu x în stânga: ${lin(e.a - e.c, 0)} = ${e.d - e.b}.`, `Împarți la ${e.a - e.c}.`, `x = ${e.x}.`] } };
       },
     },
     {
@@ -258,7 +260,7 @@ export const gradulIntaiLesson: LessonDef = {
         const m = rng.int(1, 8);
         const c = rng.int(1, k - 1);
         const d = k * (x - m) - c * x;
-        return { ...expr(`<p>Rezolvă: ${mm(`${k}(x − ${m}) = ${lin(c, d)}`)}.</p>`, `(${d} + ${k * m})/(${k} - ${c})`, `${x}`, `<p>${mm(`${lin(k, -k * m)} = ${lin(c, d)}`)}, deci ${mm(`x = ${x}`)}.</p>`, [[fraction(d + m, k - c), `La desfacerea parantezei, ${k} înmulțește și pe ${m}.`]]), hints: ['Desfă paranteza.', `${k} · ${m} = ${k * m}.`, 'Adu x într-un membru și numerele în celălalt.'], help: { words: `Desfaci paranteza: ${k} înmulțește și pe x, și pe ${m}. Apoi aduni termenii asemenea.`, life: `${k} pachete, în fiecare un x fără ${m}. Înmulțești pe fiecare termen.`, steps: [`${k}(x − ${m}) = ${lin(k, -k * m)}.`, `${lin(k, -k * m)} = ${lin(c, d)}.`, `Muți x într-o parte: ${k - c}x = ${d + k * m}.`, `x = ${x}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${k}(x − ${m}) = ${lin(c, d)}`)}.</p>`, `(${d} + ${k * m})/(${k} - ${c})`, `${x}`, `<p>${mm(`${lin(k, -k * m)} = ${lin(c, d)}`)}, deci ${mm(`x = ${x}`)}.</p>`, [[fraction(d + m, k - c), `La desfacerea parantezei, ${k} înmulțește și pe ${m}.`]]), hints: ['Desfă paranteza.', `${k} · ${m} = ${k * m}.`, 'Adu x într-un membru și numerele în celălalt.'], help: { words: `Desfaci paranteza: ${k} înmulțește și pe x, și pe ${m}. Apoi aduni termenii asemenea.`, life: `${k} pachete, în fiecare câte x bomboane minus ${m}. Înmulțești cu ${k} fiecare termen.`, steps: [`${k}(x − ${m}) = ${lin(k, -k * m)}.`, `${lin(k, -k * m)} = ${lin(c, d)}.`, `Scazi ${c === 1 ? '' : c}x și aduni ${k * m} în ambii membri: ${k - c === 1 ? '' : k - c}x = ${sgn(d)} + ${k * m}.`, `x = ${x}.`] } };
       },
     },
   ],

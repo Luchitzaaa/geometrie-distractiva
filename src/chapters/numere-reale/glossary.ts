@@ -46,7 +46,7 @@ export const REALE_GLOSSARY: GlossEntry[] = [
     aliases: ["rationalizare","numitor"],
     short: 'Rescrierea unei fracții fără radical la numitor, înmulțind numărătorul și numitorul cu același radical.',
     long: '1/√2 = √2/2.',
-    alt: 'Muți radicalul de jos sus, fără să schimbi valoarea fracției.',
+    alt: 'Muți radicalul de la numitor la numărător, fără să schimbi valoarea fracției.',
     see: [{ chapter: 'numere-reale', lesson: 'rationalizarea' }],
   },
   {

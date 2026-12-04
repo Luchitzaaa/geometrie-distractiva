@@ -56,7 +56,7 @@ export const ROMB_EXTRAS: Record<string, Extra> = {
       'Din congruență, ∢AOB = ∢AOD. Ele sunt alăturate pe dreapta BD, deci fac împreună 180° și au câte 90°.',
       'Unghiurile corespunzătoare din triunghiurile congruente sunt egale.',
     ],
-    exampleWhy: ['Triunghiul AOB are nevoie de jumătățile diagonalelor.', 'AB este ipotenuza triunghiului AOB.', 'Rombul are patru laturi egale.'],
+    exampleWhy: ['Laturile triunghiului AOB din jurul lui O sunt jumătăți de diagonale.', 'AB este ipotenuza triunghiului AOB.', 'Rombul are patru laturi egale.'],
     needs: [at('diagonalele-paralelogramului', 'diagonalele se înjumătățesc.', 'paralelogram'), at('teorema-lui-pitagora', 'așa aflăm latura.', 'triunghi')],
     next: [at('aria-rombului', 'diagonalele perpendiculare dau formula ariei.')],
     related: [at('patratul', 'pătratul are toate aceste proprietăți.', 'dreptunghi-patrat')],

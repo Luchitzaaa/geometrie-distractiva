@@ -126,7 +126,7 @@ const exercises: ExerciseGen[] = [
           { value: l * l, msg: 'Perimetrul este suma laturilor, nu produsul a două laturi.' },
         ]),
         hints: ['Perimetrul este suma celor patru laturi.', 'La romb toate laturile sunt egale.', `4 · ${l} = ?`],
-        help: { words: `Rombul are patru laturi egale. Perimetrul e suma lor.`, life: `Un gard în jurul unui teren în formă de romb. Toate laturile au aceeași lungime.`, steps: [`AB = ${l} cm, iar celelalte laturi la fel.`, `P = 4 · AB.`, `4 · ${l} = ${4 * l}.`, `Perimetrul este ${4 * l} cm.`] },
+        help: { words: `Rombul are patru laturi egale. Perimetrul e suma lor.`, life: `Pui gard în jurul unui teren în formă de romb. Toate laturile au aceeași lungime.`, steps: [`AB = ${l} cm, iar celelalte laturi la fel.`, `P = 4 · AB.`, `4 · ${l} = ${4 * l}.`, `Perimetrul este ${4 * l} cm.`] },
         explain: `<p>${calc(`P = 4 · ${l} = ${4 * l} cm`)}</p>`,
       };
     },
@@ -146,7 +146,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - a, msg: '360° este suma tuturor unghiurilor. ∢A și ∢B fac împreună 180°.' },
         ]),
         hints: ['Rombul este un paralelogram.', '∢A și ∢B sunt alăturate laturii AB, deci suplementare.', `∢B = 180° − ${a}°.`],
-        help: { words: `Rombul e un paralelogram. Unghiurile alăturate unei laturi fac 180°.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte completează 180°.`, steps: [`∢A și ∢B sunt alăturate laturii AB.`, `∢A + ∢B = 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${b}°.`] },
+        help: { words: `Rombul e un paralelogram. Unghiurile alăturate unei laturi fac 180°.`, life: `O linie dreaptă traversează două șine paralele. Unghiurile de aceeași parte a ei fac împreună 180°.`, steps: [`∢A și ∢B sunt alăturate laturii AB.`, `∢A + ∢B = 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${b}°.`] },
         explain: `<p>${calc(`∢B = 180° − ${a}° = ${b}°`)}</p>`,
       };
     },
@@ -162,7 +162,7 @@ const quiz: QuestionGen[] = [
       options: rng.shuffle([
         { text: 'un paralelogram cu două laturi alăturate egale', correct: true },
         { text: 'un paralelogram cu două laturi opuse egale', why: 'Orice paralelogram are laturile opuse egale.' },
-        { text: 'un patrulater cu două laturi alăturate egale', why: 'Fără să fie paralelogram, celelalte două laturi pot avea altă lungime.' },
+        { text: 'un patrulater cu două laturi alăturate egale', why: 'Dacă nu e paralelogram, celelalte două laturi pot avea altă lungime.' },
         { text: 'un dreptunghi oarecare', why: 'Laturile alăturate ale dreptunghiului pot fi diferite.' },
       ]),
       explain: 'La un paralelogram, două laturi alăturate egale le fac egale pe toate patru.',

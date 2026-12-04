@@ -61,7 +61,7 @@ const feCentru: QuestionGen = {
       prompt: `<p>Mediana <i>AD</i> are ${3 * k} cm, iar <i>G</i> e centrul de greutate. Radu caută <i>AG</i>.</p>`,
       steps: ['<i>G</i> se află pe mediana <i>AD</i>.', `<i>G</i> e la mijlocul medianei, deci <i>AG</i> = ${3 * k} : 2.`, `Răspunde: <i>AG</i> = ${num((3 * k) / 2)} cm.`],
       wrongIndex: 1,
-      reasons: reasons('G e la două treimi de vârf, nu la mijloc.', ['G nu e pe mediană.', 'Este: toate medianele trec prin G.'], ['AD nu e mediană.', 'Enunțul spune că este.']),
+      reasons: reasons('G e la două treimi din mediană, pornind de la vârf, nu la mijloc.', ['G nu e pe mediană.', 'Este: toate medianele trec prin G.'], ['AD nu e mediană.', 'Enunțul spune că este.']),
       explain: `${calc(`AG = ⅔ · ${3 * k} = ${2 * k} cm`)}`,
     };
   },

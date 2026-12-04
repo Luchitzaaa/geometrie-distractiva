@@ -17,7 +17,7 @@ const TRIS: [Pt, Pt, Pt][] = [
 ];
 
 const proof: ProofDef = {
-  intro: 'Prelungim linia mijlocie de două ori lungimea ei și găsim un paralelogram.',
+  intro: 'Prelungim linia mijlocie până la dublul ei și găsim un paralelogram.',
   hypothesis: 'Δ<i>ABC</i>; <i>M</i> mijlocul lui <i>AB</i>, <i>N</i> mijlocul lui <i>AC</i>.',
   conclusion: '<i>MN</i> ∥ <i>BC</i> și <i>MN</i> = <i>BC</i> : 2.',
   academic: [
@@ -125,7 +125,7 @@ const ex = {
   steps: [
     `<i>MN</i> e linie mijlocie, paralelă cu <i>BC</i>: ${calc(`MN = 14 : 2 = ${linieMijlocieTri(14)} cm`)}`,
     `<i>M</i> și <i>N</i> sunt mijloace: ${calc('AM = 10 : 2 = 5 cm, AN = 12 : 2 = 6 cm')}`,
-    `${calc('P(AMN) = 5 + 6 + 7 = 18 cm')}. Adică exact jumătate din perimetrul lui <i>ABC</i> (36 cm).`,
+    `${calc('P(AMN) = 5 + 6 + 7 = 18 cm')}, adică exact jumătate din perimetrul lui <i>ABC</i> (36 cm).`,
   ],
   answer: 'Răspuns: <span class="mono">MN = 7 cm, P(AMN) = 18 cm</span>.',
 };
@@ -146,7 +146,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * bc, msg: 'Linia mijlocie e mai scurtă decât latura: e jumătate, nu dublu.' },
         ],
         hints: ['MN unește mijloacele a două laturi: e o linie mijlocie.', 'Linia mijlocie e paralelă cu a treia latură (BC) și e jumătate din ea.', `MN = ${bc} : 2.`],
-        help: { words: `MN unește mijloacele a două laturi. E linie mijlocie: paralelă cu BC și jumătate din ea.`, life: `O panglică prinsă la mijlocul a două laturi. E paralelă cu a treia și mai scurtă.`, steps: [`MN e linia mijlocie, paralelă cu BC.`, `MN = BC : 2.`, `MN = ${bc} : 2.`, `MN = ${num(bc / 2)} cm.`] },
+        help: { words: `MN unește mijloacele a două laturi. E linie mijlocie: paralelă cu BC și jumătate din ea.`, life: `Întinzi o panglică între mijloacele a două laturi. Ea e paralelă cu a treia latură și are jumătate din lungimea ei.`, steps: [`MN e linia mijlocie, paralelă cu BC.`, `MN = BC : 2.`, `MN = ${bc} : 2.`, `MN = ${num(bc / 2)} cm.`] },
         explain: `<p>${calc(`MN = ${bc} : 2 = ${num(bc / 2)} cm`)}</p>`,
       };
     },
@@ -166,7 +166,7 @@ const exercises: ExerciseGen[] = [
           { value: mn, msg: 'MN e jumătate din BC, nu egală cu ea.' },
         ],
         hints: ['MN e linie mijlocie.', 'MN = BC : 2.', `BC = 2 · ${mn}.`],
-        help: { words: `MN unește mijloacele laturilor AB și AC. Linia mijlocie e jumătate din BC.`, life: `O panglică între mijloacele a două laturi. Are jumătate din a treia latură.`, steps: [`MN e linia mijlocie, deci MN = BC : 2.`, `BC = 2 · MN.`, `BC = 2 · ${mn}.`, `BC = ${2 * mn} cm.`] },
+        help: { words: `MN unește mijloacele laturilor AB și AC. Linia mijlocie e jumătate din BC.`, life: `Întinzi o panglică între mijloacele a două laturi. Ea are jumătate din lungimea celei de-a treia.`, steps: [`MN e linia mijlocie, deci MN = BC : 2.`, `BC = 2 · MN.`, `BC = 2 · ${mn}.`, `BC = ${2 * mn} cm.`] },
         explain: `<p>${calc(`BC = 2 · ${mn} = ${2 * mn} cm`)}</p>`,
       };
     },
@@ -190,7 +190,7 @@ const exercises: ExerciseGen[] = [
             { value: (a + b + c) / 4, msg: 'Fiecare linie mijlocie e jumătate (nu un sfert) din latura paralelă cu ea.' },
           ],
           hints: ['Laturile triunghiului nou sunt cele trei linii mijlocii.', 'Fiecare linie mijlocie e jumătate din latura paralelă cu ea.', `Perimetrul = (${a} + ${b} + ${c}) : 2.`],
-          help: { words: `Unim mijloacele laturilor. Formăm trei linii mijlocii.`, life: `Ocolești micul triunghi din mijloc. Fiecare latură a lui e jumătate din una mare.`, steps: [`Fiecare linie mijlocie e jumătate din latura paralelă cu ea.`, `Perimetrul nou = (${a} + ${b} + ${c}) : 2.`, `${a + b + c} : 2.`, `Perimetrul este ${num((a + b + c) / 2)} cm.`] },
+          help: { words: `Când unim mijloacele laturilor, obținem trei linii mijlocii.`, life: `Ocolești micul triunghi din mijloc. Fiecare latură a lui e jumătate din una mare.`, steps: [`Fiecare linie mijlocie e jumătate din latura paralelă cu ea.`, `Perimetrul nou = (${a} + ${b} + ${c}) : 2.`, `${a + b + c} : 2.`, `Perimetrul este ${num((a + b + c) / 2)} cm.`] },
           explain: `<p>${calc(`${a} : 2 + ${b} : 2 + ${c} : 2 = ${num((a + b + c) / 2)} cm`)} E jumătate din perimetrul triunghiului mare.</p>`,
         };
       }

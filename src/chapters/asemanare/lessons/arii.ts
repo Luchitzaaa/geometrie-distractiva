@@ -148,7 +148,7 @@ const exercises: ExerciseGen[] = [
         `Scrie raportul ariilor, în ordinea în care sunt date: ${p * p * m}/${q * q * m}.`,
         `k² = ${p * p}/${q * q}, deci k = ${p}/${q}.`,
         `Latura = ${q * u} · ${p} : ${q}.`,
-        { words: `Raportul ariilor e k². Pentru laturi ai nevoie de k.`, life: `Două fotografii, una mai mare. Știi cât acoperă fiecare pe hârtie. Afli cât sunt de late.`, steps: [`Raportul ariilor: ${p * p * m}/${q * q * m} = ${p * p}/${q * q}.`, `k = ${p}/${q}.`, `Latura = ${q * u} · ${p} : ${q}.`, `Latura mare are ${p * u} cm.`] },
+        { words: `Raportul ariilor e k². Pentru laturi ai nevoie de k.`, life: `Două fotografii, una mai mare. Știi cât acoperă fiecare pe hârtie. Din asta afli de câte ori e mai lungă fiecare latură.`, steps: [`Raportul ariilor: ${p * p * m}/${q * q * m} = ${p * p}/${q * q}.`, `k = ${p}/${q}.`, `Latura = ${q * u} · ${p} : ${q}.`, `Latura mare are ${p * u} cm.`] },
       );
     },
   },
@@ -169,7 +169,7 @@ const exercises: ExerciseGen[] = [
         'Ce raport au perimetrele a două triunghiuri asemenea?',
         `Perimetrele dau k = ${p}/${q}.`,
         `Aria = ${q * q * m} · ${p * p} : ${q * q}.`,
-        { words: `Perimetrele au raportul k. Ariile au raportul k².`, life: `Dacă dublezi laturile unui cadru, gardul se dublează, dar suprafața se împătrește.`, steps: [`Raportul perimetrelor: k = ${p}/${q}.`, `Raportul ariilor: k² = ${p * p}/${q * q}.`, `Aria = ${q * q * m} · ${p * p} : ${q * q}.`, `Aria celui mare este ${p * p * m} cm².`] },
+        { words: `Perimetrele au raportul k. Ariile au raportul k².`, life: `Dacă dublezi laturile unui teren, gardul se dublează, dar suprafața se împătrește.`, steps: [`Raportul perimetrelor: k = ${p}/${q}.`, `Raportul ariilor: k² = ${p * p}/${q * q}.`, `Aria = ${q * q * m} · ${p * p} : ${q * q}.`, `Aria celui mare este ${p * p * m} cm².`] },
       );
     },
   },

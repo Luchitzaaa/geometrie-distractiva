@@ -37,7 +37,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     short: 'Coarde aflate la aceeași distanță de centrul cercului. Ele sunt egale.',
     long: 'Într-un cerc cu raza de 5 cm, orice coardă aflată la 3 cm de centru are 8 cm.',
     why: 'Cu razele duse la capete apar triunghiuri dreptunghice congruente, deci jumătățile coardelor sunt egale.',
-    alt: 'Două stinghii dintr-o fereastră rotundă, una deasupra mijlocului și una dedesubt, la fel de departe de el.',
+    alt: 'O fereastră rotundă are două stinghii, una deasupra mijlocului și una dedesubt, la fel de departe de el. Cele două stinghii au aceeași lungime.',
     see: [at('coarde-egale-paralele')],
   },
   {
@@ -116,7 +116,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     title: 'poligon regulat',
     short: 'Un poligon cu toate laturile egale și toate unghiurile egale.',
     long: 'Hexagonul regulat cu latura de 4 cm are perimetrul 6 · 4 = 24 cm și fiecare unghi de 120°.',
-    alt: 'O figură care arată la fel dacă o rotești cu un colț mai departe.',
+    alt: 'O figură care arată la fel dacă o rotești până când fiecare colț ajunge în locul colțului vecin.',
     see: [at('poligoane-regulate')],
   },
   {

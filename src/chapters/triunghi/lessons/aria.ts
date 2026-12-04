@@ -159,7 +159,7 @@ const exercises: ExerciseGen[] = [
           { value: (b * c) / 2, msg: 'Ipotenuza nu e înălțimea niciunei catete. Folosește cele două catete.' },
         ],
         hints: ['La triunghiul dreptunghic, o catetă e înălțimea dusă pe cealaltă.', 'Aria = catetă · catetă : 2.', `Ipotenuza de ${c} cm nu-ți trebuie aici.`],
-        help: { words: `Într-un triunghi dreptunghic, catetele sunt perpendiculare. Una e înălțimea pentru cealaltă.`, life: `Colțul unei foi de hârtie, tăiat drept. Cele două margini ale colțului sunt catetele.`, steps: [`Folosești catetele ${a} cm și ${b} cm.`, `Ipotenuza nu intră în calcul.`, `${a} · ${b} : 2 = ${ariaTriunghi(a, b)}.`, `Aria este ${ariaTriunghi(a, b)} cm².`] },
+        help: { words: `Într-un triunghi dreptunghic, catetele sunt perpendiculare. Una e înălțimea pentru cealaltă.`, life: `Tai colțul unei foi de hârtie în linie dreaptă. Marginile colțului sunt catetele, iar tăietura e ipotenuza.`, steps: [`Folosești catetele ${a} cm și ${b} cm.`, `Ipotenuza nu intră în calcul.`, `${a} · ${b} : 2 = ${ariaTriunghi(a, b)}.`, `Aria este ${ariaTriunghi(a, b)} cm².`] },
         explain: `<p>${calc(`${a} · ${b} : 2 = ${ariaTriunghi(a, b)} cm²`)}</p>`,
       };
     },
@@ -221,11 +221,11 @@ const quiz: QuestionGen[] = [
       figure: () => figSegmenteDinA(),
       options: [
         { text: 'segmentul dus din A perpendicular pe dreapta BC', correct: true },
-        { text: 'segmentul dintre A și mijlocul lui BC', why: 'Aceea e mediana. Ea coincide cu înălțimea doar în anumite triunghiuri (de exemplu isoscele, din vârf).' },
+        { text: 'segmentul dintre A și mijlocul lui BC', why: 'Aceea e mediana. Ea coincide cu înălțimea doar în anumite cazuri (de exemplu, în triunghiul isoscel, cea dusă din vârf).' },
         { text: 'latura AB', why: 'AB e înălțime doar dacă ∢B = 90°.' },
         { text: 'segmentul care împarte unghiul A în două', why: 'Aceea e bisectoarea.' },
       ],
-      idea: ['Înălțimea e perpendiculară pe latura opusă, nu doar o linie oarecare.', 'Verifică dacă segmentul face 90° cu latura opusă. Dacă nu, nu e înălțime.'],
+      idea: ['Înălțimea pornește dintr-un vârf și e perpendiculară pe latura opusă.', 'Verifică dacă segmentul face 90° cu latura opusă. Dacă nu, nu e înălțime.'],
       explain: 'Înălțimea e perpendiculara dusă dintr-un vârf pe latura opusă (sau pe prelungirea ei).',
     }),
   },
@@ -274,7 +274,7 @@ export const ariaTriLesson: LessonDef = {
   kind: 'full',
   scope: 'orice triunghi',
   statement: `
-    <p>Aria unui triunghi e <b>baza înmulțită cu înălțimea care cade pe ea, împărțit la 2</b>.</p>
+    <p>Aria unui triunghi e <b>produsul dintre o bază și înălțimea dusă pe ea, împărțit la 2</b>.</p>
     <p>Poți lua ca bază oricare latură, dar înălțimea trebuie să fie cea dusă pe acea latură.</p>
     <p>La triunghiul dreptunghic, catetele sunt înălțimi una pentru cealaltă: aria = cateta · cateta : 2.</p>`,
   formula: 'A = b · h : 2',
@@ -345,7 +345,7 @@ export const ariaTriLesson: LessonDef = {
     },
     {
       wrong: 'AB = 5 cm și BC = 8 cm, deci aria = 5 · 8 : 2 = 20 cm².',
-      why: 'Două laturi oarecare nu sunt perpendiculare. Formula merge așa doar dacă ∢B = 90°.',
+      why: 'Două laturi oarecare nu sunt neapărat perpendiculare. Formula merge așa doar dacă ∢B = 90°.',
       right: 'Ai nevoie de înălțime: dacă AH ⊥ BC și AH = 4 cm, aria = 8 · 4 : 2 = 16 cm².',
     },
     {

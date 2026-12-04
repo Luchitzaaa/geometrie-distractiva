@@ -343,7 +343,7 @@ const exercises: ExerciseGen[] = [
           `Adună bazele: ${n(B)} + ${n(b)} = ${n(B + b)}.`,
           `Acum împarte suma la 2: ${n(B + b)} : 2 = ?`,
         ],
-        help: { words: `Linia mijlocie unește mijloacele laturilor neparalele. Are media bazelor.`, life: `O bară la jumătatea înălțimii unui trapez. Lungimea ei e media celor două baze.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm.`, `Lm = (B + b) : 2.`, `${n(B + b)} : 2.`, `Lm = ${n(Lm)} cm.`] },
+        help: { words: `Linia mijlocie unește mijloacele laturilor neparalele. Are media bazelor.`, life: `Pui o bară la jumătatea înălțimii unui trapez, de la o latură la cealaltă. Lungimea ei e media celor două baze.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm.`, `Lm = (B + b) : 2.`, `${n(B + b)} : 2.`, `Lm = ${n(Lm)} cm.`] },
         explain: `<p>${calc(`Lm = (${n(B)} + ${n(b)}) : 2 = ${n(B + b)} : 2 = ${n(Lm)} cm`)}</p>`,
       };
     },
@@ -389,14 +389,14 @@ const exercises: ExerciseGen[] = [
         mistakes: [
           { value: P / 2, msg: 'Ai împărțit tot perimetrul la 2. Dar perimetrul conține și laturile neparalele, pe care trebuie să le scoți întâi.' },
           { value: P - l1 - l2, msg: `${n(P - l1 - l2)} e suma bazelor. Linia mijlocie e jumătate din ea.` },
-          { value: P / 4, msg: 'Un trapez nu are laturile egale, deci P : 4 nu înseamnă nimic aici.' },
+          { value: P / 4, msg: 'Un trapez nu are toate laturile egale, deci P : 4 nu înseamnă nimic aici.' },
         ],
         hints: [
           'Perimetrul = baza mare + baza mică + cele două laturi neparalele.',
           `Deci B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)}.`,
           'Linia mijlocie e jumătate din suma bazelor.',
         ],
-        help: { words: `Perimetrul = B + b + cele două laturi neparalele. Lm = (B + b) : 2.`, life: `Un gard în jurul unui teren. Scazi laturile oblice și rămân bazele.`, steps: [`B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)}.`, `Lm = (B + b) : 2.`, `${n(B + b)} : 2.`, `Lm = ${n(Lm)} cm.`] },
+        help: { words: `Perimetrul = B + b + cele două laturi neparalele. Lm = (B + b) : 2.`, life: `Din gardul unui teren în formă de trapez scazi laturile oblice. Ce rămâne sunt cele două baze.`, steps: [`B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)}.`, `Lm = (B + b) : 2.`, `${n(B + b)} : 2.`, `Lm = ${n(Lm)} cm.`] },
         explain: `<p>${calc(`B + b = ${n(P)} − ${n(l1)} − ${n(l2)} = ${n(B + b)} cm`)}${calc(`Lm = ${n(B + b)} : 2 = ${n(Lm)} cm`)}</p>`,
       };
     },
@@ -493,7 +493,7 @@ export const liniaMijlocie: LessonDef = {
   margin: {
     statement: 'Lm stă exact la jumătatea drumului dintre b și B. De exemplu, cu b = 4 și B = 10 iese Lm = 7.',
     explore: 'Lipit de baza mică, segmentul are b. Lipit de baza mare, are B.',
-    proof: 'Ține minte trucul cu punctul E: prelungești un segment până întâlnește o bază.',
+    proof: 'Ține minte trucul cu punctul E: prelungești un segment până întâlnește dreapta unei baze.',
     pitfalls: 'Verificare rapidă: Lm trebuie să iasă între b și B.',
   },
   explore: {

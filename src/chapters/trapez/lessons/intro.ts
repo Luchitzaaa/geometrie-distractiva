@@ -131,12 +131,12 @@ const exercises: ExerciseGen[] = [
         answer: t.B,
         unit: 'cm',
         mistakes: distinct(t.B, [
-          { value: t.b, msg: `${n(t.b)} cm are baza mică. Baza mare e cea mai lungă dintre laturile paralele.` },
+          { value: t.b, msg: `Baza mică are ${n(t.b)} cm. Baza mare e cea mai lungă dintre laturile paralele.` },
           { value: t.l1, msg: '<i>QM</i> nu e paralelă cu nicio altă latură, deci nu e bază.' },
           { value: t.l2, msg: '<i>NP</i> nu e paralelă cu nicio altă latură, deci nu e bază.' },
         ]),
         hints: ['Bazele sunt laturile paralele. Caută semnul ∥ în enunț.', 'Paralele sunt <i>MN</i> și <i>PQ</i>.', `Compară ${n(MN)} cu ${n(PQ)}.`],
-        help: { words: `Bazele sunt laturile paralele. Baza mare e cea mai lungă dintre ele.`, life: `Două șine paralele. Una e mai lungă decât cealaltă.`, steps: [`Semnul ∥ arată bazele: MN și PQ.`, `Compari ${n(MN)} cu ${n(PQ)}.`, `Cea mai lungă e baza mare.`, `Baza mare are ${n(t.B)} cm.`] },
+        help: { words: `Bazele sunt laturile paralele. Baza mare e cea mai lungă dintre ele.`, life: `Două bucăți de șină paralele, una mai lungă decât cealaltă. Baza mare e bucata lungă.`, steps: [`Semnul ∥ arată bazele: MN și PQ.`, `Compari ${n(MN)} cu ${n(PQ)}.`, `Cea mai lungă e baza mare.`, `Baza mare are ${n(t.B)} cm.`] },
         explain: `<p>Bazele sunt <i>MN</i> și <i>PQ</i>. Cea mai lungă are ${calc(`${n(t.B)} cm`)}.</p>`,
       };
     },
@@ -154,7 +154,7 @@ const exercises: ExerciseGen[] = [
         answer: B,
         unit: 'cm',
         mistakes: distinct(B, [
-          { value: b, msg: `${n(b)} cm are baza mică. Înmulțește cu ${n(k)}.` },
+          { value: b, msg: `Baza mică are ${n(b)} cm. Înmulțește cu ${n(k)} ca s-o afli pe cea mare.` },
           { value: S / 2, msg: 'Bazele nu sunt egale, deci nu împarți suma la 2.' },
           { value: S / k, msg: `Suma are ${n(k + 1)} părți egale, nu ${n(k)}: baza mică e o parte, iar baza mare ${n(k)} părți.` },
         ]),
@@ -175,12 +175,12 @@ const exercises: ExerciseGen[] = [
         answer: t.l2,
         unit: 'cm',
         mistakes: [
-          { value: P - t.B - t.b, msg: `${n(P - t.B - t.b)} cm au cele două laturi neparalele la un loc. Mai scade <i>AD</i>.` },
+          { value: P - t.B - t.b, msg: `Cele două laturi neparalele au împreună ${n(P - t.B - t.b)} cm. Mai scade <i>AD</i>.` },
           { value: P - t.B - t.l1, msg: 'Ai uitat să scazi baza mică.' },
           { value: P - t.b - t.l1, msg: 'Ai uitat să scazi baza mare.' },
         ],
         hints: ['Perimetrul e suma tuturor celor patru laturi.', 'Știi perimetrul și trei laturi.', `Adună ce știi: ${n(t.B)} + ${n(t.b)} + ${n(t.l1)} = ${n(t.B + t.b + t.l1)}.`],
-        help: { words: `Perimetrul e suma celor patru laturi. Trei laturi sunt cunoscute.`, life: `Un gard în jurul unui teren. Lipsește un singur segment de gard.`, steps: [`Cele trei laturi cunoscute fac ${n(t.B + t.b + t.l1)} cm.`, `BC = perimetrul − suma lor.`, `BC = ${n(P)} − ${n(t.B + t.b + t.l1)}.`, `BC = ${n(t.l2)} cm.`] },
+        help: { words: `Perimetrul e suma celor patru laturi. Trei laturi sunt cunoscute.`, life: `Știi lungimea întregului gard din jurul unui teren și trei dintre laturi. Lipsește o singură latură.`, steps: [`Cele trei laturi cunoscute fac ${n(t.B + t.b + t.l1)} cm.`, `BC = perimetrul − suma lor.`, `BC = ${n(P)} − ${n(t.B + t.b + t.l1)}.`, `BC = ${n(t.l2)} cm.`] },
         explain: `<p>${calc(`BC = ${n(P)} − (${n(t.B)} + ${n(t.b)} + ${n(t.l1)}) = ${n(t.l2)} cm`)}</p>`,
       };
     },

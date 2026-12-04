@@ -119,7 +119,7 @@ const multiCoarda: QuestionGen = {
       parts: [
         { label: 'a)', prompt: 'Află OM.', answer: d, unit: 'cm', mistakes: [{ value: r - h, msg: 'Folosește teorema lui Pitagora în triunghiul OMA.' }], explain: calc(`OM² = ${r * r} − ${h * h} = ${d * d}, OM = ${d} cm`) },
         { label: 'b)', prompt: 'Află aria triunghiului OAB.', answer: h * d, unit: 'cm²', mistakes: [{ value: 2 * h * d, msg: 'Aria triunghiului = bază · înălțime : 2.' }], explain: calc(`${2 * h} · ${d} : 2 = ${h * d} cm²`) },
-        { label: 'c)', prompt: 'Află lungimea cercului (numărul din fața lui π).', answer: 2 * r, unit: 'π cm', mistakes: [{ value: r * r, msg: 'Acesta e coeficientul ariei.' }], explain: calc(`L = 2π · ${r} = ${2 * r}π cm`) },
+        { label: 'c)', prompt: 'Află lungimea cercului (numărul din fața lui π).', answer: 2 * r, unit: 'π cm', mistakes: [{ value: r * r, msg: 'Acesta e numărul din fața lui π la arie.' }], explain: calc(`L = 2π · ${r} = ${2 * r}π cm`) },
       ],
     };
   },

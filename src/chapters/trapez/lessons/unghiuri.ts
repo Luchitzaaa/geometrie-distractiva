@@ -94,7 +94,7 @@ const ex = (() => {
     steps: [
       `∢<i>A</i> și ∢<i>D</i> sunt alăturate laturii <i>AD</i>: ${calc(`∢D = 180° − ${A}° = ${unghiSuplementar(A)}°`)}`,
       `∢<i>B</i> și ∢<i>C</i> sunt alăturate laturii <i>BC</i>: ${calc(`∢C = 180° − ${B}° = ${unghiSuplementar(B)}°`)}`,
-      `Verificare: ${calc(`${A} + ${B} + ${unghiSuplementar(B)} + ${unghiSuplementar(A)} = 360`)} adică suma unghiurilor oricărui patrulater.`,
+      `Verificare: ${calc(`${A} + ${B} + ${unghiSuplementar(B)} + ${unghiSuplementar(A)} = 360`)}, adică suma unghiurilor oricărui patrulater.`,
     ],
     answer: `Răspuns: <span class="mono">∢C = ${unghiSuplementar(B)}°</span>, <span class="mono">∢D = ${unghiSuplementar(A)}°</span>.`,
   };
@@ -116,7 +116,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - A, msg: '360° e suma tuturor celor patru unghiuri. Doar ∢A și ∢D fac 180°.' },
         ],
         hints: ['∢A și ∢D sunt la capetele aceleiași laturi neparalele.', 'Unghiurile alăturate unei laturi neparalele au suma 180°.', `∢D = 180° − ${A}°.`],
-        help: { words: `Unghiurile de pe aceeași latură neparalelă au suma 180°. AD e o astfel de latură.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte fac 180°.`, steps: [`AD e secanta bazelor AB și CD.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢D = ${180 - A}°.`] },
+        help: { words: `Unghiurile de pe aceeași latură neparalelă au suma 180°. AD e o astfel de latură.`, life: `O linie dreaptă traversează două șine paralele. Unghiurile de aceeași parte a ei fac împreună 180°.`, steps: [`AD e secanta bazelor AB și CD.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢D = ${180 - A}°.`] },
         explain: `<p>${calc(`∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
       };
     },
@@ -137,7 +137,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - A - C, msg: 'Din 360° mai trebuia scăzut și ∢D. Mai simplu: ∢B + ∢C = 180°.' },
         ],
         hints: ['Care unghi stă pe aceeași latură neparalelă cu ∢B?', '∢B și ∢C sunt la capetele laturii BC.', `∢B = 180° − ${C}°. ∢A e o dată în plus.`],
-        help: { words: `∢B și ∢C stau pe latura BC. Ele fac împreună 180°.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte fac 180°.`, steps: [`BC e secanta bazelor AB și CD.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${C}°.`, `∢B = ${180 - C}°.`] },
+        help: { words: `∢B și ∢C stau pe latura BC. Ele fac împreună 180°.`, life: `O linie dreaptă traversează două șine paralele. Unghiurile de aceeași parte a ei fac împreună 180°.`, steps: [`BC e secanta bazelor AB și CD.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${C}°.`, `∢B = ${180 - C}°.`] },
         explain: `<p>${calc(`∢B = 180° − ∢C = 180° − ${C}° = ${180 - C}°`)} ∢<i>A</i> nu ne-a trebuit.</p>`,
       };
     },
@@ -153,7 +153,7 @@ const exercises: ExerciseGen[] = [
         answer: k * A,
         unit: '°',
         mistakes: [
-          { value: A, msg: `${num(A)}° e ∢A. Întrebarea cere ∢D, care e de ${k} ori mai mare.` },
+          { value: A, msg: `∢A are ${num(A)}°. Întrebarea cere ∢D, care e de ${k} ori mai mare.` },
           { value: 180 / k, msg: `Ai împărțit la ${k}. Dar 180° se împarte în ${k + 1} părți egale: o parte pentru ∢A și ${k} pentru ∢D.` },
           { value: (360 / (k + 1)) * k, msg: 'Suma lui ∢A și ∢D e 180°, nu 360°.' },
         ],
@@ -162,7 +162,7 @@ const exercises: ExerciseGen[] = [
           `Dacă ∢A e o parte, ∢D are ${k} părți. Împreună: ${k + 1} părți = 180°.`,
           `O parte = 180° : ${k + 1} = ${num(A)}°. ∢D = ${k} părți.`,
         ],
-        help: { words: `∢A + ∢D = 180°. ∢D e de ${k} ori ∢A.`, life: `O pizza de 180° tăiată în felii egale. ∢A ia o felie, ∢D ia ${k}.`, steps: [`Împreună sunt ${k + 1} părți egale, cât 180°.`, `O parte = 180° : ${k + 1} = ${num(A)}°.`, `∢D are ${k} părți: ${k} · ${num(A)}°.`, `∢D = ${num(k * A)}°.`] },
+        help: { words: `∢A + ∢D = 180°. ∢D e de ${k} ori ∢A.`, life: `O jumătate de pizza (180°) tăiată în ${k + 1} felii egale. ∢A ia o felie, ∢D ia ${k}.`, steps: [`Împreună sunt ${k + 1} părți egale, cât 180°.`, `O parte = 180° : ${k + 1} = ${num(A)}°.`, `∢D are ${k} părți: ${k} · ${num(A)}°.`, `∢D = ${num(k * A)}°.`] },
         explain: `<p>${calc(`∢A = 180° : ${k + 1} = ${num(A)}°`)}${calc(`∢D = ${k} · ${num(A)}° = ${num(k * A)}°`)}</p>`,
       };
     },
@@ -181,7 +181,7 @@ export const unghiQuiz: QuestionGen[] = [
         answer: A,
         unit: '°',
         mistakes: [
-          { value: 180 - d, msg: 'Atât fac două unghiuri cât ∢A. Mai împarte la 2.' },
+          { value: 180 - d, msg: 'Ai obținut dublul lui ∢A. Mai împarte la 2.' },
           { value: A + d, msg: 'Acesta e ∢D, cel mai mare. Se cere ∢A.' },
         ],
         explain: `<p>∢<i>A</i> + ∢<i>D</i> = 180°.${calc(`∢A = (180° − ${d}°) : 2 = ${A}°`)}</p>`,

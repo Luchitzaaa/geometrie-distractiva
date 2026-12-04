@@ -138,7 +138,7 @@ const exercises: ExerciseGen[] = [
           `Triunghiul AOB e dreptunghic în O, cu catetele ${a} cm și ${b} cm.`,
           `AB² = ${a}² + ${b}².`,
         ],
-        help: { words: `Diagonalele rombului sunt perpendiculare și se înjumătățesc. Formează triunghiuri dreptunghice.`, life: `Un zmeu cu bețe încrucișate. Marginea zmeului e ipotenuza.`, steps: [`AO = ${a} cm, BO = ${b} cm, unghiul în O e drept.`, `AB² = AO² + BO² = ${a * a} + ${b * b} = ${c * c}.`, `AB = √${c * c}.`, `Latura are ${c} cm.`] },
+        help: { words: `Diagonalele rombului sunt perpendiculare și se înjumătățesc. Formează triunghiuri dreptunghice.`, life: `Un zmeu are bețele prinse în cruce. Fiecare margine a lui e ipotenuza unui triunghi dreptunghic cu catetele cât jumătățile bețelor.`, steps: [`AO = ${a} cm, BO = ${b} cm, unghiul în O e drept.`, `AB² = AO² + BO² = ${a * a} + ${b * b} = ${c * c}.`, `AB = √${c * c}.`, `Latura are ${c} cm.`] },
         explain: `<p>${calc(`AO = ${a}, BO = ${b}`)}${calc(`AB² = ${a * a} + ${b * b} = ${c * c}, AB = ${c} cm`)}</p>`,
       };
     },
@@ -155,10 +155,10 @@ const exercises: ExerciseGen[] = [
         mistakes: distinct(unghiDiagLatura(A), [
           { value: A, msg: 'Diagonala AC împarte unghiul A în două unghiuri egale.' },
           { value: 90 - A / 2, msg: 'Acesta e ∢ABO, unghiul din B al triunghiului AOB.' },
-          { value: 90, msg: '90° are unghiul din O, dintre diagonale.' },
+          { value: 90, msg: 'Unghiul din O, dintre diagonale, are 90°.' },
         ]),
         hints: ['Diagonala rombului e bisectoarea unghiului din care pleacă.', `∢BAO = ∢BAD : 2.`, `${A}° : 2.`],
-        help: { words: `Diagonala rombului e bisectoarea unghiului din care pleacă. Îl împarte în două părți egale.`, life: `Tai un unghi în două felii egale cu un cuțit drept.`, steps: [`Diagonala AC împarte ∢BAD în două.`, `∢BAO = ∢BAD : 2.`, `${A}° : 2.`, `∢BAO = ${A / 2}°.`] },
+        help: { words: `Diagonala rombului e bisectoarea unghiului din care pleacă. Îl împarte în două părți egale.`, life: `Tai o felie de pizza exact pe mijloc și obții două felii egale.`, steps: [`Diagonala AC împarte ∢BAD în două.`, `∢BAO = ∢BAD : 2.`, `${A}° : 2.`, `∢BAO = ${A / 2}°.`] },
         explain: `<p>${calc(`∢BAO = ${A}° : 2 = ${A / 2}°`)}</p>`,
       };
     },
@@ -181,7 +181,7 @@ const exercises: ExerciseGen[] = [
           `∢BAO = ${A}° : 2 = ${A / 2}°.`,
           `∢ABO = 90° − ${A / 2}°.`,
         ],
-        help: { words: `În triunghiul AOB, unghiul din O e drept. Suma unghiurilor e 180°.`, life: `Un colț de 90° în mijlocul zmeului. Restul unghiurilor fac împreună 90°.`, steps: [`∢BAO = ${A}° : 2 = ${A / 2}°.`, `În triunghiul AOB, ∢O = 90°.`, `∢ABO = 90° − ${A / 2}°.`, `∢ABO = ${unghiABO(A)}°.`] },
+        help: { words: `În triunghiul AOB, unghiul din O e drept. Suma unghiurilor e 180°.`, life: `În mijlocul zmeului, bețele fac un unghi de 90°. Celelalte două unghiuri ale triunghiului fac împreună 90°.`, steps: [`∢BAO = ${A}° : 2 = ${A / 2}°.`, `În triunghiul AOB, ∢O = 90°.`, `∢ABO = 90° − ${A / 2}°.`, `∢ABO = ${unghiABO(A)}°.`] },
         explain: `<p>${calc(`∢BAO = ${A / 2}°`)}${calc(`∢ABO = 90° − ${A / 2}° = ${unghiABO(A)}°`)}</p>`,
       };
     },
@@ -239,7 +239,7 @@ const quiz: QuestionGen[] = [
       prompt: '<p>Care afirmație e adevărată pentru <b>orice</b> romb?</p>',
       options: [
         { text: 'diagonalele sunt perpendiculare', correct: true },
-        { text: 'diagonalele sunt egale', why: 'Egale sunt doar dacă rombul e pătrat.' },
+        { text: 'diagonalele sunt egale', why: 'Sunt egale doar dacă rombul e pătrat.' },
         { text: 'toate unghiurile sunt drepte', why: 'Doar la pătrat.' },
         { text: 'diagonala e egală cu latura', why: 'Latura e ipotenuza triunghiului AOB, format din jumătăți de diagonale.' },
       ],
@@ -255,19 +255,17 @@ export const diagonaleRombLesson: LessonDef = {
   kind: 'full',
   scope: 'doar la romb (și la pătrat)',
   statement: `
-    <p>Diagonalele unui romb se înjumătățesc (ca la orice paralelogram) și, în plus:</p>
-    <p>– sunt <b>perpendiculare</b>;</p>
-    <p>– sunt <b>bisectoare</b> ale unghiurilor rombului.</p>
+    <p>Diagonalele unui romb se înjumătățesc, ca la orice paralelogram. În plus, sunt <b>perpendiculare</b> și sunt <b>bisectoare</b> ale unghiurilor rombului.</p>
     <p>Așa că rombul se împarte în <b>4 triunghiuri dreptunghice congruente</b>, cu catetele egale cu jumătățile diagonalelor. Ipotenuza lor e latura rombului.</p>`,
   formula: 'AC ⊥ BD<br>l² = (d₁ : 2)² + (d₂ : 2)²',
   margin: {
     statement: 'Și invers: un paralelogram cu diagonalele perpendiculare e romb.',
     explore: 'Unghiul din O rămâne drept, oricum ai trage.',
-    pitfalls: 'Diagonalele rombului nu sunt egale (decât la pătrat).',
+    pitfalls: 'Diagonalele rombului sunt egale doar la pătrat.',
   },
   explore: {
     title: 'Încearcă pe orice romb',
-    intro: 'Trage de <i>A</i> spre stânga-dreapta sau de <i>D</i> în sus și în jos.',
+    intro: 'Trage de <i>A</i> spre stânga sau spre dreapta, ori de <i>D</i> în sus sau în jos.',
     mount(host) {
       const fig = dragFig({
         start: RHOMB_START,
@@ -322,7 +320,7 @@ export const diagonaleRombLesson: LessonDef = {
     {
       wrong: 'AC = 16 cm, deci și BD = 16 cm.',
       why: 'Diagonalele rombului sunt perpendiculare, dar de obicei au lungimi diferite.',
-      right: 'Din AC nu putem afla BD. Egale sunt doar dacă rombul este pătrat.',
+      right: 'Din AC nu putem afla BD. Diagonalele sunt egale doar dacă rombul este pătrat.',
     },
     {
       wrong: '∢BAD = 70°, deci ∢BAO = 70°.',

@@ -26,7 +26,7 @@ const proof: ProofDef = {
       ipoteza: '𝒞({pt:O}, r); {pt:P} exterior cercului; {seg:PA} și {seg:PB} tangente, {pt:A}, {pt:B} ∈ 𝒞 (puncte de contact).',
       concluzie: '{seg:PA} = {seg:PB} și {ang:APO} ≡ {ang:BPO}.',
       pasi: [
-        'Tangenta este perpendiculară pe raza dusă în punctul de contact: {seg:OA} ⊥ {seg:PA} și {seg:OB} ⊥ PB.',
+        'Tangenta este perpendiculară pe raza dusă în punctul de contact: {seg:OA} ⊥ {seg:PA} și {seg:OB} ⊥ {seg:PB}.',
         '{tri:OAP} și {tri:OBP} sunt dreptunghice: unul în {pt:A}, celălalt în {pt:B}. Au [{seg:OP}] ipotenuză comună și {seg:OA} = {seg:OB} = r.',
         'Rezultă {tri:OAP} ≡ {tri:OBP} (I.C.).',
         'Deci {seg:PA} = {seg:PB} și {ang:APO} ≡ {ang:BPO}. Adică [{seg:PO} este bisectoarea {ang:APB}. ∎',
@@ -147,7 +147,7 @@ const exercises: ExerciseGen[] = [
           { value: d - r, msg: 'Asta e distanța de la P până la cerc, pe dreapta OP. Tangenta e altă latură: folosește Pitagora.' },
           { value: Math.hypot(d, r), msg: 'OP e ipotenuza, deci se scade: PA² = OP² − r².' },
         ],
-        help: { words: `Tangenta atinge cercul într-un singur punct, A. Raza OA, dusă în A, e perpendiculară pe tangentă. Ni se dau raza și distanța OP.`, life: `O roată pe drum: drumul atinge roata într-un punct. Spița din acel punct stă dreaptă. Face 90° cu drumul.`, steps: [`Raza OA și tangenta PA fac 90°.`, `Triunghiul OAP e dreptunghic în A, cu ipotenuza OP = ${d} cm.`, `PA² = OP² − OA² = ${d}² − ${r}² = ${d * d} − ${r * r} = ${t * t}.`, `PA = ${t} cm.`] },
+        help: { words: `Tangenta atinge cercul într-un singur punct, A. Raza OA, dusă în A, e perpendiculară pe tangentă. Ni se dau raza și distanța OP.`, life: `O roată pe drum: drumul atinge roata într-un singur punct. Spița care ajunge în acel punct face 90° cu drumul.`, steps: [`Raza OA și tangenta PA fac 90°.`, `Triunghiul OAP e dreptunghic în A, cu ipotenuza OP = ${d} cm.`, `PA² = OP² − OA² = ${d}² − ${r}² = ${d * d} − ${r * r} = ${t * t}.`, `PA = ${t} cm.`] },
         hints: ['Ducem raza OA. Ce unghi face cu tangenta?', 'Triunghiul OAP e dreptunghic în A, cu ipotenuza OP.', `PA² = ${d}² − ${r}².`],
         explain: `<p>${calc(`PA² = ${d * d} − ${r * r} = ${t * t}, PA = ${t} cm`)}</p>`,
       };
@@ -168,7 +168,7 @@ const exercises: ExerciseGen[] = [
           { value: t + r, msg: 'Se adună pătratele, nu lungimile: OP² = PA² + r².' },
           ...(t !== r ? [{ value: Math.sqrt(Math.abs(t * t - r * r)), msg: 'OP e ipotenuza, deci aici se adună pătratele.' }] : []),
         ],
-        help: { words: `Tangenta atinge cercul în A. Raza OA e perpendiculară pe tangenta PA. Ni se dau PA și raza, cerem distanța OP.`, life: `O roată pe drum: drumul atinge roata într-un punct. Spița din acel punct stă dreaptă. Face 90° cu drumul.`, steps: [`Raza OA și tangenta PA fac 90°.`, `Triunghiul OAP e dreptunghic în A. OP e ipotenuza.`, `OP² = PA² + OA² = ${t}² + ${r}² = ${t * t} + ${r * r} = ${d * d}.`, `OP = ${d} cm.`] },
+        help: { words: `Tangenta atinge cercul în A. Raza OA e perpendiculară pe tangenta PA. Ni se dau PA și raza, cerem distanța OP.`, life: `O roată pe drum: drumul atinge roata într-un singur punct. Spița care ajunge în acel punct face 90° cu drumul.`, steps: [`Raza OA și tangenta PA fac 90°.`, `Triunghiul OAP e dreptunghic în A. OP e ipotenuza.`, `OP² = PA² + OA² = ${t}² + ${r}² = ${t * t} + ${r * r} = ${d * d}.`, `OP = ${d} cm.`] },
         hints: ['Raza OA e perpendiculară pe tangentă.', 'Triunghiul OAP e dreptunghic în A; OP e ipotenuza.', `OP² = ${t}² + ${r}².`],
         explain: `<p>${calc(`OP² = ${t * t} + ${r * r} = ${d * d}, OP = ${d} cm`)}</p>`,
       };
@@ -200,7 +200,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - x, msg: 'Ai uitat cele două unghiuri drepte din A și B.' },
           { value: 2 * x, msg: 'Nu e un unghi înscris. Folosește suma unghiurilor patrulaterului OAPB.' },
         ],
-        help: { words: `Din P duci tangentele PA și PB. Razele OA și OB sunt perpendiculare pe ele. Ni se dă ∢APB, cerem ∢AOB.`, life: `O roată stă între două drumuri care se întâlnesc într-un colț. Fiecare drum atinge roata într-un punct. Spițele spre ele stau drepte pe drum.`, steps: [`În A și în B, raza face 90° cu tangenta.`, `Patrulaterul OAPB are suma unghiurilor 360°.`, `∢AOB = 360° − 90° − 90° − ${x}°.`, `∢AOB = ${180 - x}°.`] },
+        help: { words: `Din P duci tangentele PA și PB. Razele OA și OB sunt perpendiculare pe ele. Ni se dă ∢APB, cerem ∢AOB.`, life: `O roată stă între două drumuri care se întâlnesc într-un colț. Fiecare drum atinge roata într-un punct. Spițele care ajung în aceste puncte fac 90° cu drumurile.`, steps: [`În A și în B, raza face 90° cu tangenta.`, `Patrulaterul OAPB are suma unghiurilor 360°.`, `∢AOB = 360° − 90° − 90° − ${x}°.`, `∢AOB = ${180 - x}°.`] },
         hints: ['Ce unghiuri sunt în A și în B? (rază și tangentă)', 'Patrulaterul OAPB are suma unghiurilor 360°, iar în A și B are câte 90°.', `∢AOB = 360° − 90° − 90° − ${x}°.`],
         explain: `<p>${calc(`∢AOB = 360° − 90° − 90° − ${x}° = ${180 - x}°`)}</p>`,
       };

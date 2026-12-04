@@ -1,0 +1,1156 @@
+﻿DE CORECTAT — Matematică distractivă
+
+Aici sunt locurile de care nu sunt sigur sau pe care le-am scris ori hotărât eu și nu le-ai verificat.
+Scrie după „CORECTURA TA:” textul nou. Dacă e bine așa, scrie „ok” sau lasă gol.
+Trimite-mi apoi fișierul înapoi. Nu schimba titlurile cu numere (1.1, 2.3...), după ele găsesc locul.
+
+
+======================================================================
+1. LECȚIILE NOI (scrise de mine, necitite încă de tine)
+======================================================================
+
+
+##### 1.1 Asemănarea triunghiurilor · Raportul ariilor a două triunghiuri asemenea
+
+--- 1.1.1 Enunțul lecției ---
+Dacă două triunghiuri sunt asemenea, cu raportul de asemănare k, atunci raportul ariilor lor este pătratul raportului de asemănare.
+Pentru ΔABC ∼ ΔDEF și k = AB/DE, aria triunghiului ABC împărțită la aria triunghiului DEF este k².
+Perimetrele au raportul k, nu k².
+CORECTURA TA: 
+
+
+--- 1.1.2 Notiță pe margine (statement) ---
+Laturi de 3 ori mai lungi dau o arie de 9 ori mai mare.
+CORECTURA TA: 
+
+
+--- 1.1.3 Notiță pe margine (explore) ---
+Numără triunghiurile mici din desenul mare.
+CORECTURA TA: 
+
+
+--- 1.1.4 Notiță pe margine (pitfalls) ---
+Perimetrul se înmulțește cu k, aria cu k².
+CORECTURA TA: 
+
+
+--- 1.1.5 Desenul interactiv ---
+Schimbă raportul de asemănare. Triunghiul mare e împărțit în triunghiuri egale cu cel mic.
+CORECTURA TA: 
+
+
+--- 1.1.6 Demonstrația animată, pasul 1 ---
+ΔABC ∼ ΔDEF, cu raportul de asemănare k: AB/DE = BC/EF = k.
+De ce? Din asemănare, toate laturile corespunzătoare au același raport.
+CORECTURA TA: 
+
+
+--- 1.1.7 Demonstrația animată, pasul 2 ---
+Ducem înălțimile corespunzătoare: AM ⊥ BC și DN ⊥ EF.
+De ce? Aria se calculează cu o latură și înălțimea dusă pe ea.
+CORECTURA TA: 
+
+
+--- 1.1.8 Demonstrația animată, pasul 3 ---
+ΔABM ∼ ΔDEN, deci AM/DN = AB/DE = k. Și înălțimile au raportul k.
+De ce? Criteriul UU: ∢B = ∢E din asemănare, iar unghiurile din M și N sunt drepte.
+CORECTURA TA: 
+
+
+--- 1.1.9 Demonstrația animată, pasul 4 ---
+Ariile sunt BC · AM : 2 și EF · DN : 2.
+De ce? Formula ariei triunghiului: bază ori înălțime, împărțit la 2.
+CORECTURA TA: 
+
+
+--- 1.1.10 Demonstrația animată, pasul 5 ---
+Le împărțim; 2 se simplifică: (BC/EF) · (AM/DN) = k · k. Deci raportul ariilor este k².
+De ce? Fiecare dintre cele două rapoarte este egal cu k.
+CORECTURA TA: 
+
+
+--- 1.1.11 Problema rezolvată ---
+ΔABC ∼ ΔDEF, AB = 6 cm, DE = 4 cm, iar aria triunghiului DEF este 20 cm². Află aria triunghiului ABC.
+1) k = AB/DE = 6/4 = 3/2 [de ce? Raportul de asemănare se ia din două laturi corespunzătoare.]
+2) Raportul ariilor: k² = 9/4 [de ce? Raportul ariilor este pătratul raportului de asemănare.]
+3) Aria(ABC) = 20 · 9 : 4 = 45 cm² [de ce? Triunghiul ABC este cel mai mare, deci aria lui iese mai mare.]
+Răspuns: 45 cm².
+CORECTURA TA: 
+
+
+--- 1.1.12 Greșeala frecventă 1 ---
+Greșit: Raportul de asemănare este 3, deci și aria este de 3 ori mai mare.
+De ce: Cresc și baza, și înălțimea, fiecare de 3 ori.
+Corect: Aria este de 3 · 3 = 9 ori mai mare.
+CORECTURA TA: 
+
+
+--- 1.1.13 Greșeala frecventă 2 ---
+Greșit: Ariile au raportul 16/25, deci și laturile au raportul 16/25.
+De ce: Raportul ariilor este pătratul raportului laturilor.
+Corect: Laturile au raportul 4/5, pentru că 4 · 4 = 16 și 5 · 5 = 25.
+CORECTURA TA: 
+
+
+--- 1.1.14 Greșeala frecventă 3 ---
+Greșit: Perimetrul celui mare este dublu, deci și aria lui este dublă.
+De ce: Perimetrul arată raportul de asemănare, k = 2. Aria are raportul k².
+Corect: Aria este de 4 ori mai mare.
+CORECTURA TA: 
+
+
+--- 1.1.15 Unde apare asta ---
+Pe un plan la scara 1 : 50, o terasă în formă de triunghi are aria de 12 cm². Lungimile reale sunt de 50 de ori mai mari, iar aria de 50² ori: 12 · 2500 = 30000 cm², adică 3 m².
+CORECTURA TA: 
+
+
+--- 1.1.16 Termen din dicționar: raportul ariilor ---
+Scurt: La două triunghiuri asemenea, raportul ariilor este pătratul raportului de asemănare.
+Pe larg: Pentru raportul de asemănare 3, ariile au raportul 9.
+Nu am înțeles: Mărești o poză de 2 ori: ocupă de 4 ori mai mult loc.
+CORECTURA TA: 
+
+
+--- 1.1.17 Problemă (un exemplu; numerele se schimbă) ---
+ΔABC ∼ ΔDEF, AB = 7 cm, DE = 5 cm, iar aria triunghiului DEF este 75 cm². Cât este aria triunghiului ABC?
+Răspuns: 147 cm²
+Dacă elevul scrie 105: Ai înmulțit cu raportul laturilor. Aria se înmulțește cu pătratul lui.
+Explicație: k = 7/5 Aria = 75 · 49/25 = 147 cm²
+Indiciul 1: Află raportul de asemănare din laturile date.
+Indiciul 2: k = 7/5. Aria se înmulțește cu k².
+Indiciul 3: Aria = 75 · 49 : 25.
+CORECTURA TA: 
+
+
+--- 1.1.18 Problemă (un exemplu; numerele se schimbă) ---
+Două triunghiuri asemenea au ariile 49 cm² și 25 cm². O latură a celui mic are 10 cm. Cât are latura corespunzătoare din cel mare?
+Răspuns: 14 cm
+Dacă elevul scrie 19,6: Raportul ariilor este k². Pentru laturi îți trebuie k, adică radicalul lui.
+Explicație: k² = 49/25, deci k = 7/5 10 · 7/5 = 14 cm
+Indiciul 1: Simplifică raportul ariilor.
+Indiciul 2: k² = 49/25, deci k = 7/5.
+Indiciul 3: Latura = 10 · 7 : 5.
+CORECTURA TA: 
+
+
+--- 1.1.19 Problemă (un exemplu; numerele se schimbă) ---
+Două triunghiuri asemenea au perimetrele 28 cm și 20 cm. Aria celui mic este 50 cm². Cât este aria celui mare?
+Răspuns: 98 cm²
+Dacă elevul scrie 70: Perimetrele au raportul k, dar ariile au raportul k².
+Explicație: Perimetrele au raportul de asemănare: k = 7/5 Aria = 50 · 49/25 = 98 cm²
+Indiciul 1: Ce raport au perimetrele a două triunghiuri asemenea?
+Indiciul 2: Perimetrele dau k = 7/5.
+Indiciul 3: Aria = 50 · 49 : 25.
+CORECTURA TA: 
+
+
+--- 1.1.20 Problemă (un exemplu; numerele se schimbă) ---
+Toate laturile unui triunghi se măresc de 9 ori. De câte ori crește aria?
+Răspuns: 81 
+Dacă elevul scrie 9: De 9 ori cresc laturile și perimetrul. Aria crește cu pătratul.
+Dacă elevul scrie 18: Pătratul lui k înseamnă k · k, nu 2 · k.
+Explicație: Raportul ariilor este pătratul raportului de asemănare: 9² = 81
+CORECTURA TA: 
+
+
+--- 1.1.21 Problemă (un exemplu; numerele se schimbă) ---
+Raportul de asemănare a două triunghiuri este 5/7. Care este raportul ariilor lor, în aceeași ordine?
+[corect] 25/49
+[greșit] 5/7 — Acesta e raportul laturilor și al perimetrelor.
+[greșit] 10/15 — Raportul se ridică la pătrat, nu se dublează.
+Explicație: (5/7)² = 25/49.
+CORECTURA TA: 
+
+
+--- 1.1.22 Problemă (un exemplu; numerele se schimbă) ---
+Un triunghi are aria de 64 ori mai mare decât un triunghi asemenea cu el. De câte ori sunt mai lungi laturile lui?
+Răspuns: 8 
+Dacă elevul scrie 64: De atâtea ori e mai mare aria. Pentru laturi ia radicalul.
+Explicație: k² = 64, deci k = 8
+CORECTURA TA: 
+
+
+--- 1.1.23 Problemă (un exemplu; numerele se schimbă) ---
+ΔABC ∼ ΔDEF, AB/DE = 6, iar aria triunghiului DEF este 4 cm². Ilinca caută aria triunghiului ABC.
+1) Raportul de asemănare este 6.
+[pasul greșit] 2) Înmulțește aria cu raportul: Aria = 6 · 4 = 24 cm²
+3) Răspunde: 24 cm².
+[motivul bun] Aria se înmulțește cu pătratul raportului de asemănare.
+[motiv greșit] Raportul de asemănare este altul. — Este 6, chiar cel dat.
+[motiv greșit] Ariile nu se pot compara. — Se pot: triunghiurile sunt asemenea.
+Explicație: Aria = 6² · 4 = 144 cm²
+CORECTURA TA: 
+
+
+##### 1.2 Cercul · Coarde egale și coarde paralele
+
+--- 1.2.1 Enunțul lecției ---
+Coarde egal depărtate de centru: dacă două coarde ale unui cerc sunt la aceeași distanță de centru, atunci sunt egale.
+Arcele cuprinse între coarde paralele sunt egale: dacă AB ∥ CD, cu C de aceeași parte cu A, atunci arcul AC = arcul BD.
+În plus: și invers, coardele egale sunt la aceeași distanță de centru.
+CORECTURA TA: 
+
+
+--- 1.2.2 Notiță pe margine (statement) ---
+Amândouă proprietățile se aplică în același cerc.
+CORECTURA TA: 
+
+
+--- 1.2.3 Notiță pe margine (explore) ---
+Coardele rămân paralele oricum ai trage.
+CORECTURA TA: 
+
+
+--- 1.2.4 Notiță pe margine (pitfalls) ---
+Arcele „dintre” coarde sunt cele din lateral, nu cele de deasupra și de dedesubt.
+CORECTURA TA: 
+
+
+--- 1.2.5 Desenul interactiv ---
+Trage de A sau de C. Urmărește arcele din lateral și distanțele de la centru.
+CORECTURA TA: 
+
+
+--- 1.2.6 Demonstrația animată, pasul 1 ---
+Avem coardele AB și CD la aceeași distanță de centru: OM ⊥ AB, ON ⊥ CD și OM = ON.
+De ce? Distanța de la centru la o coardă se măsoară pe perpendiculară.
+CORECTURA TA: 
+
+
+--- 1.2.7 Demonstrația animată, pasul 2 ---
+Ducem razele OA și OC. Sunt egale.
+De ce? Toate razele unui cerc au aceeași lungime.
+CORECTURA TA: 
+
+
+--- 1.2.8 Demonstrația animată, pasul 3 ---
+ΔOMA și ΔONC sunt dreptunghice în M și N, au ipotenuzele egale și câte o catetă egală: sunt congruente.
+De ce? Cazul ipotenuză-catetă.
+CORECTURA TA: 
+
+
+--- 1.2.9 Demonstrația animată, pasul 4 ---
+Din congruență, AM = CN.
+De ce? Laturile corespunzătoare ale triunghiurilor congruente sunt egale.
+CORECTURA TA: 
+
+
+--- 1.2.10 Demonstrația animată, pasul 5 ---
+M și N sunt mijloacele coardelor, deci AB = 2 · AM = 2 · CN = CD.
+De ce? Perpendiculara din centru pe o coardă trece prin mijlocul ei.
+CORECTURA TA: 
+
+
+--- 1.2.11 Demonstrația ca în caiet: Arcele cuprinse între coarde paralele ---
+Ipoteză: AB și CD coarde, AB ∥ CD, punctele fiind pe cerc în ordinea A, B, D, C.
+Concluzie: arcul AC = arcul BD.
+1) Ducem coarda AD.
+2) ∢BAD = ∢ADC (unghiuri alterne interne: AB ∥ CD, secanta AD).
+3) ∢BAD este unghi înscris, deci este jumătate din arcul BD.
+4) ∢ADC este unghi înscris, deci este jumătate din arcul AC.
+5) Unghiurile fiind egale, arcul AC = arcul BD.
+CORECTURA TA: 
+
+
+--- 1.2.12 Demonstrația ca în caiet: Coardele egale sunt egal depărtate de centru (în plus: reciproca) ---
+Ipoteză: AB = CD, OM ⊥ AB, ON ⊥ CD.
+Concluzie: OM = ON.
+1) M și N sunt mijloacele coardelor, deci AM = AB : 2 = CD : 2 = CN.
+2) OA = OC (raze).
+3) ΔOMA ≡ ΔONC (cazul ipotenuză-catetă).
+4) Deci OM = ON.
+CORECTURA TA: 
+
+
+--- 1.2.13 Problema rezolvată ---
+Coardele AB și CD sunt paralele. Arcul AB (fără C și D) are 80°, iar arcul CD (fără A și B) are 120°. Află arcul AC și unghiul ADC.
+1) Pentru arcele din lateral rămân: 360° − 80° − 120° = 160° [de ce? Cele patru arce alcătuiesc tot cercul.]
+2) Ele sunt egale: AC = BD = 160° : 2 = 80° [de ce? Arcele cuprinse între coarde paralele sunt egale.]
+3) Unghiul ADC este înscris și cuprinde arcul AC: ∢ADC = 80° : 2 = 40° [de ce? Unghiul înscris este jumătate din arcul cuprins.]
+Răspuns: arcul AC = 80°, ∢ADC = 40°.
+CORECTURA TA: 
+
+
+--- 1.2.14 Greșeala frecventă 1 ---
+Greșit: AB ∥ CD, deci arcul AB = arcul CD.
+De ce: Egale sunt arcele cuprinse între coarde, nu arcele tăiate de fiecare coardă.
+Corect: Arcul AC = arcul BD.
+CORECTURA TA: 
+
+
+--- 1.2.15 Greșeala frecventă 2 ---
+Greșit: Într-un cerc cu raza 5 cm și în altul cu raza 10 cm, două coarde sunt la 3 cm de centru, deci sunt egale.
+De ce: Proprietatea cere același cerc (sau cercuri cu raze egale).
+Corect: Prima coardă are 8 cm, a doua 2√91 cm, adică aproximativ 19,08 cm.
+CORECTURA TA: 
+
+
+--- 1.2.16 Greșeala frecventă 3 ---
+Greșit: Coarda mai depărtată de centru este mai lungă.
+De ce: În d² + (l : 2)² = r², când d crește, l scade.
+Corect: Mai lungă este coarda mai apropiată de centru.
+CORECTURA TA: 
+
+
+--- 1.2.17 Unde apare asta ---
+O fereastră rotundă cu raza de 50 cm are două stinghii orizontale, la 30 cm deasupra și dedesubtul centrului. Fiind la aceeași distanță, au aceeași lungime: 80 cm, pentru că 40² + 30² = 50². Și bucățile de ramă dintre capetele lor, din stânga și din dreapta, sunt egale.
+CORECTURA TA: 
+
+
+--- 1.2.18 Termen din dicționar: arce cuprinse între coarde paralele ---
+Scurt: Cele două arce rămase între două coarde paralele, de o parte și de alta. Sunt egale.
+Pe larg: Dacă AB ∥ CD și arcul AC are 70°, atunci și arcul BD are 70°.
+De ce: Secanta AD face cu cele două coarde unghiuri alterne interne egale, iar fiecare este jumătate din unul dintre arce.
+Nu am înțeles: Dintr-o pizza tai cu două linii paralele: cele două margini rotunjite dintre tăieturi sunt la fel de lungi.
+CORECTURA TA: 
+
+
+--- 1.2.19 Termen din dicționar: coarde egal depărtate de centru ---
+Scurt: Coarde aflate la aceeași distanță de centrul cercului. Ele sunt egale.
+Pe larg: Într-un cerc cu raza de 5 cm, orice coardă aflată la 3 cm de centru are 8 cm.
+De ce: Cu razele duse la capete apar triunghiuri dreptunghice congruente, deci jumătățile coardelor sunt egale.
+Nu am înțeles: Două stinghii dintr-o fereastră rotundă, una deasupra mijlocului și una dedesubt, la fel de departe de el.
+CORECTURA TA: 
+
+
+--- 1.2.20 Problemă (un exemplu; numerele se schimbă) ---
+Într-un cerc cu raza de 20 cm, coardele AB și CD sunt la câte 16 cm de centru. Cât are CD?
+Răspuns: 24 cm
+Dacă elevul scrie 12: 12 cm este jumătatea coardei.
+Dacă elevul scrie 8: Se scad pătratele, nu lungimile.
+Explicație: (CD : 2)² = 400 − 256 = 144 CD = 24 cm La fel are și AB.
+Indiciul 1: Ce știi despre coardele egal depărtate de centru?
+Indiciul 2: Află jumătatea coardei: 20² − 16².
+Indiciul 3: Jumătatea este 12 cm.
+CORECTURA TA: 
+
+
+--- 1.2.21 Problemă (un exemplu; numerele se schimbă) ---
+Într-un cerc cu raza de 25 cm, două coarde paralele de câte 40 cm stau de o parte și de alta a centrului. Ce distanță este între ele?
+Răspuns: 30 cm
+Dacă elevul scrie 15: Aceasta este distanța de la centru la o singură coardă.
+Dacă elevul scrie 10: Se scad pătratele, nu lungimile.
+Explicație: d² = 625 − 400 = 225, d = 15 cm Între coarde: 2 · 15 = 30 cm
+Indiciul 1: Coardele egale sunt la aceeași distanță de centru.
+Indiciul 2: Distanța la o coardă: d² = 25² − 20².
+Indiciul 3: d = 15 cm. Mai sunt două coarde.
+CORECTURA TA: 
+
+
+--- 1.2.22 Problemă (un exemplu; numerele se schimbă) ---
+Coardele AB și CD sunt paralele. Arcul AB (fără C și D) are 140°, iar arcul CD (fără A și B) are 80°. Cât are arcul AC?
+Răspuns: 70 °
+Dacă elevul scrie 140: Atât au arcele AC și BD la un loc. Sunt egale, deci împarte la 2.
+Dacă elevul scrie 110: Întâi scade arcele AB și CD din 360°.
+Explicație: AC = BD = (360° − 140° − 80°) : 2 = 70°
+Indiciul 1: Tot cercul are 360°.
+Indiciul 2: Pentru AC și BD rămân 360° − 140° − 80°.
+Indiciul 3: Cele două arce dintre coarde sunt egale.
+CORECTURA TA: 
+
+
+--- 1.2.23 Problemă (un exemplu; numerele se schimbă) ---
+În cerc, AB ∥ CD, iar arcul AC are 114°. Cât are arcul BD?
+Răspuns: 114 °
+Dacă elevul scrie 246: Acesta este restul cercului. BD este arcul dintre coarde, egal cu AC.
+Dacă elevul scrie 57: Arcele dintre coarde sunt egale, nu unul jumătate din celălalt.
+Explicație: Arcele cuprinse între coarde paralele sunt egale.
+CORECTURA TA: 
+
+
+--- 1.2.24 Problemă (un exemplu; numerele se schimbă) ---
+În cerc, AB ∥ CD, iar arcul BD are 114°. Cât are unghiul ADC?
+Răspuns: 57 °
+Dacă elevul scrie 114: Unghiul ADC are vârful pe cerc: este jumătate din arcul AC, egal cu BD.
+Explicație: Arcul AC = arcul BD = 114°, iar unghiul înscris este jumătate: 114° : 2 = 57°
+CORECTURA TA: 
+
+
+--- 1.2.25 Problemă (un exemplu; numerele se schimbă) ---
+În același cerc, coarda AB este la 5 cm de centru, iar coarda CD la 7 cm. Care este mai lungă?
+[corect] AB
+[greșit] CD — Cu cât coarda e mai departe de centru, cu atât e mai scurtă.
+[greșit] sunt egale — Egale ar fi dacă ar fi la aceeași distanță de centru.
+Explicație: Din d² + (l : 2)² = r²: distanța mai mică lasă o coardă mai lungă.
+CORECTURA TA: 
+
+
+--- 1.2.26 Problemă (un exemplu; numerele se schimbă) ---
+În cerc, AB ∥ CD, arcul AB are 110°, iar arcul AC are 90°. Matei caută arcul BD.
+1) Coardele AB și CD sunt paralele.
+[pasul greșit] 2) Arcele sunt egale, deci arcul BD = arcul AB = 110°.
+3) Răspunde: 110°.
+[motivul bun] Egale sunt arcele cuprinse între coarde: BD este egal cu AC.
+[motiv greșit] Coardele nu sunt paralele. — Sunt: scrie în enunț.
+[motiv greșit] Arcul BD nu se poate afla. — Se poate, din arcul AC.
+Explicație: arcul BD = arcul AC = 90°
+CORECTURA TA: 
+
+
+
+======================================================================
+2. LOCURI DE CARE NU SUNT SIGUR, în lecțiile mai vechi
+======================================================================
+
+
+--- 2.1 Triunghiul · Triunghiul: elemente și clasificare · Demonstrația ca în caiet: Inegalitatea triunghiului ---
+Scrie acum:
+Ipoteză: ΔABC.
+Concluzie: BC < AB + AC.
+1) BC este segmentul care unește punctele B și C.
+2) Linia frântă BAC unește aceleași puncte și are lungimea BA + AC.
+3) A nu e pe dreapta BC, iar segmentul este cel mai scurt drum între două puncte, deci BC < BA + AC.
+4) La fel se arată că AB < BC + AC și AC < AB + BC.
+De ce nu sunt sigur: Inegalitatea triunghiului se sprijină pe acest fapt, luat ca știut. E o justificare acceptabilă la acest nivel?
+Fișa: păstrează și adaugă în paranteză „(îl acceptăm ca fapt cunoscut)”.
+
+CORECTURA TA: 
+
+
+--- 2.2 Triunghiul · Teorema lui Pitagora · Notiță pe margine (statement) ---
+Scrie acum:
+În clasa a VI-a programa nu cere demonstrația. Mai jos vezi totuși una, cu patru triunghiuri.
+De ce nu sunt sigur: Nota capitolului pune Pitagora cu demonstrație în clasa a VII-a. Încadrarea pe clase n-a fost verificată decât în rezumatul programei.
+Fișa: e corect; în capitolul 8 pune un link „aici e demonstrația pe care o cere programa de a VII-a”.
+
+CORECTURA TA: 
+
+
+--- 2.3 Triunghiul · Aria triunghiului · Demonstrația animată, pasul 1 ---
+Scrie acum:
+Ducem înălțimea AH pe baza BC. Ea taie triunghiul în două triunghiuri dreptunghice.
+De ce? Înălțimea împarte problema în două bucăți mai simple.
+De ce nu sunt sigur: Demonstrația presupune că piciorul înălțimii cade pe latură. Cazul cu unghi obtuz la bază, amintit pe margine, nu e demonstrat.
+Fișa: adaugă „în plus: dacă unghiul din C e obtuz, piciorul D cade pe prelungirea lui BC și aria ABC = aria ABD − aria ACD = (BD · AD − CD · AD) : 2 = BC · AD : 2.”
+
+CORECTURA TA: 
+
+
+--- 2.4 Rombul · Ce este un romb · Unde apare asta ---
+Scrie acum:
+Romburile apar pe zmeie, pe gardurile din plasă de sârmă și pe semnul de „drum cu prioritate”.
+De ce nu sunt sigur: Semnul are formă de pătrat așezat pe un colț. E romb, dar un elev poate crede că rombul trebuie să aibă unghiuri drepte.
+Fișa: scoate semnul sau scrie „un pătrat pus pe colț, deci un romb cu unghiuri drepte”. Păstrează gardul din plasă.
+
+CORECTURA TA: 
+
+
+--- 2.5 Trapezul · Ce este un trapez · Enunțul lecției ---
+Scrie acum:
+Un trapez e un patrulater cu două laturi paralele, iar celelalte două nu sunt paralele.
+Laturile paralele se numesc baze. Cea mai lungă e baza mare, notată B, iar cea mai scurtă e baza mică, notată b.
+Celelalte două sunt laturile neparalele.
+Înălțimea, notată h, e distanța dintre baze: segmentul dus perpendicular dintr-o bază pe cealaltă.
+Peste tot în capitol notăm trapezul ABCD, cu AB ∥ CD: AB e baza mare, jos, iar CD e baza mică, sus.
+Unghiurile le scriem cu semnul ∢, de exemplu ∢A, ca să nu le încurcăm cu baza B.
+De ce nu sunt sigur: Definiția cu exact o pereche de laturi paralele exclude paralelogramul. Confirmați că e cea din manualul folosit.
+Fișa: păstrează. De confirmat cu manualul folosit la centru.
+
+CORECTURA TA: 
+
+
+--- 2.6 Trapezul · Aria și perimetrul · Demonstrația animată, pasul 3 ---
+Scrie acum:
+Perpendiculara prin M taie din trapez un triunghi mic. Îl rotim cu 180° în jurul lui M: intră exact în golul de partea cealaltă.
+De ce? Rotația cu 180° nu schimbă nici forma, nici aria. Piesa mutată umple golul de sub baza mică.
+De ce nu sunt sigur: Decuparea e arătată pentru trapezul în care triunghiurile mici cad în interior. La un trapez cu unghi obtuz la baza mare figura se schimbă; demonstrația ca în caiet, cu diagonala, merge în toate cazurile.
+Fișa: mai bine cu M mijlocul lui BC: prelungești DM până taie prelungirea lui AB în E; triunghiurile CMD și BME sunt congruente, deci aria trapezului = aria triunghiului ADE = (B + b) · h : 2.
+
+CORECTURA TA: 
+
+
+--- 2.7 Cercul · Unghiul înscris în cerc · Demonstrația animată, pasul 2 ---
+Scrie acum:
+Ducem diametrul PD, prin centrul O. El împarte unghiul în ∢APD și ∢DPC.
+De ce? Diametrul prin P desface unghiul în două părți, mai ușor de calculat.
+De ce nu sunt sigur: Demonstrația acoperă doar cazul în care centrul e în interiorul unghiului. Cazurile cu centrul pe o latură sau în afară nu apar.
+Fișa: adaugă cazurile „centrul pe o latură” și „centrul în afara unghiului”, plus fraza „demonstrația e făcută pentru cazul în care centrul e în interiorul unghiului; celelalte două cazuri se reduc la ea”.
+
+CORECTURA TA: 
+
+
+--- 2.8 Asemănarea triunghiurilor · Teorema lui Thales · Enunțul lecției ---
+Scrie acum:
+Paralelele echidistante (la distanțe egale) taie pe orice secantă segmente egale.
+Teorema lui Thales: o paralelă la o latură a unui triunghi, care taie celelalte două laturi, determină pe ele segmente proporționale.
+Pe amândouă le folosim fără demonstrație, cum cere programa.
+De ce nu sunt sigur: „Cum cere programa” vine din rezumatul programei, nu din verificarea unui manual.
+Fișa: e corect; poți adăuga „(programa clasei a VII-a)”.
+
+CORECTURA TA: 
+
+
+--- 2.9 Asemănarea triunghiurilor · Criteriile de asemănare · Demonstrația animată, pasul 1 ---
+Scrie acum:
+Știm: ∢A = ∢D și ∢B = ∢E, iar DE < AB.
+De ce? Notăm datele, ca să știm ce putem folosi.
+De ce nu sunt sigur: Demonstrația criteriului UU tratează doar cazul DE < AB; cazurile DE = AB și DE > AB lipsesc.
+Fișa: adaugă: dacă DE > AB, schimbi rolul triunghiurilor (raportul devine inversul). Dacă DE = AB, triunghiurile sunt congruente (ULU), adică asemenea cu raportul 1.
+
+CORECTURA TA: 
+
+
+--- 2.10 Asemănarea triunghiurilor · Criteriile de asemănare · Enunțul lecției ---
+Scrie acum:
+Ca să arăți că două triunghiuri sunt asemenea, ajunge unul dintre criteriile de asemănare:
+UU: două unghiuri respectiv egale.
+LUL: două laturi proporționale și unghiul dintre ele egal.
+LLL: toate cele trei laturi proporționale.
+Mai jos demonstrăm criteriul UU. Pe celelalte două le folosim aici fără demonstrație.
+De ce nu sunt sigur: LUL și LLL sunt doar enunțate. E suficient?
+Fișa: păstrează, marchează „enunț fără demonstrație” și adaugă o problemă care le folosește.
+
+CORECTURA TA: 
+
+
+--- 2.11 Mulțimea numerelor reale · Compararea și ordonarea numerelor reale · Enunțul lecției ---
+Scrie acum:
+Pe axa numerelor, numărul din dreapta este mai mare.
+Pentru numere pozitive: a < b exact când a² < b². De aceea compari radicalii prin numerele de sub ei, după ce introduci factorii.
+La numere negative ordinea se întoarce: −√7 < −√5.
+De ce nu sunt sigur: Lecția folosește introducerea factorilor sub radical, predată abia în lecția despre scoaterea factorilor, două lecții mai încolo.
+Fișa: mută lecția „Scoaterea factorilor” înaintea lecției „Compararea”.
+
+CORECTURA TA: 
+
+
+--- 2.12 Mulțimea numerelor reale · Scoaterea factorilor de sub radical · textul care apare sub desenul interactiv ---
+Scrie acum:
+Orice numitor ai alege, pătratul fracției nu iese exact
+De ce nu sunt sigur: Afirmația e adevărată pentru √2, dar e dată fără demonstrație.
+Fișa: adaugă „în plus”: dacă √2 = p/q cu fracția ireductibilă, atunci p² = 2q², deci p e par, p = 2k; atunci q² = 2k² și q e par. Contradicție.
+
+CORECTURA TA: 
+
+
+
+======================================================================
+3. LUCRURI HOTĂRÂTE DE MINE (spune dacă sunt bine)
+======================================================================
+
+
+--- 3.1 Definiția triunghiului isoscel („cel puțin două laturi egale”) ---
+Scrie acum:
+După laturi, un triunghi poate fi oarecare (toate trei diferite) sau isoscel (cel puțin două egale). Un caz particular de triunghi isoscel este cel echilateral (toate trei egale).
+CORECTURA TA: 
+
+
+--- 3.2 La coardele egale am marcat „în plus” numai reciproca. Programa spune doar „coarde egal depărtate de centru”, fără să zică în ce sens. ---
+CORECTURA TA: 
+
+
+--- 3.3 La sfoara zidarului, a treia latură pornește de la 4,5 m (fișa propunea alte numere). ---
+Scrie acum:
+Faci un triunghi din sfoară, cu două laturi de 3 m și 4 m. Cât trebuie să aibă a treia ca unghiul dintre primele două să fie de 90°?
+CORECTURA TA: 
+
+
+--- 3.4 Oglindirea la diagonalele dreptunghiului, reformulată ---
+Scrie acum:
+Deci ΔABC ≡ ΔBAD (cazul catetă-catetă). Oglindit față de mediatoarea lui AB (dreapta perpendiculară pe AB care trece prin mijlocul lui), primul triunghi cade peste al doilea.
+CORECTURA TA: 
+
+
+--- 3.5 Nota despre paralela care taie prelungirile ---
+Scrie acum:
+Scrie vârfurile în ordinea în care își corespund. Teorema rămâne adevărată și dacă paralela taie prelungirile laturilor (acest caz nu e cerut).
+CORECTURA TA: 
+
+
+--- 3.6 Butonul „Întreabă un AI” l-am pus doar la lecția „Triunghiul: elemente și clasificare” (ChatGPT). Dacă îl voiai în altă parte sau la toate lecțiile, spune. ---
+CORECTURA TA: 
+
+
+--- 3.7 Pe prima pagină am scris „vezi mărimile” (cu diacritice). ---
+CORECTURA TA: 
+
+
+--- 3.8 Pagina „Despre” spune: „Textele lecțiilor: Luchitzaaa le-a citit, le-a corectat și a refăcut ce nu se potrivea.” Trebuie să fie adevărat pentru toate textele, inclusiv cele de la punctul 1. ---
+CORECTURA TA: 
+
+
+
+======================================================================
+4. CE MAI CERE FIȘA ȘI N-AM FĂCUT (spune ce vrei)
+======================================================================
+
+
+--- 4.1 Etichetă „recapitulare, clasa a VI-a” la lecțiile de clasa a VI-a ---
+CORECTURA TA: 
+
+
+--- 4.2 Pe prima pagină: „după programa OMEN 3393/2017” ---
+CORECTURA TA: 
+
+
+--- 4.3 Lecție scurtă despre aproximarea distanțelor folosind asemănarea (cerută de programă) ---
+CORECTURA TA: 
+
+
+--- 4.4 Baremul „ca la Evaluarea Națională”: a) 2 puncte, b) 3 puncte. Nu l-am putut verifica; trebuie un profesor. ---
+CORECTURA TA: 
+
+
+--- 4.5 Trapez, „Aria și perimetrul”: titlul scenei vorbește de acoperiș, textul de strat de flori ---
+Scrie acum:
+La un strat de flori în formă de trapez, cu laturile paralele de 3 m și 2 m, aflate la 1 m una de alta, aria este (3 + 2) · 1 : 2 = 2,5 m². Aria îți spune cât pământ acoperi, iar perimetrul câți metri de bordură pui de jur împrejur.
+Scena: Câtă tablă îți trebuie pentru o pantă de acoperiș. Problemă din viață: o pantă de acoperiș are forma unui trapez, cu streașina (jos) și coama (sus) paralele. Câți metri pătrați de tablă îi trebuie? Reglează dimensiunile. În calcul nu punem pierderile de la tăiat.
+CORECTURA TA: 
+
+
+--- 4.6 Trapez, „Unghiurile alăturate”: pod sau polițe ---
+Scrie acum:
+O scară sprijinită pe podea și pe marginea unui pod paralel cu podeaua: dacă scara face 70° cu podeaua, atunci, de aceeași parte, face 180° − 70° = 110° cu marginea podului.
+Scena: O scară sprijinită între două polițe. Podeaua și polița de sus sunt paralele, iar scara le taie pe amândouă. Mută piciorul scării și vezi unghiurile de la capetele ei.
+CORECTURA TA: 
+
+
+--- 4.7 Paralelogram: poarta cu două diagonale. Fișa propune „o poartă întărită cu două diagonale, ca un X”. ---
+CORECTURA TA: 
+
+
+
+======================================================================
+ANEXĂ: toate notițele de pe margine (la acestea nu am semne de întrebare; corectează doar dacă vrei)
+======================================================================
+
+
+A.1 [Triunghiul · Triunghiul: elemente și clasificare] (pe pagina capitolului) Lecțiile 1-3 sunt din clasa a VI-a. Pitagora cu demonstrație și aria vin în clasa a VII-a.
+    CORECTURA TA: 
+
+A.2 [Triunghiul · Triunghiul: elemente și clasificare] (pe pagina capitolului) Lecțiile 3 și 4 merg doar la triunghiul dreptunghic.
+    CORECTURA TA: 
+
+A.3 [Triunghiul · Triunghiul: elemente și clasificare] Un triunghi echilateral e și isoscel. Invers nu e neapărat adevărat.
+    CORECTURA TA: 
+
+A.4 [Triunghiul · Triunghiul: elemente și clasificare] Pe pătrățele poți obține ușor un unghi drept. Un triunghi echilateral exact, nu.
+    CORECTURA TA: 
+
+A.5 [Triunghiul · Suma unghiurilor unui triunghi] De aici: un triunghi are cel mult un unghi drept sau obtuz.
+    CORECTURA TA: 
+
+A.6 [Triunghiul · Suma unghiurilor unui triunghi] Strică orice triunghi vrei. Suma nu se schimbă.
+    CORECTURA TA: 
+
+A.7 [Triunghiul · Suma unghiurilor unui triunghi] 180° la triunghi, 360° la patrulater.
+    CORECTURA TA: 
+
+A.8 [Triunghiul · Triunghiul isoscel și cel echilateral] Și invers: dacă ∢B = ∢C, atunci AB = AC.
+    CORECTURA TA: 
+
+A.9 [Triunghiul · Triunghiul isoscel și cel echilateral] Mută vârful A în sus și în jos: unghiurile de la bază rămân egale.
+    CORECTURA TA: 
+
+A.10 [Triunghiul · Triunghiul isoscel și cel echilateral] Baza e latura „diferită”, nu neapărat cea de jos.
+    CORECTURA TA: 
+
+A.11 [Triunghiul · Triunghiul dreptunghic] Deci M e la aceeași distanță de A, B și C.
+    CORECTURA TA: 
+
+A.12 [Triunghiul · Triunghiul dreptunghic] Cât ai trage, AM rămâne exact jumătate din BC.
+    CORECTURA TA: 
+
+A.13 [Triunghiul · Triunghiul dreptunghic] Cateta opusă lui 30°, nu cea alăturată.
+    CORECTURA TA: 
+
+A.14 [Triunghiul · Teorema lui Pitagora] În clasa a VI-a programa nu cere demonstrația. Mai jos vezi totuși una, cu patru triunghiuri.
+    CORECTURA TA: 
+
+A.15 [Triunghiul · Teorema lui Pitagora] Pe pătrățele, catetele ies din jumătate în jumătate de cm. Ipotenuza iese rar „rotundă”.
+    CORECTURA TA: 
+
+A.16 [Triunghiul · Teorema lui Pitagora] Ridici la pătrat, aduni, apoi radical. Nu aduni laturile.
+    CORECTURA TA: 
+
+A.17 [Triunghiul · Aria triunghiului] La un triunghi cu unghi obtuz, înălțimea poate cădea în afara lui.
+    CORECTURA TA: 
+
+A.18 [Triunghiul · Aria triunghiului] Mută A pe orizontală: baza și înălțimea rămân aceleași, deci și aria.
+    CORECTURA TA: 
+
+A.19 [Triunghiul · Aria triunghiului] Baza și înălțimea trebuie să fie perpendiculare.
+    CORECTURA TA: 
+
+A.20 [Paralelogramul · Ce este un paralelogram] (pe pagina capitolului) Tot ce e aici merge și la dreptunghi, romb și pătrat: și ele sunt paralelograme.
+    CORECTURA TA: 
+
+A.21 [Paralelogramul · Ce este un paralelogram] (pe pagina capitolului) Linia mijlocie și centrul de greutate sunt despre triunghi, dar se demonstrează cu un paralelogram.
+    CORECTURA TA: 
+
+A.22 [Paralelogramul · Ce este un paralelogram] Trapezul are o singură pereche de laturi paralele, deci nu e paralelogram.
+    CORECTURA TA: 
+
+A.23 [Paralelogramul · Ce este un paralelogram] Colțul C se mută singur, ca laturile opuse să rămână paralele.
+    CORECTURA TA: 
+
+A.24 [Paralelogramul · Laturile și unghiurile paralelogramului] Perimetrul: P = 2 · (AB + AD).
+    CORECTURA TA: 
+
+A.25 [Paralelogramul · Laturile și unghiurile paralelogramului] Unghiurile roșii sunt mereu egale între ele; la fel cele duble.
+    CORECTURA TA: 
+
+A.26 [Paralelogramul · Laturile și unghiurile paralelogramului] Opuse = egale. Alăturate = suplementare.
+    CORECTURA TA: 
+
+A.27 [Paralelogramul · Diagonalele paralelogramului] O se numește centrul paralelogramului.
+    CORECTURA TA: 
+
+A.28 [Paralelogramul · Diagonalele paralelogramului] AO și OC rămân egale, oricât de strâmb ar fi paralelogramul.
+    CORECTURA TA: 
+
+A.29 [Paralelogramul · Diagonalele paralelogramului] Se înjumătățesc, dar nu sunt neapărat egale.
+    CORECTURA TA: 
+
+A.30 [Paralelogramul · Linia mijlocie în triunghi] O găsești în programă la paralelogram, pentru că demonstrația folosește un paralelogram.
+    CORECTURA TA: 
+
+A.31 [Paralelogramul · Linia mijlocie în triunghi] Linia roșie e mereu jumătate din BC, oricum ai trage.
+    CORECTURA TA: 
+
+A.32 [Paralelogramul · Linia mijlocie în triunghi] Un triunghi are trei linii mijlocii.
+    CORECTURA TA: 
+
+A.33 [Paralelogramul · Centrul de greutate al triunghiului] Partea dinspre vârf e cea lungă.
+    CORECTURA TA: 
+
+A.34 [Paralelogramul · Centrul de greutate al triunghiului] Mediana, nu înălțimea.
+    CORECTURA TA: 
+
+A.35 [Paralelogramul · Aria paralelogramului] Diagonala împarte paralelogramul în două triunghiuri cu arii egale.
+    CORECTURA TA: 
+
+A.36 [Paralelogramul · Aria paralelogramului] Mută D pe orizontală: paralelogramul se strâmbă, dar aria rămâne aceeași.
+    CORECTURA TA: 
+
+A.37 [Paralelogramul · Aria paralelogramului] Latura oblică nu e înălțime.
+    CORECTURA TA: 
+
+A.38 [Dreptunghiul și pătratul · Ce sunt dreptunghiul și pătratul] (pe pagina capitolului) Ce ai învățat la paralelogram e adevărat și aici.
+    CORECTURA TA: 
+
+A.39 [Dreptunghiul și pătratul · Ce sunt dreptunghiul și pătratul] (pe pagina capitolului) Lecția 2 merge doar la pătrat.
+    CORECTURA TA: 
+
+A.40 [Dreptunghiul și pătratul · Ce sunt dreptunghiul și pătratul] Orice pătrat e dreptunghi. Nu orice dreptunghi e pătrat.
+    CORECTURA TA: 
+
+A.41 [Dreptunghiul și pătratul · Ce sunt dreptunghiul și pătratul] Când L și l ies egale, dreptunghiul tău a devenit pătrat.
+    CORECTURA TA: 
+
+A.42 [Dreptunghiul și pătratul · Dreptunghiul] Și invers: un paralelogram cu diagonale egale e dreptunghi.
+    CORECTURA TA: 
+
+A.43 [Dreptunghiul și pătratul · Dreptunghiul] Cele patru jumătăți de diagonală sunt mereu egale.
+    CORECTURA TA: 
+
+A.44 [Dreptunghiul și pătratul · Dreptunghiul] cm pentru perimetru, cm² pentru arie.
+    CORECTURA TA: 
+
+A.45 [Dreptunghiul și pătratul · Pătratul] Pătratul are toate proprietățile dreptunghiului și ale rombului.
+    CORECTURA TA: 
+
+A.46 [Dreptunghiul și pătratul · Pătratul] Oricât de mare ar fi pătratul, diagonala e de aproximativ 1,41 ori latura.
+    CORECTURA TA: 
+
+A.47 [Dreptunghiul și pătratul · Pătratul] Diagonala nu e latura: e mai lungă.
+    CORECTURA TA: 
+
+A.48 [Rombul · Ce este un romb] (pe pagina capitolului) Rombul e paralelogram: tot ce știi de acolo merge și aici.
+    CORECTURA TA: 
+
+A.49 [Rombul · Ce este un romb] (pe pagina capitolului) Formula d₁ · d₂ : 2 cere diagonale perpendiculare.
+    CORECTURA TA: 
+
+A.50 [Rombul · Ce este un romb] Perimetrul rombului: P = 4 · l.
+    CORECTURA TA: 
+
+A.51 [Rombul · Ce este un romb] Oricum ai trage, cele patru laturi rămân egale.
+    CORECTURA TA: 
+
+A.52 [Rombul · Diagonalele rombului] Și invers: un paralelogram cu diagonalele perpendiculare e romb.
+    CORECTURA TA: 
+
+A.53 [Rombul · Diagonalele rombului] Unghiul din O rămâne drept, oricum ai trage.
+    CORECTURA TA: 
+
+A.54 [Rombul · Diagonalele rombului] Diagonalele rombului nu sunt egale (decât la pătrat).
+    CORECTURA TA: 
+
+A.55 [Rombul · Aria rombului] La pătrat, d₁ = d₂ = d, de unde aria = d² : 2.
+    CORECTURA TA: 
+
+A.56 [Rombul · Aria rombului] Rombul ocupă mereu exact jumătate din dreptunghiul punctat.
+    CORECTURA TA: 
+
+A.57 [Rombul · Aria rombului] Diagonala nu e înălțimea rombului.
+    CORECTURA TA: 
+
+A.58 [Trapezul · Ce este un trapez] (pe pagina capitolului) Lecțiile 1-4 merg la orice trapez.
+    CORECTURA TA: 
+
+A.59 [Trapezul · Ce este un trapez] (pe pagina capitolului) Lecțiile 5-7 merg doar la trapezul isoscel. Verifică asta în enunț.
+    CORECTURA TA: 
+
+A.60 [Trapezul · Ce este un trapez] Patrulaterul trebuie să fie convex: fără niciun colț „intrat”.
+    CORECTURA TA: 
+
+A.61 [Trapezul · Ce este un trapez] La trapezul dreptunghic, latura AD chiar este înălțimea. Vezi lecția 8.
+    CORECTURA TA: 
+
+A.62 [Trapezul · Linia mijlocie] Lm stă exact la jumătatea drumului dintre b și B. De exemplu, cu b = 4 și B = 10 iese Lm = 7.
+    CORECTURA TA: 
+
+A.63 [Trapezul · Linia mijlocie] Lipit de baza mică, segmentul are b. Lipit de baza mare, are B.
+    CORECTURA TA: 
+
+A.64 [Trapezul · Linia mijlocie] Ține minte trucul cu punctul E: prelungești un segment până întâlnește o bază.
+    CORECTURA TA: 
+
+A.65 [Trapezul · Linia mijlocie] Verificare rapidă: Lm trebuie să iasă între b și B.
+    CORECTURA TA: 
+
+A.66 [Trapezul · Segmentul dintre mijloacele diagonalelor] Lm + Ls = B și Lm − Ls = b. Fă calculul și o să vezi de ce.
+    CORECTURA TA: 
+
+A.67 [Trapezul · Segmentul dintre mijloacele diagonalelor] Strânge baza mică spre zero: Ls se apropie de Lm.
+    CORECTURA TA: 
+
+A.68 [Trapezul · Segmentul dintre mijloacele diagonalelor] Ls e mereu mai mic decât Lm. Dacă îți iese mai mare, ai inversat formulele.
+    CORECTURA TA: 
+
+A.69 [Trapezul · Aria și perimetrul] Cele două formule dau același rezultat. Folosește-o pe cea pentru care ai datele.
+    CORECTURA TA: 
+
+A.70 [Trapezul · Aria și perimetrul] Schimbă tipul trapezului: formula merge la toate.
+    CORECTURA TA: 
+
+A.71 [Trapezul · Aria și perimetrul] Dacă o latură e perpendiculară pe baze, din partea aceea nu mai tai nimic.
+    CORECTURA TA: 
+
+A.72 [Trapezul · Aria și perimetrul] Aria iese în cm², perimetrul în cm. Nu le amesteca.
+    CORECTURA TA: 
+
+A.73 [Trapezul · Unghiurile alăturate unei laturi neparalele] Se mai numesc „unghiuri interne de aceeași parte a secantei”.
+    CORECTURA TA: 
+
+A.74 [Trapezul · Unghiurile alăturate unei laturi neparalele] Când ∢A se mărește, ∢D se micșorează exact cu cât a crescut ∢A.
+    CORECTURA TA: 
+
+A.75 [Trapezul · Unghiurile alăturate unei laturi neparalele] Perechile merg pe laturile oblice, nu pe baze.
+    CORECTURA TA: 
+
+A.76 [Trapezul · Trapezul isoscel: unghiurile de la baze] La trapezul oarecare NU e adevărat. Verifică în desen.
+    CORECTURA TA: 
+
+A.77 [Trapezul · Trapezul isoscel: unghiurile de la baze] Apasă „oarecare” și trage de C: unghiurile de jos nu mai sunt egale.
+    CORECTURA TA: 
+
+A.78 [Trapezul · Trapezul isoscel: unghiurile de la baze] Egalitatea e de-a lungul bazei: A cu B, C cu D.
+    CORECTURA TA: 
+
+A.79 [Trapezul · Trapezul isoscel: diagonalele] ≅ se citește „congruent”: au aceeași lungime.
+    CORECTURA TA: 
+
+A.80 [Trapezul · Trapezul isoscel: diagonalele] La „oarecare”, diagonalele au aproape mereu lungimi diferite.
+    CORECTURA TA: 
+
+A.81 [Trapezul · Trapezul isoscel: diagonalele] Aceeași idee ca la lecția 5: triunghiuri care se suprapun prin răsturnare.
+    CORECTURA TA: 
+
+A.82 [Trapezul · Trapezul isoscel: proiecția laturii neparalele] Proiecția e ca o umbră: lumina vine de sus, perpendicular pe bază.
+    CORECTURA TA: 
+
+A.83 [Trapezul · Trapezul isoscel: proiecția laturii neparalele] Bucățile roșii rămân egale între ele cât timp trapezul e isoscel.
+    CORECTURA TA: 
+
+A.84 [Trapezul · Trapezul isoscel: proiecția laturii neparalele] Proiecția și Pitagora apar împreună în multe probleme cu trapez isoscel.
+    CORECTURA TA: 
+
+A.85 [Trapezul · Trapezul isoscel: proiecția laturii neparalele] AE are aceeași lungime ca Ls, dar e alt segment.
+    CORECTURA TA: 
+
+A.86 [Trapezul · Trapezul dreptunghic] Ajunge să știi un singur unghi drept. Pe al doilea îl dă ∢A + ∢D = 180°.
+    CORECTURA TA: 
+
+A.87 [Trapezul · Trapezul dreptunghic] Bucata roșie, FB, are mereu B − b, toată într-un colț.
+    CORECTURA TA: 
+
+A.88 [Trapezul · Trapezul dreptunghic] La isoscel diferența se împarte în două. Aici rămâne întreagă.
+    CORECTURA TA: 
+
+A.89 [Cercul · Elementele cercului și unghiul la centru] (pe pagina capitolului) Rezultatele cu π le scrii ca „număr · π”: 10π, nu 31,4.
+    CORECTURA TA: 
+
+A.90 [Cercul · Elementele cercului și unghiul la centru] Arcele se măsoară în grade, ca unghiurile.
+    CORECTURA TA: 
+
+A.91 [Cercul · Elementele cercului și unghiul la centru] Arcul roșu are exact câte grade are unghiul din O.
+    CORECTURA TA: 
+
+A.92 [Cercul · Elementele cercului și unghiul la centru] Raza nu e coardă.
+    CORECTURA TA: 
+
+A.93 [Cercul · Unghiul înscris în cerc] Unghiul la centru pe același arc e de două ori mai mare.
+    CORECTURA TA: 
+
+A.94 [Cercul · Unghiul înscris în cerc] Mută P pe cerc: cât timp nu trece peste A sau B, unghiul nu se schimbă.
+    CORECTURA TA: 
+
+A.95 [Cercul · Unghiul înscris în cerc] Ia arcul dintre laturi, nu pe cel pe care stă vârful.
+    CORECTURA TA: 
+
+A.96 [Cercul · Coarde și distanța la centru] Cu cât coarda e mai aproape de centru, cu atât e mai lungă.
+    CORECTURA TA: 
+
+A.97 [Cercul · Coarde și distanța la centru] Cea mai lungă coardă trece prin centru: atunci d = 0 și coarda e diametrul.
+    CORECTURA TA: 
+
+A.98 [Cercul · Coarde și distanța la centru] În Pitagora intră jumătatea coardei.
+    CORECTURA TA: 
+
+A.99 [Cercul · Coarde egale și coarde paralele] Amândouă proprietățile se aplică în același cerc.
+    CORECTURA TA: 
+
+A.100 [Cercul · Coarde egale și coarde paralele] Coardele rămân paralele oricum ai trage.
+    CORECTURA TA: 
+
+A.101 [Cercul · Coarde egale și coarde paralele] Arcele „dintre” coarde sunt cele din lateral, nu cele de deasupra și de dedesubt.
+    CORECTURA TA: 
+
+A.102 [Cercul · Tangenta la cerc] Perpendicularitatea pe rază o luăm ca proprietate. Ea se poate demonstra prin reducere la absurd.
+    CORECTURA TA: 
+
+A.103 [Cercul · Tangenta la cerc] Oriunde ar fi T, unghiul dintre rază și tangentă rămâne drept.
+    CORECTURA TA: 
+
+A.104 [Cercul · Tangenta la cerc] În triunghiul OAP, ipotenuza e OP.
+    CORECTURA TA: 
+
+A.105 [Cercul · Poligoane regulate] Triunghiul echilateral și pătratul sunt și ele poligoane regulate.
+    CORECTURA TA: 
+
+A.106 [Cercul · Poligoane regulate] Cu cât are mai multe laturi, cu atât poligonul seamănă mai mult cu cercul.
+    CORECTURA TA: 
+
+A.107 [Cercul · Poligoane regulate] Unghiul la centru și unghiul poligonului sunt diferite.
+    CORECTURA TA: 
+
+A.108 [Cercul · Lungimea cercului și aria discului] De obicei lași rezultatul cu π: 10π cm, nu 31,4 cm.
+    CORECTURA TA: 
+
+A.109 [Cercul · Lungimea cercului și aria discului] Dublezi raza: lungimea se dublează, aria crește de 4 ori.
+    CORECTURA TA: 
+
+A.110 [Cercul · Lungimea cercului și aria discului] În formule intră raza, nu diametrul.
+    CORECTURA TA: 
+
+A.111 [Asemănarea triunghiurilor · Segmente proporționale] (pe pagina capitolului) Asemenea înseamnă aceeași formă, nu neapărat aceeași mărime.
+    CORECTURA TA: 
+
+A.112 [Asemănarea triunghiurilor · Segmente proporționale] (pe pagina capitolului) Rapoartele se scriu în aceeași ordine pe ambele părți.
+    CORECTURA TA: 
+
+A.113 [Asemănarea triunghiurilor · Segmente proporționale] Raportul nu are unitate de măsură.
+    CORECTURA TA: 
+
+A.114 [Asemănarea triunghiurilor · Segmente proporționale] Întâi aceeași unitate.
+    CORECTURA TA: 
+
+A.115 [Asemănarea triunghiurilor · Teorema lui Thales] Merg și AM/AB = AN/AC, și MB/AB = NC/AC.
+    CORECTURA TA: 
+
+A.116 [Asemănarea triunghiurilor · Teorema lui Thales] Aceeași ordine pe ambele laturi.
+    CORECTURA TA: 
+
+A.117 [Asemănarea triunghiurilor · Reciproca teoremei lui Thales] Cu ea demonstrezi că două drepte sunt paralele.
+    CORECTURA TA: 
+
+A.118 [Asemănarea triunghiurilor · Triunghiuri asemenea. Teorema fundamentală] Scrie vârfurile în ordinea în care își corespund. Teorema rămâne adevărată și dacă paralela taie prelungirile laturilor (acest caz nu e cerut).
+    CORECTURA TA: 
+
+A.119 [Asemănarea triunghiurilor · Triunghiuri asemenea. Teorema fundamentală] MN se compară cu BC, iar AM cu tot AB.
+    CORECTURA TA: 
+
+A.120 [Asemănarea triunghiurilor · Criteriile de asemănare] La UU nu ai nevoie de nicio lungime.
+    CORECTURA TA: 
+
+A.121 [Asemănarea triunghiurilor · Criteriile de asemănare] La LUL, unghiul e între cele două laturi.
+    CORECTURA TA: 
+
+A.122 [Asemănarea triunghiurilor · Raportul ariilor a două triunghiuri asemenea] Laturi de 3 ori mai lungi dau o arie de 9 ori mai mare.
+    CORECTURA TA: 
+
+A.123 [Asemănarea triunghiurilor · Raportul ariilor a două triunghiuri asemenea] Numără triunghiurile mici din desenul mare.
+    CORECTURA TA: 
+
+A.124 [Asemănarea triunghiurilor · Raportul ariilor a două triunghiuri asemenea] Perimetrul se înmulțește cu k, aria cu k².
+    CORECTURA TA: 
+
+A.125 [Relații metrice în triunghiul dreptunghic · Proiecții și teorema înălțimii] (pe pagina capitolului) Toate relațiile de aici cer un unghi drept. Verifică întâi că îl ai.
+    CORECTURA TA: 
+
+A.126 [Relații metrice în triunghiul dreptunghic · Proiecții și teorema înălțimii] (pe pagina capitolului) La lungimi iese adesea un radical. Lasă-l așa, simplificat.
+    CORECTURA TA: 
+
+A.127 [Relații metrice în triunghiul dreptunghic · Proiecții și teorema înălțimii] Înălțimea trebuie să plece din unghiul drept.
+    CORECTURA TA: 
+
+A.128 [Relații metrice în triunghiul dreptunghic · Proiecții și teorema înălțimii] Produs, nu sumă.
+    CORECTURA TA: 
+
+A.129 [Relații metrice în triunghiul dreptunghic · Teorema catetei] Fiecare catetă cu proiecția ei, cea lipită de ea.
+    CORECTURA TA: 
+
+A.130 [Relații metrice în triunghiul dreptunghic · Pitagora și reciproca ei] La reciprocă, verifici întâi latura cea mai lungă.
+    CORECTURA TA: 
+
+A.131 [Relații metrice în triunghiul dreptunghic · Sinus, cosinus, tangentă, cotangentă] Întâi hotărăște la ce unghi te uiți.
+    CORECTURA TA: 
+
+A.132 [Relații metrice în triunghiul dreptunghic · Sinus, cosinus, tangentă, cotangentă] „Opusă” se schimbă când schimbi unghiul.
+    CORECTURA TA: 
+
+A.133 [Relații metrice în triunghiul dreptunghic · Rezolvarea triunghiului dreptunghic] Tabelul merită învățat; îl poți reface din demonstrația de mai jos.
+    CORECTURA TA: 
+
+A.134 [Relații metrice în triunghiul dreptunghic · Calcule în triunghiul echilateral, pătrat și hexagon] Toate vin din Pitagora.
+    CORECTURA TA: 
+
+A.135 [Relații metrice în triunghiul dreptunghic · Calcule în triunghiul echilateral, pătrat și hexagon] La arie se ridică latura la pătrat.
+    CORECTURA TA: 
+
+A.136 [Mulțimea numerelor reale · Rădăcina pătrată a unui pătrat perfect] (pe pagina capitolului) Începe cu rădăcina pătrată. Celelalte lecții se sprijină pe ea.
+    CORECTURA TA: 
+
+A.137 [Mulțimea numerelor reale · Rădăcina pătrată a unui pătrat perfect] (pe pagina capitolului) Răspunsurile cu radicali se scriu cu tastatura matematică de sub câmp. La două soluții folosești ±.
+    CORECTURA TA: 
+
+A.138 [Mulțimea numerelor reale · Rădăcina pătrată a unui pătrat perfect] Ține minte primele pătrate perfecte, ca pe tabla înmulțirii.
+    CORECTURA TA: 
+
+A.139 [Mulțimea numerelor reale · Rădăcina pătrată a unui pătrat perfect] Radicalul nu înseamnă „jumătate”.
+    CORECTURA TA: 
+
+A.140 [Mulțimea numerelor reale · Estimarea radicalului. Numere iraționale] Zecimalele unui număr irațional nu se termină și nu se repetă.
+    CORECTURA TA: 
+
+A.141 [Mulțimea numerelor reale · Estimarea radicalului. Numere iraționale] Fiecare zecimală în plus micșorează de 10 ori intervalul.
+    CORECTURA TA: 
+
+A.142 [Mulțimea numerelor reale · Compararea și ordonarea numerelor reale] Introduci factorul sub radical și compari un singur număr cu altul.
+    CORECTURA TA: 
+
+A.143 [Mulțimea numerelor reale · Modulul unui număr real] |x| = |−x|: un număr și opusul lui sunt la aceeași distanță de zero.
+    CORECTURA TA: 
+
+A.144 [Mulțimea numerelor reale · Modulul unui număr real] −x nu înseamnă „număr negativ”.
+    CORECTURA TA: 
+
+A.145 [Mulțimea numerelor reale · Scoaterea factorilor de sub radical] Pătratele perfecte pe care merită să le știi: 4, 9, 16, 25, 36, 49, 64, 81, 100.
+    CORECTURA TA: 
+
+A.146 [Mulțimea numerelor reale · Scoaterea factorilor de sub radical] Când n e pătrat perfect, latura iese număr natural.
+    CORECTURA TA: 
+
+A.147 [Mulțimea numerelor reale · Scoaterea factorilor de sub radical] Regula merge la înmulțire, nu la adunare.
+    CORECTURA TA: 
+
+A.148 [Mulțimea numerelor reale · Operații cu numere reale] Înainte să aduni, scoate factorii: √12 și √27 devin radicali asemenea.
+    CORECTURA TA: 
+
+A.149 [Mulțimea numerelor reale · Operații cu numere reale] √a + √b nu este √(a + b).
+    CORECTURA TA: 
+
+A.150 [Mulțimea numerelor reale · Raționalizarea numitorului] La final verifică dacă fracția se mai simplifică.
+    CORECTURA TA: 
+
+A.151 [Mulțimea numerelor reale · Raționalizarea numitorului] Se înmulțesc amândoi, nu doar numitorul.
+    CORECTURA TA: 
+
+A.152 [Mulțimea numerelor reale · Media ponderată și media geometrică] Cu ponderi egale, media ponderată este media obișnuită.
+    CORECTURA TA: 
+
+A.153 [Mulțimea numerelor reale · Media ponderată și media geometrică] Media geometrică nu depășește niciodată raza semicercului.
+    CORECTURA TA: 
+
+A.154 [Mulțimea numerelor reale · Ecuația x² = a] Scrii mulțimea soluțiilor: S = {−√a, √a}.
+    CORECTURA TA: 
+
+A.155 [Mulțimea numerelor reale · Ecuația x² = a] Nu uita soluția negativă.
+    CORECTURA TA: 
+
+A.156 [Ecuații și sisteme de ecuații liniare · Egalități echivalente și identități] (pe pagina capitolului) Tot ce faci într-un membru faci și în celălalt.
+    CORECTURA TA: 
+
+A.157 [Ecuații și sisteme de ecuații liniare · Egalități echivalente și identități] (pe pagina capitolului) La sfârșit verifică soluția în ecuația de la început.
+    CORECTURA TA: 
+
+A.158 [Ecuații și sisteme de ecuații liniare · Egalități echivalente și identități] Săgeata ⇔ se citește „este echivalent cu”.
+    CORECTURA TA: 
+
+A.159 [Ecuații și sisteme de ecuații liniare · Egalități echivalente și identități] Încearcă și operația făcută pe un singur taler.
+    CORECTURA TA: 
+
+A.160 [Ecuații și sisteme de ecuații liniare · Egalități echivalente și identități] Niciodată împărțire la zero.
+    CORECTURA TA: 
+
+A.161 [Ecuații și sisteme de ecuații liniare · Ecuația ax + b = 0] Mulțimea soluțiilor se scrie S = {…}.
+    CORECTURA TA: 
+
+A.162 [Ecuații și sisteme de ecuații liniare · Ecuația ax + b = 0] La trecerea dintr-un membru în altul, semnul se schimbă.
+    CORECTURA TA: 
+
+A.163 [Ecuații și sisteme de ecuații liniare · Sisteme: metoda substituției] Alege necunoscuta care are coeficientul 1 sau −1: ies calcule fără fracții.
+    CORECTURA TA: 
+
+A.164 [Ecuații și sisteme de ecuații liniare · Sisteme: metoda substituției] La înlocuire pune paranteze.
+    CORECTURA TA: 
+
+A.165 [Ecuații și sisteme de ecuații liniare · Sisteme: metoda reducerii] Cauți necunoscuta ai cărei coeficienți se fac ușor opuși.
+    CORECTURA TA: 
+
+A.166 [Ecuații și sisteme de ecuații liniare · Sisteme: metoda reducerii] Înmulțești ambii membri ai ecuației, nu doar o parte.
+    CORECTURA TA: 
+
+A.167 [Ecuații și sisteme de ecuații liniare · Probleme rezolvate cu ecuații și sisteme] Scrie cu cuvinte ce înseamnă fiecare literă.
+    CORECTURA TA: 
+
+A.168 [Ecuații și sisteme de ecuații liniare · Probleme rezolvate cu ecuații și sisteme] Verifică pe textul problemei, nu doar pe ecuație.
+    CORECTURA TA: 
+
+A.169 [Elemente de organizare a datelor · Produsul cartezian a două mulțimi] (pe pagina capitolului) Într-o pereche, ordinea contează.
+    CORECTURA TA: 
+
+A.170 [Elemente de organizare a datelor · Produsul cartezian a două mulțimi] (pe pagina capitolului) La grafice, citește întâi ce scrie pe axe.
+    CORECTURA TA: 
+
+A.171 [Elemente de organizare a datelor · Produsul cartezian a două mulțimi] „card” înseamnă numărul de elemente.
+    CORECTURA TA: 
+
+A.172 [Elemente de organizare a datelor · Produsul cartezian a două mulțimi] Perechea nu e mulțime: ordinea contează.
+    CORECTURA TA: 
+
+A.173 [Elemente de organizare a datelor · Sistemul de axe ortogonale] Cadranele se numără invers acelor de ceasornic, din dreapta-sus.
+    CORECTURA TA: 
+
+A.174 [Elemente de organizare a datelor · Sistemul de axe ortogonale] Întâi pe orizontală, apoi pe verticală.
+    CORECTURA TA: 
+
+A.175 [Elemente de organizare a datelor · Distanța dintre două puncte] La pătrat, semnul diferenței nu mai contează.
+    CORECTURA TA: 
+
+A.176 [Elemente de organizare a datelor · Distanța dintre două puncte] Scăderea unui număr negativ devine adunare.
+    CORECTURA TA: 
+
+A.177 [Elemente de organizare a datelor · Dependențe: tabele, diagrame, grafice] Citește mereu ce scrie pe axe și în ce unități.
+    CORECTURA TA: 
+
+A.178 [Elemente de organizare a datelor · Dependențe: tabele, diagrame, grafice] Nu citi între puncte dacă nu știi ce se întâmplă acolo.
+    CORECTURA TA: 
+
+A.179 [Elemente de organizare a datelor · Poligonul frecvențelor] Întâi numără, apoi desenează.
+    CORECTURA TA: 
+
+A.180 [Elemente de organizare a datelor · Poligonul frecvențelor] Pe verticală stă de câte ori, nu valoarea.
+    CORECTURA TA: 

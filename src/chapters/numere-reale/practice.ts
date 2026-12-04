@@ -51,8 +51,8 @@ const multiPodea: QuestionGen = {
       prompt: `<p>O cameră pătrată e acoperită cu ${cuNumar(n * n, 'plăci')} pătrate de gresie, fiecare cu latura de ${l} cm.</p>`,
       parts: [
         part('a)', 'Câte plăci sunt pe o latură a camerei?', n, `√${n * n} = ${n}.`, [[(n * n) / 4, 'Nu împărți la 4: cauți numărul care înmulțit cu el însuși dă numărul de plăci.']]),
-        part('b)', 'Cât are latura camerei, în metri?', r2((n * l) / 100), `${n} · ${l} cm = ${n * l} cm.`, [[n * l, 'Ai rămas în centimetri.']], 'm'),
-        part('c)', 'Cât este perimetrul camerei, în metri?', r2((4 * n * l) / 100), `4 · ${num(r2((n * l) / 100))}.`, [[r2((n * l) / 100) ** 2, 'Aceasta ar fi aria.']], 'm'),
+        part('b)', 'Cât are latura camerei, în metri?', r2((n * l) / 100), `${n} · ${l} cm = ${n * l} cm = ${num(r2((n * l) / 100))} m.`, [[n * l, 'Ai rămas în centimetri.']], 'm'),
+        part('c)', 'Cât este perimetrul camerei, în metri?', r2((4 * n * l) / 100), `4 · ${num(r2((n * l) / 100))} = ${num(r2((4 * n * l) / 100))} m.`, [[r2((n * l) / 100) ** 2, 'Aceasta ar fi aria.']], 'm'),
       ],
     };
   },
@@ -90,9 +90,9 @@ const multiEstimare: QuestionGen = {
       type: 'multi',
       prompt: `<p>Un strat de flori pătrat are aria de ${n} m². Vrei să afli cât e latura, fără calculator.</p>`,
       parts: [
-        part('a)', 'Care este partea întreagă a laturii?', lo, `${lo}² = ${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, [[lo + 1, 'Pătratul acestui număr depășește aria.']], 'm'),
-        part('b)', 'Aproximarea prin lipsă cu o zecimală?', lo1, `${num(lo1)}² ≤ ${n}.`, [[r2(lo1 + 0.1), 'Aceasta este aproximarea prin adaos.']], 'm'),
-        part('c)', 'Cumperi gard socotind latura aproximată prin adaos, cu o zecimală. Câți metri iei pentru toate cele patru laturi?', r2(4 * (lo1 + 0.1)), `4 · ${num(r2(lo1 + 0.1))}.`, [[r2(4 * lo1), 'Cu aproximarea prin lipsă gardul n-ar ajunge.']], 'm'),
+        part('a)', 'Care este partea întreagă a laturii?', lo, `${lo}² = ${lo * lo} < ${n} < ${(lo + 1) ** 2} = ${lo + 1}², deci partea întreagă este ${lo}.`, [[lo + 1, 'Pătratul acestui număr depășește aria.']], 'm'),
+        part('b)', 'Aproximarea prin lipsă cu o zecimală?', lo1, `${num(lo1)}² = ${num(r2(lo1 * lo1))} < ${n} < ${num(r2((lo1 + 0.1) ** 2))} = ${num(r2(lo1 + 0.1))}², deci aproximarea prin lipsă este ${num(lo1)}.`, [[r2(lo1 + 0.1), 'Aceasta este aproximarea prin adaos.']], 'm'),
+        part('c)', 'Cumperi gard socotind latura aproximată prin adaos, cu o zecimală. Câți metri iei pentru toate cele patru laturi?', r2(4 * (lo1 + 0.1)), `4 · ${num(r2(lo1 + 0.1))} = ${num(r2(4 * (lo1 + 0.1)))} m.`, [[r2(4 * lo1), 'Cu aproximarea prin lipsă gardul n-ar ajunge.']], 'm'),
       ],
     };
   },
@@ -178,7 +178,7 @@ const multiTemperatura: QuestionGen = {
       parts: [
         part('a)', 'Cu câte grade a crescut temperatura de noaptea până la prânz?', night + day, `|−${night} − ${day}| = ${night + day}.`, [[Math.abs(day - night), 'De la o temperatură negativă la una pozitivă treci prin zero: distanțele se adună.']]),
         part('b)', 'Cu câte grade diferă temperatura de seara față de cea de noaptea?', night - eve, `|−${eve} − (−${night})| = ${night - eve}.`, [[night + eve, 'Amândouă sunt sub zero: distanțele față de zero se scad.']]),
-        part('c)', 'Care e suma modulelor celor trei temperaturi?', night + day + eve, `${night} + ${day} + ${eve}.`, [[day - night - eve, 'Modulele sunt toate pozitive.']]),
+        part('c)', 'Care e suma modulelor celor trei temperaturi?', night + day + eve, `${night} + ${day} + ${eve} = ${night + day + eve}.`, [[day - night - eve, 'Modulele sunt toate pozitive.']]),
       ],
     };
   },
@@ -250,9 +250,9 @@ const multiOperatii: QuestionGen = {
       type: 'multi',
       prompt: `<p>Un dreptunghi are lungimea ${mm(`${root(x, b)}`)} cm și lățimea ${mm(`${root(y, b)}`)} cm.</p>`,
       parts: [
-        part('a)', 'Cât este aria dreptunghiului?', x * y * b, `${x} · ${y} · ${b}.`, [[x * y, `√${b} · √${b} = ${b}, nu 1.`]], 'cm²'),
-        part('b)', `Perimetrul se scrie k√${b}. Cât este k?`, 2 * (x + y), `2 · (${x} + ${y}).`, [[x + y, 'Perimetrul are două lungimi și două lățimi.']]),
-        part('c)', 'Cât este pătratul diagonalei?', (x * x + y * y) * b, `Pitagora: ${x * x * b} + ${y * y * b}.`, [[(x + y) ** 2 * b, 'Se adună pătratele laturilor, nu pătratul sumei.']]),
+        part('a)', 'Cât este aria dreptunghiului?', x * y * b, `${x} · ${y} · ${b} = ${x * y * b} cm².`, [[x * y, `√${b} · √${b} = ${b}, nu 1.`]], 'cm²'),
+        part('b)', `Perimetrul se scrie k√${b}. Cât este k?`, 2 * (x + y), `2 · (${x} + ${y}) = ${2 * (x + y)}.`, [[x + y, 'Perimetrul are două lungimi și două lățimi.']]),
+        part('c)', 'Cât este pătratul diagonalei?', (x * x + y * y) * b, `Pitagora: ${x * x * b} + ${y * y * b} = ${(x * x + y * y) * b}.`, [[(x + y) ** 2 * b, 'Se adună pătratele laturilor, nu pătratul sumei.']]),
       ],
     };
   },
@@ -289,9 +289,9 @@ const multiRat: QuestionGen = {
       type: 'multi',
       prompt: `<p>Un dreptunghi are aria ${k * b} cm² și una dintre laturi ${mm(`√${b}`)} cm.</p>`,
       parts: [
-        part('a)', `Cealaltă latură, după raționalizare, se scrie m√${b}. Cât este m?`, k, `${k * b} : √${b} = ${k * b}√${b} : ${b}.`, [[k * b, 'Mai trebuie împărțit la numitorul rațional.']]),
-        part('b)', 'Cât este pătratul acestei laturi?', k * k * b, `(${k}√${b})² = ${k * k} · ${b}.`, [[k * b, 'Se ridică la pătrat și coeficientul, și radicalul.']]),
-        part('c)', `Perimetrul se scrie n√${b}. Cât este n?`, 2 * (k + 1), `2 · (${k} + 1).`, [[k + 1, 'Sunt două perechi de laturi.']]),
+        part('a)', `Cealaltă latură, după raționalizare, se scrie m√${b}. Cât este m?`, k, `${k * b} : √${b} = ${k * b}√${b} : ${b} = ${k}√${b}, deci m = ${k}.`, [[k * b, 'Mai trebuie împărțit la numitorul rațional.']]),
+        part('b)', 'Cât este pătratul acestei laturi?', k * k * b, `(${k}√${b})² = ${k * k} · ${b} = ${k * k * b}.`, [[k * b, 'Se ridică la pătrat și coeficientul, și radicalul.']]),
+        part('c)', `Perimetrul se scrie n√${b}. Cât este n?`, 2 * (k + 1), `2 · (${k} + 1) = ${2 * (k + 1)}.`, [[k + 1, 'Sunt două perechi de laturi.']]),
       ],
     };
   },
@@ -329,9 +329,9 @@ const multiMedii: QuestionGen = {
       type: 'multi',
       prompt: `<p>Un dreptunghi are laturile de ${a} cm și ${b} cm. Vrei un pătrat cu aceeași arie.</p>`,
       parts: [
-        part('a)', 'Cât este aria dreptunghiului?', a * b, `${a} · ${b}.`, [[2 * (a + b), 'Acesta e perimetrul.']], 'cm²'),
+        part('a)', 'Cât este aria dreptunghiului?', a * b, `${a} · ${b} = ${a * b} cm².`, [[2 * (a + b), 'Acesta e perimetrul.']], 'cm²'),
         part('b)', 'Cât are latura pătratului cu aceeași arie?', a * k, `Media geometrică: √(${a} · ${b}) = ${a * k}.`, [[(a + b) / 2, 'Media aritmetică păstrează perimetrul, nu aria.']], 'cm'),
-        part('c)', 'Cu cât e mai mic perimetrul pătratului decât al dreptunghiului?', 2 * (a + b) - 4 * a * k, `${2 * (a + b)} − ${4 * a * k}.`, [[2 * (a + b), 'Scade și perimetrul pătratului.']], 'cm'),
+        part('c)', 'Cu cât e mai mic perimetrul pătratului decât al dreptunghiului?', 2 * (a + b) - 4 * a * k, `Perimetrele sunt ${2 * (a + b)} cm și ${4 * a * k} cm: ${2 * (a + b)} − ${4 * a * k} = ${2 * (a + b) - 4 * a * k} cm.`, [[2 * (a + b), 'Scade și perimetrul pătratului.']], 'cm'),
       ],
     };
   },
@@ -399,9 +399,9 @@ const multiEcuatie: QuestionGen = {
       type: 'multi',
       prompt: `<p>Un strat pătrat de flori, împreună cu o alee de ${extra} m², ocupă ${area + extra} m².</p>`,
       parts: [
-        part('a)', 'Cât este aria stratului?', area, `${area + extra} − ${extra}.`, [[area + 2 * extra, 'Aleea se scade din total.']], 'm²'),
+        part('a)', 'Cât este aria stratului?', area, `${area + extra} − ${extra} = ${area} m².`, [[area + 2 * extra, 'Aleea se scade din total.']], 'm²'),
         part('b)', 'Latura x verifică x² = aria. Care este latura stratului?', k, `x = ±${k}, iar lungimea este soluția pozitivă.`, [[area / 4, 'Latura este radicalul ariei.']], 'm'),
-        part('c)', 'Câți metri de gard îți trebuie în jurul stratului?', 4 * k, `4 · ${k}.`, [[2 * k, 'Pătratul are patru laturi.']], 'm'),
+        part('c)', 'Câți metri de gard îți trebuie în jurul stratului?', 4 * k, `4 · ${k} = ${4 * k} m.`, [[2 * k, 'Pătratul are patru laturi.']], 'm'),
       ],
     };
   },

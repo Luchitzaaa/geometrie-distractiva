@@ -47,7 +47,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     short: 'Segmentul care unește mijloacele celor două laturi neparalele. E paralel cu bazele și are lungimea (B + b) : 2.',
     long: 'Cu B = 10 cm și b = 4 cm, linia mijlocie are (10 + 4) : 2 = 7 cm, adică exact media celor două baze.',
     why: 'Se prelungește o latură până întâlnește prelungirea bazei mari și se folosește linia mijlocie a unui triunghi. Pașii sunt în lecție, la demonstrație.',
-    alt: 'Un raft cu trei polițe, lat jos și îngust sus: polița din mijloc are lățimea „la jumătate” între celelalte două.',
+    alt: 'Un raft cu trei polițe, lat jos și îngust sus: polița din mijloc, pusă la jumătatea înălțimii, are lungimea exact la jumătatea drumului dintre celelalte două.',
     see: [at('linia-mijlocie')],
   },
   {
@@ -74,7 +74,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     aliases: ['mijloc', 'mijloace'],
     short: 'Punctul care împarte segmentul în două bucăți egale. Dacă M e mijlocul lui AD, atunci AM = MD.',
     long: 'Dacă AD = 6 cm, mijlocul M e la 3 cm de A și la 3 cm de D. Pe desen, bucățile egale se marchează cu aceeași liniuță.',
-    alt: 'Ca atunci când rupi o ciocolată exact în două: amândouă bucățile au la fel.',
+    alt: 'Ca atunci când rupi o ciocolată exact în două: cele două bucăți sunt la fel de mari.',
     see: [at('linia-mijlocie')],
   },
   {
@@ -200,7 +200,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     short: 'Două unghiuri care au împreună 180 de grade. Dacă unul are 70°, celălalt are 110°.',
     long: 'În trapez, unghiurile de la capetele unei laturi neparalele sunt suplementare: ∢A + ∢D = 180°.',
     why: 'În trapez, latura AD taie cele două baze paralele, iar unghiurile dintre paralele, de aceeași parte a ei, au împreună 180°.',
-    alt: 'Două felii care, puse una lângă alta, fac o jumătate de pizza: împreună formează un unghi întins.',
+    alt: 'Două felii care, puse una lângă alta, fac o jumătate de pizza: împreună formează un unghi alungit.',
     see: [at('unghiurile-alaturate')],
   },
   {

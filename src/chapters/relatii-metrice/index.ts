@@ -40,7 +40,7 @@ const feCateta = fe(
 const fePitagora = fe(
   'rm-p-fe',
   (k) => `<p>Horia verifică triunghiul cu laturile ${5 * k}, ${12 * k}, ${13 * k}.</p>`,
-  (k) => ['Alege trei laturi de comparat.', `Compară ${5 * k}² cu ${12 * k}² + ${13 * k}².`, 'Spune că triunghiul nu e dreptunghic.'],
+  (k) => ['Calculează pătratele laturilor.', `Compară ${5 * k}² cu ${12 * k}² + ${13 * k}².`, 'Spune că triunghiul nu e dreptunghic.'],
   'Latura cea mai lungă trebuie să fie singură de o parte a egalității.',
   [['Se compară lungimile, nu pătratele.', 'Reciproca folosește pătratele.'], ['Trei laturi nu ajung.', 'Ajung.']],
   (k) => `${(13 * k) ** 2} = ${(5 * k) ** 2} + ${(12 * k) ** 2}: este dreptunghic.`,
@@ -51,7 +51,7 @@ const feTrig = fe(
   (k) => ['Se uită la unghiul <i>B</i>.', `Ia cateta alăturată: sin <i>B</i> = ${4 * k}/${5 * k}.`, 'Simplifică fracția.'],
   'La sinus intră cateta opusă unghiului B, adică AC.',
   [['Ipotenuza este AB.', 'Ipotenuza este opusă unghiului drept: BC.'], ['Fracția nu se simplifică.', 'Aceasta nu e greșeala.']],
-  () => calc('sin B = 3/5'),
+  (k) => calc(`sin B = AC/BC = ${3 * k}/${5 * k} = 3/5`),
 );
 const feRezolvare = fe(
   'rm-r-fe',
@@ -79,9 +79,9 @@ const multiMetric: QuestionGen = {
       prompt: `<p>Δ<i>ABC</i> are ∢<i>A</i> = 90°, <i>AD</i> ⊥ <i>BC</i>, <i>BD</i> = ${9 * k} cm și <i>DC</i> = ${16 * k} cm.</p>`,
       figure: () => rtSketch(15, 20, [side('B', 'D', 9 * k), side('D', 'C', 16 * k)]),
       parts: [
-        { label: 'a)', prompt: 'Cât are AD?', answer: 12 * k, unit: 'cm', mistakes: [{ value: 25 * k, msg: 'Aceasta e ipotenuza.' }], explain: calc(`AD² = ${9 * k} · ${16 * k}`) },
-        { label: 'b)', prompt: 'Cât are AB?', answer: 15 * k, unit: 'cm', mistakes: [{ value: 20 * k, msg: 'Aceasta e AC.' }], explain: calc(`AB² = ${9 * k} · ${25 * k}`) },
-        { label: 'c)', prompt: 'Cât este aria triunghiului?', answer: 150 * k * k, unit: 'cm²', mistakes: [{ value: 300 * k * k, msg: 'Împarte la 2.' }], explain: `${25 * k} · ${12 * k} : 2.` },
+        { label: 'a)', prompt: 'Cât are AD?', answer: 12 * k, unit: 'cm', mistakes: [{ value: 25 * k, msg: 'Aceasta e ipotenuza.' }], explain: `${calc(`AD² = ${9 * k} · ${16 * k} = ${144 * k * k}, deci AD = ${12 * k} cm`)}.` },
+        { label: 'b)', prompt: 'Cât are AB?', answer: 15 * k, unit: 'cm', mistakes: [{ value: 20 * k, msg: 'Aceasta e AC.' }], explain: `${calc(`AB² = ${9 * k} · ${25 * k} = ${225 * k * k}, deci AB = ${15 * k} cm`)}.` },
+        { label: 'c)', prompt: 'Cât este aria triunghiului?', answer: 150 * k * k, unit: 'cm²', mistakes: [{ value: 300 * k * k, msg: 'Împarte la 2.' }], explain: `${25 * k} · ${12 * k} : 2 = ${150 * k * k} cm².` },
       ],
     };
   },
@@ -132,7 +132,7 @@ const enTrapez: ExamGen = {
           barem: [
             { text: 'Scrie formula: (<i>AB</i> + <i>CD</i>) · <i>DE</i> : 2', points: 1 },
             { text: calc(`(${big} + ${small}) · ${h} : 2`), points: 1 },
-            { text: calc(`S = ${area} cm²`), points: 1 },
+            { text: calc(`Aria = ${area} cm²`), points: 1 },
           ],
         },
       ],

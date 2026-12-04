@@ -74,7 +74,7 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'La fel cu unghiul <i>B</i>, în jurul mijlocului lui <i>BC</i>: ajunge între <i>CB</i> și <i>d</i>, tot ca unghi alterne interne.',
+          text: 'La fel cu unghiul <i>B</i>, în jurul mijlocului lui <i>BC</i>: ajunge între <i>CB</i> și <i>d</i>. Și aceste două unghiuri sunt alterne interne.',
           because: "același motiv, cu secanta BC",
           focus: ['cB'],
           apply: async (s, a) => {
@@ -272,7 +272,7 @@ const quiz: QuestionGen[] = [
           { value: c, msg: 'Unghiul exterior nu e egal cu ∢C. Stă lângă el, pe aceeași dreaptă, deci împreună fac 180°.' },
           { value: 360 - c, msg: 'Unghiul exterior și ∢C formează un unghi alungit, de 180°.' },
         ],
-        idea: ['Unghiul exterior și unghiul din triunghi, din același vârf, fac împreună 180°.', 'Împreună ajung pe o dreaptă întinsă. O dreaptă întinsă are 180°.'],
+        idea: ['Unghiul exterior și unghiul din triunghi, din același vârf, fac împreună 180°.', 'Împreună formează un unghi alungit, adică un unghi de 180°.'],
         explain: `<p>${calc(`180° − ${c}° = ${180 - c}°`)}</p>`,
       };
     },
@@ -291,7 +291,7 @@ const quiz: QuestionGen[] = [
           { value: 180 - a, msg: `${180 - a}° e suma celor două unghiuri egale. Fiecare are jumătate.` },
           { value: (360 - a) / 2, msg: 'Suma unghiurilor triunghiului e 180°.' },
         ],
-        idea: ['Scade unghiul știut din 180°. Restul se împarte în două părți egale.', 'Află mai întâi cât rămâne din 180° pentru cele două unghiuri. Apoi împarte la 2.'],
+        idea: ['Scade unghiul cunoscut din 180°. Restul se împarte în două părți egale.', 'Află mai întâi cât rămâne din 180° pentru cele două unghiuri. Apoi împarte la 2.'],
         explain: `<p>${calc(`(180° − ${a}°) : 2 = ${(180 - a) / 2}°`)}</p>`,
       };
     },
@@ -310,7 +310,7 @@ export const sumaLesson: LessonDef = {
   formula: '∢A + ∢B + ∢C = 180°<br>∢ACD = ∢A + ∢B',
   margin: {
     statement: 'De aici: un triunghi are cel mult un unghi drept sau obtuz.',
-    explore: 'Strică orice triunghi vrei. Suma nu se schimbă.',
+    explore: 'Deformează triunghiul cum vrei. Suma nu se schimbă.',
     pitfalls: '180° la triunghi, 360° la patrulater.',
   },
   explore: {

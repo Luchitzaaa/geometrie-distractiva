@@ -5,7 +5,7 @@ import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig, type SideLabel } from '../../../core/sketchfig';
 import { mid, pt, snap } from '../../../core/geometry';
 import { arcPath, rightAnglePath } from '../../../core/svg';
-import { SQUARE, num } from '../../../core/format';
+import { SQUARE, num, cuNumar } from '../../../core/format';
 import { calc, lenCm, cmText } from '../../common';
 import { squareFrom, SQ_A } from '../kit';
 import { ariaPatrat, perimetruPatrat, ariaPatratDinDiagonala } from '../formulas';
@@ -92,7 +92,7 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['a1', 'a2', 'l45a', 'l45b'], a),
         },
         {
-          text: 'Pătratul e făcut din 4 triunghiuri ca <i>AOB</i>, deci aria = 4 · (<i>d</i>/2 · <i>d</i>/2 : 2) = <b><i>d</i>² : 2</b>.',
+          text: 'Pătratul e făcut din 4 triunghiuri ca <i>AOB</i>, deci aria = 4 · ((<i>d</i> : 2) · (<i>d</i> : 2) : 2) = <b><i>d</i>² : 2</b>.',
           because: '<i>OA</i> = <i>OB</i> = <i>d</i> : 2 (diagonale egale, înjumătățite), deci Δ<i>AOB</i> e dreptunghic în <i>O</i>, cu ambele catete <i>d</i> : 2; aria lui e (<i>d</i> : 2) · (<i>d</i> : 2) : 2, iar cele 4 triunghiuri sunt congruente (același raționament)',
           focus: ['t1', 't2'],
           apply: () => undefined,
@@ -145,7 +145,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * l, msg: 'l² înseamnă l · l, nu 2 · l.' },
         ]),
         hints: ['Aria pătratului = latura · latura.', `${l} · ${l}.`],
-        help: { words: `Aria pătratului = latura · latura. Aria măsoară suprafața.`, life: `O podea pătrată. Fiecare rând are ${l}, iar rândurile sunt tot ${l}.`, steps: [`Latura are ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
+        help: { words: `Aria pătratului = latura · latura. Aria măsoară suprafața.`, life: `O podea pătrată e acoperită cu plăci de 1 cm pe 1 cm: ${l} pe fiecare rând, în ${cuNumar(l, 'rânduri')}.`, steps: [`Latura are ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
         explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
       };
     },
@@ -166,7 +166,7 @@ const exercises: ExerciseGen[] = [
           { value: l, msg: `${l} cm e latura. Aria e latura la pătrat.` },
         ]),
         hints: ['Din perimetru afli latura.', `l = ${P} : 4 = ${l} cm.`, `aria = ${l}².`],
-        help: { words: `Întâi afli latura din perimetru. Apoi calculezi aria.`, life: `Un gard în jurul unei grădini pătrate. Din gard afli latura, apoi suprafața.`, steps: [`Perimetrul = 4 · l, deci l = ${P} : 4 = ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
+        help: { words: `Întâi afli latura din perimetru. Apoi calculezi aria.`, life: `Știi lungimea gardului din jurul unei grădini pătrate. Din ea afli latura, apoi suprafața.`, steps: [`Perimetrul = 4 · l, deci l = ${P} : 4 = ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
         explain: `<p>${calc(`l = ${P} : 4 = ${l} cm`)}${calc(`aria = ${l}² = ${l * l} cm²`)}</p>`,
       };
     },
@@ -185,7 +185,7 @@ const exercises: ExerciseGen[] = [
           { value: (d * d) / 4, msg: 'Pătratul e format din 4 triunghiuri cu catetele d : 2, deci aria e d² : 2.' },
         ],
         hints: ['Diagonalele pătratului sunt egale și perpendiculare.', 'Pătratul e făcut din 4 triunghiuri dreptunghice cu catetele d : 2.', `aria = ${d}² : 2.`],
-        help: { words: `Diagonalele pătratului sunt egale. Aria = produsul diagonalelor : 2, adică d · d : 2.`, life: `Un zmeu în formă de pătrat. Cele două bețe sunt diagonalele.`, steps: [`Diagonala are ${d} cm.`, `Aria = d · d : 2.`, `${d} · ${d} : 2 = ${d * d} : 2.`, `Aria este ${(d * d) / 2} cm².`] },
+        help: { words: `Diagonalele pătratului sunt egale. Aria = produsul diagonalelor : 2, adică d · d : 2.`, life: `Un zmeu pătrat are două bețe prinse în cruce: ele sunt diagonalele.`, steps: [`Diagonala are ${d} cm.`, `Aria = d · d : 2.`, `${d} · ${d} : 2 = ${d * d} : 2.`, `Aria este ${(d * d) / 2} cm².`] },
         explain: `<p>${calc(`aria = ${d}² : 2 = ${d * d} : 2 = ${(d * d) / 2} cm²`)}</p>`,
       };
     },
@@ -233,7 +233,7 @@ const quiz: QuestionGen[] = [
       answer: 45,
       unit: '°',
       mistakes: [
-        { value: 90, msg: '90° are tot unghiul A. Diagonala îl împarte în două.' },
+        { value: 90, msg: 'Unghiul A întreg are 90°. Diagonala îl împarte în două.' },
         { value: 30, msg: 'Diagonala e bisectoare: împarte 90° în două părți egale.' },
         { value: 60, msg: 'Diagonala e bisectoare: împarte 90° în două părți egale.' },
       ],
@@ -333,7 +333,7 @@ export const patratLesson: LessonDef = {
     },
     {
       wrong: 'Diagonala pătratului este 8 cm, deci aria = 8² = 64 cm².',
-      why: 'Pătratul construit pe diagonală este de două ori mai mare decât pătratul inițial.',
+      why: 'Pătratul construit pe diagonală are aria de două ori mai mare decât pătratul inițial.',
       right: 'Aria = 8² : 2 = 32 cm².',
     },
     {

@@ -5,7 +5,7 @@ import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { mid, pt } from '../../../core/geometry';
 import { ticksPath } from '../../../core/svg';
-import { num } from '../../../core/format';
+import { num, cuNumar } from '../../../core/format';
 import { calc, lenCm, cmText } from '../../common';
 import { rectPoints, dragRect, RECT_START } from '../kit';
 import { ariaDreptunghi, perimetruDreptunghi } from '../formulas';
@@ -125,7 +125,7 @@ const exercises: ExerciseGen[] = [
           { value: (L * l) / 2, msg: 'Fără împărțire la 2: aceea e aria unui triunghi, jumătate din dreptunghi.' },
         ]),
         hints: ['Aria dreptunghiului = lungimea · lățimea.', `${L} · ${l}.`],
-        help: { words: `Aria dreptunghiului = lungimea · lățimea. Aria măsoară suprafața.`, life: `Câte plăci de 1 cm pe 1 cm acoperă podeaua. Pe fiecare rând sunt ${L}, iar rândurile sunt ${l}.`, steps: [`Lungimea e ${L} cm, lățimea ${l} cm.`, `Aria = L · l.`, `${L} · ${l} = ${L * l}.`, `Aria este ${L * l} cm².`] },
+        help: { words: `Aria dreptunghiului = lungimea · lățimea. Aria măsoară suprafața.`, life: `Numeri plăcile de 1 cm pe 1 cm care acoperă podeaua: ${L} pe fiecare rând, în ${cuNumar(l, 'rânduri')}.`, steps: [`Lungimea e ${L} cm, lățimea ${l} cm.`, `Aria = L · l.`, `${L} · ${l} = ${L * l}.`, `Aria este ${L * l} cm².`] },
         explain: `<p>${calc(`${L} · ${l} = ${L * l} cm²`)}</p>`,
       };
     },
@@ -168,7 +168,7 @@ const exercises: ExerciseGen[] = [
           { value: P / 2, msg: 'Acesta e semiperimetrul, adică L + l. Mai scazi lungimea.' },
         ]),
         hints: ['P = 2 · (L + l).', `L + l = ${P} : 2 = ${P / 2}.`, `l = ${P / 2} − ${L}.`],
-        help: { words: `Perimetrul = 2 · (L + l). Jumătate din perimetru e L + l.`, life: `Un gard în jurul unui teren dreptunghiular. Jumătate din gard e o lungime plus o lățime.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = L + l.`, `l = ${P / 2} − ${L}.`, `Lățimea are ${l} cm.`] },
+        help: { words: `Perimetrul = 2 · (L + l). Jumătate din perimetru e L + l.`, life: `Pui gard în jurul unui teren dreptunghiular. Jumătate din gard acoperă o lungime și o lățime.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = L + l.`, `l = ${P / 2} − ${L}.`, `Lățimea are ${l} cm.`] },
         explain: `<p>${calc(`${P} : 2 = ${P / 2}`)}${calc(`l = ${P / 2} − ${L} = ${l} cm`)}</p>`,
       };
     },
@@ -231,7 +231,7 @@ const quiz: QuestionGen[] = [
       prompt: '<p>Ce au diagonalele <b>oricărui</b> dreptunghi?</p>',
       options: [
         { text: 'sunt egale și se înjumătățesc', correct: true },
-        { text: 'sunt perpendiculare', why: 'Perpendiculare sunt doar la pătrat (și la romb).' },
+        { text: 'sunt perpendiculare', why: 'La dreptunghi, diagonalele sunt perpendiculare doar dacă el e pătrat.' },
         { text: 'sunt bisectoare ale unghiurilor', why: 'Doar la pătrat diagonala împarte unghiul drept în două unghiuri de 45°.' },
         { text: 'sunt egale cu laturile', why: 'Diagonala e ipotenuză în triunghiul format cu două laturi, deci e mai lungă decât ele.' },
       ],

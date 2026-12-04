@@ -12,7 +12,7 @@ export const DREPTUNGHI_GLOSSARY: GlossEntry[] = [
     short: 'Un dreptunghi cu toate laturile egale. Are și toate proprietățile rombului.',
     long: 'Un pătrat cu latura de 5 cm are perimetrul 4 · 5 = 20 cm și aria 5 · 5 = 25 cm².',
     why: 'Fiind dreptunghi, are unghiurile drepte. Având laturile egale, este și romb.',
-    alt: 'O plăcuță de faianță: o rotești cu un sfert de tur și arată la fel.',
+    alt: 'O plăcuță de faianță: o rotești cu un sfert de tură și arată la fel.',
     see: [at('patratul')],
   },
   {

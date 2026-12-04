@@ -49,7 +49,7 @@ export const rationalizareLesson: LessonDef = {
   },
   proof: withMeta(linesProof('Înmulțim fracția cu 1, scris într-un fel convenabil.', [
     [
-      { show: '6/√3', text: 'La numitor avem un radical.', why: 'Vrem un numitor număr natural.' },
+      { show: '6/√3', text: 'Pornim de la fracția 6/√3. La numitor avem un radical.', why: 'Vrem un numitor număr natural.' },
       { show: '(6·√3)/(√3·√3)', text: 'Amplificăm fracția cu √3.', why: 'Înmulțind numărătorul și numitorul cu același număr nenul, valoarea nu se schimbă.' },
       { show: '6√3/3', text: 'La numitor: √3 · √3 = 3.', why: 'Din definiția radicalului, (√3)² = 3.' },
       { show: '2√3', text: 'Simplificăm cu 3.', why: '6 : 3 = 2, iar radicalul rămâne la numărător.' },
@@ -102,7 +102,7 @@ export const rationalizareLesson: LessonDef = {
     },
   })),
   quiz: [
-    { id: 'rat-q1', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`1/√${b}`)}.</p>`, `1/√${b}`, `√${b}/${b}`, `<p>Amplifici cu √${b}.</p>`, [[`1/${b}`, 'Numărătorul se înmulțește și el.']]); } },
+    { id: 'rat-q1', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`1/√${b}`)}.</p>`, `1/√${b}`, `√${b}/${b}`, `<p>Amplifici cu √${b} și obții √${b}/${b}.</p>`, [[`1/${b}`, 'Numărătorul se înmulțește și el.']]); } },
     { id: 'rat-q2', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`${b}/√${b}`)}.</p>`, `${b}/√${b}`, `√${b}`, `<p>${mm(`${b}√${b}/${b} = √${b}`)}</p>`, [['1', 'Radicalul nu se simplifică cu numărul din fața fracției.']]); } },
     { id: 'rat-q3', make: (rng) => { const b = rng.pick([2, 5, 7]); return choice(`<p>Cu ce amplifici fracția ${mm(`4/(3√${b})`)}?</p>`, mm(`√${b}`), [[mm('3'), 'Factorul 3 nu e radical și poate rămâne.'], [mm(`${b}`), `Înmulțit cu ${b}, radicalul rămâne la numitor.`]], `√${b} · √${b} = ${b}, număr natural.`); } },
   ],
@@ -267,8 +267,8 @@ export const mediiLesson: LessonDef = {
   ],
   quiz: [
     { id: 'med-q-geom', make: (rng) => { const k = rng.int(2, 6); const a = rng.int(1, 4); return number(`<p>Media geometrică a numerelor ${a} și ${a * k * k} este:</p>`, a * k, `<p>√(${a} · ${a * k * k}) = ${a * k}.</p>`, [[(a + a * k * k) / 2, 'Aceasta este media aritmetică.']]); } },
-    { id: 'med-q-pond', make: (rng) => { const a = rng.int(5, 9); const b = a + 1; return number(`<p>Media ponderată a numerelor ${a} (pondere 1) și ${b} (pondere 3) este:</p>`, weightedMean([a, b], [1, 3]), `<p>(${a} + ${b} · 3) : 4.</p>`, [[(a + b) / 2, 'Ai ignorat ponderile.']]); } },
-    { id: 'med-q-ordine', make: () => choice('<p>Pentru două numere pozitive diferite, care medie este mai mare?</p>', 'media aritmetică', [['media geometrică', 'Pe semicerc: înălțimea h nu depășește raza.'], ['sunt egale', 'Sunt egale doar când numerele sunt egale.']], 'Media geometrică ≤ media aritmetică.') },
+    { id: 'med-q-pond', make: (rng) => { const a = rng.int(5, 9); const b = a + 1; return number(`<p>Media ponderată a numerelor ${a} (pondere 1) și ${b} (pondere 3) este:</p>`, weightedMean([a, b], [1, 3]), `<p>(${a} + ${b} · 3) : 4 = ${a + 3 * b} : 4 = ${num(weightedMean([a, b], [1, 3]))}.</p>`, [[(a + b) / 2, 'Ai ignorat ponderile.']]); } },
+    { id: 'med-q-ordine', make: () => choice('<p>Pentru două numere pozitive diferite, care medie este mai mare?</p>', 'media aritmetică', [['media geometrică', 'Pe semicerc: înălțimea h nu depășește raza.'], ['sunt egale', 'Sunt egale doar când numerele sunt egale.']], 'Media geometrică ≤ media aritmetică, iar egalitatea are loc doar când numerele sunt egale.') },
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'scoaterea-factorilor', why: ': radicalul produsului.' }, { chapter: 'cerc', lesson: 'unghiul-inscris', why: ': unghiul înscris în semicerc este drept.' }],
@@ -360,7 +360,7 @@ export const ecuatiaLesson: LessonDef = {
       id: 'ec-patrat',
       make(rng) {
         const k = rng.int(2, 20);
-        return { ...expr(`<p>Rezolvă: ${mm(`x² = ${k * k}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x = ±√${k * k} = ±${k}`)}</p>`, [[`${k}`, 'Mai e o soluție, cea negativă.'], ...(k === 2 ? [] : [[`±${(k * k) / 2}`, 'Radicalul nu e jumătatea.'] as [string, string]])]), hints: ['Sunt două soluții.', `Una este radicalul lui ${k * k}.`, 'Cealaltă este opusul ei.'], help: { words: `Ecuația x² = ${k * k} are două soluții. Una pozitivă și una negativă.`, life: `Un teren pătrat are aria ${k * k}. Latura e ${k}, dar apare și −${k}.`, steps: [`x = √${k * k} sau x = −√${k * k}.`, `√${k * k} = ${k}.`, `Cele două soluții sunt opuse.`, `x = ${k} sau x = −${k}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`x² = ${k * k}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x = ±√${k * k} = ±${k}`)}</p>`, [[`${k}`, 'Mai e o soluție, cea negativă.'], ...(k === 2 ? [] : [[`±${(k * k) / 2}`, 'Radicalul nu e jumătatea.'] as [string, string]])]), hints: ['Sunt două soluții.', `Una este radicalul lui ${k * k}.`, 'Cealaltă este opusul ei.'], help: { words: `Ecuația x² = ${k * k} are două soluții. Una pozitivă și una negativă.`, life: `Un teren pătrat cu aria ${k * k} m² are latura ${k} m. Ecuația mai are și soluția −${k}, chiar dacă ea nu e o lungime.`, steps: [`x = √${k * k} sau x = −√${k * k}.`, `√${k * k} = ${k}.`, `Cele două soluții sunt opuse.`, `x = ${k} sau x = −${k}.`] } };
       },
     },
     {

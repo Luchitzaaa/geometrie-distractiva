@@ -216,7 +216,7 @@ const exercises: ExerciseGen[] = [
           { value: B + b + hh, msg: 'Ai adunat totul. Aria se obține înmulțind.' },
         ],
         hints: ['Formula: (B + b) · h : 2.', `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} = ${n((B + b) * hh)}. Acum împarte la 2.`],
-        help: { words: `Aria trapezului = (B + b) · h : 2. B și b sunt bazele, h înălțimea.`, life: `Un teren în formă de trapez. Aria e cât un dreptunghi cu lățimea medie a bazelor.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm. Înălțimea: ${n(hh)} cm.`, `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
+        help: { words: `Aria trapezului = (B + b) · h : 2. B și b sunt bazele, h înălțimea.`, life: `Un teren în formă de trapez are aceeași arie ca un dreptunghi cu lungimea egală cu media bazelor și aceeași înălțime.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm. Înălțimea: ${n(hh)} cm.`, `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`aria = (${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ${n(B + b)} · ${n(hh)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },
@@ -242,7 +242,7 @@ const exercises: ExerciseGen[] = [
           `Atunci (B + b) · h = 2 · ${n(A)} = ${n(2 * A)}.`,
           `Deci h = ${n(2 * A)} : ${n(B + b)}.`,
         ],
-        help: { words: `Aria = (B + b) · h : 2. Cunoști aria și bazele, cauți h.`, life: `Știi cât acoperă un teren și cât sunt bazele. Afli cât de lat e.`, steps: [`(B + b) · h = 2 · ${n(A)} = ${n(2 * A)}.`, `B + b = ${n(B + b)}.`, `h = ${n(2 * A)} : ${n(B + b)}.`, `Înălțimea are ${n(hh)} cm.`] },
+        help: { words: `Aria = (B + b) · h : 2. Cunoști aria și bazele, cauți h.`, life: `Știi suprafața unui teren în formă de trapez și lungimile bazelor. Afli distanța dintre baze.`, steps: [`(B + b) · h = 2 · ${n(A)} = ${n(2 * A)}.`, `B + b = ${n(B + b)}.`, `h = ${n(2 * A)} : ${n(B + b)}.`, `Înălțimea are ${n(hh)} cm.`] },
         explain: `<p>${calc(`h = 2 · ${n(A)} : (${n(B)} + ${n(b)}) = ${n(2 * A)} : ${n(B + b)} = ${n(inaltimeDinArie(A, B, b))} cm`)}</p>`,
       };
     },
@@ -260,11 +260,11 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: P + hh, msg: 'Ai adunat și înălțimea. Ea nu e latură a trapezului.' },
-          { value: B + b + 2 * hh, msg: 'Ai pus înălțimea în locul laturilor neparalele. Laturile oblice sunt mai lungi decât h.' },
+          { value: B + b + 2 * hh, msg: 'Ai pus înălțimea în locul laturilor neparalele. Înălțimea nu e latură, iar o latură oblică e mai lungă decât ea.' },
           { value: B + b, msg: 'Lipsesc laturile neparalele.' },
         ],
         hints: ['Perimetrul înseamnă toate cele patru laturi.', 'Înălțimea nu e una dintre ele.', `${n(B)} + ${n(l2)} + ${n(b)} + ${n(l1)} = ?`],
-        help: { words: `Perimetrul e suma celor patru laturi. Înălțimea nu e latură.`, life: `Un gard în jurul unui teren. Măsori doar gardul, nu perpendiculara din mijloc.`, steps: [`Laturile sunt ${n(B)}, ${n(l2)}, ${n(b)} și ${n(l1)} cm.`, `Înălțimea nu intră în calcul.`, `P = ${n(B)} + ${n(l2)} + ${n(b)} + ${n(l1)}.`, `Perimetrul este ${n(P)} cm.`] },
+        help: { words: `Perimetrul e suma celor patru laturi. Înălțimea nu e latură.`, life: `Pui gard în jurul unui teren: măsori doar marginile, nu și distanța dintre ele.`, steps: [`Laturile sunt ${n(B)}, ${n(l2)}, ${n(b)} și ${n(l1)} cm.`, `Înălțimea nu intră în calcul.`, `P = ${n(B)} + ${n(l2)} + ${n(b)} + ${n(l1)}.`, `Perimetrul este ${n(P)} cm.`] },
         explain: `<p>${calc(`P = ${n(B)} + ${n(l2)} + ${n(b)} + ${n(l1)} = ${n(P)} cm`)} Înălțimea nu intră în perimetru.</p>`,
       };
     },

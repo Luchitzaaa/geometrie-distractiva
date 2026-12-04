@@ -129,7 +129,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - A, msg: 'Suma e 180°, nu 90°.' },
         ],
         hints: ['Unde stă ∢C? La baza mare sau la baza mică?', 'La isoscel, ∢C = ∢D. Iar ∢D se află din ∢A.', `∢D = 180° − ${A}°, deci și ∢C la fel.`],
-        help: { words: `La trapezul isoscel, unghiurile de la aceeași bază sunt egale. ∢C = ∢D.`, life: `O poartă simetrică. Cele două colțuri de sus sunt la fel.`, steps: [`∢C = ∢D.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢C = ${180 - A}°.`] },
+        help: { words: `La trapezul isoscel, unghiurile de la aceeași bază sunt egale. ∢C = ∢D.`, life: `O poartă în formă de trapez isoscel e simetrică: colțurile de sus sunt egale între ele, la fel și cele de jos.`, steps: [`∢C = ∢D.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢C = ${180 - A}°.`] },
         explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
       };
     },
@@ -148,7 +148,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - D, msg: 'Folosește perechea suplementară (180°), nu suma tuturor (360°).' },
         ],
         hints: ['Ce unghi e egal cu ∢D în trapezul isoscel?', '∢C = ∢D, iar ∢B + ∢C = 180°.', `∢B = 180° − ${D}°.`],
-        help: { words: `La trapezul isoscel, ∢C = ∢D. Iar ∢B + ∢C = 180°.`, life: `O poartă simetrică. Colțurile de sus sunt egale.`, steps: [`∢C = ∢D = ${D}°.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${D}°.`, `∢B = ${180 - D}°.`] },
+        help: { words: `La trapezul isoscel, ∢C = ∢D. Iar ∢B + ∢C = 180°.`, life: `O poartă în formă de trapez isoscel e simetrică: colțurile de sus sunt egale între ele.`, steps: [`∢C = ∢D = ${D}°.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${D}°.`, `∢B = ${180 - D}°.`] },
         explain: `<p>${calc(`∢C = ∢D = ${D}°`)}${calc(`∢B = 180° − ${D}° = ${180 - D}°`)}</p>`,
       };
     },
@@ -164,7 +164,7 @@ const exercises: ExerciseGen[] = [
         answer: A,
         unit: '°',
         mistakes: [
-          { value: A + d, msg: `${A + d}° e ∢C (și ∢D). ∢B e egal cu ∢A, cel mic.` },
+          { value: A + d, msg: `∢C și ∢D au câte ${A + d}°. ∢B e egal cu ∢A, cel mic.` },
           { value: 180 - d, msg: `Ai scăzut diferența din 180°. Rezultatul, ${180 - d}°, înseamnă de două ori ∢A, deci mai împarte la 2.` },
           { value: 90 - d, msg: 'Pornește de la ∢A + ∢D = 180°, cu ∢D = ∢C = ∢A + diferența.' },
         ],
@@ -192,7 +192,7 @@ export const isoUnghiQuiz: QuestionGen[] = [
         answer: 180 - A,
         unit: '°',
         mistakes: [
-          { value: A, msg: '∢C nu e la aceeași bază cu ∢A. Egale cu ∢A e doar ∢B.' },
+          { value: A, msg: '∢C nu e la aceeași bază cu ∢A. Egal cu ∢A e doar ∢B.' },
           { value: 360 - A, msg: '∢A și ∢D au împreună 180°, iar ∢C e egal cu ∢D.' },
         ],
         explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
@@ -253,7 +253,7 @@ export const isoUnghiuri: LessonDef = {
     <p>Într-un trapez isoscel, <b>unghiurile de lângă aceeași bază sunt egale</b>: cele două de lângă baza mare între ele, cele două de lângă baza mică între ele.</p>`,
   formula: '∢A = ∢B<br>∢C = ∢D<small>numai dacă AD = BC</small>',
   margin: {
-    statement: 'La trapezul oarecare NU e adevărat. Verifică în desen.',
+    statement: 'La trapezul oarecare nu e neapărat adevărat. Verifică în desen.',
     explore: 'Apasă „oarecare” și trage de C: unghiurile de jos nu mai sunt egale.',
     pitfalls: 'Egalitatea e de-a lungul bazei: A cu B, C cu D.',
   },

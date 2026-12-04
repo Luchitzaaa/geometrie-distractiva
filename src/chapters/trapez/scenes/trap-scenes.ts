@@ -195,7 +195,7 @@ export const scenes = {
   }),
   scara: trapScene({
     title: 'O scândură sprijinită între două polițe',
-    intro: 'O scândură sprijinită oblic între două polițe paralele. Polițele sunt paralele, iar scândura le taie pe amândouă. Mută piciorul scândurii și vezi unghiurile de la capetele ei.',
+    intro: 'O scândură stă sprijinită oblic între două polițe paralele și le taie pe amândouă. Mută piciorul scândurii și vezi unghiurile de la capetele ei.',
     start: { B: 20, b: 10, h: 15, off: 6 },
     sliders: [
       ['off', 'cât e înclinată', 1, 9],

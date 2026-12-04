@@ -42,8 +42,8 @@ export const modulLesson: LessonDef = {
   },
   proof: withMeta(linesProof('De ce modulul unei diferențe se scrie cu numărul mare în față.', [
     [
-      { show: '|√2 − 3|', text: 'Vrem să scriem modulul fără bare.', why: 'Trebuie să știm semnul expresiei dintre bare.' },
-      { show: '√2 < √9 = 3', text: 'Comparăm cele două numere.', why: 'Introducem 3 sub radical: 3 = √9.' },
+      { show: '|√2 − 3|', text: 'Vrem să scriem fără bare |√2 − 3|.', why: 'Trebuie să știm semnul expresiei dintre bare.' },
+      { show: '√2 < √9 = 3', text: 'Comparăm cele două numere, √2 și 3.', why: 'Introducem 3 sub radical: 3 = √9.' },
       { show: '√2 − 3 < 0', text: 'Expresia dintre bare este negativă.', why: 'Din primul număr scădem unul mai mare.' },
       { show: '|√2 − 3| = 3 − √2', text: 'Modulul este opusul expresiei.', why: 'Pentru număr negativ, |x| = −x, iar −(√2 − 3) = 3 − √2.' },
     ],
@@ -131,7 +131,7 @@ export const operatiiLesson: LessonDef = {
   margin: { statement: 'Înainte să aduni, scoate factorii: √12 și √27 devin radicali asemenea.', pitfalls: '√a + √b nu este √(a + b).' },
   explore: {
     title: 'Radicali puși cap la cap',
-    intro: 'Segmente de lungime √2 așezate unul după altul: numărul lor este coeficientul.',
+    intro: 'Segmente de lungime √2 așezate unul după altul: numărul lor este numărul din fața radicalului.',
     mount(host) {
       let m = 3;
       let n = 2;
@@ -162,7 +162,7 @@ export const operatiiLesson: LessonDef = {
   },
   proof: withMeta(linesProof('Aducem radicalii la aceeași formă, apoi adunăm.', [
     [
-      { show: '√12 + √27', text: 'Numerele de sub radical sunt diferite.', why: 'Nu putem aduna direct radicali care nu sunt asemenea.' },
+      { show: '√12 + √27', text: 'Vrem să calculăm √12 + √27. Numerele de sub radical sunt diferite.', why: 'Nu putem aduna direct radicali care nu sunt asemenea.' },
       { show: '2√3 + 3√3', text: 'Scoatem factorii de sub radical.', why: '12 = 4 · 3 și 27 = 9 · 3, iar acum avem radicali asemenea.' },
       { show: '(2 + 3)·√3', text: 'Scoatem factorul comun √3.', why: 'Distributivitatea: m·x + n·x = (m + n)·x.' },
       { show: '5√3', text: 'Adunăm numerele din față.', why: 'Sub radical nu se schimbă nimic.' },
@@ -183,7 +183,7 @@ export const operatiiLesson: LessonDef = {
       ipoteza: `m, n, b naturale, b > 0.`,
       concluzie: `√(m²b) + √(n²b) = (m + n)√b.`,
       pasi: [
-        `Lecția 3: √(m²b) = m√b și √(n²b) = n√b.`,
+        `Din lecția „Scoaterea factorilor de sub radical”: √(m²b) = m√b și √(n²b) = n√b.`,
         `Distributivitatea: m√b + n√b = (m + n)√b. ∎`,
       ],
     },
@@ -207,7 +207,7 @@ export const operatiiLesson: LessonDef = {
         const a = rng.int(2, 5);
         const c = rng.int(2, 5);
         const d = rng.int(1, a + c - 1);
-        return { ...expr(`<p>Calculează ${mm(`√${a * a * b} + √${c * c * b} − ${root(d, b)}`)}.</p>`, `√${a * a * b} + √${c * c * b} - ${root(d, b)}`, root(a + c - d, b), `<p>${mm(`${root(a, b)} + ${root(c, b)} − ${root(d, b)} = ${root(a + c - d, b)}`)}</p>`, [[root(a + c + d, b), 'Ultimul termen se scade.']]), hints: ['Scoate factorii de sub fiecare radical.', `Toți devin radicali de forma …√${b}.`, `Calculează ${a} + ${c} − ${d}.`], help: { words: `Scoți factorii de sub fiecare radical. Radicalii asemenea se adună ca termenii.`, life: `Trei bețe de lungimi cu același tip de număr. Le aduni ca pe mere cu mere.`, steps: [`√${a * a * b} = ${a}√${b} și √${c * c * b} = ${c}√${b}.`, `Toți au √${b}.`, `Calculezi ${a} + ${c} − ${d}.`, `Răspuns: ${root(a + c - d, b)}.`] } };
+        return { ...expr(`<p>Calculează ${mm(`√${a * a * b} + √${c * c * b} − ${root(d, b)}`)}.</p>`, `√${a * a * b} + √${c * c * b} - ${root(d, b)}`, root(a + c - d, b), `<p>${mm(`${root(a, b)} + ${root(c, b)} − ${root(d, b)} = ${root(a + c - d, b)}`)}</p>`, [[root(a + c + d, b), 'Ultimul termen se scade.']]), hints: ['Scoate factorii de sub fiecare radical.', `Toți devin radicali de forma …√${b}.`, `Calculează ${a} + ${c} − ${d}.`], help: { words: `Scoți factorii de sub fiecare radical. Radicalii asemenea se adună ca termenii.`, life: `Toți termenii devin bucăți de √${b}, ca merele cu merele. Aduni și scazi doar numerele din față.`, steps: [`√${a * a * b} = ${a}√${b} și √${c * c * b} = ${c}√${b}.`, `Toți au √${b}.`, `Calculezi ${a} + ${c} − ${d}.`, `Răspuns: ${root(a + c - d, b)}.`] } };
       },
     },
     {
@@ -218,7 +218,7 @@ export const operatiiLesson: LessonDef = {
         const y = rng.int(2, 5);
         const m = rng.int(2, 5);
         const v = m * x * y * b;
-        return { ...expr(`<p>Calculează ${mm(`${m}√${x * x * b}·√${y * y * b}`)}.</p>`, `${m}√${x * x * b}·√${y * y * b}`, `${v}`, `<p>${mm(`${m}·√(${x * x * b}·${y * y * b}) = ${m}·${x * y * b} = ${v}`)}</p>`, [[`${m * x * y}√${b}`, `√${b}·√${b} = ${b}, un număr natural: radicalul dispare.`]]), hints: ['Pune cele două numere sub același radical.', 'Sau scoate factorii și folosește √b · √b = b.', `Rezultatul este un număr natural multiplu de ${m}.`], help: { words: `Pui cele două radicale sub același radical. Apoi scoți factorii.`, life: `Aria unui dreptunghi cu laturile √ și √. Produsul dă un număr întreg.`, steps: [`√${x * x * b} · √${y * y * b} = √(${x * x * b} · ${y * y * b}).`, `√${b} · √${b} = ${b}, deci radicalul dispare.`, `${m} · ${x * y * b}.`, `Rezultatul este ${v}.`] } };
+        return { ...expr(`<p>Calculează ${mm(`${m}√${x * x * b}·√${y * y * b}`)}.</p>`, `${m}√${x * x * b}·√${y * y * b}`, `${v}`, `<p>${mm(`${m}·√(${x * x * b}·${y * y * b}) = ${m}·${x * y * b} = ${v}`)}</p>`, [[`${m * x * y}√${b}`, `√${b}·√${b} = ${b}, un număr natural: radicalul dispare.`]]), hints: ['Pune cele două numere sub același radical.', 'Sau scoate factorii și folosește √b · √b = b.', `Rezultatul este un număr natural multiplu de ${m}.`], help: { words: `Pui cele două numere sub același radical. Apoi scoți factorii.`, life: `Aria unui dreptunghi cu laturile √${x * x * b} și √${y * y * b} iese un număr întreg.`, steps: [`√${x * x * b} · √${y * y * b} = √(${x * x * b} · ${y * y * b}).`, `√${y * y * b} = ${y}√${b}, iar √${b} · √${b} = ${b}, deci radicalul dispare.`, `${m} · ${x * y * b}.`, `Rezultatul este ${v}.`] } };
       },
     },
     {
@@ -232,7 +232,7 @@ export const operatiiLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'op-q-asem', make: (rng) => { const k = rng.int(2, 6); return expr(`<p>Calculează ${mm(`${k}√5 − √5`)}.</p>`, `${k}√5 - √5`, root(k - 1, 5), `<p>${k} bucăți de √5 minus una.</p>`, [[`${k}`, 'Radicalul nu dispare: scazi o bucată de √5.']]); } },
+    { id: 'op-q-asem', make: (rng) => { const k = rng.int(2, 6); return expr(`<p>Calculează ${mm(`${k}√5 − √5`)}.</p>`, `${k}√5 - √5`, root(k - 1, 5), `<p>${k} bucăți de √5 minus una: rămân ${root(k - 1, 5)}.</p>`, [[`${k}`, 'Radicalul nu dispare: scazi o bucată de √5.']]); } },
     { id: 'op-q-impartire', make: (rng) => { const k = rng.int(2, 9); const b = rng.pick([2, 3, 5]); return number(`<p>Cât este ${mm(`√${k * k * b} : √${b}`)}?</p>`, k, `<p>√(${k * k * b} : ${b}) = √${k * k} = ${k}.</p>`, [[k * k, 'Mai trebuie scos radicalul.']]); } },
     { id: 'op-q-regula', make: () => choice('<p>Care egalitate este adevărată?</p>', mm('√2·√8 = 4'), [[mm('√2 + √8 = √10'), 'Radicalii nu se adună sub același radical.'], [mm('√8 − √2 = √6'), 'Corect este 2√2 − √2 = √2.']], '√2 · √8 = √16 = 4.') },
   ],

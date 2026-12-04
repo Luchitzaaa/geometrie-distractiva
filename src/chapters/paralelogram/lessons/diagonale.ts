@@ -78,7 +78,7 @@ const proof: ProofDef = {
         },
         {
           text: 'Din congruență: <b><i>AO</i> = <i>OC</i></b> și <b><i>BO</i> = <i>OD</i></b>. Diagonalele se taie una pe alta în părți egale (se înjumătățesc).',
-          because: '<i>AO</i> și <i>OC</i> stau vizavi de unghiurile egale ∢<i>OBA</i> și ∢<i>ODC</i>; la fel <i>BO</i> și <i>OD</i>',
+          because: '<i>AO</i> și <i>OC</i> stau în fața unghiurilor egale ∢<i>OBA</i> și ∢<i>ODC</i>; la fel <i>BO</i> și <i>OD</i>',
           focus: ['tAO', 'tOC', 'tBO', 'tOD'],
           apply: (s, a) => s.show(['tAO', 'tOC', 'tBO', 'tOD'], a),
         },
@@ -128,7 +128,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * d, msg: 'AO e jumătate din AC, nu dublul ei.' },
         ],
         hints: ['Ce face punctul O cu diagonala AC?', 'Diagonalele paralelogramului se înjumătățesc: O e mijlocul lui AC.', `AO = ${d} : 2.`],
-        help: { words: `Diagonalele paralelogramului se înjumătățesc. O e mijlocul lui AC.`, life: `Două bețe se încrucișează la mijloc. Fiecare e tăiat în două părți egale.`, steps: [`O e mijlocul diagonalei AC.`, `AO = AC : 2.`, `AO = ${d} : 2.`, `AO = ${num(d / 2)} cm.`] },
+        help: { words: `Diagonalele paralelogramului se înjumătățesc. O e mijlocul lui AC.`, life: `Două bețe se încrucișează. Punctul în care se întâlnesc e la mijlocul fiecăruia.`, steps: [`O e mijlocul diagonalei AC.`, `AO = AC : 2.`, `AO = ${d} : 2.`, `AO = ${num(d / 2)} cm.`] },
         explain: `<p>${calc(`AO = ${d} : 2 = ${num(d / 2)} cm`)}</p>`,
       };
     },
@@ -148,7 +148,7 @@ const exercises: ExerciseGen[] = [
           { value: od / 2, msg: 'Diagonala e mai lungă decât OD: e dublul lui.' },
         ],
         hints: ['O e mijlocul diagonalei BD.', 'BO = OD.', `BD = 2 · ${od}.`],
-        help: { words: `Diagonalele se înjumătățesc. O e mijlocul lui BD.`, life: `Două bețe se încrucișează la mijloc. Fiecare e tăiat în două părți egale.`, steps: [`O e mijlocul lui BD, deci BO = OD = ${od} cm.`, `BD = BO + OD.`, `BD = ${od} + ${od}.`, `BD = ${2 * od} cm.`] },
+        help: { words: `Diagonalele se înjumătățesc. O e mijlocul lui BD.`, life: `Două bețe se încrucișează. Punctul în care se întâlnesc e la mijlocul fiecăruia.`, steps: [`O e mijlocul lui BD, deci BO = OD = ${od} cm.`, `BD = BO + OD.`, `BD = ${od} + ${od}.`, `BD = ${2 * od} cm.`] },
         explain: `<p>${calc(`BD = 2 · ${od} = ${2 * od} cm`)}</p>`,
       };
     },
@@ -301,7 +301,7 @@ export const diagonaleLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'AC = 12 cm, deci și BD = 12 cm.',
-      why: 'Diagonalele paralelogramului nu sunt neapărat egale. Egale sunt la dreptunghi.',
+      why: 'Diagonalele paralelogramului nu sunt neapărat egale. Sunt egale la dreptunghi.',
       right: 'Din AC = 12 cm aflăm doar jumătățile ei: AO = 12 : 2 = 6 cm.',
     },
     {

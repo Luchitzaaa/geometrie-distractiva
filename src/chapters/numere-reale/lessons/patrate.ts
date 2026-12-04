@@ -60,7 +60,7 @@ export const patrateLesson: LessonDef = {
   scope: 'n număr natural',
   statement: `<p>Un ${g('patrat-perfect', 'pătrat perfect')} este un număr de forma <i>n</i>², cu <i>n</i> natural.</p>
     <p>${g('radical', 'Radicalul')} lui este chiar <i>n</i>: ${mm('√(n²) = n')}. De exemplu, ${mm('√49 = 7')}.</p>
-    <p>Pentru numere mari, descompui în factori: dacă fiecare factor apare de un număr par de ori, numărul e pătrat perfect.</p>`,
+    <p>Pentru numere mari, descompui în factori primi: dacă fiecare factor prim apare de un număr par de ori, numărul e pătrat perfect.</p>`,
   formula: mm('√(n²) = n'),
   margin: { statement: 'Ține minte primele pătrate perfecte, ca pe tabla înmulțirii.', pitfalls: 'Radicalul nu înseamnă „jumătate”.' },
   explore: {
@@ -126,7 +126,7 @@ export const patrateLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'pp-q-calc', make: (rng) => { const n = rng.int(2, 20); return number(`<p>Cât este ${mm(`√${n * n}`)}?</p>`, n, `<p>${n} · ${n} = ${n * n}.</p>`, [[(n * n) / 2, 'Nu e jumătatea.']]); } },
+    { id: 'pp-q-calc', make: (rng) => { const n = rng.int(2, 20); return number(`<p>Cât este ${mm(`√${n * n}`)}?</p>`, n, `<p>${n} · ${n} = ${n * n}.</p>`, [[(n * n) / 2, 'Radicalul nu e jumătatea numărului.']]); } },
     { id: 'pp-q-care', make: (rng) => { const n = rng.int(5, 14); const bad = [n * n + 1, n * n + 2 * n, n * n - 2]; return choice('<p>Care număr este pătrat perfect?</p>', `${n * n}`, bad.map((b) => [`${b}`, `${b} stă între două pătrate consecutive, deci nu e pătrat perfect.`] as [string, string]), `${n * n} = ${n} · ${n}.`); } },
     { id: 'pp-q-unu', make: () => number(`<p>Cât este ${mm('√1')}?</p>`, 1, '<p>1 · 1 = 1.</p>', [[0.5, 'Radicalul nu e jumătatea.']]) },
   ],

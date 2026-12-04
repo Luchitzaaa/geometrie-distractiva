@@ -50,7 +50,7 @@ const proof: ProofDef = {
       steps: [
         {
           text: 'Ducem înălțimea <i>DH</i> pe baza <i>AB</i>. Lungimea ei e <i>h</i>.',
-          because: 'înălțimea e perpendiculară pe bază, iar aici <i>H</i> cade pe segmentul <i>AB</i>; dacă <i>H</i> cade în afara lui <i>AB</i>, se tratează ca în varianta academică',
+          because: 'înălțimea e perpendiculară pe bază, iar aici <i>H</i> cade pe segmentul <i>AB</i>; dacă <i>H</i> cade în afara lui <i>AB</i>, se procedează ca în varianta academică',
           focus: ['DH', 'rH', 'h'],
           apply: (s, a) => s.show(['DH', 'rH', 'H-dot', 'H-lbl', 'h'], a),
         },
@@ -144,11 +144,11 @@ const exercises: ExerciseGen[] = [
         answer: h,
         unit: 'cm',
         mistakes: [
-          { value: (2 * S) / b, msg: 'Așa se lucrează la triunghi. La paralelogram nu există împărțirea la 2.' },
+          { value: (2 * S) / b, msg: 'Așa se lucrează la triunghi. La paralelogram nu se împarte la 2.' },
           { value: S - b, msg: 'Aria e un produs, nu o sumă: înălțimea = aria : bază.' },
         ],
         hints: ['Aria = AB · h.', `${S} = ${b} · h.`, `h = ${S} : ${b}.`],
-        help: { words: `Cunoști aria și baza. Cauți înălțimea dusă pe acea bază.`, life: `Știi cât acoperă un covor și cât e lat. Afli cât de înalt e.`, steps: [`Aria = AB · h, deci ${S} = ${b} · h.`, `h = aria : AB.`, `h = ${S} : ${b}.`, `Înălțimea are ${h} cm.`] },
+        help: { words: `Cunoști aria și baza. Cauți înălțimea dusă pe acea bază.`, life: `Știi suprafața unui covor și lungimea marginii de jos. Afli distanța până la marginea de sus.`, steps: [`Aria = AB · h, deci ${S} = ${b} · h.`, `h = aria : AB.`, `h = ${S} : ${b}.`, `Înălțimea are ${h} cm.`] },
         explain: `<p>${calc(`h = ${S} : ${b} = ${h} cm`)}</p>`,
       };
     },
@@ -169,11 +169,11 @@ const exercises: ExerciseGen[] = [
           answer: h2,
           unit: 'cm',
           mistakes: [
-            { value: h1, msg: 'Înălțimile pe două laturi diferite nu sunt egale (decât la romb).' },
+            { value: h1, msg: 'Înălțimile duse pe două laturi alăturate sunt egale doar la romb.' },
             { value: (ad * h1) / ab, msg: 'Ai inversat laturile. Aria = AB · h₁ = AD · h₂.' },
           ],
           hints: ['Calculează întâi aria, cu baza AB.', `Aria = ${ab} · ${h1} = ${ab * h1} cm².`, `Aceeași arie = AD · h₂, deci h₂ = ${ab * h1} : ${ad}.`],
-          help: { words: `Aria e aceeași, oricare latură o iei bază. Fiecare bază are înălțimea ei.`, life: `Același covor se poate așeza pe două laturi. Suprafața rămâne aceeași.`, steps: [`Aria = ${ab} · ${h1} = ${ab * h1} cm².`, `Cu baza AD: aria = ${ad} · h₂.`, `h₂ = ${ab * h1} : ${ad}.`, `h₂ = ${num(h2)} cm.`] },
+          help: { words: `Aria e aceeași, oricare latură ai lua ca bază. Fiecare bază are înălțimea ei.`, life: `Poți măsura același covor pornind de la oricare latură. Suprafața lui rămâne aceeași.`, steps: [`Aria = ${ab} · ${h1} = ${ab * h1} cm².`, `Cu baza AD: aria = ${ad} · h₂.`, `h₂ = ${ab * h1} : ${ad}.`, `h₂ = ${num(h2)} cm.`] },
           explain: `<p>${calc(`aria = ${ab} · ${h1} = ${ab * h1} cm²`)}${calc(`h₂ = ${ab * h1} : ${ad} = ${num(h2)} cm`)}</p>`,
         };
       }
@@ -210,7 +210,7 @@ const quiz: QuestionGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: S, msg: 'Diagonala BD taie paralelogramul în două triunghiuri congruente.' },
-          { value: S / 4, msg: 'Un sfert are triunghiul AOB, cu O punctul de intersecție al diagonalelor. ABD e jumătate.' },
+          { value: S / 4, msg: 'Triunghiul AOB are un sfert din arie, cu O punctul de intersecție al diagonalelor. ABD are jumătate.' },
         ],
         explain: `<p>Diagonala <i>BD</i> împarte paralelogramul în două triunghiuri congruente: ${calc(`${S} : 2 = ${S / 2} cm²`)}</p>`,
       };

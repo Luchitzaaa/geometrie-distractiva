@@ -40,7 +40,7 @@ const feGradul: QuestionGen = {
       steps: [`Aduce termenii cu x în stânga: ${mm(`${lin(e.a + e.c, 0)} = ${lin(0, e.d - e.b)}`)}.`, 'Împarte la coeficientul lui x.', 'Scrie soluția.'],
       wrongIndex: 0,
       reasons: reasons(
-        `Când ${e.c}x trece în stânga își schimbă semnul: trebuie scăzut.`,
+        `Când x trece în stânga își schimbă semnul: trebuie scăzut.`,
         ['Nu poți muta termeni dintr-un membru în altul.', 'Poți, scăzând același termen din ambii membri.'],
         ['Termenii liberi nu se mută.', 'Se mută, cu semn schimbat.'],
       ),
@@ -120,9 +120,9 @@ const multiPr: QuestionGen = {
       type: 'multi',
       prompt: `<p>Într-o curte sunt găini și iepuri: ${cuNumar(heads, 'capete')} și ${cuNumar(legs, 'picioare')}.</p>`,
       parts: [
-        { label: 'a)', prompt: 'Câte picioare ar fi dacă toate ar fi găini?', answer: 2 * heads, unit: '', explain: `2 · ${heads}.`, mistakes: [{ value: 4 * heads, msg: 'O găină are două picioare.' }] },
-        { label: 'b)', prompt: 'Câți iepuri sunt?', answer: rabbits, unit: '', explain: `(${legs} − ${2 * heads}) : 2.`, mistakes: [chickens, legs - 2 * heads].filter((v) => v !== rabbits).map((value) => ({ value, msg: 'Fiecare iepure aduce două picioare în plus față de o găină.' })) },
-        { label: 'c)', prompt: 'Câte găini sunt?', answer: chickens, unit: '', explain: `${heads} − ${rabbits}.`, mistakes: [rabbits].filter((v) => v !== chickens).map((value) => ({ value, msg: 'Acesta este numărul de iepuri.' })) },
+        { label: 'a)', prompt: 'Câte picioare ar fi dacă toate ar fi găini?', answer: 2 * heads, unit: '', explain: `2 · ${heads} = ${2 * heads}.`, mistakes: [{ value: 4 * heads, msg: 'O găină are două picioare.' }] },
+        { label: 'b)', prompt: 'Câți iepuri sunt?', answer: rabbits, unit: '', explain: `(${legs} − ${2 * heads}) : 2 = ${rabbits}.`, mistakes: [chickens, legs - 2 * heads].filter((v) => v !== rabbits).map((value) => ({ value, msg: 'Fiecare iepure aduce două picioare în plus față de o găină.' })) },
+        { label: 'c)', prompt: 'Câte găini sunt?', answer: chickens, unit: '', explain: `${heads} − ${rabbits} = ${chickens}.`, mistakes: [rabbits].filter((v) => v !== chickens).map((value) => ({ value, msg: 'Acesta este numărul de iepuri.' })) },
       ],
     };
   },

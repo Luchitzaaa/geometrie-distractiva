@@ -19,7 +19,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     aliases: ['isoscel'],
     short: 'Un triunghi cu cel puțin două laturi egale. A treia latură se numește bază, iar unghiurile de la bază sunt egale.',
     long: 'Dacă AB = AC = 5 cm și BC = 8 cm, triunghiul e isoscel cu baza BC, iar ∢B = ∢C.',
-    why: 'Mediana din A împarte triunghiul în două triunghiuri cu trei laturi egale două câte două. Ele sunt congruente, deci ∢B = ∢C.',
+    why: 'Mediana din A împarte triunghiul în două triunghiuri care au laturile egale două câte două. Ele sunt congruente (LLL), deci ∢B = ∢C.',
     alt: 'Un acoperiș cu cele două pante la fel de lungi: stânga arată exact ca dreapta.',
     see: [at('triunghiul-isoscel')],
   },
@@ -67,7 +67,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     aliases: ['inaltime'],
     short: 'Segmentul dus dintr-un vârf perpendicular pe dreapta laturii opuse. Orice triunghi are trei înălțimi.',
     long: 'Dacă BC = 10 cm și înălțimea din A are 6 cm, aria triunghiului este 10 · 6 : 2 = 30 cm².',
-    alt: 'Agață o sfoară cu o greutate în vârful de sus, cu triunghiul așezat pe bază: drumul ei drept în jos, până la dreapta bazei, este înălțimea.',
+    alt: 'Așază triunghiul pe bază și atârnă din vârful de sus o sfoară cu o greutate. Sfoara coboară drept până la dreapta bazei: pe acolo trece înălțimea.',
     see: [at('ce-este-triunghiul'), at('aria-triunghiului')],
   },
   {
@@ -95,7 +95,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     short: 'Unghiul dintre o latură a triunghiului și prelungirea alteia. E egal cu suma celor două unghiuri care nu stau lângă el.',
     long: 'Dacă ∢A = 50° și ∢B = 60°, unghiul exterior din C are 50° + 60° = 110°.',
     why: 'Și unghiul exterior, și suma ∢A + ∢B înseamnă 180° minus ∢C.',
-    alt: 'Mergi pe o latură și, în colț, nu coti imediat: cât ar trebui să te răsucești ca să apuci pe latura următoare.',
+    alt: 'Mergi pe o latură până în colț. Cât trebuie să te răsucești ca s-o iei pe latura următoare, atât are unghiul exterior.',
     see: [at('suma-unghiurilor')],
   },
   {
@@ -114,7 +114,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     short: 'În triunghiul dreptunghic, pătratul ipotenuzei este egal cu suma pătratelor catetelor.',
     long: 'Cu catetele de 3 cm și 4 cm: 3² + 4² = 9 + 16 = 25, deci ipotenuza are 5 cm.',
     why: 'Patru triunghiuri la fel, așezate în două moduri într-un pătrat, lasă liber fie pătratul ipotenuzei, fie pătratele catetelor.',
-    alt: 'Desenează pe pătrățele câte un pătrat pe fiecare latură: cele două mici au împreună cât cel mare.',
+    alt: 'Desenează pe pătrățele un triunghi dreptunghic și câte un pătrat pe fiecare latură. Cele două pătrate mici au împreună aria celui mare.',
     see: [at('teorema-lui-pitagora')],
   },
   {
@@ -132,7 +132,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     aliases: ['LLL', 'latura latura latura'],
     short: 'Două triunghiuri sunt congruente dacă au cele trei laturi egale, două câte două.',
     long: 'Două triunghiuri cu laturile 5 cm, 6 cm și 7 cm sunt congruente, oricum ar fi așezate.',
-    alt: 'Din trei bețe date poți face un singur triunghi: nu se poate strâmba.',
+    alt: 'Cu trei bețe date poți face un singur triunghi. Nu ai cum să-l strâmbi.',
     see: [at('triunghiul-isoscel'), at('teorema-lui-pitagora')],
   },
 ];

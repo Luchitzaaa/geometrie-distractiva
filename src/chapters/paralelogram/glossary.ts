@@ -35,7 +35,7 @@ export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
     title: 'înălțimea paralelogramului',
     short: 'Distanța dintre două laturi opuse, măsurată perpendicular pe ele.',
     long: 'Dacă baza AB are 9 cm și înălțimea pe ea are 4 cm, aria este 9 · 4 = 36 cm².',
-    alt: 'Măsoară cât de sus este latura de sus față de cea de jos, drept, nu pe latura înclinată.',
+    alt: 'Măsori cât de sus e latura de sus față de cea de jos, pe verticală, nu de-a lungul laturii înclinate.',
     see: [at('aria-paralelogramului')],
   },
   {
@@ -45,7 +45,7 @@ export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
     short: 'Un patrulater cu toate cele patru unghiuri drepte. Este un paralelogram special.',
     long: 'Un dreptunghi cu laturile de 6 cm și 4 cm are perimetrul 20 cm și aria 24 cm².',
     why: 'Două laturi perpendiculare pe aceeași dreaptă sunt paralele, deci laturile opuse ale dreptunghiului sunt paralele.',
-    alt: 'Foaia de caiet, ușa, ecranul: toate colțurile sunt ca un colț de foaie.',
+    alt: 'Foaia de caiet, ușa, ecranul: toate au colțurile drepte.',
     see: [at('ce-este-paralelogramul'), at('dreptunghiul', 'dreptunghi-patrat')],
   },
   {

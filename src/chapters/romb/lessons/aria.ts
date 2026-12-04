@@ -67,7 +67,7 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['rect'], a),
         },
         {
-          text: 'În colțurile dreptunghiului rămân 4 triunghiuri, afară din romb.',
+          text: 'În colțurile dreptunghiului rămân 4 triunghiuri care nu fac parte din romb.',
           because: 'dreptunghiul este rombul plus aceste patru colțuri',
           focus: ['cTL', 'cTR', 'cBR', 'cBL'],
           apply: (s, a) => s.show(['cTL', 'cTR', 'cBR', 'cBL'], a),
@@ -136,7 +136,7 @@ const exercises: ExerciseGen[] = [
           { value: (d1 * d2) / 4, msg: 'Împarte doar la 2.' },
         ],
         hints: ['Aria rombului se poate calcula din diagonale.', 'aria = d₁ · d₂ : 2.', `${d1} · ${d2} : 2.`],
-        help: { words: `Aria rombului = d₁ · d₂ : 2. Diagonalele sunt perpendiculare.`, life: `Un zmeu cu două bețe încrucișate. Aria e jumătate din dreptunghiul bețelor.`, steps: [`Diagonalele sunt ${d1} cm și ${d2} cm.`, `Aria = d₁ · d₂ : 2.`, `${d1} · ${d2} : 2.`, `Aria este ${num(ariaRomb(d1, d2))} cm².`] },
+        help: { words: `Aria rombului = d₁ · d₂ : 2. Diagonalele sunt perpendiculare.`, life: `Un zmeu are două bețe prinse în cruce. Hârtia lui e jumătate din dreptunghiul cu laturile cât bețele.`, steps: [`Diagonalele sunt ${d1} cm și ${d2} cm.`, `Aria = d₁ · d₂ : 2.`, `${d1} · ${d2} : 2.`, `Aria este ${num(ariaRomb(d1, d2))} cm².`] },
         explain: `<p>${calc(`${d1} · ${d2} : 2 = ${num(ariaRomb(d1, d2))} cm²`)}</p>`,
       };
     },
@@ -157,7 +157,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * S, msg: 'Mai împarți la diagonala cunoscută.' },
         ],
         hints: ['aria = d₁ · d₂ : 2.', `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`],
-        help: { words: `Aria = d₁ · d₂ : 2. Cunoști aria și o diagonală.`, life: `Un zmeu cu un băț de ${d1} cm. Afli cât e celălalt băț.`, steps: [`${num(S)} = ${d1} · d₂ : 2.`, `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`, `Cealaltă diagonală are ${d2} cm.`] },
+        help: { words: `Aria = d₁ · d₂ : 2. Cunoști aria și o diagonală.`, life: `Știi câtă hârtie are un zmeu și cât are un băț. Afli lungimea celuilalt băț.`, steps: [`${num(S)} = ${d1} · d₂ : 2.`, `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`, `Cealaltă diagonală are ${d2} cm.`] },
         explain: `<p>${calc(`d₂ = 2 · ${num(S)} : ${d1} = ${d2} cm`)}</p>`,
       };
     },
@@ -184,7 +184,7 @@ const exercises: ExerciseGen[] = [
             `Aria din diagonale: ${2 * a} · ${2 * b} : 2 = ${S} cm².`,
             `h = ${S} : ${c}.`,
           ],
-          help: { words: `Rombul e paralelogram: aria = latura · înălțimea. Aria o afli din diagonale.`, life: `Un covor în formă de romb. Aceeași suprafață, dar măsurată în două feluri.`, steps: [`Aria din diagonale: ${2 * a} · ${2 * b} : 2 = ${S} cm².`, `Aria = latura · h, cu latura ${c} cm.`, `h = ${S} : ${c}.`, `Înălțimea are ${num(h)} cm.`] },
+          help: { words: `Rombul e paralelogram: aria = latura · înălțimea. Aria o afli din diagonale.`, life: `Suprafața unui covor în formă de romb se poate calcula în două feluri, cu același rezultat.`, steps: [`Aria din diagonale: ${2 * a} · ${2 * b} : 2 = ${S} cm².`, `Aria = latura · h, cu latura ${c} cm.`, `h = ${S} : ${c}.`, `Înălțimea are ${num(h)} cm.`] },
           explain: `<p>${calc(`aria = ${2 * a} · ${2 * b} : 2 = ${S} cm²`)}${calc(`h = ${S} : ${c} = ${num(h)} cm`)}</p>`,
         };
       }
@@ -221,7 +221,7 @@ const quiz: QuestionGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: (l * h) / 2, msg: 'Cu latura și înălțimea nu se împarte la 2 (rombul e paralelogram).' },
-          { value: l * l, msg: 'l² e aria pătratului. Rombul are nevoie de înălțime.' },
+          { value: l * l, msg: 'l² e aria pătratului. La romb ai nevoie de înălțime.' },
         ],
         explain: `<p>${calc(`${l} · ${h} = ${l * h} cm²`)}</p>`,
       };
@@ -236,7 +236,7 @@ const quiz: QuestionGen[] = [
         { text: 'romb și pătrat', correct: true },
         { text: 'orice paralelogram', why: 'Formula cere diagonale perpendiculare. La un paralelogram oarecare nu sunt.' },
         { text: 'doar pătrat', why: 'Merge la orice romb; pătratul e doar un caz particular.' },
-        { text: 'dreptunghi', why: 'Diagonalele dreptunghiului nu sunt perpendiculare (decât la pătrat).' },
+        { text: 'dreptunghi', why: 'Diagonalele dreptunghiului sunt perpendiculare doar la pătrat.' },
       ],
       explain: 'Formula vine din faptul că diagonalele sunt perpendiculare, ca la romb și la pătrat.',
     }),

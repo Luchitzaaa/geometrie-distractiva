@@ -206,7 +206,7 @@ const exercises: ExerciseGen[] = [
                 { value: AB, msg: 'AB e jumătate din BC, nu egală cu ea.' },
               ],
         hints: ['Cât are ∢C? Unghiurile ascuțite au împreună 90°.', '∢C = 30°. Cateta opusă lui ∢C este AB.', 'Cateta opusă unghiului de 30° e jumătate din ipotenuză.'],
-        help: { words: `Într-un triunghi dreptunghic, cateta opusă unghiului de 30° e jumătate din ipotenuză. Mai întâi afli ∢C.`, life: `O scară înclinată cu 30° față de pământ. Înălțimea ei e jumătate din lungimea scării.`, steps: [`∢C = 90° − 60° = 30°. AB e opusă lui ∢C.`, `AB = BC : 2.`, `${ask === 'AB' ? `AB = ${BC} : 2.` : `BC = 2 · ${AB}.`}`, `${ask === 'AB' ? `AB = ${AB} cm.` : `BC = ${BC} cm.`}`] },
+        help: { words: `Într-un triunghi dreptunghic, cateta opusă unghiului de 30° e jumătate din ipotenuză. Mai întâi afli ∢C.`, life: `O scară face 30° cu pământul. Vârful ei ajunge la o înălțime egală cu jumătate din lungimea scării.`, steps: [`∢C = 90° − 60° = 30°. AB e opusă lui ∢C.`, `AB = BC : 2.`, `${ask === 'AB' ? `AB = ${BC} : 2.` : `BC = 2 · ${AB}.`}`, `${ask === 'AB' ? `AB = ${AB} cm.` : `BC = ${BC} cm.`}`] },
         explain: `<p>∢<i>C</i> = 90° − 60° = 30°, iar <i>AB</i> e opusă lui ∢<i>C</i>, deci ${calc(`AB = BC : 2`)} ${ask === 'AB' ? calc(`AB = ${BC} : 2 = ${AB} cm`) : calc(`BC = 2 · ${AB} = ${BC} cm`)}</p>`,
       };
     },
@@ -297,7 +297,7 @@ export const dreptunghicLesson: LessonDef = {
   formula: 'AM = BC : 2',
   margin: {
     statement: 'Deci M e la aceeași distanță de A, B și C.',
-    explore: 'Cât ai trage, AM rămâne exact jumătate din BC.',
+    explore: 'Oricât ai trage, AM rămâne exact jumătate din BC.',
     pitfalls: 'Cateta opusă lui 30°, nu cea alăturată.',
   },
   explore: {

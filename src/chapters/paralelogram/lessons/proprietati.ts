@@ -76,7 +76,7 @@ const proof: ProofDef = {
           },
         },
         {
-          text: 'Din congruență: <b><i>AB</i> = <i>CD</i></b>, <b><i>BC</i> = <i>AD</i></b> și <b>∢<i>B</i> = ∢<i>D</i></b>. Iar ∢<i>A</i> = ∢<i>C</i>, pentru că fiecare e suma câte unui unghi roșu și unui unghi dublu.',
+          text: 'Din congruență: <b><i>AB</i> = <i>CD</i></b>, <b><i>BC</i> = <i>AD</i></b> și <b>∢<i>B</i> = ∢<i>D</i></b>. Iar ∢<i>A</i> = ∢<i>C</i>, pentru că fiecare e suma dintre un unghi roșu și un unghi marcat cu arc dublu.',
           because: 'laturile și unghiurile corespondente din triunghiuri congruente sunt egale; iar <i>A</i> și <i>C</i> sunt sume de unghiuri egale două câte două: ∢<i>A</i> = ∢<i>BAC</i> + ∢<i>CAD</i>, ∢<i>C</i> = ∢<i>DCA</i> + ∢<i>ACB</i>',
           focus: ['tAB', 'tCD', 'tAD', 'tBC', 'aB', 'aD'],
           apply: (s, a) => s.show(['tAB', 'tCD', 'tAD', 'tBC', 'aB', 'aD'], a),
@@ -127,7 +127,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - a, msg: 'Suma lor e 180°, nu 90°.' },
         ],
         hints: ['∢A și ∢B sunt la capetele laturii AB.', 'AD ∥ BC, iar AB e secantă: ∢A și ∢B sunt interne de aceeași parte, deci suplementare.', `∢B = 180° − ${a}°.`],
-        help: { words: `În paralelogram, AD ∥ BC. Unghiurile ∢A și ∢B de aceeași parte fac 180°.`, life: `Două șine paralele tăiate de o a treia. Unghiurile de aceeași parte completează 180°.`, steps: [`AB e secanta dreptelor AD și BC.`, `∢A + ∢B = 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${180 - a}°.`] },
+        help: { words: `În paralelogram, AD ∥ BC. ∢A și ∢B sunt de aceeași parte a secantei AB, deci fac împreună 180°.`, life: `O linie dreaptă traversează două șine paralele. Unghiurile de aceeași parte a ei fac împreună 180°.`, steps: [`AB e secanta dreptelor AD și BC.`, `∢A + ∢B = 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${180 - a}°.`] },
         explain: `<p>${calc(`∢B = 180° − ${a}° = ${180 - a}°`)}</p>`,
       };
     },
@@ -148,7 +148,7 @@ const exercises: ExerciseGen[] = [
           { value: a * b, msg: 'Perimetrul e suma laturilor, nu produsul lor.' },
         ],
         hints: ['Laturile opuse ale paralelogramului sunt egale.', `CD = ${a} cm și AD = ${b} cm.`, `P = ${a} + ${b} + ${a} + ${b}.`],
-        help: { words: `Laturile opuse ale paralelogramului sunt egale. Perimetrul e suma tuturor laturilor.`, life: `Un gard în jurul unui teren. Laturile opuse au aceeași lungime.`, steps: [`CD = ${a} cm și AD = ${b} cm.`, `P = ${a} + ${b} + ${a} + ${b}.`, `P = 2 · (${a} + ${b}).`, `P = ${perimetruPar(a, b)} cm.`] },
+        help: { words: `Laturile opuse ale paralelogramului sunt egale. Perimetrul e suma tuturor laturilor.`, life: `Pui gard în jurul unui teren în formă de paralelogram. Laturile opuse au aceeași lungime.`, steps: [`CD = ${a} cm și AD = ${b} cm.`, `P = ${a} + ${b} + ${a} + ${b}.`, `P = 2 · (${a} + ${b}).`, `P = ${perimetruPar(a, b)} cm.`] },
         explain: `<p>${calc(`P = 2 · (${a} + ${b}) = ${perimetruPar(a, b)} cm`)}</p>`,
       };
     },
@@ -171,7 +171,7 @@ const exercises: ExerciseGen[] = [
           { value: P / 2, msg: 'Acesta e semiperimetrul. Mai scazi latura cunoscută.' },
         ],
         hints: ['Paralelogramul are două laturi de câte ' + a + ' cm și două laturi necunoscute, egale.', `Semiperimetrul: ${P} : 2 = ${P / 2} cm = ${a} + latura necunoscută.`, `${P / 2} − ${a}.`],
-        help: { words: `Laturile opuse sunt egale. Perimetrul are două laturi de fiecare fel.`, life: `Un gard în jurul unui teren. Știi gardul întreg și o latură.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = ${a} + latura căutată.`, `${P / 2} − ${a}.`, `Latura are ${b} cm.`] },
+        help: { words: `Laturile opuse sunt egale, deci în perimetru fiecare lungime apare de două ori.`, life: `Știi cât are tot gardul din jurul unui teren și cât are o latură. Cauți latura vecină.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = ${a} + latura căutată.`, `${P / 2} − ${a}.`, `Latura are ${b} cm.`] },
         explain: `<p>${calc(`${P} : 2 = ${P / 2}`)}${calc(`${P / 2} − ${a} = ${b} cm`)}</p>`,
       };
     },
@@ -249,14 +249,11 @@ export const proprietatiLesson: LessonDef = {
   kind: 'full',
   scope: 'orice paralelogram',
   statement: `
-    <p>În orice paralelogram:</p>
-    <p>– <b>laturile opuse sunt egale</b>: <i>AB</i> = <i>CD</i>, <i>AD</i> = <i>BC</i>;</p>
-    <p>– <b>unghiurile opuse sunt egale</b>: ∢<i>A</i> = ∢<i>C</i>, ∢<i>B</i> = ∢<i>D</i>;</p>
-    <p>– <b>unghiurile alăturate unei laturi sunt suplementare</b>: ∢<i>A</i> + ∢<i>B</i> = 180°.</p>`,
+    <p>În orice paralelogram, <b>laturile opuse sunt egale</b> (<i>AB</i> = <i>CD</i>, <i>AD</i> = <i>BC</i>), <b>unghiurile opuse sunt egale</b> (∢<i>A</i> = ∢<i>C</i>, ∢<i>B</i> = ∢<i>D</i>), iar <b>unghiurile alăturate unei laturi sunt suplementare</b> (∢<i>A</i> + ∢<i>B</i> = 180°).</p>`,
   formula: 'AB = CD, AD = BC<br>∢A = ∢C, ∢A + ∢B = 180°',
   margin: {
     statement: 'Perimetrul: P = 2 · (AB + AD).',
-    explore: 'Unghiurile roșii sunt mereu egale între ele; la fel cele duble.',
+    explore: 'Unghiurile roșii sunt mereu egale între ele, la fel și cele marcate cu arc dublu.',
     pitfalls: 'Opuse = egale. Alăturate = suplementare.',
   },
   explore: {

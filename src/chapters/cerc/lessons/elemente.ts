@@ -30,7 +30,7 @@ const proof: ProofDef = {
       concluzie: '{ang:AOB} ≡ {ang:COD} și ⌒{arc:AB} ≡ ⌒{arc:CD} (arcele mici).',
       pasi: [
         '[{seg:OA}] ≡ [{seg:OB}] ≡ [{seg:OC}] ≡ [{seg:OD}] (raze ale aceluiași cerc).',
-        'Dacă [{seg:AB}] este diametru, atunci {seg:AB} = 2r. Cum {seg:CD} = {seg:AB}, și [{seg:CD}] este diametru. Ambele unghiuri la centru au 180°, iar arcele sunt semicercuri. Gata.',
+        'Dacă [{seg:AB}] este diametru, atunci {seg:AB} = 2r. Cum {seg:CD} = {seg:AB}, și [{seg:CD}] este diametru. Ambele unghiuri la centru au 180°, iar arcele sunt semicercuri, deci concluzia e adevărată.',
         'Dacă [{seg:AB}] nu este diametru, atunci {pt:O} ∉ {seg:AB}, iar {tri:AOB} și {tri:COD} există ({pt:O} ∉ {seg:CD}, pentru că {seg:CD} = {seg:AB} < 2r).',
         'În {tri:AOB} și {tri:COD}: [{seg:OA}] ≡ [{seg:OC}], [{seg:OB}] ≡ [{seg:OD}], [{seg:AB}] ≡ [{seg:CD}] (ipoteză). Rezultă {tri:AOB} ≡ {tri:COD} (L.L.L.).',
         'Din congruență, {ang:AOB} ≡ {ang:COD} (sunt unghiurile opuse laturilor congruente [{seg:AB}] și [{seg:CD}]).',
@@ -80,7 +80,7 @@ const proof: ProofDef = {
         },
         {
           text: 'Triunghiurile {tri:AOB} și {tri:COD} au câte trei laturi egale: {seg:OA} = {seg:OC}, {seg:OB} = {seg:OD}, {seg:AB} = {seg:CD}. Deci {tri:AOB} ≡ {tri:COD} (cazul LLL).',
-          because: 'trei laturi egale, câte una din fiecare, înseamnă triunghiuri congruente (cazul LLL)',
+          because: 'trei perechi de laturi egale înseamnă triunghiuri congruente (cazul LLL)',
           focus: ['OA', 'OB', 'OC', 'OD', 'AB', 'CD'],
           apply: (s, an) => s.show(['f1', 'f2'], an),
         },
@@ -161,7 +161,7 @@ const exercises: ExerciseGen[] = [
         answer: arcMare(u),
         unit: '°',
         mistakes: [
-          { value: u, msg: `${u}° e arcul mic. Arcul mare e restul cercului.` },
+          { value: u, msg: `Arcul mic are ${u}°. Arcul mare e restul cercului.` },
           { value: 180 - u, msg: 'Tot cercul are 360°, nu 180°.' },
         ],
         help: { words: `A și B împart cercul în două arce. Unul e mic, unul e mare. Unghiul la centru AOB are tot atâtea grade cât arcul mic. Cerem arcul mare, adică restul cercului.`, life: `Tai o pizza în două bucăți. Felia mică are ${u}°, cât unghiul din centru. Cealaltă bucată e tot restul pizzei.`, steps: [`Tot cercul are 360°.`, `Arcul mic AB are ${u}°, ca unghiul la centru.`, `Arcul mare e restul cercului: 360° − ${u}°.`, `360° − ${u}° = ${360 - u}°. Arcul mare AB are ${360 - u}°.`] },
@@ -220,9 +220,9 @@ const exercises: ExerciseGen[] = [
         unit: '°',
         mistakes: [
           { value: (180 / (p + q + s)) * s, msg: 'Tot cercul are 360°, nu 180°.' },
-          { value: part, msg: `${part}° e o singură parte.` },
+          { value: part, msg: `O singură parte are ${part}°.` },
         ],
-        help: { words: `Raportul ${p} : ${q} : ${s} arată câte părți egale are fiecare arc. O parte are aceeași măsură la toate arcele. Cerem arcul cu cele mai multe părți.`, life: `Pizza are ${p + q + s} felii egale. Un copil ia ${p} felii, altul ${q}, altul ${s}. Cine are cele mai multe felii, are cel mai mare arc.`, steps: [`Adunăm părțile: ${p} + ${q} + ${s} = ${p + q + s}.`, `Cele ${p + q + s} părți umplu tot cercul: 360°.`, `O parte are 360° : ${p + q + s} = ${part}°.`, `Cel mai mare arc are ${s} părți.`, `${s} · ${part}° = ${s * part}°.`] },
+        help: { words: `Raportul ${p} : ${q} : ${s} arată câte părți egale are fiecare arc. O parte are aceeași măsură la toate arcele. Cerem arcul cu cele mai multe părți.`, life: `Pizza are ${p + q + s} felii egale. Un copil ia o felie, altul ${q}, altul ${s}. Cel cu cele mai multe felii are cel mai mare arc.`, steps: [`Adunăm părțile: ${p} + ${q} + ${s} = ${p + q + s}.`, `Cele ${p + q + s} părți umplu tot cercul: 360°.`, `O parte are 360° : ${p + q + s} = ${part}°.`, `Cel mai mare arc are ${s} părți.`, `${s} · ${part}° = ${s * part}°.`] },
         hints: [`Arcele au ${p}, ${q} și ${s} părți egale.`, `În total ${p + q + s} părți = 360°.`, `O parte = ${part}°; cel mai mare arc are ${s} părți.`],
         explain: `<p>${calc(`360° : ${p + q + s} = ${part}°`)}${calc(`${s} · ${part}° = ${s * part}°`)}</p>`,
       };
@@ -242,7 +242,7 @@ const quiz: QuestionGen[] = [
         answer: u,
         unit: '°',
         mistakes: [
-          { value: u / 2, msg: 'Jumătate din arc e unghiul înscris. Unghiul la centru e cât arcul.' },
+          { value: u / 2, msg: 'Unghiul înscris are jumătate din arc. Unghiul la centru e cât arcul.' },
           { value: 360 - u, msg: 'Acesta e arcul mare.' },
         ],
         explain: `<p>Unghiul la centru are aceeași măsură ca arcul: ${u}°.</p>`,

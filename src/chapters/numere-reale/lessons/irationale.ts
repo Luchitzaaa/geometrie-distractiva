@@ -131,7 +131,7 @@ export const irationaleLesson: LessonDef = {
         let n = rng.int(40, 200);
         while (Number.isInteger(Math.sqrt(n))) n++;
         const lo = Math.floor(Math.sqrt(n));
-        return { ...number(`<p>${mm(`√${n}`)} este între două numere naturale consecutive. Care este cel mai mare dintre ele?</p>`, lo + 1, `<p>${lo}² = ${lo * lo} &lt; ${n} &lt; ${(lo + 1) ** 2}.</p>`, [[lo, 'Acesta este cel mai mic dintre cele două.']]), hints: ['Caută pătratele perfecte din jurul numărului.', `${lo}² = ${lo * lo}.`, `Următorul pătrat este ${(lo + 1) ** 2}.`], help: { words: `Caută pătratele perfecte între care se află ${n}. Radicalul e între rădăcinile lor.`, life: `Un teren pătrat are aria ${n} m². Latura lui e între ${lo} și ${lo + 1} metri.`, steps: [`${lo}² = ${lo * lo} și ${lo + 1}² = ${(lo + 1) ** 2}.`, `${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, `Deci ${lo} < √${n} < ${lo + 1}.`, `Cel mai mare număr este ${lo + 1}.`] } };
+        return { ...number(`<p>${mm(`√${n}`)} este între două numere naturale consecutive. Care este cel mai mare dintre ele?</p>`, lo + 1, `<p>${lo}² = ${lo * lo} &lt; ${n} &lt; ${(lo + 1) ** 2} = ${lo + 1}², deci √${n} e între ${lo} și ${lo + 1}. Cel mai mare este ${lo + 1}.</p>`, [[lo, 'Acesta este cel mai mic dintre cele două.']]), hints: ['Caută pătratele perfecte din jurul numărului.', `${lo}² = ${lo * lo}.`, `Următorul pătrat este ${(lo + 1) ** 2}.`], help: { words: `Caută pătratele perfecte între care se află ${n}. Radicalul e între rădăcinile lor.`, life: `Un teren pătrat are aria ${n} m². Latura lui e între ${lo} și ${lo + 1} metri.`, steps: [`${lo}² = ${lo * lo} și ${lo + 1}² = ${(lo + 1) ** 2}.`, `${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, `Deci ${lo} < √${n} < ${lo + 1}.`, `Cel mai mare număr este ${lo + 1}.`] } };
       },
     },
     {
@@ -139,7 +139,7 @@ export const irationaleLesson: LessonDef = {
       make(rng) {
         const n = rng.pick([2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14, 15, 17, 20, 30, 40, 50]);
         const v = lowerRoot(n, 1);
-        return { ...number(`<p>Scrie aproximarea prin lipsă, cu o zecimală, a lui ${mm(`√${n}`)}.</p>`, v, `<p>${num(v)}² = ${num(v * v)} &lt; ${n} &lt; ${num((v + 0.1) ** 2)}.</p>`, [[Math.round((v + 0.1) * 10) / 10, 'Aceasta este aproximarea prin adaos.']]), hints: [`Între ce numere naturale este √${n}?`, `Încearcă pătratele zecimilor din acel interval.`, `Alege cea mai mare zecime cu pătratul mai mic decât ${n}.`], help: { words: `Aproximarea prin lipsă e puțin mai mică decât radicalul. O cauți cu o zecimală.`, life: `Măsori o latură cu rigla, în zecimi de metru. Te oprești sub valoarea exactă.`, steps: [`Căutăm o zecimală cu pătratul sub ${n}.`, `${num(v)}² = ${num(v * v)}, sub ${n}.`, `Zecimala următoare are pătratul peste ${n}.`, `Aproximarea prin lipsă este ${num(v)}.`] } };
+        return { ...number(`<p>Scrie aproximarea prin lipsă, cu o zecimală, a lui ${mm(`√${n}`)}.</p>`, v, `<p>${num(v)}² = ${num(v * v)} &lt; ${n} &lt; ${num((v + 0.1) ** 2)} = ${num(Math.round((v + 0.1) * 10) / 10)}², deci aproximarea prin lipsă este ${num(v)}.</p>`, [[Math.round((v + 0.1) * 10) / 10, 'Aceasta este aproximarea prin adaos.']]), hints: [`Între ce numere naturale este √${n}?`, `Încearcă pătratele zecimilor din acel interval.`, `Alege cea mai mare zecime cu pătratul mai mic decât ${n}.`], help: { words: `Aproximarea prin lipsă e puțin mai mică decât radicalul. O cauți cu o zecimală.`, life: `Măsori o latură cu rigla, în zecimi de metru. Te oprești sub valoarea exactă.`, steps: [`Căutăm o zecimală cu pătratul sub ${n}.`, `${num(v)}² = ${num(v * v)}, sub ${n}.`, `Zecimala următoare are pătratul peste ${n}.`, `Aproximarea prin lipsă este ${num(v)}.`] } };
       },
     },
     {
@@ -154,7 +154,7 @@ export const irationaleLesson: LessonDef = {
   quiz: [
     { id: 'ir-q-care', make: (rng) => { const p = rng.pick(SQUAREFREE); const k = rng.pick([2, 3, 4, 5, 6, 8, 9]); return choice('<p>Care număr este irațional?</p>', mm(`√${p}`), [[mm(`√${k * k}`), `√${k * k} = ${k}, număr natural.`], [mm(`${k}/7`), 'O fracție de numere întregi este rațională.'], [mm(`0,${k}`), 'Un număr cu zecimale finite se scrie ca fracție.']], `${p} nu este pătrat perfect, deci √${p} este irațional.`); } },
     { id: 'ir-q-multime', make: (rng) => { const k = rng.int(2, 20); return choice(`<p>Care este cea mai mică mulțime, dintre ℕ, ℤ, ℚ, ℝ, care conține numărul ${mm(`−√${k * k}`)}?</p>`, 'ℤ', [['ℕ', 'Numărul este negativ, deci nu e natural.'], ['ℚ', 'Este și rațional, dar există o mulțime mai mică ce îl conține.'], ['ℝ', 'Este și real, dar există o mulțime mai mică ce îl conține.']], `−√${k * k} = −${k}, un număr întreg.`); } },
-    { id: 'ir-q-intre', make: (rng) => { const n = rng.pick(nums); return number(`<p>Partea întreagă a lui ${mm(`√${n}`)}, adică cel mai mare număr natural mai mic decât el, este:</p>`, Math.floor(Math.sqrt(n)), `<p>Compară ${n} cu pătratele perfecte.</p>`, [[Math.ceil(Math.sqrt(n)), 'Acela este deja mai mare decât radicalul.']]); } },
+    { id: 'ir-q-intre', make: (rng) => { const n = rng.pick(nums); return number(`<p>Partea întreagă a lui ${mm(`√${n}`)}, adică cel mai mare număr natural mai mic decât el, este:</p>`, Math.floor(Math.sqrt(n)), `<p>${Math.floor(Math.sqrt(n))}² = ${Math.floor(Math.sqrt(n)) ** 2} &lt; ${n} &lt; ${Math.ceil(Math.sqrt(n)) ** 2} = ${Math.ceil(Math.sqrt(n))}², deci partea întreagă este ${Math.floor(Math.sqrt(n))}.</p>`, [[Math.ceil(Math.sqrt(n)), 'Acela este deja mai mare decât radicalul.']]); } },
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'radical-din-patrat-perfect', why: ': pătratele perfecte sunt reperele.' }],
@@ -226,7 +226,7 @@ export const comparareLesson: LessonDef = {
       concluzie: `x√m < y√n ⟺ x²m < y²n.`,
       pasi: [
         `(x√m)² = x²m și (y√n)² = y²n, iar x√m, y√n > 0.`,
-        `Lema din lecția 2 (x < y ⟺ x² < y² la numere ≥ 0) dă x√m < y√n ⟺ x²m < y²n.`,
+        `Lema din lecția „Estimarea radicalului” (x < y ⟺ x² < y² la numere ≥ 0) dă x√m < y√n ⟺ x²m < y²n.`,
         `−u < −v ⟺ v < u (se adună u + v la ambii membri). ∎`,
       ],
     },
@@ -275,7 +275,7 @@ export const comparareLesson: LessonDef = {
       make(rng) {
         const k = rng.int(3, 9);
         const n = rng.int(k * k + 1, (k + 1) ** 2 - 1);
-        return { ...number(`<p>Care este cel mai mic număr întreg mai mare decât ${mm(`−√${n}`)}?</p>`, k, `<p>${mm(`−${k + 1} < −√${n} < −${k}`)}, deci răspunsul este −${k}. Scrie doar valoarea fără semn: ${k}.</p>`, [[k + 1, 'Atunci numărul ar fi mai mic decât −√n, nu mai mare.']]), prompt: `<p>Numărul ${mm(`−√${n}`)} este între −${k + 1} și un alt întreg <i>−m</i>. Cât este <i>m</i>?</p>`, hints: ['Compară întâi √n cu pătratele perfecte.', `${k} < √${n} < ${k + 1}.`, 'Pune minus la toate și întoarce semnele.'], help: { words: `Mai întâi compari √${n} cu pătratele perfecte. Apoi pui minus.`, life: `Pe o axă, −√${n} e la stânga lui zero. Mai spre stânga înseamnă mai mic.`, steps: [`${k} < √${n} < ${k + 1}.`, `Cu minus: −${k + 1} < −√${n} < −${k}.`, `Deci m este numărul de lângă minus.`, `m = ${k}.`] } };
+        return { ...number(`<p>Care este cel mai mic număr întreg mai mare decât ${mm(`−√${n}`)}?</p>`, k, `<p>${mm(`−${k + 1} < −√${n} < −${k}`)}, deci −m = −${k}, adică m = ${k}.</p>`, [[k + 1, 'Atunci numărul ar fi mai mic decât −√n, nu mai mare.']]), prompt: `<p>Numărul ${mm(`−√${n}`)} este între −${k + 1} și un alt întreg <i>−m</i>. Cât este <i>m</i>?</p>`, hints: ['Compară întâi √n cu pătratele perfecte.', `${k} < √${n} < ${k + 1}.`, 'Pune minus la toate și întoarce semnele.'], help: { words: `Mai întâi compari √${n} cu pătratele perfecte. Apoi pui minus.`, life: `Pe o axă, −√${n} e la stânga lui zero. Mai spre stânga înseamnă mai mic.`, steps: [`${k} < √${n} < ${k + 1}.`, `Cu minus: −${k + 1} < −√${n} < −${k}.`, `Deci −m = −${k}.`, `m = ${k}.`] } };
       },
     },
   ],

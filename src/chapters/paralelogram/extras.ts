@@ -123,7 +123,7 @@ export const PARALELOGRAM_EXTRAS: Record<string, Extra> = {
     ],
     proofWhy: [
       'Avem nevoie de o distanță măsurată drept între laturile paralele.',
-      'Triunghiul tăiat are un unghi drept, util pentru dreptunghi.',
+      'Triunghiul tăiat are un unghi drept, care va deveni colț al dreptunghiului.',
       'Mutarea nu schimbă aria și umple exact partea care lipsea.',
       'Pentru dreptunghi știm formula: lungime ori lățime.',
       'Dreptunghiul și paralelogramul au aceeași arie.',

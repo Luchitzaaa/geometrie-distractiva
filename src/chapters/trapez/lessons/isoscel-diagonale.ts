@@ -134,7 +134,7 @@ const exercises: ExerciseGen[] = [
           'BC = AD, pentru că trapezul e isoscel.',
           `BD = AC = ${n(t.d)} cm, diagonalele fiind egale.`,
         ],
-        help: { words: `Trapezul isoscel are laturile neparalele egale și diagonalele egale.`, life: `O poartă simetrică. Ambele părți sunt la fel, deci și diagonalele.`, steps: [`BC = AD = ${n(t.l)} cm.`, `BD = AC = ${n(t.d)} cm.`, `P = BC + CD + BD = ${n(t.l)} + ${n(t.b)} + ${n(t.d)}.`, `Perimetrul este ${n(P)} cm.`] },
+        help: { words: `Trapezul isoscel are laturile neparalele egale și diagonalele egale.`, life: `O poartă în formă de trapez isoscel e simetrică, deci are diagonalele egale.`, steps: [`BC = AD = ${n(t.l)} cm.`, `BD = AC = ${n(t.d)} cm.`, `P = BC + CD + BD = ${n(t.l)} + ${n(t.b)} + ${n(t.d)}.`, `Perimetrul este ${n(P)} cm.`] },
         explain: `<p>${calc(`BC + CD + BD = ${n(t.l)} + ${n(t.b)} + ${n(t.d)} = ${n(P)} cm`)}</p>`,
       };
     },
@@ -174,7 +174,7 @@ const exercises: ExerciseGen[] = [
           `AD = BC = ${n(t.l)}, deci BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)}.`,
           'Iar AC = BD, la trapezul isoscel.',
         ],
-        help: { words: `Trapezul isoscel are diagonalele egale: AC = BD. Aflăm întâi BD.`, life: `O poartă simetrică. Ambele diagonale sunt la fel de lungi.`, steps: [`AD = BC = ${n(t.l)} cm.`, `BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)}.`, `BD = ${n(t.d)} cm.`, `AC = BD = ${n(t.d)} cm.`] },
+        help: { words: `Trapezul isoscel are diagonalele egale: AC = BD. Aflăm întâi BD.`, life: `O poartă în formă de trapez isoscel e simetrică, deci diagonalele ei sunt la fel de lungi.`, steps: [`AD = BC = ${n(t.l)} cm.`, `BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)}.`, `BD = ${n(t.d)} cm.`, `AC = BD = ${n(t.d)} cm.`] },
         explain: `<p>${calc(`BD = ${n(PABD)} − ${n(t.B)} − ${n(t.l)} = ${n(t.d)} cm`)}${calc(`AC = BD = ${n(t.d)} cm`)}</p>`,
       };
     },
@@ -225,7 +225,7 @@ export const isoDiagQuiz: QuestionGen[] = [
         answer: t.d,
         unit: 'cm',
         mistakes: [{ value: t.l, msg: 'Asta e latura neparalelă. Diagonala e egală cu cealaltă diagonală, nu cu o latură.' }],
-        explain: '<p>La trapezul isoscel diagonalele sunt egale. Latura neparalelă e o dată în plus.</p>',
+        explain: `<p>La trapezul isoscel diagonalele sunt egale: BD = AC = ${n(t.d)} cm. Latura neparalelă e o dată în plus.</p>`,
       };
     },
   },
@@ -251,10 +251,10 @@ export const isoDiagonale: LessonDef = {
   short: 'AC = BD',
   kind: 'full',
   scope: 'doar la trapezul isoscel',
-  statement: `${ISO_DEF}<p>Într-un trapez isoscel, <b>diagonalele sunt egale</b>. Se scrie și <i>AC</i> ≅ <i>BD</i> („congruente”).</p>`,
+  statement: `${ISO_DEF}<p>Într-un trapez isoscel, <b>diagonalele sunt egale</b>. Se scrie și <i>AC</i> ≡ <i>BD</i> („congruente”).</p>`,
   formula: 'AC = BD<small>numai dacă AD = BC</small>',
   margin: {
-    statement: '≅ se citește „congruent”: au aceeași lungime.',
+    statement: '≡ se citește „congruent”: segmentele au aceeași lungime.',
     explore: 'La „oarecare”, diagonalele au aproape mereu lungimi diferite.',
     proof: 'Aceeași idee ca la lecția 5: triunghiuri care se suprapun prin răsturnare.',
   },
@@ -298,7 +298,7 @@ export const isoDiagonale: LessonDef = {
     },
     {
       wrong: 'Diagonalele se taie în O și AC = 8 cm, deci AO = OC = 4 cm.',
-      why: 'Diagonalele care se taie la mijloc sunt la paralelogram. La trapez, O e mai aproape de baza mică.',
+      why: 'Diagonalele se înjumătățesc la paralelogram. La trapez, O e mai aproape de baza mică.',
       right: 'AO și OC sunt diferite. La trapezul isoscel avem AO = BO și OC = OD.',
     },
     {

@@ -26,7 +26,7 @@ export const DREPTUNGHI_EXTRAS: Record<string, Extra> = {
       'Am arătat ce spune enunțul: toate cele patru unghiuri sunt drepte.',
     ],
     exampleWhy: [
-      'Un singur unghi drept într-un paralelogram le aduce și pe celelalte trei.',
+      'Într-un paralelogram, dacă un unghi e drept, sunt drepte și celelalte trei.',
       'Laturile opuse ale paralelogramului sunt egale.',
       'Un dreptunghi cu toate laturile egale se numește pătrat.',
       'Pătratul are patru laturi egale.',
@@ -52,7 +52,7 @@ export const DREPTUNGHI_EXTRAS: Record<string, Extra> = {
       'Jumătățile a două segmente egale sunt și ele egale.',
     ],
     exampleWhy: [
-      'La arie înmulțim laturile, la perimetru le adunăm de câte două ori.',
+      'La arie înmulțim laturile, iar la perimetru adunăm fiecare latură de două ori.',
       'Diagonala este ipotenuza triunghiului ABC.',
       'Diagonalele egale au și jumătăți egale.',
     ],

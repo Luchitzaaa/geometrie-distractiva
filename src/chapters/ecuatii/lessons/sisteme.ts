@@ -6,6 +6,8 @@ import { g } from '../../../core/glossary';
 import { mm, calc, choice, expr, slider, visual, linesProof } from '../../numere-reale/kit';
 import { lin, system, sysHtml, type Sys } from '../generators';
 
+const sgn = (v: number) => (v < 0 ? `−${-v}` : `${v}`);
+
 const withMeta = (p: ProofDef, extra: Partial<ProofDef>): ProofDef => ({ ...p, ...extra });
 
 /** Verifică o pereche în ambele ecuații (pentru desen și teste). */
@@ -52,7 +54,7 @@ function sysExercise(id: string, shape: 'substitution' | 'reduction' | 'general'
           `<p>În soluția sistemului ${sysHtml(s, mm)} cât este ${label}?</p>`,
           of,
           `${value}`,
-          `<p>Soluția este (<i>x</i>; <i>y</i>) = (${s.x}; ${s.y}).</p>`,
+          `<p>Soluția este (<i>x</i>; <i>y</i>) = (${s.x}; ${s.y}), deci ${label} = ${value}.</p>`,
           ask === 'sum' || other === value ? [] : [[`${other}`, 'Aceasta este cealaltă necunoscută.']],
           'any',
         ),
@@ -113,7 +115,7 @@ export const substitutieLesson: LessonDef = {
   academic: [
     {
       title: 'Metoda substituției',
-      teorema: `Sistemul {y = f(x); E(x, y) = 0} este echivalent cu {y = f(x); E(x, f(x)) = 0}.`,
+      teorema: `Dacă scoatem y dintr-o ecuație și îl înlocuim în cealaltă, noul sistem are exact aceleași soluții.`,
       ipoteza: `(x₀; y₀) verifică ${mm('2x + y = 11')} și ${mm('3x − 2y = 6')}.`,
       concluzie: `y₀ = 11 − 2x₀, apoi 3x₀ − 2(11 − 2x₀) = 6, deci x₀ = 4 și y₀ = 3.`,
       pasi: [
@@ -142,7 +144,7 @@ export const substitutieLesson: LessonDef = {
   ],
   quiz: [
     sysChoice('sub-q-pereche', 'substitution'),
-    { id: 'sub-q-pas', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>Din ${mm(`x − y = ${k}`)} rezultă:</p>`, mm(`x = y + ${k}`), [[mm(`x = y − ${k}`), `Adaugi y în ambii membri: x = ${k} + y.`], [mm(`x = ${k} − y`), 'Semnul lui y se schimbă când trece în dreapta.']], 'Adunăm y în ambii membri.'); } },
+    { id: 'sub-q-pas', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>Din ${mm(`x − y = ${k}`)} rezultă:</p>`, mm(`x = y + ${k}`), [[mm(`x = y − ${k}`), `Aduni y în ambii membri: x = ${k} + y.`], [mm(`x = ${k} − y`), 'Semnul lui y se schimbă când trece în dreapta.']], 'Adunăm y în ambii membri.'); } },
     { id: 'sub-q-inlocuire', make: (rng) => { const k = rng.int(2, 6); return choice(`<p>Dacă ${mm(`y = x + ${k}`)}, ce devine ${mm('3y')}?</p>`, mm(`3x + ${3 * k}`), [[mm(`3x + ${k}`), '3 înmulțește și pe termenul liber.'], [mm(`x + ${3 * k}`), '3 înmulțește și pe x.']], `3(x + ${k}) = 3x + ${3 * k}.`); } },
   ],
   links: {
@@ -199,13 +201,13 @@ export const reducereLesson: LessonDef = {
     { wrong: 'scazi ecuațiile și semnul lui −2y rămâne', right: '(3x + 2y) − (x − 2y) = 2x + 4y', why: 'La scădere se schimbă semnul fiecărui termen din a doua.' },
   ],
   exercises: [
-    sysExercise('red-x', 'reduction', 'x', (s) => ['Uită-te la coeficienții lui y.', `Sunt opuși: ${s.b1} și ${s.b2}. Adună ecuațiile.`, `Obții ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Două indicii se adună ca două greutăți. Dispare ce se anulează.`, steps: [`Coeficienții lui y sunt opuși: ${s.b1} și ${s.b2}.`, `Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Împarți la ${s.a1 + s.a2}.`, `x = ${s.x}.`] })),
-    sysExercise('red-y', 'reduction', 'y', (s) => ['Adună ecuațiile și află x.', `${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, 'Înlocuiește x într-una dintre ecuații.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Două indicii se adună ca două greutăți. Dispare ce se anulează.`, steps: [`Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Afli x = ${s.x}.`, `Înlocuiești x într-una dintre ecuații.`, `y = ${s.y}.`] })),
-    sysExercise('red-general', 'general', 'sum', (s) => ['Alege o necunoscută de eliminat.', `De exemplu, înmulțește prima ecuație cu ${s.b2} și a doua cu ${s.b1}, apoi scade.`, 'După x, află y și adună-le.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Cerem suma x + y.`, life: `Înmulțești ecuațiile ca să se anuleze o necunoscută. Apoi aduni sau scazi.`, steps: [`Alegi o necunoscută de eliminat.`, `Înmulțești ecuațiile ca să aibă același coeficient.`, `Afli x = ${s.x}, apoi y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
+    sysExercise('red-x', 'reduction', 'x', (s) => ['Uită-te la coeficienții lui y.', `Sunt opuși: ${sgn(s.b1)} și ${sgn(s.b2)}. Adună ecuațiile.`, `Obții ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Aduni două egalități ca pe două cântăriri: +${Math.abs(s.b1)}y dintr-una și −${Math.abs(s.b1)}y din cealaltă se anulează.`, steps: [`Coeficienții lui y sunt opuși: ${sgn(s.b1)} și ${sgn(s.b2)}.`, `Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Împarți la ${s.a1 + s.a2}.`, `x = ${s.x}.`] })),
+    sysExercise('red-y', 'reduction', 'y', (s) => ['Adună ecuațiile și află x.', `${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, 'Înlocuiește x într-una dintre ecuații.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Aduni două egalități ca pe două cântăriri: +${Math.abs(s.b1)}y dintr-una și −${Math.abs(s.b1)}y din cealaltă se anulează.`, steps: [`Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Afli x = ${s.x}.`, `Înlocuiești x într-una dintre ecuații.`, `y = ${s.y}.`] })),
+    sysExercise('red-general', 'general', 'sum', (s) => ['Alege o necunoscută de eliminat.', `De exemplu, înmulțește prima ecuație cu ${Math.abs(s.b2)} și a doua cu ${Math.abs(s.b1)}, apoi ${s.b1 * s.b2 < 0 ? 'adună-le' : 'scade-le'}: y dispare.`, 'După x, află y și adună-le.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Cerem suma x + y.`, life: `Înmulțești ecuațiile ca să se anuleze o necunoscută. Apoi aduni sau scazi.`, steps: [`Alegi o necunoscută de eliminat.`, `Înmulțești ecuațiile ca necunoscuta aleasă să aibă coeficienți opuși.`, `Afli x = ${s.x}, apoi y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
   ],
   quiz: [
     sysChoice('red-q-pereche', 'reduction'),
-    { id: 'red-q-cu-cat', make: (rng) => { const k = rng.pick([2, 4, 5]); return choice(`<p>În sistemul ${mm(`x + ${k}y = 10`)}, ${mm('3x − y = 2')}, cu ce înmulțești a doua ecuație ca y să dispară la adunare?</p>`, `${k}`, [[`−${k}`, 'Atunci coeficienții ar avea același semn și s-ar aduna.'], ['3', 'Ar elimina alt coeficient doar după încă o înmulțire.']], `−y · ${k} = −${k}y, opusul lui ${k}y.`); } },
+    { id: 'red-q-cu-cat', make: (rng) => { const k = rng.pick([2, 4, 5]); return choice(`<p>În sistemul ${mm(`x + ${k}y = 10`)}, ${mm('3x − y = 2')}, cu ce înmulțești a doua ecuație ca y să dispară la adunare?</p>`, `${k}`, [[`−${k}`, 'Atunci coeficienții ar avea același semn și s-ar aduna.'], ['3', 'Cu 3, a doua ecuație devine 9x − 3y = 6, iar y nu dispare la adunare.']], `−y · ${k} = −${k}y, opusul lui ${k}y.`); } },
     { id: 'red-q-regula', make: () => choice('<p>Când aduni două ecuații ale unui sistem, aduni:</p>', 'membrii stângi între ei și membrii drepți între ei', [['doar termenii cu x', 'Se adună toți termenii, în ambii membri.'], ['doar membrii stângi', 'Egalitatea s-ar strica.']], 'Egalitate plus egalitate dă egalitate.') },
   ],
   links: {
@@ -320,13 +322,13 @@ export const problemeLesson: LessonDef = {
         const w = rng.int(3, 15);
         const d = rng.int(2, 12);
         const P = 2 * (w + w + d);
-        return { ...expr(`<p>Un dreptunghi are lungimea cu ${d} cm mai mare decât lățimea și perimetrul de ${P} cm. Cât este lățimea (în cm)?</p>`, `(${P}/2 - ${d})/2`, `${w}`, `<p>${mm(`2(x + x + ${d}) = ${P}`)}, deci ${mm(`x = ${w}`)}.</p>`, [[`${w + d}`, 'Aceasta este lungimea.'], [`(${P} - ${d})/2`, 'Perimetrul cuprinde două lățimi și două lungimi.']], 'any'), hints: ['Lățimea este x, lungimea x + diferența.', `Semiperimetrul este ${P / 2}.`, `x + x + ${d} = ${P / 2}.`], help: { words: `Lățimea e x. Lungimea e x + ${d}. Perimetrul e dublul semiperimetrului.`, life: `Un gard în jurul unui teren dreptunghiular. Știi gardul întreg și cu cât e mai lung.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2}.`, `x + x + ${d} = ${P / 2}.`, `2x = ${P / 2 - d}.`, `x = ${w}.`] } };
+        return { ...expr(`<p>Un dreptunghi are lungimea cu ${d} cm mai mare decât lățimea și perimetrul de ${P} cm. Cât este lățimea (în cm)?</p>`, `(${P}/2 - ${d})/2`, `${w}`, `<p>${mm(`2(x + x + ${d}) = ${P}`)}, deci ${mm(`x = ${w}`)}.</p>`, [[`${w + d}`, 'Aceasta este lungimea.'], [`(${P} - ${d})/2`, 'Perimetrul cuprinde două lățimi și două lungimi.']], 'any'), hints: ['Lățimea este x, lungimea x + diferența.', `Semiperimetrul este ${P / 2}.`, `x + x + ${d} = ${P / 2}.`], help: { words: `Lățimea e x. Lungimea e x + ${d}. Perimetrul e dublul semiperimetrului.`, life: `Pui gard în jurul unui teren dreptunghiular. Știi lungimea gardului și cu cât e lungimea mai mare decât lățimea.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2}.`, `x + x + ${d} = ${P / 2}.`, `2x = ${P / 2 - d}.`, `x = ${w}.`] } };
       },
     },
   ],
   quiz: [
     { id: 'pr-q-traducere', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>„Un număr, mărit cu ${k}, este de două ori mai mare decât el.” Ecuația este:</p>`, mm(`x + ${k} = 2x`), [[mm(`${k}x = 2x`), '„Mărit cu” înseamnă adunare.'], [mm(`x + ${k} = x/2`), '„De două ori mai mare” este 2x.']], 'Traducem fiecare expresie.'); } },
-    { id: 'pr-q-numar', make: (rng) => { const x = rng.int(3, 30); const k = rng.int(2, 15); return expr(`<p>Un număr adunat cu ${k} dă ${x + k}. Numărul este:</p>`, `${x + k} - ${k}`, `${x}`, '<p>Scazi numărul cunoscut.</p>', [[`${x + 2 * k}`, 'Operația inversă adunării este scăderea.']], 'any'); } },
+    { id: 'pr-q-numar', make: (rng) => { const x = rng.int(3, 30); const k = rng.int(2, 15); return expr(`<p>Un număr adunat cu ${k} dă ${x + k}. Numărul este:</p>`, `${x + k} - ${k}`, `${x}`, `<p>Scazi numărul cunoscut: ${x + k} − ${k} = ${x}.</p>`, [[`${x + 2 * k}`, 'Operația inversă adunării este scăderea.']], 'any'); } },
     { id: 'pr-q-sens', make: () => choice('<p>O problemă despre numărul de elevi dă x = 12,5. Ce concluzie tragi?</p>', 'am greșit sau enunțul nu are soluție', [['răspunsul este 12,5 elevi', 'Numărul de elevi trebuie să fie natural.'], ['rotunjim la 13', 'Rotunjirea ar strica relațiile din enunț.']], 'Soluția trebuie să aibă sens.') },
   ],
   lifeScene: tickets,

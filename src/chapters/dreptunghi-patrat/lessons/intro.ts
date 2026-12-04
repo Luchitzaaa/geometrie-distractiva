@@ -48,7 +48,7 @@ const proof: ProofDef = {
       'în paralelogram unghiurile alăturate unei laturi sunt suplementare (capitolul Paralelogramul, lecția 1)',
       'în paralelogram unghiurile opuse sunt egale (aceeași lecție)',
       'același motiv',
-      'acum are toate unghiurile drepte, ca dreptunghiul din lecția 1 (definiție: paralelogram cu un unghi drept, plus rezultatul pasului 1)',
+      'acum are toate unghiurile drepte, deci e dreptunghi (definiția: paralelogram cu un unghi drept)',
     ].map(it);
     const focus: string[][] = [['rA'], ['rB'], ['rC'], ['rD'], ['p']];
     return { scene: P.sc, steps: INTRO_DR_STEPS.map((text, i) => ({ text, because: because[i], focus: focus[i], apply: (s, a) => s.show([shown[i]], a) })) };
@@ -73,7 +73,7 @@ const ex = {
   steps: [
     'Paralelogramul are un unghi drept, deci toate unghiurile lui sunt drepte: este <b>dreptunghi</b>.',
     `Laturile opuse sunt egale: ${calc('PQ = MN = 7 cm, QM = NP = 7 cm')}`,
-    'Dreptunghiul are toate laturile egale, deci <i>MNPQ</i> este <b>pătrat</b>.',
+    'Toate laturile dreptunghiului sunt egale, deci <i>MNPQ</i> este <b>pătrat</b>.',
     `${calc('P = 4 · 7 = 28 cm')}`,
   ],
   answer: 'Răspuns: pătrat, cu <span class="mono">P = 28 cm</span>.',
@@ -135,7 +135,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: distinct(b, [
           { value: 4 * s - a, msg: 'Latura cunoscută apare de două ori în perimetrul dreptunghiului.' },
-          { value: s, msg: 'Latura alăturată ar fi cât a pătratului doar dacă și prima ar fi la fel.' },
+          { value: s, msg: 'Latura alăturată ar fi egală cu latura pătratului doar dacă și latura cunoscută ar fi egală cu ea.' },
           { value: 4 * s - 2 * a, msg: 'Ai aflat cele două laturi necunoscute la un loc. Mai împarte la 2.' },
         ]),
         hints: [`Perimetrul pătratului este 4 · ${s} cm.`, `Semiperimetrul dreptunghiului este ${4 * s} : 2 = ${2 * s} cm.`, `${2 * s} − ${a} = ?`],
@@ -169,8 +169,8 @@ const quiz: QuestionGen[] = [
       answer: 90,
       unit: '°',
       mistakes: [
-        { value: 180, msg: '180° au împreună două unghiuri alăturate. Unghiurile opuse sunt egale.' },
-        { value: 270, msg: '270° au împreună celelalte trei unghiuri.' },
+        { value: 180, msg: 'Două unghiuri alăturate au împreună 180°. Unghiurile opuse sunt egale.' },
+        { value: 270, msg: 'Celelalte trei unghiuri au împreună 270°.' },
       ],
       explain: '<p>Unghiurile opuse ale paralelogramului sunt egale: 90°.</p>',
     }),
@@ -199,7 +199,7 @@ const quiz: QuestionGen[] = [
         { text: 'laturile egale', why: 'Rombul le are deja.' },
         { text: 'laturile opuse paralele', why: 'Rombul este paralelogram, deci le are deja.' },
       ]),
-      explain: 'Un paralelogram cu un unghi drept este dreptunghi, iar rombul are deja laturile egale.',
+      explain: 'Un paralelogram cu un unghi drept este dreptunghi. Rombul are deja laturile egale, deci devine pătrat.',
     }),
   },
 ];

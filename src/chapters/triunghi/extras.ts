@@ -90,7 +90,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
       'Restul se împarte în două părți egale.',
     ],
     needs: [at('suma-unghiurilor', 'suma de 180° dă unghiurile de la bază.')],
-    next: [at('triunghiul-dreptunghic', 'un triunghi isoscel cu un unghi de 60° e echilateral; tăiat în două, dă cateta opusă lui 30°.'), at('isoscel-unghiurile', 'și la trapezul isoscel unghiurile de la baze sunt egale.', 'trapez')],
+    next: [at('triunghiul-dreptunghic', 'un triunghi isoscel cu un unghi de 60° e echilateral. Tăiat în două, arată de ce cateta opusă lui 30° e jumătate din ipotenuză.'), at('isoscel-unghiurile', 'și la trapezul isoscel unghiurile de la baze sunt egale.', 'trapez')],
     figure: () => [
       hitSegOv((p) => [p.A, p.B], 'latura AB', (p) => popLaturaEgala(p, 'A', 'B')),
       hitSegOv((p) => [p.A, p.C], 'latura AC', (p) => popLaturaEgala(p, 'A', 'C')),
@@ -166,7 +166,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
       'Aplicăm aceeași formulă.',
     ],
     needs: [at('ce-este-triunghiul', 'ce este înălțimea.'), at('dreptunghiul', 'aria triunghiului vine din aria dreptunghiului.', 'dreptunghi-patrat')],
-    next: [at('aria-si-perimetrul', 'aria trapezului se sprijină pe aceeași idee.', 'trapez'), at('aria-paralelogramului', 'două triunghiuri egale fac un paralelogram.', 'paralelogram')],
+    next: [at('aria-si-perimetrul', 'aria trapezului se sprijină pe aceeași idee.', 'trapez'), at('aria-paralelogramului', 'două triunghiuri congruente formează un paralelogram.', 'paralelogram')],
     figure: () => [
       hitSegOv((p) => [p.B, p.C], 'baza BC', popBazaArie),
       side('A', 'B', 'C'),

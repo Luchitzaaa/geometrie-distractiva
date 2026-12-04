@@ -167,7 +167,7 @@ const exercises: ExerciseGen[] = [
           { value: Math.sqrt(c * c + a * a), msg: 'Ai adunat pătratele. Când cauți o catetă, din ipotenuză² scazi cealaltă catetă².' },
         ],
         hints: ['Care latură e ipotenuza? Cea opusă unghiului drept: BC.', 'AB² + AC² = BC², deci AC² = BC² − AB².', `AC² = ${c * c} − ${a * a}.`],
-        help: { words: `Pitagora: ipotenuza² = cateta² + cateta². Știi ipotenuza și o catetă, deci scazi.`, life: `O scară de jucărie, de ${c} cm, stă lângă un perete. Afli cât de sus ajunge.`, steps: [`AC² = BC² − AB² = ${c}² − ${a}².`, `AC² = ${c * c} − ${a * a} = ${b * b}.`, `AC = √${b * b}.`, `AC = ${b} cm.`] },
+        help: { words: `Pitagora: ipotenuza² = cateta² + cateta². Știi ipotenuza și o catetă, deci scazi.`, life: `O scară de jucărie, de ${c} cm, stă sprijinită de un perete. Știi cât de departe de perete e piciorul ei și afli cât de sus ajunge.`, steps: [`AC² = BC² − AB² = ${c}² − ${a}².`, `AC² = ${c * c} − ${a * a} = ${b * b}.`, `AC = √${b * b}.`, `AC = ${b} cm.`] },
         explain: `<p>${calc(`AC² = ${c}² − ${a}² = ${c * c} − ${a * a} = ${b * b}`)}${calc(`AC = √${b * b} = ${b} cm`)}</p>`,
       };
     },

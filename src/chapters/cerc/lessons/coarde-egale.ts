@@ -18,14 +18,14 @@ const proof: ProofDef = {
     {
       title: 'Coarde la distanțe egale de centru sunt congruente',
       teorema: 'Într-un cerc, două coarde aflate la distanțe egale de centru sunt congruente.',
-      ipoteza: '𝒞({pt:O}, r); [{seg:AB}], [{seg:CD}] coarde; {seg:OM} ⊥ {seg:AB}, {pt:M} ∈ {seg:AB}; {seg:ON} ⊥ {seg:CD}, {pt:N} ∈ {seg:CD}; {seg:OM} = ON.',
-      concluzie: '{seg:AB} = CD.',
+      ipoteza: '𝒞({pt:O}, r); [{seg:AB}], [{seg:CD}] coarde; {seg:OM} ⊥ {seg:AB}, {pt:M} ∈ {seg:AB}; {seg:ON} ⊥ {seg:CD}, {pt:N} ∈ {seg:CD}; {seg:OM} = {seg:ON}.',
+      concluzie: '{seg:AB} = {seg:CD}.',
       pasi: [
         'Dacă {seg:OM} = {seg:ON} = 0, ambele coarde trec prin O. Sunt diametre, deci {seg:AB} = {seg:CD} = 2r.',
         'Altfel, {seg:OA} = {seg:OC} = r.',
         '{tri:OMA} și {tri:ONC} sunt dreptunghice: unul în {pt:M}, celălalt în {pt:N}. Au {seg:OA} = {seg:OC} (ipotenuze) și {seg:OM} = {seg:ON} (catete).',
-        'Rezultă {tri:OMA} ≡ {tri:ONC} (I.C.), deci {seg:AM} = CN.',
-        '{pt:M} și {pt:N} sunt mijloacele coardelor (teorema din lecția „Coardele"). Deci {seg:AB} = 2·{seg:AM} = 2·{seg:CN} = CD. ∎',
+        'Rezultă {tri:OMA} ≡ {tri:ONC} (I.C.), deci {seg:AM} = {seg:CN}.',
+        '{pt:M} și {pt:N} sunt mijloacele coardelor (teorema din lecția „Coarde și distanța la centru”). Deci {seg:AB} = 2 · {seg:AM} = 2 · {seg:CN} = {seg:CD}. ∎',
       ],
     },
   ],
@@ -198,7 +198,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - x - y, msg: 'Atât au arcele AC și BD la un loc. Sunt egale, deci împarte la 2.' },
           { value: (x + y) / 2, msg: 'Întâi scade arcele AB și CD din 360°.' },
         ],
-        help: { words: `Coardele paralele AB și CD taie cercul în patru arce. Arcele AB și CD sunt date. Arcele dintre coarde, AC și BD, sunt egale.`, life: `Tai o pizza cu două tăieturi paralele. Bucățile de pe margine, din stânga și din dreapta, sunt la fel.`, steps: [`Tot cercul are 360°.`, `Arcele AB și CD au ${x}° și ${y}°.`, `Pentru AC și BD rămân 360° − ${x}° − ${y}° = ${360 - x - y}°.`, `Coardele sunt paralele, deci AC și BD sunt egale: ${360 - x - y}° : 2 = ${side}°.`] },
+        help: { words: `Coardele paralele AB și CD taie cercul în patru arce. Arcele AB și CD sunt date. Arcele dintre coarde, AC și BD, sunt egale.`, life: `Tai o pizza cu două tăieturi paralele. Marginile rotunjite din stânga și din dreapta, dintre tăieturi, sunt la fel de lungi.`, steps: [`Tot cercul are 360°.`, `Arcele AB și CD au ${x}° și ${y}°.`, `Pentru AC și BD rămân 360° − ${x}° − ${y}° = ${360 - x - y}°.`, `Coardele sunt paralele, deci AC și BD sunt egale: ${360 - x - y}° : 2 = ${side}°.`] },
         hints: ['Tot cercul are 360°.', `Pentru AC și BD rămân 360° − ${x}° − ${y}°.`, 'Cele două arce dintre coarde sunt egale.'],
         explain: `<p>${calc(`AC = BD = (360° − ${x}° − ${y}°) : 2 = ${side}°`)}</p>`,
       };
@@ -221,7 +221,7 @@ const quiz: QuestionGen[] = [
           { value: 360 - u, msg: 'Acesta este restul cercului. BD este arcul dintre coarde, egal cu AC.' },
           { value: u / 2, msg: 'Arcele dintre coarde sunt egale, nu unul jumătate din celălalt.' },
         ],
-        explain: '<p>Arcele cuprinse între coarde paralele sunt egale.</p>',
+        explain: `<p>Arcele cuprinse între coarde paralele sunt egale: arcul BD = arcul AC = ${u}°.</p>`,
       };
     },
   },
@@ -344,7 +344,7 @@ export const coardeEgaleLesson: LessonDef = {
   example: {
     problem: '<p>Coardele {seg:AB} și {seg:CD} sunt paralele. Arcul {arc:AB} (fără {pt:C} și {pt:D}) are 80°, iar arcul {arc:CD} (fără {pt:A} și {pt:B}) are 120°. Află arcul {arc:AC} și unghiul {ang:ADC}.</p>',
     figure: () => parallelSketch(40, 60, { AB: '80°', CD: '120°', AC: '?' }, true),
-    steps: [`Pentru cele două arce din lateral rămân: ${calc('360° − 80° − 120° = 160°')}`, `Ele sunt egale: ${calc('AC = BD = 160° : 2 = 80°')}`, `Unghiul {ang:ADC} este înscris și cuprinde arcul {arc:AC}: ${calc('∢ADC = 80° : 2 = 40°')}`],
+    steps: [`Pentru cele două arce din lateral rămân: ${calc('360° − 80° − 120° = 160°')}`, `Ele sunt egale: ${calc('arcul AC = arcul BD = 160° : 2 = 80°')}`, `Unghiul {ang:ADC} este înscris și cuprinde arcul {arc:AC}: ${calc('∢ADC = 80° : 2 = 40°')}`],
     answer: 'Răspuns: <span class="mono">arcul AC = 80°, ∢ADC = 40°</span>.',
   },
   pitfalls: [

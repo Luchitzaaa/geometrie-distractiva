@@ -158,7 +158,7 @@ export const centrulDeGreutateLesson: LessonDef = {
   scope: 'orice triunghi',
   statement: `
     <p>Cele trei <b>mediane</b> ale unui triunghi trec prin același punct, notat <i>G</i> și numit <b>centrul de greutate</b>.</p>
-    <p><i>G</i> se află pe fiecare mediană la <b>două treimi de vârf</b> și o treime de mijlocul laturii.</p>`,
+    <p>Pe fiecare mediană, <i>G</i> stă la <b>două treimi</b> din lungimea ei față de vârf și la o treime față de mijlocul laturii.</p>`,
   formula: 'AG = ⅔ · AD, GD = ⅓ · AD',
   margin: { statement: 'Partea dinspre vârf e cea lungă.', pitfalls: 'Mediana, nu înălțimea.' },
   explore: {
@@ -245,8 +245,8 @@ export const centrulDeGreutateLesson: LessonDef = {
             { value: k, msg: 'Aceasta e bucata scurtă, GD.' },
             { value: 1.5 * k, msg: 'G nu e la mijlocul medianei.' },
           ],
-          hints: ['G împarte mediana în trei părți egale.', `O parte are ${k} cm.`, 'AG are două părți.'],
-          help: { words: `G împarte mediana în 3 părți egale. AG are 2 părți, iar GD are 1.`, life: `O riglă tăiată în trei bucăți egale. Punctul G e după două bucăți.`, steps: [`Mediana are ${3 * k} cm.`, `O parte = ${3 * k} : 3 = ${k} cm.`, `AG are 2 părți: 2 · ${k}.`, `AG = ${2 * k} cm.`] },
+          hints: ['Gândește mediana ca pe trei părți egale. G e după primele două, de la vârf.', `O parte are ${k} cm.`, 'AG are două părți.'],
+          help: { words: `Gândește mediana ca pe 3 părți egale. AG are 2 părți, iar GD are 1.`, life: `O riglă tăiată în trei bucăți egale. Punctul G e după primele două bucăți, pornind de la vârf.`, steps: [`Mediana are ${3 * k} cm.`, `O parte = ${3 * k} : 3 = ${k} cm.`, `AG are 2 părți: 2 · ${k}.`, `AG = ${2 * k} cm.`] },
           explain: `<p>${calc(`AG = ⅔ · ${3 * k} = ${2 * k} cm`)}</p>`,
         };
       },

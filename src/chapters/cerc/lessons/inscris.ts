@@ -159,7 +159,7 @@ const exercises: ExerciseGen[] = [
           { value: 2 * arc, msg: 'Unghiul înscris e jumătate din arc, nu dublul lui.' },
           { value: (360 - arc) / 2, msg: 'Ai luat arcul pe care stă M. Arcul cuprins între laturile unghiului e celălalt.' },
         ],
-        help: { words: `Punctul M e pe cerc, deci ∢AMB e unghi înscris. Arcul cuprins între laturile lui e arcul AB. M nu stă pe el. Aici are ${arc}°.`, life: `Stai pe marginea unei piste rotunde și privești o bucată din ea. Unghiul privirii tale are jumătate din măsura bucății văzute.`, steps: [`Arcul AB (fără M) are ${arc}°.`, `Unghiul înscris e jumătate din arcul cuprins între laturile lui.`, `∢AMB = ${arc}° : 2 = ${arc / 2}°.`] },
+        help: { words: `Punctul M e pe cerc, deci ∢AMB e unghi înscris. Arcul cuprins între laturile lui e arcul AB pe care nu stă M. Aici are ${arc}°.`, life: `Stai pe marginea unei piste rotunde și privești o bucată din ea. Unghiul privirii tale are jumătate din măsura bucății văzute.`, steps: [`Arcul AB (fără M) are ${arc}°.`, `Unghiul înscris e jumătate din arcul cuprins între laturile lui.`, `∢AMB = ${arc}° : 2 = ${arc / 2}°.`] },
         hints: ['∢AMB are vârful pe cerc: e unghi înscris.', 'Unghiul înscris = arcul dintre laturile lui : 2.', `${arc}° : 2.`],
         explain: `<p>${calc(`∢AMB = ${arc}° : 2 = ${arc / 2}°`)}</p>`,
       };
@@ -207,7 +207,7 @@ const exercises: ExerciseGen[] = [
           { value: u, msg: 'Unghiul înscris e jumătate din unghiul la centru care cuprinde același arc.' },
           { value: 2 * u, msg: 'Invers: unghiul înscris e mai mic, jumătate.' },
         ],
-        help: { words: `∢AOB are vârful în O, centrul cercului: e unghi la centru. ∢AMB are vârful M pe cerc: e unghi înscris. Amândouă privesc același arc AB.`, life: `Doi copii privesc aceeași bucată din marginea unei farfurii. Cel din mijloc o vede sub un unghi dublu. Cel de pe margine, sub jumătate din el.`, steps: [`Unghiul la centru are ${u}°, deci arcul AB are ${u}°.`, `Unghiul înscris AMB privește același arc, deci e jumătate din el.`, `∢AMB = ${u}° : 2 = ${u / 2}°.`] },
+        help: { words: `∢AOB are vârful în O, centrul cercului: e unghi la centru. ∢AMB are vârful M pe cerc: e unghi înscris. Amândouă privesc același arc AB.`, life: `Doi copii privesc aceeași bucată din marginea unei farfurii, unul din mijloc și unul de pe margine. Cel din mijloc o vede sub un unghi de două ori mai mare.`, steps: [`Unghiul la centru are ${u}°, deci arcul AB are ${u}°.`, `Unghiul înscris AMB privește același arc, deci e jumătate din el.`, `∢AMB = ${u}° : 2 = ${u / 2}°.`] },
         hints: ['∢AOB e unghi la centru: arcul AB are tot ' + u + '°.', '∢AMB e unghi înscris în același arc.', `${u}° : 2.`],
         explain: `<p>${calc(`arcul AB = ${u}°`)}${calc(`∢AMB = ${u}° : 2 = ${u / 2}°`)}</p>`,
       };
@@ -246,7 +246,7 @@ const quiz: QuestionGen[] = [
       answer: 90,
       unit: '°',
       mistakes: [
-        { value: 180, msg: '180° are semicercul (arcul). Unghiul înscris e jumătate.' },
+        { value: 180, msg: 'Semicercul (arcul) are 180°. Unghiul înscris e jumătate.' },
         { value: 45, msg: 'Arcul cuprins e un semicerc, de 180°; jumătate e 90°.' },
       ],
       explain: '<p>Arcul {arc:AB} e semicerc, de 180°, deci {ang:AMB} = 90°.</p>',
@@ -355,7 +355,7 @@ export const inscrisLesson: LessonDef = {
     },
     {
       wrong: 'AB este diametru, deci ∢APB = 180°.',
-      why: '180° are semicercul. Unghiul înscris are jumătate din el.',
+      why: 'Semicercul are 180°. Unghiul înscris are jumătate din el.',
       right: '∢APB = 180° : 2 = 90°.',
     },
   ],

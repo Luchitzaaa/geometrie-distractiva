@@ -99,8 +99,8 @@ const multiTriunghi: QuestionGen = {
       prompt: `<p>Punctele <i>A</i>(0; 0), <i>B</i>(${w}; 0) și <i>C</i>(${w}; ${h}) formează un triunghi.</p>`,
       parts: [
         { label: 'a)', prompt: 'Cât este lungimea AC?', answer: d, unit: '', explain: `√(${w * w} + ${h * h}) = ${d}.`, mistakes: [{ value: w + h, msg: 'Pitagora, nu sumă.' }] },
-        { label: 'b)', prompt: 'Cât este perimetrul triunghiului?', answer: w + h + d, unit: '', explain: `${w} + ${h} + ${d}.`, mistakes: [{ value: w + h, msg: 'Ai uitat o latură.' }] },
-        { label: 'c)', prompt: 'Cât este aria lui?', answer: (w * h) / 2, unit: '', explain: `Triunghiul e dreptunghic în B: ${w} · ${h} : 2.`, mistakes: [{ value: w * h, msg: 'Nu uita împărțirea la 2.' }] },
+        { label: 'b)', prompt: 'Cât este perimetrul triunghiului?', answer: w + h + d, unit: '', explain: `${w} + ${h} + ${d} = ${w + h + d}.`, mistakes: [{ value: w + h, msg: 'Ai uitat o latură.' }] },
+        { label: 'c)', prompt: 'Cât este aria lui?', answer: (w * h) / 2, unit: '', explain: `Triunghiul e dreptunghic în B: ${w} · ${h} : 2 = ${(w * h) / 2}.`, mistakes: [{ value: w * h, msg: 'Nu uita împărțirea la 2.' }] },
       ],
     };
   },
@@ -124,7 +124,7 @@ const enDist: ExamGen = {
           barem: [
             { text: `${mm(`AB = ${x} − (−${x}) = ${2 * x}`)}`, points: 1 },
             { text: `Înălțimea din <i>C</i> pe <i>AB</i> este ordonata lui <i>C</i>: ${y}`, points: 1 },
-            { text: mm(`aria = ${2 * x}·${y}/2 = ${area}`.replace('aria', 'S')), points: 1 },
+            { text: `Aria = ${2 * x} · ${y} : 2 = ${area}`, points: 1 },
           ],
         },
       ],

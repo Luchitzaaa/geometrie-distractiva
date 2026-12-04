@@ -68,7 +68,7 @@ const proof: ProofDef = {
         },
         {
           text: 'Comparăm triunghiurile <i>ABM</i> și <i>ACM</i>: <i>AB</i> = <i>AC</i> (din ipoteză), <i>BM</i> = <i>CM</i> (<i>M</i> e mijlocul lui <i>BC</i>), iar <i>AM</i> e latură comună. Deci Δ<i>ABM</i> ≡ Δ<i>ACM</i> (cazul LLL).',
-          because: "trei laturi egale, câte una din fiecare, înseamnă triunghiuri congruente (cazul LLL)",
+          because: "trei perechi de laturi egale înseamnă triunghiuri congruente (cazul LLL)",
           focus: ['tAB','tAC','tBM','tMC','AM'],
           apply: (s, a) => s.show(['fL', 'fR'], a),
         },
@@ -139,7 +139,7 @@ const exercises: ExerciseGen[] = [
         answer: unghiBaza(v),
         unit: '°',
         mistakes: [
-          { value: 180 - v, msg: `${180 - v}° au împreună ∢B și ∢C. Fiecare are jumătate.` },
+          { value: 180 - v, msg: `∢B și ∢C au împreună ${180 - v}°. Fiecare are jumătate.` },
           { value: v, msg: '∢B nu e egal cu ∢A. Egale sunt unghiurile de la bază, ∢B și ∢C.' },
           { value: v / 2, msg: 'Ai împărțit ∢A la 2. Din 180° scazi ∢A, apoi împarți la 2.' },
         ],
@@ -182,12 +182,12 @@ const exercises: ExerciseGen[] = [
         answer: l,
         unit: 'cm',
         mistakes: [
-          { value: P - b, msg: `${P - b} cm au împreună cele două laturi egale. Fiecare are jumătate.` },
+          { value: P - b, msg: `Cele două laturi egale au împreună ${P - b} cm. Fiecare are jumătate.` },
           { value: P / 2, msg: 'Întâi scazi baza din perimetru, apoi împarți la 2.' },
           { value: (P - 2 * b), msg: 'Baza apare o singură dată în perimetru, nu de două ori.' },
         ],
         hints: ['Perimetrul = latura + latura + baza.', `Cele două laturi egale au împreună ${P} − ${b} cm.`, `Fiecare latură = (${P} − ${b}) : 2.`],
-        help: { words: `Perimetrul e suma laturilor. Scazi baza și rămân cele două laturi egale.`, life: `Un gard în jurul unui teren. Două laturi egale și una mai scurtă, baza.`, steps: [`Cele două laturi egale fac ${P} − ${b} = ${P - b} cm.`, `Sunt două laturi egale, deci împarți la 2.`, `${P - b} : 2 = ${l}.`, `Fiecare latură egală are ${l} cm.`] },
+        help: { words: `Perimetrul e suma laturilor. Scazi baza și rămân cele două laturi egale.`, life: `Pui gard în jurul unui teren cu două laturi egale și a treia, baza.`, steps: [`Cele două laturi egale fac ${P} − ${b} = ${P - b} cm.`, `Sunt două laturi egale, deci împarți la 2.`, `${P - b} : 2 = ${l}.`, `Fiecare latură egală are ${l} cm.`] },
         explain: `<p>${calc(`${P} − ${b} = ${P - b} cm`)}${calc(`${P - b} : 2 = ${l} cm`)}</p>`,
       };
     },
@@ -207,8 +207,8 @@ const quiz: QuestionGen[] = [
         answer: 180 - baza,
         unit: '°',
         mistakes: [
-          { value: baza, msg: `${baza}° are ∢C, unghiul din interior. Cel exterior îl completează până la 180°.` },
-          { value: 180 - v, msg: `${180 - v}° au împreună ∢B și ∢C. Află întâi ∢C, apoi scade-l din 180°.` },
+          { value: baza, msg: `∢C, unghiul din interior, are ${baza}°. Cel exterior îl completează până la 180°.` },
+          { value: 180 - v, msg: `∢B și ∢C au împreună ${180 - v}°. Află întâi ∢C, apoi scade-l din 180°.` },
         ],
         idea: ['Unghiurile de la bază sunt egale. Unghiul exterior și unghiul C fac împreună 180°.', 'Află întâi un unghi de la bază. Apoi completează-l până la 180°.'],
         explain: `<p>${calc(`∢C = (180° − ${v}°) : 2 = ${baza}°`)}${calc(`180° − ${baza}° = ${180 - baza}°`)}</p>`,
@@ -259,7 +259,7 @@ const quiz: QuestionGen[] = [
         mistakes: [
           { value: v, msg: 'AM împarte unghiul A în două unghiuri egale. ∢BAM e doar una dintre jumătăți.' },
           { value: unghiBaza(v), msg: 'Acesta e ∢B, unghiul de la bază.' },
-          { value: 90, msg: '90° are ∢AMB, unghiul dintre mediană și bază.' },
+          { value: 90, msg: '∢AMB, unghiul dintre mediană și bază, are 90°.' },
         ],
         idea: ['În isoscel, mediana din A împarte unghiul A în două părți egale.', 'Triunghiurile ABM și ACM au laturile respectiv egale. Deci unghiurile BAM și CAM sunt egale.'],
         explain: `<p>La triunghiul isoscel, mediana din vârf e și bisectoare: ${calc(`∢BAM = ${v}° : 2 = ${v / 2}°`)}</p>`,
@@ -327,7 +327,7 @@ export const isoscelLesson: LessonDef = {
     },
     {
       wrong: 'AB = AC și ∢A = 40°, deci ∢B = 180° − 40° = 140°.',
-      why: '140° au împreună cele două unghiuri de la bază. Fiecare are jumătate.',
+      why: 'Cele două unghiuri de la bază au împreună 140°. Fiecare are jumătate.',
       right: '∢B = (180° − 40°) : 2 = 70°.',
     },
     {

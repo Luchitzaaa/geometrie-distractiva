@@ -139,7 +139,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - a, msg: 'Suma lor trebuie să fie 180°, nu 90°.' },
         ]),
         hints: ['AB taie dreptele AD și BC.', '∢A și ∢B sunt interne de aceeași parte a secantei AB: dreptele sunt paralele când cele două fac 180°.', `∢B = 180° − ${a}°.`],
-        help: { words: `AB taie dreptele AD și BC. Ele sunt paralele dacă ∢A + ∢B = 180°.`, life: `Două șine de tren drepte, tăiate de o potecă. Unghiurile de aceeași parte a potecii fac 180°.`, steps: [`Dreapta AB e secanta dreptelor AD și BC.`, `Unghiurile de aceeași parte, ∢A și ∢B, fac 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${ans}°.`] },
+        help: { words: `AB taie dreptele AD și BC. Ele sunt paralele dacă ∢A + ∢B = 180°.`, life: `O potecă traversează două șine de tren paralele. Unghiurile dintre potecă și șine, de aceeași parte a potecii, fac împreună 180°.`, steps: [`Dreapta AB e secanta dreptelor AD și BC.`, `Unghiurile de aceeași parte, ∢A și ∢B, fac 180°.`, `∢B = 180° − ${a}°.`, `∢B = ${ans}°.`] },
         explain: `<p>${calc(`∢B = 180° − ${a}° = ${ans}°`)}</p>`,
       };
     },
@@ -160,7 +160,7 @@ const exercises: ExerciseGen[] = [
           { value: 360 - a - b, msg: 'Mai trebuie scăzut și ∢C.' },
         ]),
         hints: ['Cât este suma unghiurilor unui patrulater?', `∢A + ∢B + ∢C + ∢D = 360°.`, `∢D = 360° − ${a}° − ${b}° − ${a}°.`],
-        help: { words: `Unghiurile unui patrulater au suma 360°. Trei dintre ele sunt date.`, life: `Patru colțuri ale unei camere. Împreună fac 360°.`, steps: [`Suma celor patru unghiuri este 360°.`, `Cele trei date fac ${a}° + ${b}° + ${a}° = ${2 * a + b}°.`, `∢D = 360° − ${2 * a + b}°.`, `∢D = ${b}°.`] },
+        help: { words: `Unghiurile unui patrulater au suma 360°. Trei dintre ele sunt date.`, life: `Colțurile unei camere sunt patru unghiuri drepte, adică 360° în total.`, steps: [`Suma celor patru unghiuri este 360°.`, `Cele trei date fac ${a}° + ${b}° + ${a}° = ${2 * a + b}°.`, `∢D = 360° − ${2 * a + b}°.`, `∢D = ${b}°.`] },
         explain: `<p>${calc(`∢D = 360° − ${a}° − ${b}° − ${a}° = ${b}°`)}</p>`,
       };
     },
@@ -203,7 +203,7 @@ const quiz: QuestionGen[] = [
           { text: list([a, 180 - a, b, 180 - b]), why: 'Aici AD ∥ BC, dar ∢B + ∢C nu face 180°, deci AB nu e paralelă cu CD: e un trapez.' },
           { text: list([a, a, 180 - a, 180 - a]), why: 'Aici ∢A + ∢B nu face 180°, deci AD nu e paralelă cu BC. Doar o pereche de laturi e paralelă.' },
         ]),
-        explain: 'Fiecare două unghiuri alăturate trebuie să facă 180°; atunci ambele perechi de laturi opuse sunt paralele.',
+        explain: 'Oricare două unghiuri alăturate trebuie să facă împreună 180°. Atunci ambele perechi de laturi opuse sunt paralele.',
       };
     },
   },
@@ -299,7 +299,7 @@ export const introPar: LessonDef = {
     {
       wrong: 'ABCD are AB ∥ CD, deci este paralelogram.',
       why: 'O singură pereche de laturi paralele poate însemna și trapez.',
-      right: 'Mai trebuie AD ∥ BC. De exemplu, cu ∢A = 70° și ∢B = 110° știm AD ∥ BC.',
+      right: 'Mai trebuie AD ∥ BC. De exemplu, dacă ∢A = 70° și ∢B = 110°, atunci AD ∥ BC.',
     },
     {
       wrong: 'Paralelogramul ABCD are diagonalele AB și CD.',

@@ -161,7 +161,7 @@ const exercises: ExerciseGen[] = [
           mistake(root(k * a * a, b), `De sub radical iese √${a * a} = ${a}, nu ${a * a}.`),
         ],
         hints: [`Scoate întâi factorul din ${mm(`√${n}`)}, ca și cum ${k} n-ar fi acolo.`, `${n} = ${a * a} · ${b}, deci √${n} = ${a}√${b}.`, `Acum înmulțește: ${k} · ${a}.`],
-        help: { words: `Scoți factorul din radical. Apoi îl înmulțești cu numărul din fața radicalului.`, life: `Un teren pătrat, de ${k} ori mai mare. Fiecare latură se înmulțește cu ${k}.`, steps: [`${n} = ${a * a} · ${b}, deci √${n} = ${a}√${b}.`, `Înmulțești ${k} cu ${a}.`, `${k} · ${a} = ${k * a}.`, `Răspuns: ${root(k * a, b)}.`] },
+        help: { words: `Scoți factorul din radical. Apoi îl înmulțești cu numărul din fața radicalului.`, life: `Ai ${k} scânduri, fiecare cât latura unui teren pătrat de ${n} m². Pui cap la cap: lungimea totală e de ${k} ori latura.`, steps: [`${n} = ${a * a} · ${b}, deci √${n} = ${a}√${b}.`, `Înmulțești ${k} cu ${a}.`, `${k} · ${a} = ${k * a}.`, `Răspuns: ${root(k * a, b)}.`] },
         explain: `<p>${mm(`${k}√${n} = ${k}·${a}√${b} = ${root(k * a, b)}`)}</p>`,
       };
     },

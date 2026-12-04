@@ -5,9 +5,9 @@ import type { LessonDef } from '../core/types';
 const LIFE: Record<string, Record<string, string>> = {
   trapez: {
     'ce-este-trapezul': `<p>O găleată sau un abajur văzute din profil au formă de trapez: marginea de sus e paralelă cu cea de jos, iar lateralele sunt înclinate. La un acoperiș cu patru pante, unele dintre ele sunt tot trapeze.</p>`,
-    'linia-mijlocie': `<p>O etajeră mai lată jos decât sus, cu lateralele drepte. Dacă polița de jos are 80 cm, cea de sus 40 cm, iar a treia stă exact la jumătatea înălțimii, aceasta trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
+    'linia-mijlocie': `<p>Ai o etajeră mai lată jos decât sus, cu lateralele drepte. Dacă polița de jos are 80 cm, cea de sus 40 cm, iar a treia stă exact la jumătatea înălțimii, aceasta trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
     'segmentul-dintre-diagonale': `<p>Pentru segmentul acesta nu avem un exemplu bun din viața de zi cu zi. E o unealtă: te antrenează să folosești de două ori linia mijlocie în triunghi și te ajută la problemele în care afli bazele din linia mijlocie și din <i>PQ</i>.</p>`,
-    'aria-si-perimetrul': `<p>O pantă de acoperiș în formă de trapez are streașina (jos) de 8 m, coama (sus) de 5 m, iar distanța dintre ele, măsurată pe pantă, de 4 m. Aria este (8 + 5) · 4 : 2 = 26 m², atâta tablă acoperă panta, fără pierderile de la tăiat.</p>`,
+    'aria-si-perimetrul': `<p>O pantă de acoperiș în formă de trapez are streașina (jos) de 8 m, coama (sus) de 5 m, iar distanța dintre ele, măsurată pe pantă, de 4 m. Aria este (8 + 5) · 4 : 2 = 26 m². Atâta tablă trebuie pentru pantă, fără pierderile de la tăiat.</p>`,
     'unghiurile-alaturate': `<p>O scândură sprijinită oblic între două polițe paralele: dacă face 70° cu polița de jos, atunci, de aceeași parte, face 180° − 70° = 110° cu polița de sus.</p>`,
     'isoscel-unghiurile': `<p>Fața unui acoperiș simetric cu vârful retezat: cele două margini înclinate au aceeași lungime, deci fac același unghi cu streașina. Dacă una ar fi mai abruptă, lungimile n-ar mai fi egale.</p>`,
     'isoscel-diagonalele': `<p>Ai tăiat un blat în formă de trapez și vrei să vezi dacă e simetric. Măsori cele două diagonale: la un trapez, ele ies egale numai dacă laturile neparalele sunt egale.</p>`,
@@ -15,11 +15,11 @@ const LIFE: Record<string, Record<string, string>> = {
     'trapezul-dreptunghic': `<p>O rampă de skate lipită de un perete, cu o platformă dreaptă sus. Din profil vezi podeaua, platforma paralelă cu ea, peretele care face unghi drept cu amândouă și partea înclinată pe care cobori.</p>`,
   },
   triunghi: {
-    'ce-este-triunghiul': `<p>Triunghiul e figura care nu se deformează: de aceea îl vezi la stâlpii de înaltă tensiune, la macarale și la poduri. Un dreptunghi din bețe se strâmbă ușor, unul cu o diagonală (adică din două triunghiuri) rămâne fix.</p>`,
+    'ce-este-triunghiul': `<p>Triunghiul e figura care nu se deformează: de aceea îl vezi la stâlpii de înaltă tensiune, la macarale și la poduri. Un dreptunghi din bețe se strâmbă ușor. Dacă îi pui o diagonală, devine două triunghiuri și rămâne fix.</p>`,
     'suma-unghiurilor': `<p>Rupe cele trei colțuri ale unui triunghi de hârtie și pune-le unul lângă altul, cu vârfurile în același punct. Vor forma o linie dreaptă, adică 180°.</p>`,
     'triunghiul-isoscel': `<p>Un umeraș de haine: din punctul de sus pornesc două brațe egale. Pentru că brațele sunt egale, unghiurile de jos ies egale și umerașul e simetric.</p>`,
     'triunghiul-dreptunghic': `<p>O scară sprijinită de perete formează cu peretele și podeaua un triunghi dreptunghic. Mijlocul scării e la aceeași distanță de colțul camerei și de cele două capete ale scării.</p>`,
-    'teorema-lui-pitagora': `<p>Diagonala unui ecran de televizor: un ecran de 80 cm lățime și 60 cm înălțime are diagonala de 100 cm. Tot așa verifică meseriașii dacă un colț e drept: măsoară 3 pe o latură, 4 pe cealaltă și se uită să iasă 5 pe diagonală.</p>`,
+    'teorema-lui-pitagora': `<p>Diagonala unui ecran de televizor: un ecran de 80 cm lățime și 60 cm înălțime are diagonala de 100 cm. Tot așa verifică meseriașii dacă un colț e drept: măsoară 30 cm pe o latură și 40 cm pe cealaltă, apoi verifică dacă între capete ies 50 cm.</p>`,
     'aria-triunghiului': `<p>O velă în formă de triunghi cu baza de 3 m și înălțimea de 5 m are 3 · 5 : 2 = 7,5 m² de pânză, cât jumătate din dreptunghiul cu aceeași bază și înălțime.</p>`,
   },
   paralelogram: {
@@ -37,7 +37,7 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   romb: {
     'ce-este-rombul': `<p>Romburile apar pe unele zmeie și pe gardurile din plasă de sârmă, unde ochiurile plasei sunt romburi. Semnul de „drum cu prioritate” e un pătrat pus pe colț, adică un romb cu unghiuri drepte.</p>`,
-    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare taie celălalt băț exact în două. Cu bețe de 80 cm și 60 cm, o latură are 50 cm, pentru că 30² + 40² = 50², iar sfoara din jur are 4 · 50 = 200 cm.</p>`,
+    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare îl taie pe celălalt exact la mijloc. Cu bețe de 80 cm și 60 cm, o latură are 50 cm, pentru că 30² + 40² = 50², iar sfoara din jur are 4 · 50 = 200 cm.</p>`,
     'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul care are laturile cât cele două bețe: d₁ · d₂ : 2. Pentru bețe de 80 cm și 60 cm îți trebuie 80 · 60 : 2 = 2400 cm² de hârtie.</p>`,
   },
   date: {

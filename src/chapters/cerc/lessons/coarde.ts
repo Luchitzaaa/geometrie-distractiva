@@ -175,7 +175,7 @@ const exercises: ExerciseGen[] = [
         answer: 2 * h,
         unit: 'cm',
         mistakes: [
-          { value: h, msg: `${h} cm e doar jumătate din coardă.` },
+          { value: h, msg: `Ai aflat doar jumătatea coardei, ${h} cm. Mai dublează.` },
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
         help: { words: `Coarda are capetele pe cerc. Distanța la centru se măsoară pe perpendiculara din centru pe coardă. Ni se dau raza și distanța, cerem lungimea coardei.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât de departe de mijloc ai tăiat. Din asta afli cât de lungă e tăietura.`, steps: [`Perpendiculara din centru taie coarda în două părți egale.`, `Se formează un triunghi dreptunghic. Ipotenuza e raza ${r}, o catetă e distanța ${d}.`, `(jumătatea coardei)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea coardei e ${h} cm.`, `Coarda întreagă: 2 · ${h} = ${2 * h} cm.`] },

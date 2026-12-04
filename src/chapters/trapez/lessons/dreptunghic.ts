@@ -167,7 +167,7 @@ const exercises: ExerciseGen[] = [
           `În triunghiul CFB: FB = ${n(t.B - t.b)}, BC = ${n(t.c)}, deci CF² = ${n(t.c)}² − ${n(t.B - t.b)}².`,
           `h = ${n(t.h)}. Acum aplică formula ariei.`,
         ],
-        help: { words: `Lipsește înălțimea. O afli din triunghiul dreptunghic CFB.`, life: `O rampă înclinată de ${n(t.c)} cm. Afli cât de sus urcă.`, steps: [`FB = ${n(t.B)} − ${n(t.b)} = ${n(t.B - t.b)}.`, `CF² = BC² − FB² = ${n(t.c * t.c)} − ${n((t.B - t.b) ** 2)} = ${n(t.h * t.h)}.`, `CF = h = ${n(t.h)}. Aria = (B + b) · h : 2.`, `Aria este ${n(A)} cm².`] },
+        help: { words: `Lipsește înălțimea. O afli din triunghiul dreptunghic CFB.`, life: `O rampă are partea înclinată de ${n(t.c)} cm. Afli cât de sus urcă.`, steps: [`FB = ${n(t.B)} − ${n(t.b)} = ${n(t.B - t.b)}.`, `CF² = BC² − FB² = ${n(t.c * t.c)} − ${n((t.B - t.b) ** 2)} = ${n(t.h * t.h)}.`, `CF = h = ${n(t.h)}. Aria = (B + b) · h : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`h² = ${n(t.c * t.c)} − ${n((t.B - t.b) ** 2)} = ${n(t.h * t.h)}, h = ${n(t.h)}`)}${calc(`aria = (${n(t.B)} + ${n(t.b)}) · ${n(t.h)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },

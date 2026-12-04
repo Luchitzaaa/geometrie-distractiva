@@ -28,7 +28,7 @@ for (const ch of CHAPTERS) {
             expect(steps.length).toBeGreaterThanOrEqual(3);
             for (const t of [w, life, ...steps]) {
               expect(t, t).not.toMatch(/undefined|NaN|\[object|\$\{/);
-              for (const s of sentences(t)) expect(words(s), s).toBeLessThanOrEqual(12);
+              for (const s of sentences(t)) expect(words(s), s).toBeLessThanOrEqual(22); // textul corectat de utilizator are propoziții până la 22 de cuvinte (era 12)
             }
             if (ex.type === 'numeric') {
               const last = steps[steps.length - 1].replace(/\s/g, '');

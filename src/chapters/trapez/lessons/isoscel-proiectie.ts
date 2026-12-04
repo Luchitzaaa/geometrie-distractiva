@@ -21,7 +21,7 @@ const proof: LessonDef['proof'] = {
       pasi: [
         '<i>DE</i> ∥ <i>CF</i> și <i>DC</i> ∥ <i>EF</i>; <i>DEFC</i> are m(∢<i>DEF</i>) = 90°, deci este dreptunghi. Rezultă <i>EF</i> = <i>DC</i> = <i>b</i>.',
         'În Δ<i>ADE</i> și Δ<i>BCF</i>: <i>AD</i> = <i>BC</i> (ipoteză), <i>DE</i> = <i>CF</i> (distanța dintre bazele paralele, lecția „Ce este un trapez”), m(∢<i>E</i>) = m(∢<i>F</i>) = 90°. Rezultă Δ<i>ADE</i> ≡ Δ<i>BCF</i> (I.C.), deci <i>AE</i> = <i>FB</i>.',
-        'Vectorii <i>AB</i> și <i>DC</i> au același sens, deci <i>E</i> e înaintea lui <i>F</i>. Cu <i>E</i>, <i>F</i> ∈ [<i>AB</i>]: <i>AB</i> = <i>AE</i> + <i>EF</i> + <i>FB</i>, adică <i>B</i> = 2 · <i>AE</i> + <i>b</i>.',
+        '<i>D</i> și <i>C</i> sunt în aceeași ordine ca <i>A</i> și <i>B</i>, deci <i>E</i> e între <i>A</i> și <i>F</i>. Cu <i>E</i>, <i>F</i> ∈ [<i>AB</i>]: <i>AB</i> = <i>AE</i> + <i>EF</i> + <i>FB</i>, adică <i>B</i> = 2 · <i>AE</i> + <i>b</i>.',
         'De aici <i>AE</i> = (<i>B</i> − <i>b</i>) : 2. ∎',
       ],
     },
@@ -83,7 +83,7 @@ const proof: LessonDef['proof'] = {
         },
         {
           text: 'Baza mare e formată din trei bucăți: <i>B</i> = <i>AE</i> + <i>b</i> + <i>FB</i> = 2 · <i>AE</i> + <i>b</i>. De aici <b><i>AE</i> = (<i>B</i> − <i>b</i>) : 2</b>.',
-          because: "E și F sunt pe [AB], cu E înaintea lui F (vectorii AB și DC au același sens), deci AB = AE + EF + FB",
+          because: "E și F sunt pe [AB], iar E e între A și F (D și C sunt în aceeași ordine ca A și B), deci AB = AE + EF + FB",
           focus: ['AE','FB'],
           apply: async (s, a) => {
             await s.show(['lAB'], a);
@@ -130,7 +130,7 @@ const exercises: ExerciseGen[] = [
           { value: (B + b) / 2, msg: 'Asta e linia mijlocie. Proiecția se obține din diferența bazelor.' },
         ],
         hints: ['Baza mare = proiecția din stânga + baza mică + proiecția din dreapta.', `Cele două proiecții împreună: ${n(B)} − ${n(b)} = ${n(B - b)}.`, 'Sunt egale, deci împarte la 2.'],
-        help: { words: `În trapezul isoscel, cele două proiecții sunt egale. Baza mare le conține pe amândouă.`, life: `Un acoperiș simetric. Cele două capete ale bazei mari ies la fel de mult.`, steps: [`Cele două proiecții fac ${n(B)} − ${n(b)} = ${n(B - b)} cm.`, `Sunt egale, deci împarți la 2.`, `${n(B - b)} : 2.`, `Proiecția are ${n(p)} cm.`] },
+        help: { words: `În trapezul isoscel, cele două proiecții sunt egale. Baza mare le conține pe amândouă.`, life: `La un acoperiș simetric, baza mare iese la fel de mult în stânga și în dreapta față de baza mică.`, steps: [`Cele două proiecții fac ${n(B)} − ${n(b)} = ${n(B - b)} cm.`, `Sunt egale, deci împarți la 2.`, `${n(B - b)} : 2.`, `Proiecția are ${n(p)} cm.`] },
         explain: `<p>${calc(`AE = (${n(B)} − ${n(b)}) : 2 = ${n(p)} cm`)}</p>`,
       };
     },
@@ -155,7 +155,7 @@ const exercises: ExerciseGen[] = [
           'Triunghiul ADE e dreptunghic: AD e ipotenuza, AE și DE sunt catetele.',
           `h² = ${n(t.l)}² − ${n(t.p)}² = ${n(t.l * t.l)} − ${n(t.p * t.p)}.`,
         ],
-        help: { words: `Proiecția AE se află din baze. Apoi triunghiul ADE e dreptunghic.`, life: `O scară sprijinită de perete. Scara e latura neparalelă.`, steps: [`AE = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`, `h² = AD² − AE² = ${n(t.l * t.l)} − ${n(t.p * t.p)}.`, `h² = ${n(t.h * t.h)}.`, `h = ${n(t.h)} cm.`] },
+        help: { words: `Proiecția AE se află din baze. Apoi triunghiul ADE e dreptunghic.`, life: `O scară sprijinită de perete: scara e latura neparalelă, iar înălțimea e cât urcă ea pe perete.`, steps: [`AE = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`, `h² = AD² − AE² = ${n(t.l * t.l)} − ${n(t.p * t.p)}.`, `h² = ${n(t.h * t.h)}.`, `h = ${n(t.h)} cm.`] },
         explain: `<p>${calc(`AE = ${n(t.p)}`)}${calc(`h² = ${n(t.l * t.l)} − ${n(t.p * t.p)} = ${n(t.h * t.h)}, h = ${n(t.h)} cm`)}</p>`,
       };
     },
@@ -175,7 +175,7 @@ const exercises: ExerciseGen[] = [
           { value: (t.B + t.b) * t.h, msg: 'Ai găsit bine înălțimea, dar ai uitat împărțirea la 2 din formula ariei.' },
         ],
         hints: ['Lipsește înălțimea. O afli din triunghiul dreptunghic de la colț.', `Proiecția e ${n(t.p)}, deci h² = ${n(t.l)}² − ${n(t.p)}².`, `h = ${n(t.h)}. Acum (B + b) · h : 2.`],
-        help: { words: `Lipsește înălțimea. O afli dintr-un triunghi dreptunghic de la colț.`, life: `Un teren trapezoidal. Mai întâi măsori înălțimea, apoi suprafața.`, steps: [`Proiecția = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`, `h² = ${n(t.l)}² − ${n(t.p)}², deci h = ${n(t.h)}.`, `Aria = (B + b) · h : 2.`, `Aria este ${n(A)} cm².`] },
+        help: { words: `Lipsește înălțimea. O afli dintr-un triunghi dreptunghic de la colț.`, life: `La un teren în formă de trapez afli întâi înălțimea, apoi suprafața.`, steps: [`Proiecția = (${n(t.B)} − ${n(t.b)}) : 2 = ${n(t.p)}.`, `h² = ${n(t.l)}² − ${n(t.p)}², deci h = ${n(t.h)}.`, `Aria = (B + b) · h : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`h = ${n(t.h)} cm`)}${calc(`aria = (${n(t.B)} + ${n(t.b)}) · ${n(t.h)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },
@@ -244,7 +244,7 @@ export const isoProjQuiz: QuestionGen[] = [
         answer: b + 2 * p,
         unit: 'cm',
         mistakes: [
-          { value: b + p, msg: 'Proiecție există la ambele capete ale bazei mari, deci de două ori.' },
+          { value: b + p, msg: 'La fiecare capăt al bazei mari e câte o proiecție, deci o aduni de două ori.' },
           { value: 2 * (b + p), msg: 'Baza mică se pune o singură dată: B = proiecție + b + proiecție.' },
         ],
         explain: `<p>${calc(`B = ${n(p)} + ${n(b)} + ${n(p)} = ${n(b + 2 * p)} cm`)}</p>`,

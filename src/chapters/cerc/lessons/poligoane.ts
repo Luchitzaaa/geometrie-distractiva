@@ -36,7 +36,7 @@ const proof: ProofDef = {
       ipoteza: 'Hexagon regulat ABCDEF înscris în 𝒞({pt:O}, R).',
       concluzie: '{seg:AB} = R.',
       pasi: [
-        'Cele 6 laturi sunt coarde congruente. Din teorema 1, cele 6 unghiuri la centru sunt congruente.',
+        'Cele 6 laturi sunt coarde congruente. Din teorema despre coardele congruente (prima lecție), cele 6 unghiuri la centru sunt congruente.',
         'Împreună formează un unghi complet, deci fiecare are 360° : 6 = 60°. Așadar m({ang:AOB}) = 60°.',
         '{seg:OA} = {seg:OB} = R, deci {tri:AOB} este isoscel și m({ang:OAB}) = m({ang:OBA}) = (180° − 60°) : 2 = 60°.',
         '{tri:AOB} are toate unghiurile de 60°, deci este echilateral.',
@@ -183,7 +183,7 @@ const exercises: ExerciseGen[] = [
           { value: unghiCentralPoligon(n), msg: 'Acesta e unghiul la centru. Unghiul poligonului e 180° minus el.' },
           { value: (180 * n) / n, msg: 'Suma unghiurilor unui poligon cu n laturi e 180° · (n − 2), nu 180° · n.' },
         ],
-        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Cerem un singur unghi.`, life: `Un colț de cameră are 90°. Un poligon cu mai multe laturi are colțurile mai deschise.`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
+        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Cerem un singur unghi.`, life: `Un colț de cameră are 90°. Un poligon regulat cu mai multe laturi decât pătratul are colțurile mai deschise.`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
         hints: [
           'Suma unghiurilor unui poligon convex cu n laturi e 180° · (n − 2).',
           `Pentru n = ${n}: 180° · ${n - 2} = ${180 * (n - 2)}°.`,
@@ -209,10 +209,10 @@ const exercises: ExerciseGen[] = [
         mistakes: fromR
           ? [
               { value: 2 * Math.PI * R, msg: 'Aceasta e lungimea cercului. Hexagonul are 6 laturi, fiecare egală cu raza.' },
-              { value: R, msg: `${R} cm e o singură latură.` },
+              { value: R, msg: `O singură latură are ${R} cm.` },
             ]
           : [{ value: 6 * R * 6, msg: 'Latura e perimetrul : 6, iar raza e egală cu latura.' }],
-        help: { words: `${fromR ? 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. La hexagonul regulat, latura e egală cu raza cercului.' : 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. Ni se dă perimetrul, cerem raza, care e egală cu latura.'}`, life: `${fromR ? 'Pui gard în jurul unui teren cu 6 laturi egale. Cât gard ai nevoie? Atât e perimetrul.' : 'Împarți gardul din jurul terenului în 6 bucăți egale. O bucată e o latură.'}`, steps: [`${fromR ? `La hexagonul regulat, latura e egală cu raza: ${R} cm.` : `Perimetrul e ${6 * R} cm, cu 6 laturi egale.`}`, `${fromR ? 'Are 6 laturi egale.' : `Latura: ${6 * R} : 6 = ${R} cm.`}`, `${fromR ? `P = 6 · ${R} = ${6 * R} cm.` : `La hexagonul regulat, latura e egală cu raza: ${R} cm.`}`] },
+        help: { words: `${fromR ? 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. La hexagonul regulat, latura e egală cu raza cercului.' : 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. Ni se dă perimetrul, cerem raza, care e egală cu latura.'}`, life: `${fromR ? 'Pui gard în jurul unui teren cu 6 laturi egale. De cât gard ai nevoie? Atât e perimetrul.' : 'Împarți gardul din jurul terenului în 6 bucăți egale. O bucată e o latură.'}`, steps: [`${fromR ? `La hexagonul regulat, latura e egală cu raza: ${R} cm.` : `Perimetrul e ${6 * R} cm, cu 6 laturi egale.`}`, `${fromR ? 'Are 6 laturi egale.' : `Latura: ${6 * R} : 6 = ${R} cm.`}`, `${fromR ? `P = 6 · ${R} = ${6 * R} cm.` : `La hexagonul regulat, latura e egală cu raza: ${R} cm.`}`] },
         hints: ['La hexagonul regulat, latura e egală cu raza cercului.', fromR ? `Latura = ${R} cm.` : `Latura = ${6 * R} : 6.`, fromR ? `P = 6 · ${R}.` : 'Raza = latura.'],
         explain: fromR ? `<p>${calc(`P = 6 · ${R} = ${6 * R} cm`)}</p>` : `<p>${calc(`l = ${6 * R} : 6 = ${R} cm = R`)}</p>`,
       };
@@ -245,7 +245,7 @@ const quiz: QuestionGen[] = [
       answer: 120,
       unit: '°',
       mistakes: [
-        { value: 60, msg: '60° e unghiul la centru. Unghiul din vârful hexagonului e 2 · 60° = 120°.' },
+        { value: 60, msg: 'Unghiul la centru are 60°. Unghiul din vârful hexagonului e 2 · 60° = 120°.' },
         { value: 720, msg: '720° e suma tuturor unghiurilor; fiecare are 720° : 6.' },
       ],
       explain: '<p>180° · (6 − 2) : 6 = 120°.</p>',
@@ -348,7 +348,7 @@ export const poligoaneLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'Unghiul hexagonului regulat este de 60°.',
-      why: '60° are unghiul la centru. La vârful hexagonului se alătură două unghiuri de 60°.',
+      why: 'Unghiul la centru are 60°. La vârful hexagonului se alătură două unghiuri de 60°.',
       right: '180° · (6 − 2) : 6 = 120°.',
     },
     {

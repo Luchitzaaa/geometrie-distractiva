@@ -78,7 +78,7 @@ const multiAsemanare: QuestionGen = {
       parts: [
         { label: 'a)', prompt: 'Cât are MN?', answer: mn, unit: 'cm', mistakes: [{ value: bc, msg: 'MN e mai scurt decât BC.' }], explain: calc(`MN = ${bc} · ${m * u}/${ab} = ${mn} cm`) },
         { label: 'b)', prompt: 'Cât are NC?', answer: n * u, unit: 'cm', mistakes: [{ value: m * u, msg: 'Aceasta e AN.' }], explain: `AN = ${m * u} cm, deci NC = ${ab} − ${m * u} = ${n * u} cm.` },
-        { label: 'c)', prompt: 'Cât este perimetrul patrulaterului BCNM?', answer: n * u * 2 + bc + mn, unit: 'cm', mistakes: [{ value: bc + mn + n * u, msg: 'Patrulaterul are și latura NC, și latura MB.' }], explain: `${n * u} + ${bc} + ${n * u} + ${mn}.` },
+        { label: 'c)', prompt: 'Cât este perimetrul patrulaterului BCNM?', answer: n * u * 2 + bc + mn, unit: 'cm', mistakes: [{ value: bc + mn + n * u, msg: 'Patrulaterul are și latura NC, și latura MB.' }], explain: `${n * u} + ${bc} + ${n * u} + ${mn} = ${n * u * 2 + bc + mn} cm.` },
       ],
     };
   },
@@ -140,7 +140,7 @@ const enLul: ExamGen = {
           task: 'Calculează lungimea segmentului <i>MN</i>.',
           barem: [
             { text: 'Scrie perechile de laturi omoloage: <i>MN</i> și <i>BC</i>', points: 1 },
-            { text: calc(`MN/CB = ${s}/${p}`), points: 1 },
+            { text: calc(`MN/CB = ${ratioText(s, p)}`), points: 1 },
             { text: calc(`MN = ${mn} cm`), points: 1 },
           ],
         },

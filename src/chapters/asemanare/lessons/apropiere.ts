@@ -133,7 +133,7 @@ const exercises: ExerciseGen[] = [
         'Triunghiurile băț-umbră și copac-umbră sunt asemenea.',
         `Raportul umbrelor: ${num(u * k)} : ${num(u)}.`,
         `Înmulțește cu ${num(h)} m.`,
-        { words: `Bățul și copacul au umbre în același raport. Triunghiurile lor sunt asemenea.`, life: `Soarele face aceleași umbre pentru toți. Copacul e de ${k} ori mai înalt. Umbra lui e de ${k} ori mai lungă.`, steps: [`Raportul umbrelor: ${num(u * k)} : ${num(u)} = ${k}.`, `Copacul e de ${k} ori mai înalt decât bățul.`, `${num(h)} · ${k} = ${num(h * k)}.`, `Înălțimea copacului este ${num(h * k)} m.`] },
+        { words: `Bățul și copacul au umbre în același raport. Triunghiurile lor sunt asemenea.`, life: `Soarele luminează la fel tot ce e în jur. Copacul e de ${k} ori mai înalt, deci și umbra lui e de ${k} ori mai lungă.`, steps: [`Raportul umbrelor: ${num(u * k)} : ${num(u)} = ${k}.`, `Copacul e de ${k} ori mai înalt decât bățul.`, `${num(h)} · ${k} = ${num(h * k)}.`, `Înălțimea copacului este ${num(h * k)} m.`] },
       );
     },
   },
@@ -157,7 +157,7 @@ const exercises: ExerciseGen[] = [
         'Înălțimile și umbrele sunt în același raport.',
         `Raportul înălțimilor: ${h * k} : ${h}.`,
         `Înmulțește umbra bățului, ${u} m, cu acest raport.`,
-        { words: `Înălțimile și umbrele sunt în același raport. Aflăm întâi raportul.`, life: `Același soare, aceleași umbre. Ce e mai înalt, are umbra mai lungă.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra stâlpului e de ${k} ori mai lungă decât a bățului.`, `${u} · ${k} = ${u * k}.`, `Umbra stâlpului are ${u * k} m.`] },
+        { words: `Înălțimile și umbrele sunt în același raport. Aflăm întâi raportul.`, life: `Același soare, aceleași umbre. Ce e mai înalt are umbra mai lungă, în același raport.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra stâlpului e de ${k} ori mai lungă decât a bățului.`, `${u} · ${k} = ${u * k}.`, `Umbra stâlpului are ${u * k} m.`] },
       );
     },
   },
@@ -181,7 +181,7 @@ const exercises: ExerciseGen[] = [
         'Bățul e mai scurt, deci și umbra lui e mai scurtă.',
         `Raportul înălțimilor: ${h * k} : ${h}.`,
         `Împarte umbra copacului, ${u * k} m, la acest raport.`,
-        { words: `Bățul e mai scurt decât copacul. Și umbra lui e mai scurtă, în același raport.`, life: `Același soare, aceleași umbre. Ce e mai scund, are umbra mai scurtă.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra bățului e de ${k} ori mai scurtă.`, `${u * k} : ${k} = ${u}.`, `Umbra bățului are ${u} m.`] },
+        { words: `Bățul e mai scurt decât copacul. Și umbra lui e mai scurtă, în același raport.`, life: `Același soare, aceleași umbre. Ce e mai scund are umbra mai scurtă, în același raport.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra bățului e de ${k} ori mai scurtă.`, `${u * k} : ${k} = ${u}.`, `Umbra bățului are ${u} m.`] },
       );
     },
   },
@@ -208,7 +208,7 @@ const quiz: QuestionGen[] = [
       return numQ(
         `<p>În același moment, umbra unui copac e de ${k} ori mai lungă decât umbra unui băț. Copacul e de câte ori mai înalt decât bățul?</p>`,
         k,
-        '<p>Umbrele și înălțimile sunt în același raport.</p>',
+        `<p>Umbrele și înălțimile sunt în același raport, deci copacul e de ${k} ori mai înalt.</p>`,
         [[k * k, 'Aici e vorba de înălțimi, nu de arii: raportul nu se ridică la pătrat.']],
         '',
       );
@@ -224,7 +224,7 @@ const quiz: QuestionGen[] = [
           ['o valoare exactă', 'Umbrele se măsoară cu mici erori, iar pământul nu e perfect drept.'],
           ['o valoare care nu se poate calcula', 'Se calculează, din raportul umbrelor.'],
         ],
-        'Rezultatul e bun cât de bine am măsurat umbrele.',
+        'Rezultatul e atât de precis cât de bine am măsurat umbrele.',
       ),
   },
 ];
