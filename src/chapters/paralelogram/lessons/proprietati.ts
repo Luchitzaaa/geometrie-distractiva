@@ -6,6 +6,7 @@ import { mid } from '../../../core/geometry';
 import { calc, dragParallelogram, lenCm, cmText } from '../../common';
 import { parPoints, parFromAngle, parAngleOvs, parTicks, parAngleA, PAR_START } from '../kit';
 import { unghiAlaturat, perimetruPar } from '../formulas';
+import { figParPerimetru, figParUnghi } from '../figs';
 
 const proof: ProofDef = {
   intro: 'Împărțim paralelogramul în două triunghiuri și arătăm că sunt congruente (cazul ULU).',
@@ -117,6 +118,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În paralelogramul <i>ABCD</i>, ∢<i>A</i> = ${a}°. Cât are ∢<i>B</i>?</p>`,
+        figure: () => figParUnghi(a, 'B'),
         answer: unghiAlaturat(a),
         unit: '°',
         mistakes: [
@@ -138,6 +140,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Paralelogramul <i>ABCD</i> are <i>AB</i> = ${a} cm și <i>BC</i> = ${b} cm. Cât e perimetrul lui?</p>`,
+        figure: () => figParPerimetru(a, b),
         answer: perimetruPar(a, b),
         unit: 'cm',
         mistakes: [
@@ -159,6 +162,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un paralelogram are perimetrul de ${P} cm și o latură de ${a} cm. Cât are latura alăturată ei?</p>`,
+        figure: () => figParPerimetru(a, '?', { bEm: true, note: `P = ${P} cm` }),
         answer: b,
         unit: 'cm',
         mistakes: [
@@ -182,6 +186,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Paralelogramul <i>ABCD</i> are ∢<i>A</i> = ${a}°. Cât e ∢<i>C</i>?</p>`,
+        figure: () => figParUnghi(a, 'C'),
         answer: a,
         unit: '°',
         mistakes: [{ value: 180 - a, msg: '∢A și ∢C sunt opuse. Unghiurile opuse ale paralelogramului sunt egale.' }],
@@ -213,6 +218,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un paralelogram are laturile de ${a} cm și ${b} cm. Cât e perimetrul?</p>`,
+        figure: () => figParPerimetru(a, b),
         answer: 2 * (a + b),
         unit: 'cm',
         mistakes: [{ value: a + b, msg: 'Fiecare latură apare de două ori.' }],

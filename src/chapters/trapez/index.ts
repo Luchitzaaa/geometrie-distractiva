@@ -1,4 +1,5 @@
 import type { Chapter } from '../../core/types';
+import { withIdeas } from '../ideas';
 import { intro } from './lessons/intro';
 import { liniaMijlocie } from './lessons/linia-mijlocie';
 import { segmentDiag } from './lessons/segment-diagonale';
@@ -13,7 +14,7 @@ import { withLife } from '../life';
 import { TRAPEZ_GLOSSARY } from './glossary';
 import { withExtras } from './extras';
 
-const lessons = withExtras(withLife('trapez', withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic])));
+const lessons = withIdeas(withExtras(withLife('trapez', withPractice([intro, liniaMijlocie, segmentDiag, ariaLesson, unghiuriLesson, isoUnghiuri, isoDiagonale, isoProiectie, dreptunghic]))));
 
 export const trapez: Chapter = {
   id: 'trapez',

@@ -7,6 +7,7 @@ import { pt, mid, snap, clamp } from '../../../core/geometry';
 import { SQUARE, num } from '../../../core/format';
 import { calc, lenCm, cmText } from '../../common';
 import { medianaIpotenuza, cateta30 } from '../formulas';
+import { figDr30, figDrAscutit, figDrMediana, figDrMedianaIsoscel, figDrQ30 } from '../figs';
 
 const SHAPES: [number, number][] = [
   [330, 65],
@@ -137,6 +138,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Triunghiul <i>ABC</i> are ∢<i>A</i> = 90° și ∢<i>B</i> = ${x}°. Cât are ∢<i>C</i>?</p>`,
+        figure: () => figDrAscutit(x),
         answer: 90 - x,
         unit: '°',
         mistakes: [
@@ -160,6 +162,7 @@ const exercises: ExerciseGen[] = [
         prompt: fromHyp
           ? `<p>Δ<i>ABC</i> are ∢<i>A</i> = 90° și ipotenuza <i>BC</i> = ${BC} cm. Cât are mediana <i>AM</i>?</p>`
           : `<p>Δ<i>ABC</i> are ∢<i>A</i> = 90°, iar mediana <i>AM</i> are ${num(AM)} cm. Cât are ipotenuza <i>BC</i>?</p>`,
+        figure: () => figDrMediana(fromHyp ? `${BC} cm` : '?', fromHyp ? '?' : `${num(AM)} cm`, fromHyp),
         answer: fromHyp ? AM : BC,
         unit: 'cm',
         mistakes: fromHyp
@@ -189,6 +192,7 @@ const exercises: ExerciseGen[] = [
           ask === 'AB'
             ? `<p>Δ<i>ABC</i> are ∢<i>A</i> = 90°, ∢<i>B</i> = 60° și <i>BC</i> = ${BC} cm. Cât are <i>AB</i>?</p>`
             : `<p>Δ<i>ABC</i> are ∢<i>A</i> = 90°, ∢<i>B</i> = 60° și <i>AB</i> = ${AB} cm. Cât are <i>BC</i>?</p>`,
+        figure: () => figDr30(ask === 'AB' ? '?' : `${AB} cm`, ask === 'AB' ? `${BC} cm` : '?', ask),
         answer: ask === 'AB' ? AB : BC,
         unit: 'cm',
         mistakes:
@@ -217,9 +221,11 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi dreptunghic are un unghi ascuțit de ${x}°. Cât are celălalt unghi ascuțit?</p>`,
+        figure: () => figDrAscutit(x),
         answer: 90 - x,
         unit: '°',
         mistakes: [{ value: 180 - x, msg: 'Nu uita unghiul drept: cele două unghiuri ascuțite au împreună doar 90°.' }],
+        idea: ['Cele două unghiuri ascuțite fac împreună 90°.', 'Din 180° scazi unghiul drept. Restul e suma celor două unghiuri ascuțite.'],
         explain: `<p>${calc(`90° − ${x}° = ${90 - x}°`)}</p>`,
       };
     },
@@ -231,9 +237,11 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Δ<i>ABC</i>, ∢<i>A</i> = 90°, <i>BC</i> = ${BC} cm, <i>M</i> mijlocul lui <i>BC</i>. Cât are <i>AM</i>?</p>`,
+        figure: () => figDrMediana(`${BC} cm`, '?', true),
         answer: BC / 2,
         unit: 'cm',
         mistakes: [{ value: BC, msg: 'AM e jumătate din ipotenuză.' }],
+        idea: ['Mediana din unghiul drept e jumătate din ipotenuză.', 'Mijlocul ipotenuzei e la fel de departe de toate cele trei vârfuri.'],
         explain: `<p>${calc(`AM = ${BC} : 2 = ${BC / 2} cm`)}</p>`,
       };
     },
@@ -243,12 +251,14 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Δ<i>ABC</i> are ∢<i>A</i> = 90° și ∢<i>B</i> = 30°. Care latură e jumătate din ipotenuză?</p>',
+      figure: () => figDrQ30(),
       options: [
         { text: 'AC', correct: true },
         { text: 'AB', why: 'AB e opusă lui ∢C, care are 60°. Jumătate din ipotenuză e cateta opusă unghiului de 30°.' },
         { text: 'BC', why: 'BC e chiar ipotenuza (e opusă unghiului drept).' },
         { text: 'niciuna', why: 'Cateta opusă unghiului de 30° e mereu jumătate din ipotenuză.' },
       ],
+      idea: ['Cateta din fața unghiului de 30° e jumătate din ipotenuză.', 'Lipește două astfel de triunghiuri pe cateta mare, în oglindă. Iese un triunghi echilateral, cu latura cât ipotenuza.'],
       explain: 'Unghiului de 30° (∢B) i se opune latura AC. Ea e jumătate din ipotenuza BC.',
     }),
   },
@@ -259,12 +269,14 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Δ<i>ABC</i> are ∢<i>A</i> = 90° și ∢<i>B</i> = ${x}°. <i>M</i> e mijlocul ipotenuzei. Cât are ∢<i>MAB</i>?</p>`,
+        figure: () => figDrMedianaIsoscel(x),
         answer: x,
         unit: '°',
         mistakes: [
           { value: 90 - x, msg: `Acesta e ∢MAC. Uită-te la triunghiul MAB: MA = MB, deci e isoscel.` },
           { value: 180 - 2 * x, msg: 'Acesta e ∢AMB, unghiul din vârful M.' },
         ],
+        idea: ['Mediana din unghiul drept e jumătate din ipotenuză, deci AM = MB.', 'AM și MB sunt egale, deci unghiurile din fața lor sunt egale.'],
         explain: `<p><i>MA</i> = <i>MB</i> (amândouă sunt jumătate din <i>BC</i>), deci Δ<i>MAB</i> e isoscel și ∢<i>MAB</i> = ∢<i>B</i> = ${x}°.</p>`,
       };
     },

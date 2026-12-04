@@ -186,6 +186,19 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
   root.appendChild(rich('div', q.prompt, 'q-prompt'));
   mountFigure(root, q);
   const feedback = h('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
+  // după o greșeală: ideea fără rezultat, în două formulări, ca la întrebările cu număr
+  const idea = h('div', { class: 'q-idea', hidden: true });
+  let ideaShown = 0;
+  const ideaBtn = h('button', { type: 'button', class: 'linkish q-idea-btn', hidden: true }, 'Explică-mi ideea');
+  ideaBtn.addEventListener('click', () => {
+    const variants = (q.idea ?? []).filter(Boolean) as string[];
+    if (!variants.length) return;
+    clear(idea);
+    idea.hidden = false;
+    idea.appendChild(rich('div', variants[ideaShown % variants.length]));
+    ideaShown++;
+    if (variants.length > 1) ideaBtn.textContent = 'Explică-mi altfel';
+  });
   const list = h('div', { class: 'q-options', role: 'group' });
   const options = makeRng(rngSeed).shuffle(q.options);
   let answered = false;
@@ -203,6 +216,8 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
         b.classList.add('is-right');
         b.appendChild(checkMark());
         list.querySelectorAll('button').forEach((x) => x.setAttribute('aria-disabled', 'true'));
+        ideaBtn.hidden = true;
+        idea.hidden = true;
         feedback.classList.add('ok');
         haptic('success');
         feedback.appendChild(rich('div', opt.why ? `${opt.why} ${q.explain}` : q.explain));
@@ -214,12 +229,13 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
         haptic('error');
         feedback.appendChild(rich('div', opt.why ?? 'Nu e asta. Mai încearcă.'));
         nudge(b);
+        if (q.idea) ideaBtn.hidden = false;
         if (first) onAnswer?.({ firstTry: false, mistake: opt.why ?? `A ales „${opt.text}”.` });
       }
     });
     list.appendChild(b);
   });
-  root.append(list, feedback);
+  root.append(list, feedback, ideaBtn, idea);
   return root;
 }
 

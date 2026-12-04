@@ -6,6 +6,7 @@ import { pt } from '../../../core/geometry';
 import { s } from '../../../core/svg';
 import { calc, dragParallelogram, lenCm, cmText } from '../../common';
 import { PAR_START, parFromAngle } from '../kit';
+import { figDreptunghiDistanta, figPatrulater3, figPatrulaterAB } from '../figs';
 
 // ——— De ce orice dreptunghi e paralelogram ———
 
@@ -129,6 +130,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Patrulaterul <i>ABCD</i> are ∢<i>A</i> = ${a}°. Cât trebuie să aibă ∢<i>B</i> ca să avem <i>AD</i> ∥ <i>BC</i>?</p>`,
+        figure: () => figPatrulaterAB(a),
         answer: ans,
         unit: '°',
         mistakes: keep(ans, [
@@ -150,6 +152,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un patrulater <i>ABCD</i> are ∢<i>A</i> = ${a}°, ∢<i>B</i> = ${b}° și ∢<i>C</i> = ${a}°. Cât are ∢<i>D</i>?</p>`,
+        figure: () => figPatrulater3(a, b),
         answer: b,
         unit: '°',
         mistakes: keep(b, [
@@ -170,6 +173,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Dreptunghiul <i>ABCD</i> are <i>AB</i> = ${ab} cm și <i>BC</i> = ${bc} cm. Cât este distanța dintre laturile opuse <i>AB</i> și <i>CD</i>?</p>`,
+        figure: () => figDreptunghiDistanta(ab, bc),
         answer: bc,
         unit: 'cm',
         mistakes: keep(bc, [

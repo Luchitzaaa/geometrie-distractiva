@@ -29,6 +29,8 @@ export interface SketchSpec {
   /** Arc de pe cerc colorat, de la un unghi la altul (în grade, în sens trigonometric). */
   hlArc?: { from: number; to: number };
   segs?: { a: string; b: string; cls?: string }[];
+  /** Poligoane umplute ușor (de exemplu triunghiul cerut în enunț), date prin numele vârfurilor. */
+  fills?: string[][];
   sides?: SideLabel[];
   angles?: { v: string; a: string; b: string; t?: string; em?: boolean; count?: number }[];
   rights?: [string, string, string][];
@@ -87,6 +89,7 @@ export function sketchFig(o: SketchSpec): SVGSVGElement {
     if (o.shape.length === 3) tagShape(po, shapeKey('tri', o.shape.join('')));
     L('main').appendChild(po);
   }
+  for (const f of o.fills ?? []) L('main').appendChild(polygon(f.map((n) => v[n]), 'sk-fill'));
   for (const sg of o.segs ?? []) {
     const cls = sg.cls ?? 'ink-line';
     const le = line(v[sg.a], v[sg.b], cls);

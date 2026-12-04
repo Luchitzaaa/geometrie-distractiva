@@ -21,6 +21,8 @@ export interface ChoiceQuestion {
   figure?: () => SVGSVGElement;
   options: ChoiceOption[];
   explain: string;
+  /** Ideea, fără rezultat, în două formulări: apare după o greșeală, la „Explică-mi ideea”. */
+  idea?: [string, string?];
 }
 
 export interface NumericQuestion {

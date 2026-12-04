@@ -2798,4 +2798,5 @@ svg text.shape-hi {
 .sheet-note { margin-top: 1rem; font-size: 0.85em; font-style: italic; }
 .ai-report { margin: 1rem 0; padding: 0.75rem; border: 1px dashed currentColor; border-radius: 8px; }
 /* arcul din enunț, colorat în figură */
+.sk-fill { fill: var(--red); fill-opacity: 0.16; stroke: none; pointer-events: none; }
 .arc-hl { fill: none; stroke: var(--red); stroke-width: 4.5; stroke-linecap: round; opacity: 0.85; }

@@ -7,6 +7,7 @@ import { arcPath, bisectorPoint } from '../../../core/svg';
 import { calc, dragTriangle } from '../../common';
 import { TRI, triFromAngles, triAngles, triAngleOvs } from '../kit';
 import { unghiAlTreilea, unghiExterior } from '../formulas';
+import { figAlTreilea, figEchiUnghi, figExterior, figExteriorC } from '../figs';
 
 const proof: ProofDef = {
   intro: 'Avem nevoie de o paralelă și de unghiurile alterne interne, din clasa a VI-a.',
@@ -145,6 +146,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi are două unghiuri de ${a}° și ${b}°. Cât are al treilea unghi?</p>`,
+        figure: () => figAlTreilea(a, b),
         answer: c,
         unit: '°',
         mistakes: [
@@ -166,6 +168,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În triunghiul <i>ABC</i>, ∢<i>A</i> = ${a}° și ∢<i>B</i> = ${b}°. Cât are unghiul exterior din vârful <i>C</i>?</p>`,
+        figure: () => figExterior(a, b),
         answer: unghiExterior(a, b),
         unit: '°',
         mistakes: [
@@ -251,6 +254,7 @@ const quiz: QuestionGen[] = [
         { text: 'Da, dacă al treilea unghi e foarte mic', why: 'Chiar și fără al treilea unghi, două unghiuri obtuze depășesc deja 180°.' },
         { text: 'Doar la triunghiul dreptunghic', why: 'Triunghiul dreptunghic are un unghi de 90°, iar celelalte două sunt ascuțite.' },
       ],
+      idea: ['Un unghi obtuz are peste 90°. Suma celor trei unghiuri e doar 180°.', 'Adună două unghiuri mai mari de 90°. Mai rămâne loc pentru al treilea?'],
       explain: 'Un unghi obtuz are peste 90°. Două astfel de unghiuri ar avea împreună peste 180°, mai mult decât toate cele trei unghiuri la un loc.',
     }),
   },
@@ -261,12 +265,14 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Unghiul ∢<i>C</i> al unui triunghi are ${c}°. Cât are unghiul exterior din <i>C</i>?</p>`,
+        figure: () => figExteriorC(c),
         answer: 180 - c,
         unit: '°',
         mistakes: [
           { value: c, msg: 'Unghiul exterior nu e egal cu ∢C. Stă lângă el, pe aceeași dreaptă, deci împreună fac 180°.' },
           { value: 360 - c, msg: 'Unghiul exterior și ∢C formează un unghi alungit, de 180°.' },
         ],
+        idea: ['Unghiul exterior și unghiul din triunghi, din același vârf, fac împreună 180°.', 'Împreună ajung pe o dreaptă întinsă. O dreaptă întinsă are 180°.'],
         explain: `<p>${calc(`180° − ${c}° = ${180 - c}°`)}</p>`,
       };
     },
@@ -278,12 +284,14 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi are un unghi de ${a}°, iar celelalte două sunt egale între ele. Cât are fiecare dintre ele?</p>`,
+        figure: () => figEchiUnghi(a),
         answer: (180 - a) / 2,
         unit: '°',
         mistakes: [
           { value: 180 - a, msg: `${180 - a}° e suma celor două unghiuri egale. Fiecare are jumătate.` },
           { value: (360 - a) / 2, msg: 'Suma unghiurilor triunghiului e 180°.' },
         ],
+        idea: ['Scade unghiul știut din 180°. Restul se împarte în două părți egale.', 'Află mai întâi cât rămâne din 180° pentru cele două unghiuri. Apoi împarte la 2.'],
         explain: `<p>${calc(`(180° − ${a}°) : 2 = ${(180 - a) / 2}°`)}</p>`,
       };
     },

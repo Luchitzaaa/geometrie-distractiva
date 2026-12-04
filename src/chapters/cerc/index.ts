@@ -1,4 +1,5 @@
 import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types';
+import { withIdeas } from '../ideas';
 import { pt } from '../../core/geometry';
 import { sketchFig } from '../../core/sketchfig';
 import { attachPractice, calc, reasons, scaledTriple } from '../common';
@@ -176,7 +177,7 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'lungimea-si-aria-cercului': { findError: [feArie] },
 };
 
-const lessons = addExtras(withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, coardeEgaleLesson, tangentaLesson, poligoaneLesson, lungimeArieLesson], PRACTICE)), CERC_EXTRAS);
+const lessons = withIdeas(addExtras(withLife('cerc', attachPractice([elementeLesson, inscrisLesson, coardeLesson, coardeEgaleLesson, tangentaLesson, poligoaneLesson, lungimeArieLesson], PRACTICE)), CERC_EXTRAS));
 
 export const cerc: Chapter = {
   id: 'cerc',

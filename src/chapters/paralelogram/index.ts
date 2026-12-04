@@ -1,4 +1,5 @@
 import type { Chapter } from '../../core/types';
+import { withIdeas } from '../ideas';
 import { attachPractice } from '../common';
 import { withLife } from '../life';
 import { introPar } from './lessons/intro';
@@ -12,7 +13,7 @@ import { addExtras } from '../add-extras';
 import { PARALELOGRAM_EXTRAS } from './extras';
 import { PARALELOGRAM_GLOSSARY } from './glossary';
 
-const lessons = addExtras(withLife('paralelogram', attachPractice([introPar, proprietatiLesson, diagonaleLesson, liniaMijlocieTriLesson, centrulDeGreutateLesson, ariaParLesson], PRACTICE)), PARALELOGRAM_EXTRAS);
+const lessons = withIdeas(addExtras(withLife('paralelogram', attachPractice([introPar, proprietatiLesson, diagonaleLesson, liniaMijlocieTriLesson, centrulDeGreutateLesson, ariaParLesson], PRACTICE)), PARALELOGRAM_EXTRAS));
 
 export const paralelogram: Chapter = {
   id: 'paralelogram',

@@ -1,4 +1,5 @@
 import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types';
+import { withIdeas } from '../ideas';
 import { attachPractice, calc, reasons, scaledTriple } from '../common';
 import { withLife } from '../life';
 import { num } from '../../core/format';
@@ -111,7 +112,7 @@ const PRACTICE: Record<string, NonNullable<LessonDef['practice']>> = {
   'aria-rombului': { findError: [feArie], exam: [enRomb] },
 };
 
-const lessons = addExtras(withLife('romb', attachPractice([introRomb, diagonaleRombLesson, ariaRombLesson], PRACTICE)), ROMB_EXTRAS);
+const lessons = withIdeas(addExtras(withLife('romb', attachPractice([introRomb, diagonaleRombLesson, ariaRombLesson], PRACTICE)), ROMB_EXTRAS));
 
 export const romb: Chapter = {
   id: 'romb',

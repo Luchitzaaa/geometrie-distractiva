@@ -8,6 +8,7 @@ import { num } from '../../../core/format';
 import { calc, dragParallelogram, lenCm, cmText } from '../../common';
 import { parPoints, PAR_START } from '../kit';
 import { jumatateDiagonala } from '../formulas';
+import { figParDiag } from '../figs';
 
 const proof: ProofDef = {
   intro: 'Folosim ce știm deja: laturile opuse sunt egale și paralele.',
@@ -119,6 +120,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În paralelogramul <i>ABCD</i>, diagonala <i>AC</i> are ${d} cm, iar diagonalele se taie în <i>O</i>. Cât are <i>AO</i>?</p>`,
+        figure: () => figParDiag([{ a: 'A', b: 'C', t: `${d} cm`, at: 0.82 }, { a: 'A', b: 'O', t: '?', em: true }]),
         answer: jumatateDiagonala(d),
         unit: 'cm',
         mistakes: [
@@ -138,6 +140,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În paralelogramul <i>ABCD</i>, diagonalele se taie în <i>O</i>, iar <i>OD</i> = ${od} cm. Cât are diagonala <i>BD</i>?</p>`,
+        figure: () => figParDiag([{ a: 'O', b: 'D', t: `${od} cm` }, { a: 'B', b: 'D', t: '?', em: true, flip: true, at: 0.12 }]),
         answer: 2 * od,
         unit: 'cm',
         mistakes: [
@@ -161,6 +164,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În paralelogramul <i>ABCD</i>, <i>AC</i> = ${ac} cm, <i>BD</i> = ${bd} cm și <i>AB</i> = ${ab} cm. Diagonalele se taie în <i>O</i>. Cât e perimetrul triunghiului <i>AOB</i>?</p>`,
+        figure: () => figParDiag([{ a: 'A', b: 'C', t: `${ac} cm`, at: 0.82 }, { a: 'B', b: 'D', t: `${bd} cm`, flip: true, at: 0.12 }, { a: 'A', b: 'B', t: `${ab} cm`, d: 16 }], { aob: true, note: 'P(AOB) = ?' }),
         answer: ab + ac / 2 + bd / 2,
         unit: 'cm',
         mistakes: [
@@ -198,6 +202,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În paralelogramul <i>ABCD</i>, <i>BO</i> = ${bo} cm, unde <i>O</i> e punctul de intersecție al diagonalelor. Cât are <i>BD</i>?</p>`,
+        figure: () => figParDiag([{ a: 'B', b: 'O', t: `${bo} cm` }, { a: 'B', b: 'D', t: '?', em: true, flip: true, at: 0.88 }]),
         answer: 2 * bo,
         unit: 'cm',
         mistakes: [{ value: bo, msg: 'BO e jumătate din BD.' }],
@@ -210,6 +215,7 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Ce știm sigur despre diagonalele <i>AC</i> și <i>BD</i> ale unui paralelogram, care se taie în <i>O</i>?</p>',
+      figure: () => figParDiag([]),
       options: [
         { text: 'AO = OC și BO = OD', correct: true },
         { text: 'AC = BD', why: 'Diagonalele egale le are dreptunghiul. La un paralelogram oarecare, una e mai lungă.' },

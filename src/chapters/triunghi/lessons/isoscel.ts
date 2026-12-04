@@ -8,6 +8,7 @@ import { SQUARE } from '../../../core/format';
 import { calc, lenCm, cmText } from '../../common';
 import { triFromAngles } from '../kit';
 import { unghiBaza, unghiVarf } from '../formulas';
+import { figIsoBaza, figIsoBisectoare, figIsoExterior, figIsoLatura, figIsoSimplu, figIsoVarf } from '../figs';
 
 const SHAPES: [number, number][] = [
   [60, 130],
@@ -134,6 +135,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Triunghiul <i>ABC</i> e isoscel cu <i>AB</i> = <i>AC</i>, iar ∢<i>A</i> = ${v}°. Cât are ∢<i>B</i>?</p>`,
+        figure: () => figIsoBaza(v),
         answer: unghiBaza(v),
         unit: '°',
         mistakes: [
@@ -154,6 +156,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi isoscel are unghiurile de la bază de câte ${b}°. Cât are unghiul din vârf?</p>`,
+        figure: () => figIsoVarf(b),
         answer: unghiVarf(b),
         unit: '°',
         mistakes: [
@@ -175,6 +178,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi isoscel are perimetrul de ${P} cm și baza de ${b} cm. Cât are fiecare latură egală?</p>`,
+        figure: () => figIsoLatura(P, b),
         answer: l,
         unit: 'cm',
         mistakes: [
@@ -199,12 +203,14 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Δ<i>ABC</i>: <i>AB</i> = <i>AC</i> și ∢<i>A</i> = ${v}°. Cât are un unghi exterior din <i>C</i>?</p>`,
+        figure: () => figIsoExterior(v),
         answer: 180 - baza,
         unit: '°',
         mistakes: [
           { value: baza, msg: `${baza}° are ∢C, unghiul din interior. Cel exterior îl completează până la 180°.` },
           { value: 180 - v, msg: `${180 - v}° au împreună ∢B și ∢C. Află întâi ∢C, apoi scade-l din 180°.` },
         ],
+        idea: ['Unghiurile de la bază sunt egale. Unghiul exterior și unghiul C fac împreună 180°.', 'Află întâi un unghi de la bază. Apoi completează-l până la 180°.'],
         explain: `<p>${calc(`∢C = (180° − ${v}°) : 2 = ${baza}°`)}${calc(`180° − ${baza}° = ${180 - baza}°`)}</p>`,
       };
     },
@@ -214,12 +220,14 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>În triunghiul <i>ABC</i>, <i>AB</i> = <i>AC</i>. Care unghiuri sunt sigur egale?</p>',
+      figure: () => figIsoSimplu(),
       options: [
         { text: '∢B și ∢C', correct: true },
         { text: '∢A și ∢B', why: 'Unghiurile egale sunt opuse laturilor egale. Laturii AC i se opune ∢B, iar laturii AB i se opune ∢C.' },
         { text: 'toate trei', why: 'Doar dacă și BC ar fi egală cu celelalte, adică la triunghiul echilateral.' },
         { text: '∢A și ∢C', why: '∢A e unghiul din vârf, dintre laturile egale. El poate avea orice măsură.' },
       ],
+      idea: ['Unghiurile egale stau în fața laturilor egale.', 'Îndoaie triunghiul pe jumătate, ca pe o foaie. Unghiurile care se suprapun sunt egale.'],
       explain: 'Unghiurile de la bază (aici baza e BC) sunt egale: ∢B = ∢C.',
     }),
   },
@@ -234,6 +242,7 @@ const quiz: QuestionGen[] = [
         { value: 90, msg: 'Trei unghiuri de 90° ar face 270°. Suma trebuie să fie 180°.' },
         { value: 120, msg: '120° e unghiul exterior. Unghiul din interior e 180° : 3.' },
       ],
+      idea: ['Cele trei unghiuri sunt egale și fac împreună 180°.', 'Împarte 180° în trei părți egale.'],
       explain: '<p>Toate trei sunt egale și au împreună 180°: 180° : 3 = 60°.</p>',
     }),
   },
@@ -244,6 +253,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Δ<i>ABC</i> e isoscel cu <i>AB</i> = <i>AC</i>, ∢<i>BAC</i> = ${v}°, iar <i>M</i> e mijlocul lui <i>BC</i>. Cât are ∢<i>BAM</i>?</p>`,
+        figure: () => figIsoBisectoare(v),
         answer: v / 2,
         unit: '°',
         mistakes: [
@@ -251,6 +261,7 @@ const quiz: QuestionGen[] = [
           { value: unghiBaza(v), msg: 'Acesta e ∢B, unghiul de la bază.' },
           { value: 90, msg: '90° are ∢AMB, unghiul dintre mediană și bază.' },
         ],
+        idea: ['În isoscel, mediana din A împarte unghiul A în două părți egale.', 'Triunghiurile ABM și ACM au laturile respectiv egale. Deci unghiurile BAM și CAM sunt egale.'],
         explain: `<p>La triunghiul isoscel, mediana din vârf e și bisectoare: ${calc(`∢BAM = ${v}° : 2 = ${v / 2}°`)}</p>`,
       };
     },

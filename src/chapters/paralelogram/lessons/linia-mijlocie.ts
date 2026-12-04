@@ -7,6 +7,7 @@ import { ticksPath } from '../../../core/svg';
 import { num } from '../../../core/format';
 import { calc, dragTriangle, lenCm, cmText } from '../../common';
 import { linieMijlocieTri } from '../formulas';
+import { figLiniaMijlocie, figMNparalel, figTriunghiMijloace } from '../figs';
 
 const TRIS: [Pt, Pt, Pt][] = [
   [pt(160, 50), pt(50, 235), pt(320, 235)],
@@ -137,6 +138,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În triunghiul <i>ABC</i>, <i>BC</i> = ${bc} cm. <i>M</i> e mijlocul lui <i>AB</i>, iar <i>N</i> e mijlocul lui <i>AC</i>. Cât are <i>MN</i>?</p>`,
+        figure: () => figLiniaMijlocie([{ a: 'B', b: 'C', t: `${bc} cm` }, { a: 'M', b: 'N', t: '?', em: true, flip: true }]),
         answer: linieMijlocieTri(bc),
         unit: 'cm',
         mistakes: [
@@ -156,6 +158,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>În triunghiul <i>ABC</i>, <i>M</i> și <i>N</i> sunt mijloacele laturilor <i>AB</i> și <i>AC</i>, iar <i>MN</i> = ${mn} cm. Cât are <i>BC</i>?</p>`,
+        figure: () => figLiniaMijlocie([{ a: 'M', b: 'N', t: `${mn} cm`, flip: true }, { a: 'B', b: 'C', t: '?', em: true }]),
         answer: 2 * mn,
         unit: 'cm',
         mistakes: [
@@ -179,6 +182,7 @@ const exercises: ExerciseGen[] = [
         return {
           type: 'numeric',
           prompt: `<p>Un triunghi are laturile de ${a} cm, ${b} cm și ${c} cm. Unim mijloacele celor trei laturi. Ce perimetru are triunghiul format?</p>`,
+          figure: () => figTriunghiMijloace(a, b, c),
           answer: (a + b + c) / 2,
           unit: 'cm',
           mistakes: [
@@ -215,6 +219,7 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>În triunghiul <i>ABC</i>, <i>M</i> e mijlocul lui <i>AB</i> și <i>N</i> e mijlocul lui <i>BC</i>. Cu ce latură e paralelă <i>MN</i>?</p>',
+      figure: () => figMNparalel(),
       options: [
         { text: 'AC', correct: true },
         { text: 'AB', why: 'M e chiar pe AB, deci MN nu poate fi paralelă cu ea.' },
@@ -231,6 +236,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Linia mijlocie <i>MN</i> a triunghiului <i>ABC</i> (<i>M</i> ∈ <i>AB</i>, <i>N</i> ∈ <i>AC</i>) are ${mn} cm. Cât are <i>BC</i>?</p>`,
+        figure: () => figLiniaMijlocie([{ a: 'M', b: 'N', t: `${mn} cm`, flip: true }, { a: 'B', b: 'C', t: '?', em: true }]),
         answer: 2 * mn,
         unit: 'cm',
         mistakes: [{ value: mn / 2, msg: 'BC e dublul liniei mijlocii, nu jumătate.' }],

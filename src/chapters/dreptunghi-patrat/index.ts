@@ -1,4 +1,5 @@
 import type { Chapter } from '../../core/types';
+import { withIdeas } from '../ideas';
 import { attachPractice } from '../common';
 import { withLife } from '../life';
 import { introDP } from './lessons/intro';
@@ -9,7 +10,7 @@ import { addExtras } from '../add-extras';
 import { DREPTUNGHI_EXTRAS } from './extras';
 import { DREPTUNGHI_GLOSSARY } from './glossary';
 
-const lessons = addExtras(withLife('dreptunghi-patrat', attachPractice([introDP, dreptunghiLesson, patratLesson], PRACTICE)), DREPTUNGHI_EXTRAS);
+const lessons = withIdeas(addExtras(withLife('dreptunghi-patrat', attachPractice([introDP, dreptunghiLesson, patratLesson], PRACTICE)), DREPTUNGHI_EXTRAS));
 
 export const dreptunghiPatrat: Chapter = {
   id: 'dreptunghi-patrat',

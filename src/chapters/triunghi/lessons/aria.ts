@@ -7,6 +7,7 @@ import { rightAnglePath } from '../../../core/svg';
 import { SQUARE, num } from '../../../core/format';
 import { calc, lenCm, cmText, scaledTriple } from '../../common';
 import { ariaTriunghi, inaltimeDinArie } from '../formulas';
+import { figBazaInaltime, figInaltimeBC, figParalela, figSegmenteDinA, rightFig } from '../figs';
 
 const SHAPES: [number, number][] = [
   [150, 60],
@@ -129,6 +130,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi are o latură de ${b} cm, iar înălțimea dusă pe ea are ${h} cm. Cât e aria triunghiului?</p>`,
+        figure: () => figBazaInaltime(b, h),
         answer: ariaTriunghi(b, h),
         unit: 'cm²',
         mistakes: [
@@ -148,6 +150,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi dreptunghic are catetele de ${a} cm și ${b} cm, iar ipotenuza de ${c} cm. Cât e aria lui?</p>`,
+        figure: () => rightFig(a, b, { AB: `${a} cm`, AC: `${b} cm`, BC: `${c} cm` }),
         answer: ariaTriunghi(a, b),
         unit: 'cm²',
         mistakes: [
@@ -170,6 +173,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi are aria de ${num(S)} cm², iar latura <i>BC</i> are ${b} cm. Cât are înălțimea dusă pe <i>BC</i>?</p>`,
+        figure: () => figInaltimeBC(`${b} cm`, `Aria = ${num(S)} cm²`),
         answer: inaltimeDinArie(S, b),
         unit: 'cm',
         mistakes: [
@@ -214,12 +218,14 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Ce este înălțimea dusă din <i>A</i> în triunghiul <i>ABC</i>?</p>',
+      figure: () => figSegmenteDinA(),
       options: [
         { text: 'segmentul dus din A perpendicular pe dreapta BC', correct: true },
         { text: 'segmentul dintre A și mijlocul lui BC', why: 'Aceea e mediana. Ea coincide cu înălțimea doar în anumite triunghiuri (de exemplu isoscele, din vârf).' },
         { text: 'latura AB', why: 'AB e înălțime doar dacă ∢B = 90°.' },
         { text: 'segmentul care împarte unghiul A în două', why: 'Aceea e bisectoarea.' },
       ],
+      idea: ['Înălțimea e perpendiculară pe latura opusă, nu doar o linie oarecare.', 'Verifică dacă segmentul face 90° cu latura opusă. Dacă nu, nu e înălțime.'],
       explain: 'Înălțimea e perpendiculara dusă dintr-un vârf pe latura opusă (sau pe prelungirea ei).',
     }),
   },
@@ -231,9 +237,11 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi dreptunghic are catetele de ${a} cm și ${b} cm. Cât e aria lui?</p>`,
+        figure: () => rightFig(a, b, { AB: `${a} cm`, AC: `${b} cm` }),
         answer: (a * b) / 2,
         unit: 'cm²',
         mistakes: [{ value: a * b, msg: 'Împarte la 2: triunghiul e jumătate dintr-un dreptunghi.' }],
+        idea: ['Catetele sunt baza și înălțimea. Aria e jumătate din produsul lor.', 'Ia două triunghiuri la fel. Lipește-le pe ipotenuză, unul rotit o jumătate de tură. Iese un dreptunghi cu laturile cât catetele. Triunghiul e jumătate din el.'],
         explain: `<p>${calc(`${a} · ${b} : 2 = ${num((a * b) / 2)} cm²`)}</p>`,
       };
     },
@@ -245,12 +253,14 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Triunghiurile <i>ABC</i> și <i>DBC</i> au aceeași bază <i>BC</i>, iar <i>A</i> și <i>D</i> sunt pe o dreaptă paralelă cu <i>BC</i>. Aria lui <i>ABC</i> e ${S} cm². Cât e aria lui <i>DBC</i>?</p>`,
+        figure: () => figParalela(S),
         answer: S,
         unit: 'cm²',
         mistakes: [
           { value: 2 * S, msg: 'Cele două triunghiuri au aceeași bază și aceeași înălțime (distanța dintre paralele).' },
           { value: S / 2, msg: 'Cele două triunghiuri au aceeași bază și aceeași înălțime (distanța dintre paralele).' },
         ],
+        idea: ['Aceeași bază și aceeași înălțime dau aceeași arie.', 'Dacă A alunecă pe paralelă, înălțimea rămâne aceeași.'],
         explain: '<p>Înălțimile din <i>A</i> și din <i>D</i> sunt egale cu distanța dintre cele două paralele. Aceeași bază, aceeași înălțime, deci aceeași arie.</p>',
       };
     },

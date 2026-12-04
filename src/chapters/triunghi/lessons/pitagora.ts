@@ -6,6 +6,7 @@ import { pt, snap, clamp } from '../../../core/geometry';
 import { SQUARE, num } from '../../../core/format';
 import { calc, lenCm, cmText, scaledTriple } from '../../common';
 import { ipotenuza, cateta } from '../formulas';
+import { figPitIso, figPitRelatie, rightFig } from '../figs';
 
 const SHAPES: [number, number][] = [
   [80, 120],
@@ -157,6 +158,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Triunghiul <i>ABC</i> are ∢<i>A</i> = 90°, ipotenuza <i>BC</i> = ${c} cm și <i>AB</i> = ${a} cm. Cât are <i>AC</i>?</p>`,
+        figure: () => rightFig(a, b, { AB: `${a} cm`, AC: '?', BC: `${c} cm`, em: 'AC' }),
         answer: cateta(c, a),
         unit: 'cm',
         mistakes: [
@@ -178,6 +180,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Triunghiul isoscel <i>ABC</i> are <i>AB</i> = <i>AC</i> = ${l} cm și baza <i>BC</i> = ${2 * p} cm. Cât are înălțimea dusă din <i>A</i>?</p>`,
+        figure: () => figPitIso(l, p),
         answer: h,
         unit: 'cm',
         mistakes: [
@@ -214,12 +217,14 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Catetele unui triunghi dreptunghic au ${a} cm și ${b} cm. Cât are ipotenuza?</p>`,
+        figure: () => rightFig(a, b, { AB: `${a} cm`, AC: `${b} cm`, BC: '?', em: 'BC' }),
         answer: c,
         unit: 'cm',
         mistakes: [
           { value: a + b, msg: 'Se adună pătratele catetelor, apoi se extrage radicalul.' },
           { value: c * c, msg: 'Acesta e pătratul ipotenuzei. Extrage radicalul.' },
         ],
+        idea: [`Pătratul ipotenuzei e suma pătratelor catetelor. Apoi extragi rădăcina pătrată.`, `Calculează ${a}², apoi ${b}², și adună-le. Ce număr, înmulțit cu el însuși, dă suma?`],
         explain: `<p>${calc(`${a}² + ${b}² = ${c * c}`)}${calc(`√${c * c} = ${c} cm`)}</p>`,
       };
     },
@@ -255,6 +260,7 @@ const quiz: QuestionGen[] = [
           { text: fmt(good), correct: true },
           ...bad.map((t) => ({ text: fmt(t), why: `${t[0]}² + ${t[1]}² = ${t[0] ** 2 + t[1] ** 2}, iar ${t[2]}² = ${t[2] ** 2}. Nu sunt egale.` })),
         ]),
+        idea: ['Verifică dacă pătratul laturii celei mai mari e suma pătratelor celorlalte două.', 'Pune laturile în ordine, cea mare la urmă. Ridică-le la pătrat și compară suma celor mici cu cea mare.'],
         explain: `Verifici dacă suma pătratelor celor două laturi mici dă pătratul celei mari: ${good[0]}² + ${good[1]}² = ${good[2] ** 2} = ${good[2]}². Asta e reciproca teoremei lui Pitagora.`,
       };
     },
@@ -264,12 +270,14 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Triunghiul <i>ABC</i> are ∢<i>B</i> = 90°. Care relație e adevărată?</p>',
+      figure: () => figPitRelatie(),
       options: [
         { text: 'AB² + BC² = AC²', correct: true },
         { text: 'AB² + AC² = BC²', why: 'Ipotenuza e opusă unghiului drept din B, deci e AC, nu BC.' },
         { text: 'AC² + BC² = AB²', why: 'AB e o catetă: atinge vârful unghiului drept.' },
         { text: 'AB + BC = AC', why: 'Teorema lui Pitagora e despre pătratele laturilor, nu despre laturi.' },
       ],
+      idea: ['Ipotenuza e latura din fața unghiului drept. Pătratul ei stă singur de o parte a egalității.', 'Găsește unghiul de 90°. Pătratul laturii din fața lui stă singur de o parte a egalității.'],
       explain: 'Ipotenuza e latura opusă unghiului drept. Cu unghiul drept în B, ipotenuza e AC.',
     }),
   },

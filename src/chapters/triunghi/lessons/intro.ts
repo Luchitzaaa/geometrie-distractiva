@@ -5,6 +5,7 @@ import { sketchFig } from '../../../core/sketchfig';
 import { pt, angleDeg, dist, type Pt } from '../../../core/geometry';
 import { dragTriangle, lenCm, cmText, calc } from '../../common';
 import { TRI, triAngleOvs } from '../kit';
+import { figATreia, figEchilateral, figMediana, figPerimetruIso } from '../figs';
 
 /** Felul triunghiului, după laturi și după unghiuri. */
 export function classify(sides: number[], angles: number[]): { bySides: string; byAngles: string } {
@@ -106,6 +107,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi isoscel are baza de ${base} cm și laturile egale de câte ${leg} cm. Cât este perimetrul?</p>`,
+        figure: () => figPerimetruIso(base, leg),
         answer: P,
         unit: 'cm',
         mistakes: keep(P, [
@@ -127,6 +129,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un triunghi echilateral are perimetrul de ${P} cm. Cât are o latură?</p>`,
+        figure: () => figEchilateral(P),
         answer: side,
         unit: 'cm',
         mistakes: keep(side, [
@@ -149,6 +152,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Două laturi ale unui triunghi au ${a} cm și ${b} cm. A treia are un număr întreg de centimetri. Cât poate avea cel mult?</p>`,
+        figure: () => figATreia(a, b),
         answer: max,
         unit: 'cm',
         mistakes: keep(max, [
@@ -179,6 +183,7 @@ const quiz: QuestionGen[] = [
           { text: `${a} cm, ${b} cm, ${a + b} cm`, why: 'Cele două laturi mici fac exact cât a treia: punctele ajung în linie dreaptă.' },
           { text: `${a} cm, ${b} cm, ${a + b + 2} cm`, why: 'A treia latură e mai lungă decât celelalte două la un loc.' },
         ]),
+        idea: ['Ia cea mai lungă latură. Ea trebuie să fie mai mică decât suma celorlalte două.', 'Ia trei bețe și încearcă să faci un triunghi. Dacă unul e prea lung, capetele nu se ating.'],
         explain: `Triunghiul există când cea mai mare latură e mai mică decât suma celorlalte două: ${a + b - 1} < ${a + b}.`,
       };
     },
@@ -194,6 +199,7 @@ const quiz: QuestionGen[] = [
         type: 'choice',
         prompt: `<p>Un triunghi are laturile ${sides.join(' cm, ')} cm. Cum este, după laturi (alege cel mai precis nume)?</p>`,
         options: (['isoscel', 'echilateral', 'oarecare'] as const).map((k) => (k === kind ? { text: k, correct: true } : { text: k, why: k === 'isoscel' && kind === 'echilateral' ? 'E și isoscel, dar are toate trei laturile egale: numele mai precis este echilateral.' : why[k] })),
+        idea: ['Exact două laturi egale: isoscel. Trei laturi egale: echilateral. Niciuna: oarecare.', 'Pune laturile una lângă alta. Câte au aceeași lungime?'],
         explain: why[kind],
       };
     },
@@ -211,6 +217,7 @@ const quiz: QuestionGen[] = [
         type: 'choice',
         prompt: `<p>Unghiurile unui triunghi au ${big}°, ${second}° și ${rest - second}°. Cum este triunghiul?</p>`,
         options: (['ascuțitunghic', 'dreptunghic', 'obtuzunghic'] as const).map((k) => (k === kind ? { text: k, correct: true } : { text: k, why: why[k] })),
+        idea: ['Uită-te la cel mai mare unghi. El hotărăște numele triunghiului.', 'Compară cel mai mare unghi cu 90°. Mai mic, egal sau mai mare?'],
         explain: why[kind],
       };
     },
@@ -220,12 +227,14 @@ const quiz: QuestionGen[] = [
     make: (rng) => ({
       type: 'choice',
       prompt: '<p>Segmentul care unește un vârf cu mijlocul laturii opuse se numește:</p>',
+      figure: () => figMediana(),
       options: rng.shuffle([
         { text: 'mediană', correct: true },
         { text: 'înălțime', why: 'Înălțimea e perpendiculară pe latura opusă și nu cade neapărat la mijloc.' },
         { text: 'bisectoare', why: 'Bisectoarea împarte unghiul în două părți egale, nu latura.' },
         { text: 'latură', why: 'Latura unește două vârfuri.' },
       ]),
+      idea: ['Mediana pornește dintr-un vârf și ajunge la mijlocul laturii opuse.', 'Mijlocul unei laturi o taie în două părți egale. Ce segment din vârf ajunge acolo?'],
       explain: 'Mediana ajunge în mijlocul laturii opuse.',
     }),
   },

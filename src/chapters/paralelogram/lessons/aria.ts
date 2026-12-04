@@ -8,6 +8,7 @@ import { SQUARE, num } from '../../../core/format';
 import { calc, lenCm, cmText, convexOk } from '../../common';
 import { parPoints } from '../kit';
 import { ariaPar, aDouaInaltime } from '../formulas';
+import { figParAria, figParDouaInaltimi, figParFormula, figParJumatate } from '../figs';
 
 const proof: ProofDef = {
   intro: 'Tăiem un triunghi și îl mutăm în partea cealaltă: din paralelogram iese un dreptunghi.',
@@ -117,6 +118,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un paralelogram are o latură de ${b} cm, latura alăturată de ${l} cm, iar înălțimea dusă pe latura de ${b} cm are ${h} cm. Cât e aria?</p>`,
+        figure: () => figParAria({ b: `${b} cm`, h: `${h} cm`, l: `${l} cm`, note: 'S = ?' }),
         answer: ariaPar(b, h),
         unit: 'cm²',
         mistakes: [
@@ -138,6 +140,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Un paralelogram are aria de ${S} cm², iar baza <i>AB</i> = ${b} cm. Cât are înălțimea dusă pe <i>AB</i>?</p>`,
+        figure: () => figParAria({ b: `${b} cm`, h: '?', hEm: true, note: `S = ${S} cm²` }),
         answer: h,
         unit: 'cm',
         mistakes: [
@@ -162,6 +165,7 @@ const exercises: ExerciseGen[] = [
         return {
           type: 'numeric',
           prompt: `<p>Paralelogramul <i>ABCD</i> are <i>AB</i> = ${ab} cm și <i>AD</i> = ${ad} cm. Înălțimea dusă pe <i>AB</i> are ${h1} cm. Cât are înălțimea dusă pe <i>AD</i>?</p>`,
+          figure: () => figParDouaInaltimi(ab, ad, h1),
           answer: h2,
           unit: 'cm',
           mistakes: [
@@ -186,6 +190,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Paralelogramul <i>ABCD</i> are <i>AB</i> = ${b} cm, iar înălțimea dusă pe <i>AB</i> are ${h} cm. Cât e aria?</p>`,
+        figure: () => figParAria({ b: `${b} cm`, h: `${h} cm`, note: 'S = ?' }),
         answer: b * h,
         unit: 'cm²',
         mistakes: [{ value: (b * h) / 2, msg: 'La paralelogram nu se împarte la 2.' }],
@@ -200,6 +205,7 @@ const quiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Paralelogramul <i>ABCD</i> are aria de ${S} cm². Cât e aria triunghiului <i>ABD</i>?</p>`,
+        figure: () => figParJumatate(S),
         answer: S / 2,
         unit: 'cm²',
         mistakes: [
@@ -215,6 +221,7 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'choice',
       prompt: '<p>Paralelogramul <i>ABCD</i> are <i>AB</i> = 8 cm, <i>AD</i> = 5 cm și ∢<i>A</i> = 60°. Care calcul dă aria?</p>',
+      figure: () => figParFormula(8, 5, 60),
       options: [
         { text: 'AB · înălțimea dusă din D pe AB', correct: true },
         { text: '8 · 5', why: 'AD nu e perpendiculară pe AB (∢A = 60°), deci nu e înălțime.' },

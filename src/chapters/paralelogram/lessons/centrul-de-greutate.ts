@@ -7,6 +7,7 @@ import { type Pt, mid, pt, dist } from '../../../core/geometry';
 import { ticksPath } from '../../../core/svg';
 import { num } from '../../../core/format';
 import { calc, dragTriangle, lenCm, cmText } from '../../common';
+import { figMediana } from '../figs';
 
 /** G = media vârfurilor: pe fiecare mediană, la două treimi de vârf. */
 export const centroid = (a: Pt, b: Pt, c: Pt): Pt => pt((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3);
@@ -237,6 +238,7 @@ export const centrulDeGreutateLesson: LessonDef = {
         return {
           type: 'numeric',
           prompt: `<p>Mediana <i>AD</i> a triunghiului <i>ABC</i> are ${3 * k} cm. <i>G</i> e centrul de greutate. Cât are <i>AG</i>?</p>`,
+          figure: () => figMediana([{ a: 'A', b: 'D', t: `${3 * k} cm`, at: 0.9 }, { a: 'A', b: 'G', t: '?', em: true, at: 0.3 }]),
           answer: 2 * k,
           unit: 'cm',
           mistakes: [
@@ -256,6 +258,7 @@ export const centrulDeGreutateLesson: LessonDef = {
         return {
           type: 'numeric',
           prompt: `<p><i>G</i> e centrul de greutate, iar <i>GD</i> = ${k} cm, unde <i>AD</i> e mediană. Cât are toată mediana?</p>`,
+          figure: () => figMediana([{ a: 'G', b: 'D', t: `${k} cm` }, { a: 'A', b: 'D', t: '?', em: true, at: 0.3 }]),
           answer: 3 * k,
           unit: 'cm',
           mistakes: [
@@ -275,6 +278,7 @@ export const centrulDeGreutateLesson: LessonDef = {
         return {
           type: 'numeric',
           prompt: `<p>Într-un triunghi, <i>AG</i> = ${2 * k} cm, unde <i>G</i> e centrul de greutate, iar <i>D</i> e mijlocul lui <i>BC</i>. Cât are <i>GD</i>?</p>`,
+          figure: () => figMediana([{ a: 'A', b: 'G', t: `${2 * k} cm`, flip: true, at: 0.4 }, { a: 'G', b: 'D', t: '?', em: true }]),
           answer: k,
           unit: 'cm',
           mistakes: [
@@ -308,6 +312,7 @@ export const centrulDeGreutateLesson: LessonDef = {
       make: () => ({
         type: 'choice',
         prompt: '<p><i>AD</i> e mediană și <i>G</i> centrul de greutate. Care egalitate e adevărată?</p>',
+        figure: () => figMediana([]),
         options: [
           { text: 'AG = 2 · GD', correct: true },
           { text: 'AG = GD', why: 'G nu e mijlocul medianei.' },
