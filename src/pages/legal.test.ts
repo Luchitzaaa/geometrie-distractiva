@@ -30,10 +30,10 @@ describe('datele salvate în browser', () => {
   it('codul nu pune cookie-uri, nu cere locația sau camera și nu trimite date', () => {
     for (const [file, code] of sources) expect(code, file).not.toMatch(/document\.cookie|sendBeacon|XMLHttpRequest|WebSocket|geolocation|getUserMedia|sessionStorage|indexedDB/);
   });
-  // chatgpt.com și openai.com țin de butonul „Întreabă un AI” (vezi core/flags)
+  // chatgpt.com și openai.com țin de butonul „Întreabă un AI”; workers.dev e serverul nostru (Worker), openrouter.ai e serviciul spre care îl transmite (vezi core/flags)
   it('singurele adrese din afară sunt cele despre care vorbește pagina de confidențialitate', () => {
     const hosts = new Set(sources.flatMap(([, code]) => [...code.matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1])));
-    expect([...hosts].sort()).toEqual(['chatgpt.com', 'openai.com', 'www.cloudflare.com']);
+    expect([...hosts].sort()).toEqual(['caiet-ai.tomitzatom2580.workers.dev', 'chatgpt.com', 'openai.com', 'openrouter.ai', 'www.cloudflare.com']);
   });
 });
 

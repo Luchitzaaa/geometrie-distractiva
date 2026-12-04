@@ -2717,34 +2717,68 @@ svg text.shape-hi {
   font-size: 1.1rem;
 }
 
-/* ——— Stil unic de butoane: pilulă (ales în Etapa 6) ——— */
+/* ——— Stil unic de butoane: în stil caiet, ca .chip ——— */
 .btn,
 .btn-quiet,
 .ex-new,
 .q-idea-btn,
 .xp-tabs button {
+  min-height: 44px;
   border: 1.5px solid var(--ink);
-  border-radius: 999px;
-  padding: 0.45rem 1.2rem;
-  background: var(--ink-wash);
+  border-radius: 3px;
+  padding: 7px 16px;
+  background: transparent;
   color: var(--ink);
   font: 600 0.95rem/1.2 var(--serif);
   text-decoration: none;
 }
 .btn-main {
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper-sheet);
+}
+.btn-quiet,
+.ex-new,
+.q-idea-btn,
+.xp-tabs button {
+  border-color: rgba(28, 61, 140, 0.4);
+  font-weight: 400;
+}
+.btn-quiet {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 4px;
 }
 .btn:hover:not(:disabled),
 .btn-quiet:hover:not(:disabled),
 .ex-new:hover,
 .q-idea-btn:hover,
 .xp-tabs button:hover {
-  background: var(--ink);
-  color: var(--paper-sheet);
+  background: var(--ink-wash);
+  border-color: var(--ink);
 }
 .btn-main:hover:not(:disabled) {
   background: var(--ink-2);
+  border-color: var(--ink-2);
+}
+.btn:disabled,
+.btn-quiet:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn:active:not(:disabled),
+.ex-new:active,
+.q-idea-btn:active,
+.xp-tabs button:active {
+  transform: translateY(1px) scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:active:not(:disabled),
+  .ex-new:active,
+  .q-idea-btn:active,
+  .xp-tabs button:active {
+    transform: none;
+  }
 }
 .xp-tabs {
   gap: 0.5rem;

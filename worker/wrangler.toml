@@ -4,15 +4,14 @@ compatibility_date = "2026-01-01"
 
 [vars]
 # Domeniul site-ului, exact, fără „/” la sfârșit. Schimbă-l cu al tău.
-ALLOWED_ORIGIN = "https://CAIET.pages.dev"
+ALLOWED_ORIGIN = "https://geometrie-distractiva.pages.dev"
 DAILY_PER_IP = "20"
 DAILY_GLOBAL = "2000"
-# Implicit: "openrouter/free" (model gratuit ales de OpenRouter). Poți fixa unul: AI_MODEL = "<model>:free"
-# AI_MODEL = "openrouter/free"
-
+# Până la 3 modele gratuite, separate prin virgulă: dacă primul e limitat, OpenRouter trece la următorul.
+AI_MODEL = "google/gemma-4-31b-it:free,google/gemma-4-26b-a4b-it:free,nvidia/nemotron-3.5-super-vl:free"
 # Rate limit durabil: creează cu `wrangler kv namespace create RATE`, apoi pune id-ul aici.
-# [[kv_namespaces]]
-# binding = "RATE"
-# id = "PUNE_ID_UL_AICI"
+[[kv_namespaces]]
+binding = "RATE"
+id = "9deab73c38334a679807903970fbe1dd"
 
 # Cheia OpenRouter (gratuită) NU se scrie aici. Se pune ca secret: `wrangler secret put AI_API_KEY`

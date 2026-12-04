@@ -7,7 +7,7 @@ import { lessonTitle } from '../chapters/catalog';
 import licenses from '../../LICENSES?raw';
 
 export const AUTHOR = 'Luchitzaaa';
-export const UPDATED = '3 decembrie 2026';
+export const UPDATED = '4 decembrie 2026';
 
 const section = (title: string, ...children: (Node | string)[]) => h('section', { class: 'sec' }, h('h2', {}, title), ...children);
 const p = (...children: (Node | string)[]) => h('p', {}, ...children);
@@ -45,7 +45,9 @@ const aiPrivacy = () => [
 const aiWorkerPrivacy = () =>
   p(
     b('Când ceri ajutor AI la un exercițiu.'),
-    ' Trimitem două lucruri: textul exercițiului și răspunsul scris de copil. Ele ajung la OpenRouter, un serviciu din afara aplicației, printr-un server al nostru care doar le transmite. Așa primești o explicație sau o problemă nouă. Nu trimitem numele, vârsta, progresul sau istoricul greșelilor. Serverul nostru nu păstrează textul și nu salvează adresa IP în clar. OpenRouter are propriile reguli de confidențialitate. Nu scrie date personale în răspuns (nume, adresă, școală). Folosește butonul doar cu acordul unui părinte sau tutore. Aplicația merge la fel de bine și fără AI.',
+    ' Trimitem două lucruri: textul exercițiului și răspunsul scris de copil. Ele ajung la OpenRouter, un serviciu din afara aplicației, printr-un server al nostru care doar le transmite. Așa primești o explicație sau o problemă nouă. Nu trimitem numele, vârsta, progresul sau istoricul greșelilor. Serverul nostru nu păstrează textul și nu salvează adresa IP în clar. OpenRouter are propriile reguli de confidențialitate (',
+    out('https://openrouter.ai/privacy', 'vezi aici'),
+    ', în engleză). Nu scrie date personale în răspuns (nume, adresă, școală). Folosește butonul doar cu acordul unui părinte sau tutore. Aplicația merge la fel de bine și fără AI.',
   );
 
 export function privacyPage(): HTMLElement {

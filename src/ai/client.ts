@@ -4,7 +4,7 @@ import { SOLVERS } from './solvers';
 import { verifyProblem, explanationOk, type Verified } from './verify';
 
 export const AI_NOTE = 'Generat de AI, poate greși.';
-const TIMEOUT_MS = 12_000;
+const TIMEOUT_MS = 16_000;
 
 export const aiAvailable = (tip: string): boolean => ENABLE_AI_HELP && AI_ENDPOINT.length > 0 && tip in SOLVERS;
 export const aiExplainAvailable = (): boolean => ENABLE_AI_HELP && AI_ENDPOINT.length > 0;

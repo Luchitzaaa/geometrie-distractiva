@@ -28,6 +28,12 @@ export interface Deps {
 const MAX_BODY = 4096;
 // OpenRouter (compatibil OpenAI). „openrouter/free” alege un model gratuit disponibil; se poate fixa altul prin AI_MODEL (de ex. unul cu sufixul „:free”).
 const DEFAULT_MODEL = 'openrouter/free';
+
+/** AI_MODEL poate fi un singur model sau o listă separată prin virgulă (maxim 3). Cu listă, OpenRouter încearcă următorul când unul e limitat sau cade. */
+export function modelFields(value: string): { model: string } | { models: string[] } {
+  const list = value.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 3);
+  return list.length > 1 ? { models: list } : { model: list[0] ?? DEFAULT_MODEL };
+}
 const DEFAULT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 
 const MSG = {
@@ -161,7 +167,7 @@ const SYSTEM_EXPLAIN =
 async function callModel(env: Env, system: string, user: string, deps: Deps): Promise<string> {
   const f = deps.fetchFn ?? fetch;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 10_000);
+  const timer = setTimeout(() => ctrl.abort(), 14_000);
   try {
     const res = await f(env.AI_API_URL ?? DEFAULT_URL, {
       method: 'POST',
@@ -172,8 +178,9 @@ async function callModel(env: Env, system: string, user: string, deps: Deps): Pr
         'X-Title': 'Caiet de matematica',
       },
       body: JSON.stringify({
-        model: env.AI_MODEL ?? DEFAULT_MODEL,
-        max_tokens: 400,
+        ...modelFields(env.AI_MODEL ?? DEFAULT_MODEL),
+        max_tokens: 1500, // modelele care „gândesc” îl consumă înainte de răspuns; răspunsul în sine e scurt
+        reasoning: { effort: 'low' },
         temperature: 0.4,
         messages: [
           { role: 'system', content: system },
