@@ -2718,6 +2718,14 @@ svg text.shape-hi {
 }
 
 /* ——— Stil unic de butoane: în stil caiet, ca .chip ——— */
+/* display:inline-flex de mai jos ar anula atributul hidden: butoanele ascunse din cod trebuie să rămână ascunse */
+.btn[hidden],
+.btn-quiet[hidden],
+.ex-new[hidden],
+.q-idea-btn[hidden],
+.xp-tabs button[hidden] {
+  display: none;
+}
 .btn,
 .btn-quiet,
 .ex-new,
