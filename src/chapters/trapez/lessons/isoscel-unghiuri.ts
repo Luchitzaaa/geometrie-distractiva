@@ -129,7 +129,7 @@ const exercises: ExerciseGen[] = [
           { value: 90 - A, msg: 'Suma e 180°, nu 90°.' },
         ],
         hints: ['Unde stă ∢C? La baza mare sau la baza mică?', 'La isoscel, ∢C = ∢D. Iar ∢D se află din ∢A.', `∢D = 180° − ${A}°, deci și ∢C la fel.`],
-        help: { words: `La trapezul isoscel, unghiurile de la aceeași bază sunt egale. ∢C = ∢D.`, life: `O poartă în formă de trapez isoscel e simetrică: colțurile de sus sunt egale între ele, la fel și cele de jos.`, steps: [`∢C = ∢D.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢C = ${180 - A}°.`] },
+        help: { words: `La trapezul isoscel, unghiurile de la aceeași bază sunt egale. ∢C = ∢D.`, life: `O poartă în formă de trapez isoscel e simetrică: colțurile de sus sunt egale, la fel și cele de jos.`, steps: [`∢C = ∢D.`, `∢A + ∢D = 180°.`, `∢D = 180° − ${A}°.`, `∢C = ${180 - A}°.`] },
         explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
       };
     },

@@ -216,7 +216,7 @@ const exercises: ExerciseGen[] = [
           { value: B + b + hh, msg: 'Ai adunat totul. Aria se obține înmulțind.' },
         ],
         hints: ['Formula: (B + b) · h : 2.', `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} = ${n((B + b) * hh)}. Acum împarte la 2.`],
-        help: { words: `Aria trapezului = (B + b) · h : 2. B și b sunt bazele, h înălțimea.`, life: `Un teren în formă de trapez are aceeași arie ca un dreptunghi cu lungimea egală cu media bazelor și aceeași înălțime.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm. Înălțimea: ${n(hh)} cm.`, `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
+        help: { words: `Aria trapezului = (B + b) · h : 2. B și b sunt bazele, h înălțimea.`, life: `Un teren trapez are aceeași arie ca un dreptunghi de aceeași înălțime și lungime egală cu media bazelor.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm. Înălțimea: ${n(hh)} cm.`, `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`aria = (${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ${n(B + b)} · ${n(hh)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },

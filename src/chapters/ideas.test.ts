@@ -5,8 +5,6 @@ import { IDEAS } from './ideas';
 import { makeRng } from '../core/rng';
 
 const words = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length;
-// Propoziții cerute exact așa de utilizator, cu 13 cuvinte (peste regula de 12): de decis dacă se scurtează.
-const LONG_OK = new Set(['Fiecare latură a triunghiului mic e jumătate din latura paralelă a celui mare.']);
 const sentences = (s: string) => s.split(/(?<=[.?!])\s+/).filter(Boolean);
 
 describe('ideas: fiecare id aprobat există și are idea pe quiz sau exercițiu', () => {
@@ -23,7 +21,7 @@ describe('ideas: fiecare id aprobat există și are idea pe quiz sau exercițiu'
             expect(q.idea, 'lipsește idea').toEqual(IDEAS[g.id]);
             for (const t of q.idea!) {
               expect(t).toBeTruthy();
-              for (const s of sentences(t!)) expect(words(s), s).toBeLessThanOrEqual(LONG_OK.has(s) ? 13 : 12);
+              for (const s of sentences(t!)) expect(words(s), s).toBeLessThanOrEqual(12);
             }
           }
         });
