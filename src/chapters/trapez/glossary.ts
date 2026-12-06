@@ -228,6 +228,6 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     short: 'O dreaptă care taie alte drepte. Când taie două paralele, apar perechi de unghiuri egale.',
     long: 'O dreaptă taie două paralele și face cu prima un unghi de 70°. Cu a doua face, în aceeași poziție, tot 70°.',
     alt: 'Ca o stradă care traversează două străzi paralele: face cu fiecare aceleași unghiuri.',
-    see: [at('linia-mijlocie'), at('unghiurile-alaturate')],
+    see: [at('unghiurile-alaturate')],
   },
 ];

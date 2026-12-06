@@ -133,6 +133,6 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     short: 'Două triunghiuri sunt congruente dacă au cele trei laturi egale, două câte două.',
     long: 'Două triunghiuri cu laturile 5 cm, 6 cm și 7 cm sunt congruente, oricum ar fi așezate.',
     alt: 'Cu trei bețe date poți face un singur triunghi. Nu ai cum să-l strâmbi.',
-    see: [at('triunghiul-isoscel'), at('teorema-lui-pitagora')],
+    see: [at('triunghiul-isoscel')],
   },
 ];
