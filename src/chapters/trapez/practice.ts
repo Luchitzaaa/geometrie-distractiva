@@ -59,7 +59,7 @@ const feLm: QuestionGen = {
         `Dacă jumătatea sumei e ${n(Lm)}, suma întreagă e dublul: ${n(2 * Lm)}.`,
         ['Formula de la început e greșită.', 'Formula Lm = (B + b) : 2 e bună.'],
         ['Trebuia scăzut, nu adunat, în formulă.', 'La linia mijlocie bazele se adună.'],
-        ['Pasul ăsta e bun, greșeala e mai jos.', `Pasul următor doar duce greșeala mai departe: ar ieși o bază negativă, ${n(Lm - B)}.`],
+        ['Greșeala e la ultimul pas, scăderea.', `Scăderea e bună: din sumă scazi baza mare. Greșeala e la pasul 3, unde suma trebuia să fie dublul, 2 · Lm.`],
       ),
       explain: `${calc(`B + b = 2 · ${n(Lm)} = ${n(2 * Lm)}`)}${calc(`b = ${n(2 * Lm)} − ${n(B)} = ${n(b)} cm`)}`,
     };

@@ -86,7 +86,7 @@ function exploreMount(host: HTMLElement): void {
         live: `Acum: AM = MD = ${cmv(m.AD / 2)}`,
         short: 'Mijlocul laturii AD: o împarte în două bucăți egale. Liniuța simplă de pe desen arată bucățile egale.',
         long: `AD are ${cmv(m.AD)}. Jumătate înseamnă ${cmv(m.AD / 2)}, deci M stă la această distanță și de A, și de D.`,
-        alt: 'Dacă ai îndoi o ață cât AD astfel încât capătul din A să ajungă peste D, îndoitura ar cădea în M.',
+        alt: 'Dacă ai îndoi o ață cât AD, capătul din A ar ajunge peste D, iar îndoitura ar cădea în M.',
       })),
       hitPoint((m) => m.N, 'punctul N', (m) => ({
         title: 'punctul N',
