@@ -241,7 +241,7 @@ const quiz: QuestionGen[] = [
     make: () => ({
       type: 'numeric',
       figure: () => polyFig(6, { interior: '?' }),
-      prompt: '<p>Cât are fiecare unghi al hexagonului regulat? (în grade)</p>',
+      prompt: '<p>Cât are fiecare unghi al hexagonului regulat?</p>',
       answer: 120,
       unit: '°',
       mistakes: [

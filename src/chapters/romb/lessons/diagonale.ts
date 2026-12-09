@@ -208,7 +208,7 @@ const quiz: QuestionGen[] = [
     id: 'romb-q-unghi',
     make: () => ({
       type: 'numeric',
-      prompt: '<p>Ce unghi fac între ele diagonalele unui romb? (în grade)</p>',
+      prompt: '<p>Ce unghi fac între ele diagonalele unui romb?</p>',
       answer: 90,
       unit: '°',
       mistakes: [

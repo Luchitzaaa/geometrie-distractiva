@@ -225,7 +225,7 @@ export const unghiQuiz: QuestionGen[] = [
     id: 'unghi-suma-toate',
     make: () => ({
       type: 'numeric',
-      prompt: '<p>Cât e suma tuturor celor patru unghiuri ale unui trapez? (în grade)</p>',
+      prompt: '<p>Cât e suma tuturor celor patru unghiuri ale unui trapez?</p>',
       answer: 360,
       unit: '°',
       mistakes: [

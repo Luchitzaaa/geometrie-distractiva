@@ -229,7 +229,7 @@ const quiz: QuestionGen[] = [
     id: 'pat-q-unghi',
     make: () => ({
       type: 'numeric',
-      prompt: '<p>În pătratul <i>ABCD</i>, cât are unghiul dintre latura <i>AB</i> și diagonala <i>AC</i>? (în grade)</p>',
+      prompt: '<p>În pătratul <i>ABCD</i>, cât are unghiul dintre latura <i>AB</i> și diagonala <i>AC</i>?</p>',
       answer: 45,
       unit: '°',
       mistakes: [

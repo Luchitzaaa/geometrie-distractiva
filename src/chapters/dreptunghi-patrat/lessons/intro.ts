@@ -165,7 +165,7 @@ const quiz: QuestionGen[] = [
     id: 'dp-in-q-unghi',
     make: () => ({
       type: 'numeric',
-      prompt: '<p>Un paralelogram are un unghi de 90°. Cât are unghiul opus acestuia? (în grade)</p>',
+      prompt: '<p>Un paralelogram are un unghi de 90°. Cât are unghiul opus acestuia?</p>',
       answer: 90,
       unit: '°',
       mistakes: [

@@ -221,7 +221,7 @@ const quiz: QuestionGen[] = [
           dashed: [['O', 'T']],
           rights: [['T', 'O', 'R']],
         }),
-      prompt: '<p>Dreapta <i>d</i> e tangentă în {pt:T} la cercul cu centrul {pt:O}. Cât are unghiul dintre raza {seg:OT} și dreapta <i>d</i>? (în grade)</p>',
+      prompt: '<p>Dreapta <i>d</i> e tangentă în {pt:T} la cercul cu centrul {pt:O}. Cât are unghiul dintre raza {seg:OT} și dreapta <i>d</i>?</p>',
       answer: 90,
       unit: '°',
       mistakes: [

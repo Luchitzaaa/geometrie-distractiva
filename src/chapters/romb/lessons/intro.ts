@@ -174,7 +174,7 @@ const quiz: QuestionGen[] = [
       const a = slanted(rng);
       return {
         type: 'numeric',
-        prompt: `<p>Rombul <i>ABCD</i> are ∢<i>A</i> = ${a}°. Cât are ∢<i>C</i>? (în grade)</p>`,
+        prompt: `<p>Rombul <i>ABCD</i> are ∢<i>A</i> = ${a}°. Cât are ∢<i>C</i>?</p>`,
         answer: a,
         unit: '°',
         mistakes: distinct(a, [{ value: 180 - a, msg: '∢A și ∢C sunt opuse, deci egale.' }]),
