@@ -65,7 +65,7 @@ const proof: ProofDef = {
         },
         {
           text: 'Δ<i>ABM</i> ∼ Δ<i>DEN</i>, deci <i>AM</i>/<i>DN</i> = <i>AB</i>/<i>DE</i> = <i>k</i>. Și înălțimile au raportul <i>k</i>.',
-          why: 'Criteriul UU: unghiurile din M și N sunt drepte, iar ∢B = ∢E din asemănare. Dacă ∢B e obtuz, M cade pe prelungirea lui BC, dar unghiurile din B și E ale triunghiurilor mici rămân egale.',
+          why: 'Criteriul UU: unghiurile din M și N sunt drepte, iar ∢B = ∢E din asemănare. Dacă ∢B e obtuz, M cade pe prelungirea lui BC. Unghiurile din B și E ale triunghiurilor mici rămân egale.',
           apply: (s, a) => s.show(['f1', 'f2', 'aB', 'aE'], a),
         },
         {

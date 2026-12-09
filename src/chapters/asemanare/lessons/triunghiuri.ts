@@ -287,7 +287,7 @@ export const criteriiLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'AB = 4, AC = 6, DE = 8, DF = 12 și ∢B = ∢E, deci triunghiurile sunt asemenea.',
-      why: 'La LUL unghiul egal trebuie să fie cel dintre cele două laturi, iar ∢B nu este cuprins între AB și AC.',
+      why: 'La LUL unghiul egal e între cele două laturi. ∢B nu e între AB și AC.',
       right: 'Ar ajunge ∢A = ∢D: 8 : 4 = 12 : 6 = 2, cu unghiul dintre laturi egal.',
     },
     {
