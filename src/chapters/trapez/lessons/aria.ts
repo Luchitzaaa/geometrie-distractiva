@@ -210,7 +210,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: (B + b) * hh, msg: `Ai calculat (B + b) · h = ${n((B + b) * hh)}, dar n-ai împărțit la 2. Asta e aria a două trapeze.` },
-          { value: linieMijlocie(B, b), msg: `${n(linieMijlocie(B, b))} e linia mijlocie. Mai trebuie înmulțită cu h.` },
+          { value: linieMijlocie(B, b), msg: `${n(linieMijlocie(B, b))} e linia mijlocie. Înmulțește-o cu h.` },
           { value: B * hh, msg: 'Ai folosit doar baza mare, ca la un dreptunghi.' },
           { value: (B * b * hh) / 2, msg: 'Bazele se adună, nu se înmulțesc.' },
           { value: B + b + hh, msg: 'Ai adunat totul. Aria se obține înmulțind.' },

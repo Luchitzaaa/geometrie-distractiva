@@ -289,7 +289,7 @@ const multiRat: QuestionGen = {
       type: 'multi',
       prompt: `<p>Un dreptunghi are aria ${k * b} cm² și una dintre laturi ${mm(`√${b}`)} cm.</p>`,
       parts: [
-        part('a)', `Cealaltă latură, după raționalizare, se scrie m√${b}. Cât este m?`, k, `${k * b} : √${b} = ${k * b}√${b} : ${b} = ${k}√${b}, deci m = ${k}.`, [[k * b, 'Mai trebuie împărțit la numitorul rațional.']]),
+        part('a)', `Cealaltă latură, după raționalizare, se scrie m√${b}. Cât este m?`, k, `${k * b} : √${b} = ${k * b}√${b} : ${b} = ${k}√${b}, deci m = ${k}.`, [[k * b, 'Ai amplificat cu radicalul. Împarte și la numitorul nou.']]),
         part('b)', 'Cât este pătratul acestei laturi?', k * k * b, `(${k}√${b})² = ${k * k} · ${b} = ${k * k * b}.`, [[k * b, 'Se ridică la pătrat și coeficientul, și radicalul.']]),
         part('c)', `Perimetrul se scrie n√${b}. Cât este n?`, 2 * (k + 1), `2 · (${k} + 1) = ${2 * (k + 1)}.`, [[k + 1, 'Sunt două perechi de laturi.']]),
       ],

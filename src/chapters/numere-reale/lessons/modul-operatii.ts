@@ -233,7 +233,7 @@ export const operatiiLesson: LessonDef = {
   ],
   quiz: [
     { id: 'op-q-asem', make: (rng) => { const k = rng.int(2, 6); return expr(`<p>Calculează ${mm(`${k}√5 − √5`)}.</p>`, `${k}√5 - √5`, root(k - 1, 5), `<p>${k} bucăți de √5 minus una: rămân ${root(k - 1, 5)}.</p>`, [[`${k}`, 'Radicalul nu dispare: scazi o bucată de √5.']]); } },
-    { id: 'op-q-impartire', make: (rng) => { const k = rng.int(2, 9); const b = rng.pick([2, 3, 5]); return number(`<p>Cât este ${mm(`√${k * k * b} : √${b}`)}?</p>`, k, `<p>√(${k * k * b} : ${b}) = √${k * k} = ${k}.</p>`, [[k * k, 'Mai trebuie scos radicalul.']]); } },
+    { id: 'op-q-impartire', make: (rng) => { const k = rng.int(2, 9); const b = rng.pick([2, 3, 5]); return number(`<p>Cât este ${mm(`√${k * k * b} : √${b}`)}?</p>`, k, `<p>√(${k * k * b} : ${b}) = √${k * k} = ${k}.</p>`, [[k * k, 'Ai aflat doar numărul de sub radical. Extrage și radicalul.']]); } },
     { id: 'op-q-regula', make: () => choice('<p>Care egalitate este adevărată?</p>', mm('√2·√8 = 4'), [[mm('√2 + √8 = √10'), 'Radicalii nu se adună sub același radical.'], [mm('√8 − √2 = √6'), 'Corect este 2√2 − √2 = √2.']], '√2 · √8 = √16 = 4.') },
   ],
   links: {

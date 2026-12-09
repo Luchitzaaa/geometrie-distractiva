@@ -143,7 +143,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: a + b, msg: 'Nu se adună laturile, ci pătratele lor: BC² = AB² + AC².' },
-          { value: a * a + b * b, msg: `${a * a + b * b} e BC². Mai trebuie extras radicalul.` },
+          { value: a * a + b * b, msg: `${a * a + b * b} e BC². Extrage radicalul.` },
         ],
         hints: ['BC e ipotenuza, opusă unghiului drept.', 'BC² = AB² + AC².', `BC² = ${a * a} + ${b * b} = ${a * a + b * b}.`],
         help: { words: `Ipotenuza e latura opusă unghiului drept, cea mai lungă. Pitagora: ipotenuza² = cateta² + cateta².`, life: `O scară sprijinită de un perete. Peretele și podeaua fac 90°. Scara e ipotenuza.`, steps: [`BC² = AB² + AC² = ${a}² + ${b}².`, `BC² = ${a * a} + ${b * b} = ${c * c}.`, `BC = √${c * c}.`, `BC = ${c} cm.`] },
@@ -163,7 +163,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: c - a, msg: 'Nu se scad laturile, ci pătratele lor: AC² = BC² − AB².' },
-          { value: c * c - a * a, msg: `${c * c - a * a} e AC². Mai trebuie radicalul.` },
+          { value: c * c - a * a, msg: `${c * c - a * a} e AC². Extrage radicalul.` },
           { value: Math.sqrt(c * c + a * a), msg: 'Ai adunat pătratele. Când cauți o catetă, din ipotenuză² scazi cealaltă catetă².' },
         ],
         hints: ['Care latură e ipotenuza? Cea opusă unghiului drept: BC.', 'AB² + AC² = BC², deci AC² = BC² − AB².', `AC² = ${c * c} − ${a * a}.`],
@@ -184,7 +184,7 @@ const exercises: ExerciseGen[] = [
         answer: h,
         unit: 'cm',
         mistakes: [
-          { value: l * l - p * p, msg: `${l * l - p * p} e pătratul înălțimii. Mai trebuie radicalul.` },
+          { value: l * l - p * p, msg: `${l * l - p * p} e pătratul înălțimii. Extrage radicalul.` },
           { value: l - p, msg: 'Nu se scad laturile, ci pătratele lor.' },
         ],
         hints: [
@@ -357,7 +357,7 @@ export const pitagoraLesson: LessonDef = {
     },
     {
       wrong: 'BC² = 6² + 8² = 100, deci BC = 100 cm.',
-      why: 'Ai aflat pătratul ipotenuzei. Mai trebuie radicalul.',
+      why: 'Ai aflat pătratul ipotenuzei. Extrage radicalul.',
       right: 'BC = √100 = 10 cm.',
     },
     {

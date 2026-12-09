@@ -157,7 +157,7 @@ const exercises: ExerciseGen[] = [
         unit: '°',
         mistakes: keep(b, [
           { value: a, msg: '∢D nu este egal cu ∢A: opusul lui ∢D este ∢B.' },
-          { value: 360 - a - b, msg: 'Mai trebuie scăzut și ∢C.' },
+          { value: 360 - a - b, msg: 'Ai scăzut doar ∢A și ∢B din 360°. Scade și ∢C.' },
         ]),
         hints: ['Cât este suma unghiurilor unui patrulater?', `∢A + ∢B + ∢C + ∢D = 360°.`, `∢D = 360° − ${a}° − ${b}° − ${a}°.`],
         help: { words: `Unghiurile unui patrulater au suma 360°. Trei dintre ele sunt date.`, life: `Colțurile unei camere sunt patru unghiuri drepte, adică 360° în total.`, steps: [`Suma celor patru unghiuri este 360°.`, `Cele trei date fac ${a}° + ${b}° + ${a}° = ${2 * a + b}°.`, `∢D = 360° − ${2 * a + b}°.`, `∢D = ${b}°.`] },

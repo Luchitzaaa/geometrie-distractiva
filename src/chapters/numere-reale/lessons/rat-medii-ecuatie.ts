@@ -250,7 +250,7 @@ export const mediiLesson: LessonDef = {
           b = rng.int(2, 32);
         } while (a === b);
         const ans = X.show(X.sqrt(X.rational(a * b)));
-        return { ...expr(`<p>Află media geometrică a numerelor ${a} și ${b}.</p>`, `√(${a}·${b})`, ans, `<p>${mm(`√(${a}·${b}) = √${a * b}${ans === `√${a * b}` ? '' : ` = ${ans}`}`)}</p>`, [[`${a * b}`, 'Mai trebuie radicalul.']]), hints: ['Înmulțește numerele.', `Produsul este ${a * b}.`, 'Scoate factorii de sub radical.'], help: { words: `Media geometrică a lui a și b e √(a · b). Înmulțești numerele, apoi iei radicalul.`, life: `Un pătrat cu aceeași arie ca un dreptunghi a × b. Latura lui e media geometrică.`, steps: [`Înmulțești: ${a} · ${b} = ${a * b}.`, `Iei radicalul: √${a * b}.`, `Scoți factorii pătrați de sub radical.`, `Răspuns: ${ans}.`] } };
+        return { ...expr(`<p>Află media geometrică a numerelor ${a} și ${b}.</p>`, `√(${a}·${b})`, ans, `<p>${mm(`√(${a}·${b}) = √${a * b}${ans === `√${a * b}` ? '' : ` = ${ans}`}`)}</p>`, [[`${a * b}`, 'Ai aflat produsul. Extrage și radicalul.']]), hints: ['Înmulțește numerele.', `Produsul este ${a * b}.`, 'Scoate factorii de sub radical.'], help: { words: `Media geometrică a lui a și b e √(a · b). Înmulțești numerele, apoi iei radicalul.`, life: `Un pătrat cu aceeași arie ca un dreptunghi a × b. Latura lui e media geometrică.`, steps: [`Înmulțești: ${a} · ${b} = ${a * b}.`, `Iei radicalul: √${a * b}.`, `Scoți factorii pătrați de sub radical.`, `Răspuns: ${ans}.`] } };
       },
     },
     {

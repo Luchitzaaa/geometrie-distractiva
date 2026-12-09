@@ -359,7 +359,7 @@ const exercises: ExerciseGen[] = [
         answer: b,
         unit: 'cm',
         mistakes: [
-          { value: 2 * Lm, msg: `${n(2 * Lm)} e suma bazelor, B + b. Mai trebuie scăzută baza mare.` },
+          { value: 2 * Lm, msg: `${n(2 * Lm)} e suma bazelor, B + b. Scade din ea baza mare.` },
           { value: B - Lm, msg: 'Ai făcut B − Lm. Linia mijlocie e jumătate din sumă, deci întâi o dublezi.' },
           { value: (Lm + B) / 2, msg: 'Ai făcut media dintre Lm și B. Pornește de la formula Lm = (B + b) : 2.' },
         ],
