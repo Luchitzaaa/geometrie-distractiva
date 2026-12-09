@@ -159,13 +159,13 @@ const halfProof: ProofDef = {
     const P = new PolyScene({ A, B, C }, { shape: ['A', 'B', 'C'], label: 'triunghi echilateral împărțit de înălțime' });
     P.seg('AD', A, D, 'em-line').point('D', D, 'D', A, 18).right('rD', D, A, C, 11).fill('half', [A, B, D], 'fill-piece blue');
     P.arc('aB', B, A, C, 30).arc('aA', A, B, D, 38, 'arc em');
-    P.label('l', pt(122, 128), 'l', 'lbl val').label('bd', pt(138, 262), 'l/2', 'lbl val').label('ad', pt(228, 160), 'l√3/2', 'lbl val em');
+    P.label('l', pt(122, 128), 'a', 'lbl val').label('bd', pt(138, 262), 'a/2', 'lbl val').label('ad', pt(228, 160), 'a√3/2', 'lbl val em');
     return {
       scene: P.sc,
       steps: [
-        { text: 'Triunghiul echilateral are latura <i>l</i> și unghiurile de 60°.', why: 'Din triunghiul echilateral avem unghiul de 60°, iar înălțimea lui îl înjumătățește și dă unghiul de 30°.', apply: (s2, a) => s2.show(['aB', 'l'], a) },
-        { text: 'Înălțimea <i>AD</i> e și mediană și bisectoare: <i>BD</i> = <i>l</i>/2, ∢<i>BAD</i> = 30°.', why: 'Proprietățile triunghiului echilateral.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'half', 'aA', 'bd'], a) },
-        { text: `Pitagora: ${calc('AD² = l² − (l/2)² = 3l²/4')}, deci <i>AD</i> = <i>l</i>√3/2.`, why: 'Triunghiul ABD este dreptunghic în D.', apply: (s2, a) => s2.show(['ad'], a) },
+        { text: 'Triunghiul echilateral are latura <i>a</i> și unghiurile de 60°.', why: 'Din triunghiul echilateral avem unghiul de 60°, iar înălțimea lui îl înjumătățește și dă unghiul de 30°.', apply: (s2, a) => s2.show(['aB', 'l'], a) },
+        { text: 'Înălțimea <i>AD</i> e și mediană și bisectoare: <i>BD</i> = <i>a</i>/2, ∢<i>BAD</i> = 30°.', why: 'Proprietățile triunghiului echilateral.', apply: (s2, a) => s2.show(['AD', 'D-dot', 'D-lbl', 'rD', 'half', 'aA', 'bd'], a) },
+        { text: `Pitagora: ${calc('AD² = a² − (a/2)² = 3a²/4')}, deci <i>AD</i> = <i>a</i>√3/2.`, why: 'Triunghiul ABD este dreptunghic în D.', apply: (s2, a) => s2.show(['ad'], a) },
         { text: `<b>sin 30° = ${calc('BD/AB = 1/2')}</b>, iar sin 60° = <i>AD</i>/<i>AB</i> = √3/2.`, why: 'În triunghiul ABD, unghiul din A are 30°, iar cel din B are 60°.', apply: () => undefined },
       ],
     };
@@ -332,13 +332,13 @@ const tiles: LifeScene = {
 export const regulateLesson: LessonDef = {
   id: 'figuri-regulate',
   title: 'Calcule în triunghiul echilateral, pătrat și hexagon',
-  short: 'h = l√3/2, d = l√2',
+  short: 'h = a√3/2, d = a√2',
   kind: 'full',
   scope: 'figuri regulate',
-  statement: `<p><b>Triunghi echilateral</b> cu latura <i>l</i>: înălțimea <i>l</i>√3/2, aria <i>l</i>²√3/4.</p>
-    <p><b>Pătrat</b> cu latura <i>l</i>: diagonala <i>l</i>√2, aria <i>l</i>².</p>
-    <p><b>Hexagon regulat</b> cu latura <i>l</i>: raza cercului circumscris <i>l</i>, ${g('apotema', 'apotema')} <i>l</i>√3/2, aria 3<i>l</i>²√3/2.</p>`,
-  formula: 'h = l√3/2, d = l√2',
+  statement: `<p><b>Triunghi echilateral</b> cu latura <i>a</i>: înălțimea <i>a</i>√3/2, aria <i>a</i>²√3/4.</p>
+    <p><b>Pătrat</b> cu latura <i>a</i>: diagonala <i>a</i>√2, aria <i>a</i>².</p>
+    <p><b>Hexagon regulat</b> cu latura <i>a</i>: raza cercului circumscris <i>a</i>, ${g('apotema', 'apotema')} <i>a</i>√3/2, aria 3<i>a</i>²√3/2.</p>`,
+  formula: 'h = a√3/2, d = a√2',
   margin: { statement: 'Toate vin din Pitagora.', pitfalls: 'La arie se ridică latura la pătrat.' },
   explore: {
     title: 'Schimbă latura',
@@ -395,9 +395,9 @@ export const regulateLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'rm-f-h', make: (rng) => { const k = rng.int(1, 12); return { ...expr(`<p>Un triunghi echilateral are latura ${2 * k} cm. Cât are înălțimea?</p>`, `${2 * k}·√3/2`, surd(k, 3), `<p>${calc(`h = ${2 * k}√3/2 = ${surd(k, 3)} cm`)}</p>`, [[`${k}`, 'Mai lipsește √3.']]), hints: ['h = l√3/2.', `l = ${2 * k}.`, 'Simplifică.'], help: { words: `Înălțimea triunghiului echilateral: h = l√3/2. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Înălțimea cade în mijlocul bazei.`, steps: [`h = l · √3/2.`, `h = ${2 * k} · √3/2.`, `Simplifici cu 2.`, `h = ${k}√3 cm.`] } }; } },
-    { id: 'rm-f-aria', make: (rng) => { const k = rng.int(1, 9); return { ...expr(`<p>Aria triunghiului echilateral cu latura ${2 * k} cm:</p>`, `${4 * k * k}·√3/4`, surd(k * k, 3), `<p>${calc(`A = ${4 * k * k}√3/4 = ${surd(k * k, 3)} cm²`)}</p>`, [[surd(4 * k * k, 3), 'Împarte la 4.']]), hints: ['A = l²√3/4.', 'Ridică latura la pătrat.', 'Împarte la 4.'], help: { words: `Aria triunghiului echilateral: A = l²√3/4. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Aria depinde doar de latură.`, steps: [`l² = ${2 * k}² = ${4 * k * k}.`, `A = ${4 * k * k} · √3/4.`, `Simplifici cu 4.`, `Aria = ${k * k}√3 cm².`] } }; } },
-    { id: 'rm-f-patrat', make: (rng) => { const k = rng.int(2, 20); return ex(numQ(`<p>Diagonala unui pătrat este ${k}√2 cm. Cât este perimetrul pătratului?</p>`, 4 * k, `<p><i>l</i> = ${k}, perimetrul ${4 * k} cm.</p>`, [[2 * k, 'Pătratul are patru laturi.']]), 'd = l√2.', 'Află latura.', 'Înmulțește cu 4.', { words: `Diagonala pătratului: d = l√2. Din ea afli latura, apoi perimetrul.`, life: `O pânză pătrată întinsă pe diagonală. Diagonala e mai lungă decât latura.`, steps: [`d = l√2, deci l√2 = ${k}√2.`, `l = ${k} cm.`, `P = 4 · ${k}.`, `Perimetrul este ${4 * k} cm.`] }); } },
+    { id: 'rm-f-h', make: (rng) => { const k = rng.int(1, 12); return { ...expr(`<p>Un triunghi echilateral are latura ${2 * k} cm. Cât are înălțimea?</p>`, `${2 * k}·√3/2`, surd(k, 3), `<p>${calc(`h = ${2 * k}√3/2 = ${surd(k, 3)} cm`)}</p>`, [[`${k}`, 'Mai lipsește √3.']]), hints: ['h = a√3/2.', `a = ${2 * k}.`, 'Simplifică.'], help: { words: `Înălțimea triunghiului echilateral: h = a√3/2. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Înălțimea cade în mijlocul bazei.`, steps: [`h = l · √3/2.`, `h = ${2 * k} · √3/2.`, `Simplifici cu 2.`, `h = ${k}√3 cm.`] } }; } },
+    { id: 'rm-f-aria', make: (rng) => { const k = rng.int(1, 9); return { ...expr(`<p>Aria triunghiului echilateral cu latura ${2 * k} cm:</p>`, `${4 * k * k}·√3/4`, surd(k * k, 3), `<p>${calc(`A = ${4 * k * k}√3/4 = ${surd(k * k, 3)} cm²`)}</p>`, [[surd(4 * k * k, 3), 'Împarte la 4.']]), hints: ['A = a²√3/4.', 'Ridică latura la pătrat.', 'Împarte la 4.'], help: { words: `Aria triunghiului echilateral: A = a²√3/4. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Aria depinde doar de latură.`, steps: [`a² = ${2 * k}² = ${4 * k * k}.`, `A = ${4 * k * k} · √3/4.`, `Simplifici cu 4.`, `Aria = ${k * k}√3 cm².`] } }; } },
+    { id: 'rm-f-patrat', make: (rng) => { const k = rng.int(2, 20); return ex(numQ(`<p>Diagonala unui pătrat este ${k}√2 cm. Cât este perimetrul pătratului?</p>`, 4 * k, `<p><i>a</i> = ${k}, perimetrul ${4 * k} cm.</p>`, [[2 * k, 'Pătratul are patru laturi.']]), 'd = a√2.', 'Află latura.', 'Înmulțește cu 4.', { words: `Diagonala pătratului: d = a√2. Din ea afli latura, apoi perimetrul.`, life: `O pânză pătrată întinsă pe diagonală. Diagonala e mai lungă decât latura.`, steps: [`d = a√2, deci a√2 = ${k}√2.`, `a = ${k} cm.`, `P = 4 · ${k}.`, `Perimetrul este ${4 * k} cm.`] }); } },
   ],
   quiz: [
     { id: 'rm-f-q-raza', make: (rng) => { const l = rng.int(2, 20); return numQ(`<p>Un hexagon regulat are latura ${l} cm. Raza cercului circumscris:</p>`, l, `<p>Raza este egală cu latura: ${l} cm.</p>`, [[l / 2, 'Raza ajunge de la centru la un vârf.'], [2 * l, 'Acesta e diametrul.']]); } },

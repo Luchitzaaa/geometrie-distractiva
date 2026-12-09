@@ -13,7 +13,7 @@ const PHIS = [30, 20, 45, 15];
 const proof: ProofDef = {
   intro: 'Folosim triunghiul isoscel format de două raze și o congruență de triunghiuri dreptunghice.',
   hypothesis: '{seg:AB} e o coardă a cercului cu centrul {pt:O}; {seg:OM} ⊥ {seg:AB}, cu {pt:M} pe {seg:AB}.',
-  conclusion: '{seg:AM} = {seg:MB}, adică {pt:M} e mijlocul coardei; și <i>d</i>² + (<i>l</i> : 2)² = <i>r</i>², unde <i>d</i> = {seg:OM}, <i>l</i> = {seg:AB}, <i>r</i> = raza cercului.',
+  conclusion: '{seg:AM} = {seg:MB}, adică {pt:M} e mijlocul coardei; și <i>d</i>² + (<i>c</i> : 2)² = <i>r</i>², unde <i>d</i> = {seg:OM}, <i>c</i> = {seg:AB}, <i>r</i> = raza cercului.',
   academic: [
     {
       title: 'Perpendiculara din centru pe o coardă',
@@ -53,8 +53,8 @@ const proof: ProofDef = {
     P.ticks('tAM', A, M, 1, 'mark em').ticks('tMB', M, B, 1, 'mark em');
     P.label('ld', pt(M.x + 8, (O.y + M.y) / 2), 'd', 'lbl val start');
     P.label('lr', pt((O.x + A.x) / 2 - 14, (O.y + A.y) / 2), 'r', 'lbl val');
-    P.label('lh', pt((A.x + M.x) / 2, M.y + 18), 'l : 2', 'lbl val');
-    P.label('form', pt(200, 272), 'd² + (l : 2)² = r²', 'lbl hand-lbl em');
+    P.label('lh', pt((A.x + M.x) / 2, M.y + 18), 'c : 2', 'lbl val');
+    P.label('form', pt(200, 272), 'd² + (c : 2)² = r²', 'lbl hand-lbl em');
     pivotAt(P.sc.get('mv'), M);
     return {
       scene: P.sc,
@@ -92,13 +92,13 @@ const proof: ProofDef = {
           apply: (s, an) => s.show(['tAM', 'tMB'], an),
         },
         {
-          text: 'În {tri:OMA}, dreptunghic în {pt:M}, teorema lui Pitagora dă {seg:OM}² + {seg:AM}² = {seg:OA}². Cu <i>d</i> = {seg:OM}, <i>l</i> = {seg:AB}, <i>r</i> = {seg:OA} și {seg:AM} = <i>l</i> : 2, obținem <b><i>d</i>² + (<i>l</i> : 2)² = <i>r</i>²</b>.',
+          text: 'În {tri:OMA}, dreptunghic în {pt:M}, teorema lui Pitagora dă {seg:OM}² + {seg:AM}² = {seg:OA}². Cu <i>d</i> = {seg:OM}, <i>c</i> = {seg:AB}, <i>r</i> = {seg:OA} și {seg:AM} = <i>c</i> : 2, obținem <b><i>d</i>² + (<i>c</i> : 2)² = <i>r</i>²</b>.',
           because: 'teorema lui Pitagora se aplică în triunghiul dreptunghic {tri:OMA}',
           focus: ['OA', 'OM'],
           apply: (s, an) => s.show(['ld', 'lr', 'lh', 'form'], an),
         },
         {
-          text: 'Dacă {seg:AB} e diametru, atunci {pt:M} = {pt:O} și <i>d</i> = 0. Formula rămâne adevărată: (<i>l</i> : 2)² = <i>r</i>².',
+          text: 'Dacă {seg:AB} e diametru, atunci {pt:M} = {pt:O} și <i>d</i> = 0. Formula rămâne adevărată: (<i>c</i> : 2)² = <i>r</i>².',
           because: 'diametrul trece prin centru, deci distanța de la centru la el e 0',
           apply: () => undefined,
         },
@@ -179,8 +179,8 @@ const exercises: ExerciseGen[] = [
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
         help: { words: `Coarda are capetele pe cerc. Distanța la centru se măsoară pe perpendiculara din centru pe coardă. Ni se dau raza și distanța, cerem lungimea coardei.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât de departe de mijloc ai tăiat. Din asta afli cât de lungă e tăietura.`, steps: [`Perpendiculara din centru taie coarda în două părți egale.`, `Se formează un triunghi dreptunghic. Ipotenuza e raza ${r}, o catetă e distanța ${d}.`, `(jumătatea coardei)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea coardei e ${h} cm.`, `Coarda întreagă: 2 · ${h} = ${2 * h} cm.`] },
-        hints: ['Desenează perpendiculara din centru pe coardă.', `Jumătatea coardei e o catetă: (l : 2)² = ${r}² − ${d}².`, 'Nu uita să dublezi la final.'],
-        explain: `<p>${calc(`(l : 2)² = ${r * r} − ${d * d} = ${h * h}, l : 2 = ${h}`)}${calc(`l = ${2 * h} cm`)}</p>`,
+        hints: ['Desenează perpendiculara din centru pe coardă.', `Jumătatea coardei e o catetă: (c : 2)² = ${r}² − ${d}².`, 'Nu uita să dublezi la final.'],
+        explain: `<p>${calc(`(c : 2)² = ${r * r} − ${d * d} = ${h * h}, c : 2 = ${h}`)}${calc(`c = ${2 * h} cm`)}</p>`,
       };
     },
   },
@@ -259,13 +259,13 @@ const quiz: QuestionGen[] = [
 export const coardeLesson: LessonDef = {
   id: 'coardele',
   title: 'Coarde și distanța la centru',
-  short: 'd² + (l : 2)² = r²',
+  short: 'd² + (c : 2)² = r²',
   kind: 'full',
   scope: 'orice cerc',
   statement: `
     <p>Perpendiculara dusă din centrul cercului pe o coardă trece prin <b>mijlocul coardei</b>.</p>
     <p>Distanța <i>d</i> de la centru la coardă, jumătatea coardei și raza formează un triunghi dreptunghic, cu raza ca ipotenuză.</p>`,
-  formula: 'd² + (l : 2)² = r²',
+  formula: 'd² + (c : 2)² = r²',
   margin: {
     statement: 'Cu cât coarda e mai aproape de centru, cu atât e mai lungă.',
     explore: 'Cea mai lungă coardă trece prin centru: atunci d = 0 și coarda e diametrul.',

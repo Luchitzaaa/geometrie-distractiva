@@ -31,7 +31,7 @@ export const popDiagonalaDr = (p: Points, a: 'A' | 'B'): Explanation => {
 export const popLaturaPatrat = (p: Points, a: string, b: string): Explanation => ({
   title: `latura ${a}${b}`,
   live: `Acum: ${a}${b} ${eqCm(lenCm(p[a], p[b]))}`,
-  short: 'Toate cele patru laturi ale pătratului au aceeași lungime. De aici vin perimetrul 4 · l și aria l².',
+  short: 'Toate cele patru laturi ale pătratului au aceeași lungime. De aici vin perimetrul 4 · a și aria a².',
   long: `${a}${b} ${eqCm(lenCm(p[a], p[b]))}, deci perimetrul ${eqCm(4 * lenCm(p[a], p[b]))}.`,
   alt: 'Pe tabla de șah, orice margine a unui pătrățel e cât oricare alta.',
 });

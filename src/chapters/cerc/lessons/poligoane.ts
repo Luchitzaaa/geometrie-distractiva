@@ -28,11 +28,11 @@ const NAMES: Record<number, string> = { 3: 'triunghi echilateral', 4: 'pătrat',
 const proof: ProofDef = {
   intro: 'Arătăm că latura hexagonului regulat e egală cu raza cercului în care e înscris.',
   hypothesis: 'Hexagon regulat înscris într-un cerc cu centrul {pt:O} și raza <i>R</i>.',
-  conclusion: 'Latura hexagonului este egală cu raza: <i>l</i>₆ = <i>R</i>.',
+  conclusion: 'Latura hexagonului este egală cu raza: <i>a</i>₆ = <i>R</i>.',
   academic: [
     {
       title: 'Latura hexagonului regulat',
-      teorema: 'Latura hexagonului regulat înscris într-un cerc de rază R este congruentă cu raza: l₆ = R.',
+      teorema: 'Latura hexagonului regulat înscris într-un cerc de rază R este congruentă cu raza: a₆ = R.',
       ipoteza: 'Hexagon regulat ABCDEF înscris în 𝒞({pt:O}, R).',
       concluzie: '{seg:AB} = R.',
       pasi: [
@@ -88,7 +88,7 @@ const proof: ProofDef = {
           apply: (sc, an) => sc.show(['tAB'], an),
         },
         {
-          text: 'Rotit în jurul lui {pt:O}, triunghiul {tri:AOB} acoperă pe rând toate cele 6 felii. Deci toate laturile hexagonului sunt egale cu <i>R</i>: <b><i>l</i>₆ = <i>R</i></b>, iar perimetrul e 6<i>R</i>.',
+          text: 'Rotit în jurul lui {pt:O}, triunghiul {tri:AOB} acoperă pe rând toate cele 6 felii. Deci toate laturile hexagonului sunt egale cu <i>R</i>: <b><i>a</i>₆ = <i>R</i></b>, iar perimetrul e 6<i>R</i>.',
           because: 'cele 6 triunghiuri sunt congruente',
           apply: async (sc, an) => {
             await sc.show(['mv'], an);
@@ -118,7 +118,7 @@ const ex = {
     });
   },
   steps: [
-    `Latura hexagonului regulat e egală cu raza: ${calc('l = 4 cm')} ${calc('P = 6 · 4 = 24 cm')}`,
+    `Latura hexagonului regulat e egală cu raza: ${calc('a = 4 cm')} ${calc('P = 6 · 4 = 24 cm')}`,
     `Unghiul la centru: ${calc(`360° : 6 = ${unghiCentralPoligon(6)}°`)}`,
     `Unghiul hexagonului: ${calc(`180° · (6 − 2) : 6 = ${unghiInteriorPoligon(6)}°`)}`,
   ],
@@ -214,7 +214,7 @@ const exercises: ExerciseGen[] = [
           : [{ value: 6 * R * 6, msg: 'Latura e perimetrul : 6, iar raza e egală cu latura.' }],
         help: { words: `${fromR ? 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. La hexagonul regulat, latura e egală cu raza cercului.' : 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. Ni se dă perimetrul, cerem raza, care e egală cu latura.'}`, life: `${fromR ? 'Pui gard în jurul unui teren cu 6 laturi egale. De cât gard ai nevoie? Atât e perimetrul.' : 'Împarți gardul din jurul terenului în 6 bucăți egale. O bucată e o latură.'}`, steps: [`${fromR ? `La hexagonul regulat, latura e egală cu raza: ${R} cm.` : `Perimetrul e ${6 * R} cm, cu 6 laturi egale.`}`, `${fromR ? 'Are 6 laturi egale.' : `Latura: ${6 * R} : 6 = ${R} cm.`}`, `${fromR ? `P = 6 · ${R} = ${6 * R} cm.` : `La hexagonul regulat, latura e egală cu raza: ${R} cm.`}`] },
         hints: ['La hexagonul regulat, latura e egală cu raza cercului.', fromR ? `Latura = ${R} cm.` : `Latura = ${6 * R} : 6.`, fromR ? `P = 6 · ${R}.` : 'Raza = latura.'],
-        explain: fromR ? `<p>${calc(`P = 6 · ${R} = ${6 * R} cm`)}</p>` : `<p>${calc(`l = ${6 * R} : 6 = ${R} cm = R`)}</p>`,
+        explain: fromR ? `<p>${calc(`P = 6 · ${R} = ${6 * R} cm`)}</p>` : `<p>${calc(`a = ${6 * R} : 6 = ${R} cm = R`)}</p>`,
       };
     },
   },
@@ -278,7 +278,7 @@ const quiz: QuestionGen[] = [
         { text: '2R', why: '2R e diametrul, adică diagonala pătratului.' },
         { text: 'R√3', why: 'R√3 e latura triunghiului echilateral înscris.' },
       ],
-      explain: 'Diagonalele pătratului sunt diametre (2R) și sunt perpendiculare: l² = R² + R² = 2R², l = R√2.',
+      explain: 'Diagonalele pătratului sunt diametre (2R) și sunt perpendiculare: a² = R² + R² = 2R², a = R√2.',
     }),
   },
 ];
@@ -286,14 +286,14 @@ const quiz: QuestionGen[] = [
 export const poligoaneLesson: LessonDef = {
   id: 'poligoane-regulate',
   title: 'Poligoane regulate',
-  short: 'unghi la centru 360° : n, l₆ = R',
+  short: 'unghi la centru 360° : n, a₆ = R',
   kind: 'full',
   scope: 'poligoanele regulate înscrise în cerc',
   statement: `
     <p>Un <b>poligon regulat</b> are toate laturile egale și toate unghiurile egale. Orice poligon regulat se poate înscrie într-un cerc.</p>
     <p>Pentru un poligon regulat cu <i>n</i> laturi: <b>unghiul la centru = 360° : n</b>, iar <b>unghiul poligonului = 180° · (n − 2) : n</b>.</p>
-    <p>În cercul cu raza <i>R</i>: hexagonul are latura <b>l₆ = R</b>, pătratul <b>l₄ = R√2</b>, triunghiul echilateral <b>l₃ = R√3</b>.</p>`,
-  formula: 'u = 360° : n<br>l₆ = R, l₄ = R√2, l₃ = R√3',
+    <p>În cercul cu raza <i>R</i>: hexagonul are latura <b>a₆ = R</b>, pătratul <b>a₄ = R√2</b>, triunghiul echilateral <b>a₃ = R√3</b>.</p>`,
+  formula: 'u = 360° : n<br>a₆ = R, a₄ = R√2, a₃ = R√3',
   margin: {
     statement: 'Triunghiul echilateral și pătratul sunt și ele poligoane regulate.',
     explore: 'Cu cât are mai multe laturi, cu atât poligonul seamănă mai mult cu cercul.',

@@ -257,7 +257,7 @@ export const diagonaleRombLesson: LessonDef = {
   statement: `
     <p>Diagonalele unui romb se înjumătățesc, ca la orice paralelogram. În plus, sunt <b>perpendiculare</b> și sunt <b>bisectoare</b> ale unghiurilor rombului.</p>
     <p>Așa că rombul se împarte în <b>4 triunghiuri dreptunghice congruente</b>, cu catetele egale cu jumătățile diagonalelor. Ipotenuza lor e latura rombului.</p>`,
-  formula: 'AC ⊥ BD<br>l² = (d₁ : 2)² + (d₂ : 2)²',
+  formula: 'AC ⊥ BD<br>a² = (d₁ : 2)² + (d₂ : 2)²',
   margin: {
     statement: 'Și invers: un paralelogram cu diagonalele perpendiculare e romb.',
     explore: 'Unghiul din O rămâne drept, oricum ai trage.',

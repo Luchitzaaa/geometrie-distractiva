@@ -26,7 +26,7 @@ const feArie: QuestionGen = {
       reasons: reasons(
         'Produsul diagonalelor trebuie împărțit la 2.',
         ['Diagonalele rombului nu sunt perpendiculare.', 'Ba sunt: asta e proprietatea rombului.'],
-        ['Trebuia folosită latura la pătrat.', 'l² e aria pătratului, nu a rombului.'],
+        ['Trebuia folosită latura la pătrat.', 'a² e aria pătratului, nu a rombului.'],
       ),
       explain: `${calc(`${d1} · ${d2} : 2 = ${(d1 * d2) / 2} cm²`)}`,
     };

@@ -39,7 +39,7 @@ const fePat: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'A folosit diagonala în locul laturii.',
-        ['Aria pătratului nu e latura la pătrat.', 'Este l², dar l e latura, nu diagonala.'],
+        ['Aria pătratului nu e latura la pătrat.', 'Este a², dar a e latura, nu diagonala.'],
         ['A calculat greșit pătratul.', `${d}² = ${d * d} e corect.`],
       ),
       explain: `Din diagonală: ${calc(`aria = d² : 2 = ${d * d} : 2 = ${(d * d) / 2} cm²`)}`,

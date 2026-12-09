@@ -250,7 +250,7 @@ const quiz: QuestionGen[] = [
         figure: () => parallelSketch(halfArc(near, far + 1), halfArc(far, far + 1), { AB: `${near} cm`, CD: `${far} cm` }),
         prompt: `<p>În același cerc, coarda {seg:AB} este la ${near} cm de centru, iar coarda {seg:CD} la ${far} cm. Care este mai lungă?</p>`,
         options: reasons('AB', ['CD', 'Cu cât coarda e mai departe de centru, cu atât e mai scurtă.'], ['sunt egale', 'Egale ar fi dacă ar fi la aceeași distanță de centru.']),
-        explain: 'Din d² + (l : 2)² = r²: distanța mai mică lasă o coardă mai lungă.',
+        explain: 'Din d² + (c : 2)² = r²: distanța mai mică lasă o coardă mai lungă.',
       };
     },
   },
@@ -360,7 +360,7 @@ export const coardeEgaleLesson: LessonDef = {
     },
     {
       wrong: 'Coarda mai depărtată de centru este mai lungă.',
-      why: 'În d² + (l : 2)² = r², când d crește, l scade.',
+      why: 'În d² + (c : 2)² = r², când d crește, c scade.',
       right: 'Mai lungă este coarda mai apropiată de centru.',
     },
   ],

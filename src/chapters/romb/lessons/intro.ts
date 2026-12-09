@@ -219,7 +219,7 @@ export const introRomb: LessonDef = {
     <p>Un <b>romb</b> e un paralelogram care are <b>două laturi alăturate egale</b>. Cum laturile opuse sunt și ele egale, rezultă că <b>toate cele patru laturi sunt egale</b>.</p>
     <p>Rombul are tot ce are un paralelogram: laturile opuse paralele, unghiurile opuse egale, diagonalele care se înjumătățesc.</p>
     <p>Un romb cu un unghi drept e un pătrat.</p>`,
-  margin: { statement: 'Perimetrul rombului: P = 4 · l.', explore: 'Oricum ai trage, cele patru laturi rămân egale.' },
+  margin: { statement: 'Perimetrul rombului: P = 4 · a.', explore: 'Oricum ai trage, cele patru laturi rămân egale.' },
   explore: {
     title: 'Încearcă pe orice romb',
     intro: 'Trage de <i>A</i> sau de <i>D</i>.',

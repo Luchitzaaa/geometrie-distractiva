@@ -142,10 +142,10 @@ const exercises: ExerciseGen[] = [
         unit: 'cm²',
         mistakes: distinct(ariaPatrat(l), [
           { value: 4 * l, msg: 'Acesta e perimetrul. Aria e latura înmulțită cu ea însăși.' },
-          { value: 2 * l, msg: 'l² înseamnă l · l, nu 2 · l.' },
+          { value: 2 * l, msg: 'a² înseamnă a · a, nu 2 · a.' },
         ]),
         hints: ['Aria pătratului = latura · latura.', `${l} · ${l}.`],
-        help: { words: `Aria pătratului = latura · latura. Aria măsoară suprafața.`, life: `O podea pătrată e acoperită cu plăci de 1 cm pe 1 cm: ${l} pe fiecare rând, în ${cuNumar(l, 'rânduri')}.`, steps: [`Latura are ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
+        help: { words: `Aria pătratului = latura · latura. Aria măsoară suprafața.`, life: `O podea pătrată e acoperită cu plăci de 1 cm pe 1 cm: ${l} pe fiecare rând, în ${cuNumar(l, 'rânduri')}.`, steps: [`Latura are ${l} cm.`, `Aria = a · a.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
         explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
       };
     },
@@ -165,9 +165,9 @@ const exercises: ExerciseGen[] = [
           { value: (P / 2) ** 2, msg: 'Pătratul are 4 laturi, deci latura = perimetrul : 4.' },
           { value: l, msg: `${l} cm e latura. Aria e latura la pătrat.` },
         ]),
-        hints: ['Din perimetru afli latura.', `l = ${P} : 4 = ${l} cm.`, `aria = ${l}².`],
-        help: { words: `Întâi afli latura din perimetru. Apoi calculezi aria.`, life: `Știi lungimea gardului din jurul unei grădini pătrate. Din ea afli latura, apoi suprafața.`, steps: [`Perimetrul = 4 · l, deci l = ${P} : 4 = ${l} cm.`, `Aria = l · l.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
-        explain: `<p>${calc(`l = ${P} : 4 = ${l} cm`)}${calc(`aria = ${l}² = ${l * l} cm²`)}</p>`,
+        hints: ['Din perimetru afli latura.', `a = ${P} : 4 = ${l} cm.`, `aria = ${l}².`],
+        help: { words: `Întâi afli latura din perimetru. Apoi calculezi aria.`, life: `Știi lungimea gardului din jurul unei grădini pătrate. Din ea afli latura, apoi suprafața.`, steps: [`Perimetrul = 4 · a, deci a = ${P} : 4 = ${l} cm.`, `Aria = a · a.`, `${l} · ${l} = ${l * l}.`, `Aria este ${l * l} cm².`] },
+        explain: `<p>${calc(`a = ${P} : 4 = ${l} cm`)}${calc(`aria = ${l}² = ${l * l} cm²`)}</p>`,
       };
     },
   },
@@ -259,14 +259,14 @@ const quiz: QuestionGen[] = [
 export const patratLesson: LessonDef = {
   id: 'patratul',
   title: 'Pătratul',
-  short: 'diagonale perpendiculare, aria l² = d² : 2',
+  short: 'diagonale perpendiculare, aria a² = d² : 2',
   kind: 'full',
   scope: 'doar la pătrat',
   statement: `
     <p>Un <b>pătrat</b> e un dreptunghi cu toate laturile egale.</p>
     <p>Diagonalele pătratului sunt <b>egale</b>, se <b>înjumătățesc</b>, sunt <b>perpendiculare</b> și sunt <b>bisectoare</b>: fac cu laturile unghiuri de 45°.</p>
-    <p>Aria e <b>l²</b>. Din diagonală: <b>aria = d² : 2</b>, iar <b>d² = 2 · l²</b>, adică d = l√2.</p>`,
-  formula: 'A = l² = d² : 2<br>P = 4 · l',
+    <p>Aria e <b>a²</b>. Din diagonală: <b>aria = d² : 2</b>, iar <b>d² = 2 · a²</b>, adică d = a√2.</p>`,
+  formula: 'A = a² = d² : 2<br>P = 4 · a',
   margin: {
     statement: 'Pătratul are toate proprietățile dreptunghiului și ale rombului.',
     explore: 'Oricât de mare ar fi pătratul, diagonala e de aproximativ 1,41 ori latura.',
@@ -301,7 +301,7 @@ export const patratLesson: LessonDef = {
             { label: 'latura', value: `${num(l)} cm` },
             { label: 'aria', value: `${num(l * l)} cm²` },
             { label: 'diagonala', value: cmText(d), em: true },
-            { label: 'd² = 2 · l²', value: `${num(d * d)} = 2 · ${num(l * l)}` },
+            { label: 'd² = 2 · a²', value: `${num(d * d)} = 2 · ${num(l * l)}` },
           ];
         },
         check: () => 'Unghiul roșu are mereu 45°, iar diagonalele se taie în unghi drept.',

@@ -212,7 +212,7 @@ export const introDP: LessonDef = {
   statement: `
     <p>Un <b>dreptunghi</b> e un paralelogram care are un unghi drept. Din proprietățile paralelogramului rezultă că toate cele patru unghiuri sunt drepte.</p>
     <p>Un <b>pătrat</b> e un dreptunghi cu toate laturile egale. El e în același timp și romb.</p>
-    <p>La dreptunghi notăm de obicei laturile cu <i>L</i> (lungimea) și <i>l</i> (lățimea). La pătrat, latura e <i>l</i>.</p>`,
+    <p>La dreptunghi notăm de obicei laturile cu <i>L</i> (lungimea) și <i>l</i> (lățimea). La pătrat, latura e <i>a</i>.</p>`,
   margin: {
     statement: 'Orice pătrat e dreptunghi. Nu orice dreptunghi e pătrat.',
     explore: 'Când L și l ies egale, dreptunghiul tău a devenit pătrat.',

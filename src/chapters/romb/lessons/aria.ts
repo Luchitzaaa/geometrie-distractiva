@@ -221,7 +221,7 @@ const quiz: QuestionGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: (l * h) / 2, msg: 'Cu latura și înălțimea nu se împarte la 2 (rombul e paralelogram).' },
-          { value: l * l, msg: 'l² e aria pătratului. La romb ai nevoie de înălțime.' },
+          { value: l * l, msg: 'a² e aria pătratului. La romb ai nevoie de înălțime.' },
         ],
         explain: `<p>${calc(`${l} · ${h} = ${l * h} cm²`)}</p>`,
       };
@@ -252,7 +252,7 @@ export const ariaRombLesson: LessonDef = {
   statement: `
     <p>Aria rombului e <b>produsul diagonalelor împărțit la 2</b>.</p>
     <p>Rombul e și paralelogram, deci aria se poate scrie și ca <b>latura ori înălțimea</b>. Cele două formule dau același rezultat.</p>`,
-  formula: 'A = d₁ · d₂ : 2 = l · h',
+  formula: 'A = d₁ · d₂ : 2 = a · h',
   margin: {
     statement: 'La pătrat, d₁ = d₂ = d, de unde aria = d² : 2.',
     explore: 'Rombul ocupă mereu exact jumătate din dreptunghiul punctat.',

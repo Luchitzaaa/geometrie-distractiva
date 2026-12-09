@@ -65,7 +65,7 @@ const feRegulate = fe(
   'rm-f-fe',
   (k) => `<p>Mara caută aria hexagonului regulat cu latura ${2 * k}.</p>`,
   (k) => ['Îl împarte în șase triunghiuri echilaterale.', `Ia aria unui triunghi: ${2 * k} · ${2 * k} : 2 = ${2 * k * k}.`, 'Înmulțește cu 6.'],
-  'Latura ori latura nu dă aria. La triunghiul echilateral, aria este l²√3/4.',
+  'Latura ori latura nu dă aria. La triunghiul echilateral, aria este a²√3/4.',
   [['Sunt patru triunghiuri.', 'Sunt șase.'], ['Aria nu se înmulțește.', 'Se adună șase arii egale.']],
   (k) => calc(`6 · ${k === 1 ? '' : k * k}√3 = ${6 * k * k}√3`),
 );
