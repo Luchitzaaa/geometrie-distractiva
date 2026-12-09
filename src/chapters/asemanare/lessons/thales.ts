@@ -286,9 +286,9 @@ export const thalesLesson: LessonDef = {
       right: 'AM/MB = AN/NC, deci 4 · NC = 36, iar NC = 36 : 4 = 9.',
     },
     {
-      wrong: 'AM = 4, AB = 10, BC = 15 și MN/BC = AM/MB, deci MN = 15 · 4 : 6 = 10.',
-      why: 'MN se raportează la BC cum se raportează AM la toată latura AB, nu la bucata MB.',
-      right: 'MN = 15 · 4 : 10 = 6.',
+      wrong: 'AM = 4, AB = 10, AN = 6, NC = 9, deci AM/AB = AN/NC, adică 4/10 = 6/9.',
+      why: 'La AM/AB se potrivește AN/AC. La AM/MB se potrivește AN/NC. Nu le amesteca.',
+      right: 'AM/AB = AN/AC, adică 4/10 = 6/15. Sau AM/MB = AN/NC, adică 4/6 = 6/9.',
     },
     {
       wrong: 'AM = 4, MB = 6, AN = 6, deci NC = 6 + 2 = 8.',
