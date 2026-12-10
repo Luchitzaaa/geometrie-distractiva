@@ -295,7 +295,7 @@ export const ariaRombLesson: LessonDef = {
       concluzie: '𝒜 = <i>d</i>₁ · <i>d</i>₂ : 2.',
       pasi: [
         'Prin vârfuri ducem paralele la diagonale: se formează un dreptunghi cu laturile <i>d</i>₁ și <i>d</i>₂, deci aria lui e <i>d</i>₁ · <i>d</i>₂.',
-        'Colțurile rămase în afara rombului sunt 4 triunghiuri dreptunghice, congruente pe rând cu cele 4 triunghiuri din interior (rotire de 180° în jurul mijlocului laturii).',
+        'Colțurile rămase în afara rombului sunt 4 triunghiuri dreptunghice. Ele sunt congruente pe rând cu cele 4 triunghiuri din interior (rotire de 180° în jurul mijlocului laturii).',
         'Deci dreptunghiul e de două ori cât rombul: 𝒜(<i>ABCD</i>) = <i>d</i>₁ · <i>d</i>₂ : 2.',
       ],
     },

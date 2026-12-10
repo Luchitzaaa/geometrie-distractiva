@@ -259,7 +259,7 @@ export const introRomb: LessonDef = {
     {
       wrong: 'Un patrulater cu două laturi alăturate egale este romb.',
       why: 'Definiția cere să fie deja paralelogram.',
-      right: 'Un zmeu cu două laturi de 3 cm și două de 5 cm are laturi vecine egale și totuși nu este romb.',
+      right: 'Un patrulater are laturile 3 cm, 3 cm, 5 cm, 5 cm, în ordine. Are laturi alăturate egale, dar nu e romb.',
     },
     {
       wrong: 'Rombul cu latura de 7 cm are perimetrul 2 · 7 = 14 cm.',
