@@ -139,7 +139,7 @@ export const REALE_GLOSSARY: GlossEntry[] = [
     aliases: ['irational'],
     short: 'Un număr care nu se poate scrie ca fracție de două numere întregi. De exemplu, √2.',
     long: '√2 începe cu 1,41421356… și zecimalele nu se termină și nu se repetă. Fracțiile pot ajunge oricât de aproape, dar nu exact.',
-    alt: 'Ca un loc de pe riglă pe care nu-l nimerești cu nicio împărțire a unității în părți egale, oricât de mici.',
+    alt: 'Ca un loc de pe riglă pe care nu-l nimerești. Nicio împărțire a unității în părți egale, oricât de mici, nu ajunge la el.',
     see: [{ chapter: 'numere-reale', lesson: 'numere-irationale' }, ...see],
   },
   {

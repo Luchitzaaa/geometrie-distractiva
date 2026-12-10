@@ -116,7 +116,7 @@ export const rationalizareLesson: LessonDef = {
 
 const noteScene: LifeScene = {
   title: 'Media la un test care contează dublu',
-  intro: 'Într-un model simplificat, un profesor face media a două note, dar testul mare contează de două ori mai mult decât cel mic. Mută notele și vezi cum se schimbă media. Regulile reale de la școala ta pot fi altele.',
+  intro: 'Într-un model simplificat, un profesor face media a două note. Testul mare contează de două ori mai mult decât cel mic. Mută notele și vezi cum se schimbă media. Regulile reale de la școala ta pot fi altele.',
   mount(host) {
     let small = 10;
     let big = 7;
@@ -261,7 +261,7 @@ export const mediiLesson: LessonDef = {
         const a = x;
         const b = x * k * k;
         const mg = x * k;
-        return { ...number(`<p>Media geometrică a numerelor ${a} și <i>y</i> este ${mg}. Cât este <i>y</i>?</p>`, b, `<p>${mg}² = ${a} · y, deci y = ${mg * mg} : ${a} = ${b}.</p>`, [[2 * mg - a, 'Aceasta ar fi pentru media aritmetică.'], [mg * mg, 'Mai împarte la numărul cunoscut.']]), hints: ['Ridică la pătrat media geometrică.', `${a} · y = ${mg * mg}.`, `Împarte la ${a}.`], help: { words: `Media geometrică la pătrat e produsul numerelor. Din el afli y.`, life: `Un pătrat cu latura ${mg} are aria ${mg * mg}. Ea e produsul laturilor dreptunghiului.`, steps: [`${mg}² = ${a} · y.`, `${mg * mg} = ${a} · y.`, `y = ${mg * mg} : ${a}.`, `y = ${b}.`] } };
+        return { ...number(`<p>Media geometrică a numerelor ${a} și <i>y</i> este ${mg}. Cât este <i>y</i>?</p>`, b, `<p>${mg}² = ${a} · y, deci y = ${mg * mg} : ${a} = ${b}.</p>`, [[2 * mg - a, 'Aceasta ar fi pentru media aritmetică.'], [mg * mg, 'Ai ridicat media la pătrat. Împarte și la numărul cunoscut.']]), hints: ['Ridică la pătrat media geometrică.', `${a} · y = ${mg * mg}.`, `Împarte la ${a}.`], help: { words: `Media geometrică la pătrat e produsul numerelor. Din el afli y.`, life: `Un pătrat cu latura ${mg} are aria ${mg * mg}. Ea e produsul laturilor dreptunghiului.`, steps: [`${mg}² = ${a} · y.`, `${mg * mg} = ${a} · y.`, `y = ${mg * mg} : ${a}.`, `y = ${b}.`] } };
       },
     },
   ],
@@ -360,7 +360,7 @@ export const ecuatiaLesson: LessonDef = {
       id: 'ec-patrat',
       make(rng) {
         const k = rng.int(2, 20);
-        return { ...expr(`<p>Rezolvă: ${mm(`x² = ${k * k}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x = ±√${k * k} = ±${k}`)}</p>`, [[`${k}`, 'Mai e o soluție, cea negativă.'], ...(k === 2 ? [] : [[`±${(k * k) / 2}`, 'Radicalul nu e jumătatea.'] as [string, string]])]), hints: ['Sunt două soluții.', `Una este radicalul lui ${k * k}.`, 'Cealaltă este opusul ei.'], help: { words: `Ecuația x² = ${k * k} are două soluții. Una pozitivă și una negativă.`, life: `Un teren pătrat cu aria ${k * k} m² are latura ${k} m. Ecuația mai are și soluția −${k}, chiar dacă ea nu e o lungime.`, steps: [`x = √${k * k} sau x = −√${k * k}.`, `√${k * k} = ${k}.`, `Cele două soluții sunt opuse.`, `x = ${k} sau x = −${k}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`x² = ${k * k}`)}.</p>`, `${k}`, `±${k}`, `<p>${mm(`x = ±√${k * k} = ±${k}`)}</p>`, [[`${k}`, 'Ai scris doar soluția pozitivă. Mai e una, cea negativă.'], ...(k === 2 ? [] : [[`±${(k * k) / 2}`, 'Radicalul nu e jumătatea.'] as [string, string]])]), hints: ['Sunt două soluții.', `Una este radicalul lui ${k * k}.`, 'Cealaltă este opusul ei.'], help: { words: `Ecuația x² = ${k * k} are două soluții. Una pozitivă și una negativă.`, life: `Un teren pătrat cu aria ${k * k} m² are latura ${k} m. Ecuația mai are și soluția −${k}, chiar dacă ea nu e o lungime.`, steps: [`x = √${k * k} sau x = −√${k * k}.`, `√${k * k} = ${k}.`, `Cele două soluții sunt opuse.`, `x = ${k} sau x = −${k}.`] } };
       },
     },
     {
@@ -370,7 +370,7 @@ export const ecuatiaLesson: LessonDef = {
         const b = rng.pick(SQUAREFREE);
         const k = rng.int(2, 5);
         const ans = `${k}√${b}`;
-        return { ...expr(`<p>Rezolvă: ${mm(`${q}·x² = ${q * k * k * b}`)}.</p>`, ans, `±${ans}`, `<p>${mm(`x² = ${k * k * b}`)}, deci ${mm(`x = ±${ans}`)}.</p>`, [[ans, 'Mai e soluția negativă.'], [`±√${q * k * k * b}`, `Împarte întâi la ${q}.`]]), hints: [`Împarte ambii membri la ${q}.`, `Obții x² = ${k * k * b}.`, 'Scoate factorii de sub radical și pune ±.'], help: { words: `Împarți întâi ambii membri la ${q}. Apoi iei radicalul, cu ±.`, life: `Ai ${q} terenuri pătrate la fel. Împarți aria totală la ${q}.`, steps: [`${q} · x² = ${q * k * k * b}, deci x² = ${k * k * b}.`, `x = ±√${k * k * b}.`, `Scoți factorii pătrați de sub radical.`, `x = ±${ans}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${q}·x² = ${q * k * k * b}`)}.</p>`, ans, `±${ans}`, `<p>${mm(`x² = ${k * k * b}`)}, deci ${mm(`x = ±${ans}`)}.</p>`, [[ans, 'Ai scris doar soluția pozitivă. Mai e una, cea negativă.'], [`±√${q * k * k * b}`, `Împarte întâi la ${q}.`]]), hints: [`Împarte ambii membri la ${q}.`, `Obții x² = ${k * k * b}.`, 'Scoate factorii de sub radical și pune ±.'], help: { words: `Împarți întâi ambii membri la ${q}. Apoi iei radicalul, cu ±.`, life: `Ai ${q} terenuri pătrate la fel. Împarți aria totală la ${q}.`, steps: [`${q} · x² = ${q * k * k * b}, deci x² = ${k * k * b}.`, `x = ±√${k * k * b}.`, `Scoți factorii pătrați de sub radical.`, `x = ±${ans}.`] } };
       },
     },
     {
