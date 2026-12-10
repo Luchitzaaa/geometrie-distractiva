@@ -24,9 +24,11 @@ for (const size of [
       await page.screenshot({ path: `test-results/${file}-${size.width}.png`, fullPage: true });
     }
     await expect(page.locator('main')).toContainText('Luchitzaaa');
-    await expect(page.locator('main')).toContainText('a fost scris de Claude (AI), la cererea');
-    await expect(page.locator('main')).toContainText('au fost scrise și corectate cu ajutorul lui Claude (un AI) și revizuite de Luchitzaaa');
-    await expect(page.locator('main')).toContainText('Textele și problemele nu au fost verificate de un profesor.');
+    await expect(page.locator('main')).toContainText('a fost scris cu ajutorul unui asistent AI, la cererea');
+    await expect(page.locator('main')).toContainText('au fost scrise cu ajutorul unui asistent AI. Le-a revizuit Luchitzaaa.');
+    await expect(page.locator('main')).toContainText('Nu le-a verificat niciun profesor de matematică.');
+    await expect(page.locator('main')).toContainText('Textele și problemele au fost scrise cu ajutorul AI și nu au fost verificate de un profesor.');
+    await expect(page.locator('main')).not.toContainText('Claude');
     await page.locator('.licenses summary').click();
     await expect(page.locator('.licenses pre')).toContainText('SIL OPEN FONT LICENSE');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);

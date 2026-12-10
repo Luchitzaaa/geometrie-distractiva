@@ -98,8 +98,8 @@ export function aboutPage(): HTMLElement {
     section(
       'Cine a făcut ce',
       list(
-        [b('Codul'), ` (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude (AI), la cererea și după indicațiile lui ${AUTHOR}.`],
-        [b('Textele lecțiilor'), ` au fost scrise și corectate cu ajutorul lui Claude (un AI) și revizuite de ${AUTHOR}. Nu le-a verificat un profesor.`],
+        [b('Codul'), ` (aplicația, desenele, generatoarele de probleme și testele) a fost scris cu ajutorul unui asistent AI, la cererea și după indicațiile lui ${AUTHOR}.`],
+        [b('Textele lecțiilor, explicațiile și problemele'), ` au fost scrise cu ajutorul unui asistent AI. Le-a revizuit ${AUTHOR}. `, b('Nu le-a verificat niciun profesor de matematică.')],
       ),
     ),
     section(
@@ -113,7 +113,7 @@ export function aboutPage(): HTMLElement {
         ['nu este un produs oficial și nu are legătură cu Ministerul Educației sau cu organizatorii Evaluării Naționale. Problemele „ca la Evaluarea Națională” sunt scrise pentru aplicație;'],
         ['nu promite o anumită notă.'],
       ),
-      p('Textele și problemele nu au fost verificate de un profesor. Pot avea greșeli. Dacă ceva nu se potrivește cu ce ai învățat la școală, întreabă profesorul. Aplicația este oferită așa cum este, fără garanție. Progresul se poate pierde dacă ștergi datele browserului sau schimbi dispozitivul fără să-l salvezi.'),
+      p('Textele și problemele au fost scrise cu ajutorul AI și nu au fost verificate de un profesor. Pot avea greșeli. Dacă ceva nu se potrivește cu ce ai învățat la școală, întreabă profesorul. Aplicația este oferită așa cum este, fără garanție. Progresul se poate pierde dacă ștergi datele browserului sau schimbi dispozitivul fără să-l salvezi.'),
     ),
     section(
       'Licența',
