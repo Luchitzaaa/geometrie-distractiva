@@ -50,7 +50,7 @@ const feTrig = fe(
   (k) => `<p>Ina: ∢<i>A</i> = 90°, <i>AB</i> = ${4 * k}, <i>AC</i> = ${3 * k}, <i>BC</i> = ${5 * k}. Caută sin <i>B</i>.</p>`,
   (k) => ['Se uită la unghiul <i>B</i>.', `Ia cateta alăturată: sin <i>B</i> = ${4 * k}/${5 * k}.`, 'Simplifică fracția.'],
   'La sinus intră cateta opusă unghiului B, adică AC.',
-  [['Ipotenuza este AB.', 'Ipotenuza este opusă unghiului drept: BC.'], ['Fracția nu se simplifică.', 'Aceasta nu e greșeala.']],
+  [['Ipotenuza este AB.', 'Ipotenuza este opusă unghiului drept: BC.'], ['Fracția nu se simplifică.', 'Simplificarea fracției nu e problema. Greșeala e la alegerea catetei.']],
   (k) => calc(`sin B = AC/BC = ${3 * k}/${5 * k} = 3/5`),
 );
 const feRezolvare = fe(
