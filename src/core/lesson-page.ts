@@ -6,7 +6,7 @@ import { renderQuiz, renderExercise, practiceItem } from './quiz-ui';
 import { renderExam, renderSchoolProof } from './exam-ui';
 import { href } from './router';
 import { makeRng, freshSeed } from './rng';
-import { num } from './format';
+import { num, withUnit } from './format';
 import * as progress from './progress';
 import { mistakes } from './mistakes';
 import type { Chapter, LessonDef, SectionKey, QuestionGen, LessonLink } from './types';
@@ -364,7 +364,7 @@ function solvedFrom(pool: QuestionGen[], seed: number): Node[] | null {
         hints.length ? h('ol', { class: 'solution' }, ...hints.map((s) => rich('li', s))) : null,
         h('p', { class: 'sol-label' }, 'Rezolvare'),
         rich('div', q.explain, 'solution'),
-        rich('p', `Răspuns: <span class="mono">${num(q.answer)} ${q.unit}</span>.`, 'answer-line'),
+        rich('p', `Răspuns: <span class="mono">${withUnit(num(q.answer), q.unit)}</span>.`, 'answer-line'),
       ];
       return out.filter((x): x is Node => !!x);
     }
@@ -385,7 +385,7 @@ function solvedFrom(pool: QuestionGen[], seed: number): Node[] | null {
         rich('div', q.prompt, 'problem'),
         h('div', { class: 'example-fig' }, q.figure ? withReplay(q.figure()) : null),
         h('p', { class: 'sol-label' }, 'Rezolvare'),
-        h('ol', { class: 'solution' }, ...q.parts.map((p) => rich('li', `<b>${p.label}</b> ${p.prompt} ${p.explain} <span class="mono">${num(p.answer)} ${p.unit}</span>`))),
+        h('ol', { class: 'solution' }, ...q.parts.map((p) => rich('li', `<b>${p.label}</b> ${p.prompt} ${p.explain} <span class="mono">${withUnit(num(p.answer), p.unit)}</span>`))),
       ];
     }
   }

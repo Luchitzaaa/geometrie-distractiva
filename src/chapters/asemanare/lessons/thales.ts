@@ -248,7 +248,7 @@ export const thalesLesson: LessonDef = {
   short: 'MN ∥ BC ⇒ AM/MB = AN/NC',
   kind: 'full',
   scope: 'paralelă la o latură',
-  statement: `<p>${g('paralele-echidistante', 'Paralelele echidistante')} (la distanțe egale) taie pe orice secantă segmente egale.</p>
+  statement: `<p>${g('paralele-echidistante', 'Paralelele echidistante')} (la distanțe egale) taie pe orice ${g('secanta', 'secantă')} segmente egale.</p>
     <p>${g('teorema-thales', 'Teorema lui Thales')}: o paralelă la o latură a unui triunghi, care taie celelalte două laturi, determină pe ele <b>segmente proporționale</b>.</p>
     <p>Pe amândouă le folosim fără demonstrație, cum cere programa clasei a VII-a.</p>`,
   formula: 'MN ∥ BC ⇒ AM/MB = AN/NC',

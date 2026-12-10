@@ -7,7 +7,7 @@ import { centerBadge } from '../core/center';
 import { chapters, findChapter } from '../chapters/loader';
 import { shareLinkButton } from './pages';
 import type { Chapter, Question, ExamProblem, QuestionGen, LessonDef } from '../core/types';
-import { num } from '../core/format';
+import { num, withUnit } from '../core/format';
 import { mm } from '../math/mathml';
 import { aiExplainAvailable, requestProblem, AiError } from '../ai/client';
 import { SHEET_NOTE, type AiSheet } from '../ai/sheet-types';
@@ -68,8 +68,8 @@ export function buildSheet(c: Chapter, n: number, seed: number, withExam: boolea
 
 function answerOf(q: Question): string {
   if (q.type === 'expr') return mm(q.answer);
-  if (q.type === 'numeric') return `${num(q.answer)} ${q.unit}`;
-  if (q.type === 'multi') return q.parts.map((p) => `${p.label} ${num(p.answer)} ${p.unit}`).join('; ');
+  if (q.type === 'numeric') return withUnit(num(q.answer), q.unit);
+  if (q.type === 'multi') return q.parts.map((p) => `${p.label} ${withUnit(num(p.answer), p.unit)}`).join('; ');
   return '';
 }
 
@@ -216,7 +216,7 @@ function renderAiSheet(c: Chapter, seed: number, ai: AiSheet): HTMLElement[] {
   sheet.append(h('p', { class: 'sheet-note' }, SHEET_NOTE));
   const barem = h('article', { class: 'sheet sheet-barem' });
   barem.append(h('header', { class: 'sheet-head' }, centerBadge(), h('p', { class: 'sheet-meta' }, h('span', {}, `Barem · fișa nr. ${seed}`)), h('h1', {}, 'Răspunsuri')));
-  for (const it of ai.items) barem.append(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, h('span', { class: 'barem-answer' }, ` ${num(it.answer)} ${it.unit}`))));
+  for (const it of ai.items) barem.append(h('section', { class: 'barem-item' }, h('p', { class: 'sheet-n' }, `${it.n}.`, h('span', { class: 'barem-answer' }, ` ${withUnit(num(it.answer), it.unit)}`))));
   barem.append(h('p', { class: 'sheet-note' }, SHEET_NOTE));
   const reasons = new Map<string, number>();
   for (const r of ai.rejected) reasons.set(r.reason, (reasons.get(r.reason) ?? 0) + 1);

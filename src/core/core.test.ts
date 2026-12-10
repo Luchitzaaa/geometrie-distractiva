@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseAnswer, num, isRound } from './format';
+import { parseAnswer, num, isRound, withUnit } from './format';
 import { checkNumeric, diagnose } from './quiz';
 import { makeRng } from './rng';
 import { angleDeg, pt, lineIntersection, rotate, polygonArea } from './geometry';
@@ -98,5 +98,13 @@ describe('geometrie', () => {
     expect(r.x).toBeCloseTo(0);
     expect(r.y).toBeCloseTo(0);
     expect(polygonArea([pt(0, 0), pt(4, 0), pt(4, 3), pt(0, 3)])).toBe(12);
+  });
+});
+
+describe('withUnit', () => {
+  it('lipește gradul de număr și pune spațiu la celelalte unități', () => {
+    expect(withUnit('30', '°')).toBe('30°');
+    expect(withUnit('12', 'cm')).toBe('12 cm');
+    expect(withUnit('7', '')).toBe('7');
   });
 });

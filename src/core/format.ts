@@ -32,6 +32,9 @@ export function isRound(v: number, dec = 2): boolean {
   return Math.abs(v * f - Math.round(v * f)) < 1e-7;
 }
 
+/** Valoare urmată de unitate: „12 cm”, dar „30°” (gradul se lipește de număr). */
+export const withUnit = (value: string, unit: string): string => (unit === '°' ? `${value}°` : unit ? `${value} ${unit}` : value);
+
 /** Cum poate scrie elevul unitatea cerută, la sfârșitul răspunsului. */
 const UNIT_FORMS: Record<string, string> = {
   m: 'm|metri|metru',
