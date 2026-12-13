@@ -36,7 +36,7 @@ const feAxe: QuestionGen = {
       prompt: `<p>Gabi reprezintă punctul <i>A</i>${pair(-x, y)}.</p>`,
       steps: ['Pornește din origine.', `Coboară ${x === 1 ? 'o unitate' : `${x} unități`} pe Oy, folosind primul număr.`, 'Pune punctul și îl notează A.'],
       wrongIndex: 1,
-      reasons: reasons('Primul număr se măsoară pe orizontală, pe Ox.', ['Nu se pornește din origine.', 'Se pornește din origine.'], ['Punctul nu se notează.', 'Se notează.']),
+      reasons: reasons('Primul număr se măsoară pe orizontală, pe Ox.', ['Măsurarea coordonatelor nu pornește niciodată din origine.', 'Se pornește din origine.'], ['Punctul nu se notează.', 'Se notează.']),
       explain: `${x} la stânga pe Ox, apoi ${y} în sus.`,
     };
   },
@@ -52,7 +52,7 @@ const feDist: QuestionGen = {
       prompt: `<p>Horia află distanța dintre (−${a}; 0) și (${b}; 0).</p>`,
       steps: ['Observă că ordonatele sunt egale.', `Calculează ${b} − ${a}.`, `Răspunde: ${Math.abs(b - a)}.`],
       wrongIndex: 1,
-      reasons: reasons(`Abscisa primului punct este −${a}: trebuie ${b} − (−${a}).`, ['Ordonatele nu sunt egale.', 'Ambele sunt 0.'], ['Trebuia Pitagora cu radical.', 'Pe aceeași orizontală ajunge diferența, dar calculată corect.']),
+      reasons: reasons(`Abscisa primului punct este −${a}: trebuie ${b} − (−${a}).`, ['Ordonatele nu sunt egale.', 'Ambele sunt 0.'], ['Trebuia folosit Pitagora, cu radical din suma pătratelor.', 'Pe aceeași orizontală ajunge diferența, dar calculată corect.']),
       explain: `${b} − (−${a}) = ${a + b}.`,
     };
   },
@@ -67,7 +67,7 @@ const feTabel: QuestionGen = {
       prompt: `<p>Iris citește tabelul ${table('kg', 'lei', [1, 2, 3], [k, 2 * k, 3 * k])} și caută prețul a 6 kg.</p>`,
       steps: [`1 kg costă ${k} lei.`, `Pentru 6 kg adună 6: ${k} + 6.`, `Răspunde: ${k + 6} lei.`],
       wrongIndex: 1,
-      reasons: reasons('Prețul crește cu același număr la fiecare kilogram: se înmulțește cu 6.', ['1 kg nu costă atât.', 'Tabelul arată exact acest preț.'], ['Nu se poate afla din tabel.', 'Se poate, prețul pe kilogram e constant.']),
+      reasons: reasons('Prețul crește cu același număr la fiecare kilogram: se înmulțește cu 6.', ['1 kg nu costă atât.', 'Tabelul arată exact acest preț.'], ['Nu se poate afla din tabel, pentru că lipsește prețul pentru cantitatea cerută.', 'Se poate, prețul pe kilogram e constant.']),
       explain: `6 · ${k} = ${6 * k} lei.`,
     };
   },
@@ -82,7 +82,7 @@ const feFrecventa: QuestionGen = {
       prompt: `<p>Jean reprezintă faptul că nota 9 apare de ${k} ori.</p>`,
       steps: ['Desenează axele: nota pe orizontală, frecvența pe verticală.', `Pune punctul (${k}; 9).`, 'Unește-l cu punctele vecine.'],
       wrongIndex: 1,
-      reasons: reasons('A inversat coordonatele: punctul este (9; frecvența).', ['Axele sunt invers alese.', 'Sunt alese corect.'], ['Punctele nu se unesc.', 'La poligonul frecvențelor se unesc.']),
+      reasons: reasons('A inversat coordonatele: punctul este (9; frecvența).', ['Axele sunt alese invers, frecvența trebuia pusă pe orizontală.', 'Sunt alese corect.'], ['Punctele nu se unesc.', 'La poligonul frecvențelor se unesc.']),
       explain: `Punctul corect: (9; ${k}).`,
     };
   },

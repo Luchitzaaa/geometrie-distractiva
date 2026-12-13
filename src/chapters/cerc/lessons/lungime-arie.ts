@@ -233,8 +233,8 @@ const quiz: QuestionGen[] = [
       options: [
         { text: 'de câte ori e mai lung cercul decât diametrul', correct: true },
         { text: 'de câte ori e mai lung cercul decât raza', why: 'Cercul e de 2π ≈ 6,28 ori mai lung decât raza.' },
-        { text: 'aria unui cerc cu raza 1 cm, în cm', why: 'Aria se măsoară în cm²; iar π e un raport, fără unitate.' },
-        { text: 'un număr ales din convenție', why: 'E un raport care iese la fel la orice cerc, oricât de mare.' },
+        { text: 'aria unui cerc cu raza 1 cm', why: 'Aria se măsoară în cm²; iar π e un raport, fără unitate.' },
+        { text: 'un număr ales din convenție, ca să iasă calculul mai ușor', why: 'E un raport care iese la fel la orice cerc, oricât de mare.' },
       ],
       explain: 'La orice cerc, lungimea împărțită la diametru dă același număr: π ≈ 3,14.',
     }),

@@ -99,7 +99,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
   {
     id: 'cazul-ulu',
     title: 'cazul ULU',
-    aliases: ['ULU', 'unghi latura unghi'],
+    aliases: ['ULU', 'unghi latura unghi', 'unghi-latură-unghi'],
     short: 'Două triunghiuri sunt congruente dacă au câte o latură egală și cele două unghiuri de la capetele ei egale.',
     long: 'Două triunghiuri au câte o latură de 5 cm, iar la capetele ei unghiuri de 40° și 60°. Cele două triunghiuri sunt congruente.',
     why: 'Unghiurile de la capetele laturii fixează direcțiile celorlalte două laturi. Două direcții fixe se întâlnesc într-un singur punct, deci al treilea vârf nu poate fi decât într-un loc.',

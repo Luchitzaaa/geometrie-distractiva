@@ -426,9 +426,9 @@ export const reciprocaLesson: LessonDef = {
       right: 'Primul raport este 3 : 5 = 0,6, al doilea este 4 : 6, cam 0,67. Diferă, deci MN nu e paralelă cu BC.',
     },
     {
-      wrong: 'Scriu direct AM/MB = AN/NC și trag concluzia că MN ∥ BC.',
+      wrong: 'Un elev scrie direct AM/MB = AN/NC și trage concluzia că MN ∥ BC.',
       why: 'Egalitatea rapoartelor este tocmai ce trebuie verificat.',
-      right: 'Cu AM = 6, MB = 9, AN = 8 și NC = 12, calculez separat: 6 : 9 și 8 : 12 dau amândouă 2/3, deci MN ∥ BC.',
+      right: 'Cu AM = 6, MB = 9, AN = 8 și NC = 12, se calculează separat: 6 : 9 și 8 : 12 dau amândouă 2/3, deci MN ∥ BC.',
     },
   ],
   exercises: [
@@ -439,7 +439,7 @@ export const reciprocaLesson: LessonDef = {
   quiz: [
     { id: 'rt-q-da', make: (rng) => { const u = rng.int(2, 6); return choiceQ(`<p><i>AM</i> = ${u}, <i>MB</i> = ${2 * u}, <i>AN</i> = ${u + 1}, <i>NC</i> = ${2 * u + 2}. Este <i>MN</i> ∥ <i>BC</i>?</p>`, 'da', [['nu', 'Ambele rapoarte sunt 1/2.'], ['nu se poate ști', 'Datele ajung: compară rapoartele.']], 'Ambele rapoarte sunt 1/2.'); } },
     { id: 'rt-q-nu', make: (rng) => { const u = rng.int(2, 6); return choiceQ(`<p><i>AM</i> = ${u}, <i>MB</i> = ${u + 2}, <i>AN</i> = ${u + 3}, <i>NC</i> = ${u + 5}. Este <i>MN</i> ∥ <i>BC</i>?</p>`, 'nu', [['da, diferențele sunt egale', 'Contează rapoartele, nu diferențele.'], ['da, mereu', 'Verifică: rapoartele diferă.']], `${u}/${u + 2} ≠ ${u + 3}/${u + 5}.`); } },
-    { id: 'rt-q-ce', make: () => choiceQ('<p>La ce folosește reciproca teoremei lui Thales?</p>', 'să arăți că două drepte sunt paralele', [['să arăți că un unghi e drept', 'Pentru asta există reciproca lui Pitagora.'], ['să afli aria', 'Nu dă arii.']], 'Concluzia ei este un paralelism.') },
+    { id: 'rt-q-ce', make: () => choiceQ('<p>La ce folosește reciproca teoremei lui Thales?</p>', 'să arăți că două drepte sunt paralele', [['să arăți că două drepte sunt perpendiculare', 'Pentru asta există reciproca lui Pitagora.'], ['să afli aria', 'Nu dă arii.']], 'Concluzia ei este un paralelism.') },
   ],
   lifeScene: stairs,
   links: { needs: [link('teorema-lui-thales', ': teorema directă.')], next: [link('teorema-fundamentala', ': triunghiuri asemenea.')] },

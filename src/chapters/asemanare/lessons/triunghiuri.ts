@@ -142,7 +142,7 @@ export const fundamentalaLesson: LessonDef = {
     { id: 'tf-perimetru', make: (rng) => { const k = rng.int(2, 5); const p = rng.int(4, 15); return ex(numQ(`<p>Δ<i>AMN</i> ∼ Δ<i>ABC</i> cu raportul <i>AM</i>/<i>AB</i> = 1/${k}. Perimetrul lui <i>ABC</i> este ${k * p} cm. Cât este perimetrul lui <i>AMN</i>?</p>`, p, `<p>Fiecare latură se împarte la ${k}, deci și suma lor: ${p} cm.</p>`, [[k * k * p, 'Triunghiul mic are perimetrul mai mic.']]), 'Toate laturile sunt în același raport.', 'Și perimetrele sunt în acel raport.', `Împarte la ${k}.`, { words: `Laturile sunt în raportul 1/${k}. Deci și perimetrele.`, life: `Poza mică are laturile de ${k} ori mai mici. Rama ei e de ${k} ori mai scurtă.`, steps: [`Fiecare latură se împarte la ${k}.`, `Și suma laturilor se împarte la ${k}.`, `${k * p} : ${k}.`, `Perimetrul lui AMN este ${p} cm.`] }); } },
   ],
   quiz: [
-    { id: 'tf-q-def', make: () => choiceQ('<p>Triunghiurile asemenea au:</p>', 'unghiuri egale și laturi proporționale', [['laturi egale', 'Acelea sunt congruente.'], ['aceeași arie', 'Pot avea arii diferite.']], 'Au aceeași formă, dar pot avea mărimi diferite.') },
+    { id: 'tf-q-def', make: () => choiceQ('<p>Triunghiurile asemenea au:</p>', 'unghiuri egale și laturi proporționale', [['laturi egale', 'Acelea sunt congruente.'], ['aceeași arie, chiar dacă au forme diferite', 'Pot avea arii diferite.']], 'Au aceeași formă, dar pot avea mărimi diferite.') },
     { id: 'tf-q-raport', make: (rng) => { const k = rng.int(2, 6); const a = rng.int(2, 9); return numQ(`<p>Δ<i>ABC</i> ∼ Δ<i>DEF</i>, <i>AB</i> = ${a} cm, <i>DE</i> = ${k * a} cm. De câte ori e mai mare <i>EF</i> decât <i>BC</i>?</p>`, k, `<p>${calc(`DE/AB = ${k}`)}</p>`, [[a, 'Se cere raportul, nu lungimea.']], ''); } },
     { id: 'tf-q-cong', make: () => choiceQ('<p>Dacă raportul de asemănare este 1, triunghiurile sunt:</p>', 'congruente', [['isoscele', 'Forma lor poate fi oricare.'], ['dreptunghice', 'Nu rezultă un unghi drept.']], 'Laturile omoloage sunt egale.') },
   ],
@@ -327,7 +327,7 @@ export const criteriiLesson: LessonDef = {
         return choiceQ(`<p>Un triunghi are laturile ${a}, ${a + 1}, ${a + 2} cm, altul ${k * a}, ${k * (a + 1)}, ${k * (a + 2)} cm. Sunt asemenea?</p>`, 'da, LLL', [['nu, laturile sunt diferite', 'Contează raportul: toate cele trei laturi sunt înmulțite cu același număr.'], ['nu, unghiurile nu sunt date', 'La LLL nu ai nevoie de unghiuri.']], `Toate rapoartele sunt egale cu ${k}.`);
       },
     },
-    { id: 'cr-q-nu', make: () => choiceQ('<p>Care NU este criteriu de asemănare?</p>', 'o latură proporțională și un unghi egal', [['UU', 'Este criteriu.'], ['LLL', 'Este criteriu.']], 'O singură pereche de laturi nu ajunge.') },
+    { id: 'cr-q-nu', make: () => choiceQ('<p>Care NU este criteriu de asemănare?</p>', 'o latură proporțională și un unghi egal', [['două unghiuri egale cu alte două unghiuri', 'Este criteriu.'], ['trei laturi proporționale cu alte trei laturi', 'Este criteriu.']], 'O singură pereche de laturi nu ajunge.') },
   ],
   lifeScene: roofs,
   links: { needs: [link('teorema-fundamentala', ': demonstrația se sprijină pe ea.')] },

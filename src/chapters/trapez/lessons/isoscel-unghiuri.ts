@@ -187,15 +187,15 @@ export const isoUnghiQuiz: QuestionGen[] = [
       const A = rng.int(40, 80);
       return {
         type: 'numeric',
-        prompt: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>A</i> = ${A}°. Cât e ∢<i>C</i>?</p>`,
-        figure: () => sketch({ kind: 'isoscel', B: 10, b: 10 - 2 * (3 / Math.tan((A * Math.PI) / 180)), h: 3, equalLegs: true, angles: { A: `${A}°`, C: '?' } }),
+        prompt: `<p>Trapezul isoscel <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) are ∢<i>B</i> = ${A}°. Cât e ∢<i>D</i>?</p>`,
+        figure: () => sketch({ kind: 'isoscel', B: 10, b: 10 - 2 * (3 / Math.tan((A * Math.PI) / 180)), h: 3, equalLegs: true, angles: { B: `${A}°`, D: '?' } }),
         answer: 180 - A,
         unit: '°',
         mistakes: [
-          { value: A, msg: '∢C nu e la aceeași bază cu ∢A. Egal cu ∢A e doar ∢B.' },
-          { value: 360 - A, msg: '∢A și ∢D au împreună 180°, iar ∢C e egal cu ∢D.' },
+          { value: A, msg: '∢D nu e la aceeași bază cu ∢B. Egal cu ∢B e doar ∢A.' },
+          { value: 360 - A, msg: '∢B și ∢C au împreună 180°, iar ∢D e egal cu ∢C.' },
         ],
-        explain: `<p>${calc(`∢C = ∢D = 180° − ${A}° = ${180 - A}°`)}</p>`,
+        explain: `<p>${calc(`∢D = ∢C = 180° − ${A}° = ${180 - A}°`)}</p>`,
       };
     },
   },
@@ -206,7 +206,7 @@ export const isoUnghiQuiz: QuestionGen[] = [
       prompt: '<p>Un trapez <b>oarecare</b> <i>ABCD</i> are ∢<i>A</i> = 70°. Ce poți spune despre ∢<i>B</i>?</p>',
       options: [
         { text: 'nu se poate afla doar din atât', correct: true },
-        { text: '∢B = 70°', why: 'Ar fi adevărat doar dacă trapezul ar fi isoscel. Aici nu știm asta.' },
+        { text: '∢B = 70°, la fel ca unghiul ∢A', why: 'Ar fi adevărat doar dacă trapezul ar fi isoscel. Aici nu știm asta.' },
         { text: '∢B = 110°', why: '110° e ∢D, perechea lui ∢A de pe latura AD. Despre ∢B nu știm nimic.' },
         { text: '∢B = 20°', why: 'Nu există nicio regulă care să lege așa ∢A și ∢B.' },
       ],

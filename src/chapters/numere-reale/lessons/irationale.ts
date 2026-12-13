@@ -275,7 +275,8 @@ export const comparareLesson: LessonDef = {
       make(rng) {
         const k = rng.int(3, 9);
         const n = rng.int(k * k + 1, (k + 1) ** 2 - 1);
-        return { ...number(`<p>Care este cel mai mic număr întreg mai mare decât ${mm(`−√${n}`)}?</p>`, k, `<p>${mm(`−${k + 1} < −√${n} < −${k}`)}, deci −m = −${k}, adică m = ${k}.</p>`, [[k + 1, 'Atunci numărul ar fi mai mic decât −√n, nu mai mare.']]), prompt: `<p>Numărul ${mm(`−√${n}`)} este între −${k + 1} și un alt întreg <i>−m</i>. Cât este <i>m</i>?</p>`, hints: ['Compară întâi √n cu pătratele perfecte.', `${k} < √${n} < ${k + 1}.`, 'Pune minus la toate și întoarce semnele.'], help: { words: `Mai întâi compari √${n} cu pătratele perfecte. Apoi pui minus.`, life: `Pe o axă, −√${n} e la stânga lui zero. Mai spre stânga înseamnă mai mic.`, steps: [`${k} < √${n} < ${k + 1}.`, `Cu minus: −${k + 1} < −√${n} < −${k}.`, `Deci −m = −${k}.`, `m = ${k}.`] } };
+        const text = `<p>Numărul ${mm(`−√${n}`)} este între −${k + 1} și un alt întreg <i>−m</i>. Cât este <i>m</i>?</p>`;
+        return { ...number(text, k, `<p>${mm(`−${k + 1} < −√${n} < −${k}`)}, deci −m = −${k}, adică m = ${k}.</p>`, [[k + 1, `Atunci numărul ar fi mai mic decât −√${n}, nu mai mare.`]]), hints: [`Compară întâi √${n} cu pătratele perfecte.`, `${k} < √${n} < ${k + 1}.`, 'Pune minus la toate și întoarce semnele.'], help: { words: `Mai întâi compari √${n} cu pătratele perfecte. Apoi pui minus.`, life: `Pe o axă, −√${n} e la stânga lui zero. Mai spre stânga înseamnă mai mic.`, steps: [`${k} < √${n} < ${k + 1}.`, `Cu minus: −${k + 1} < −√${n} < −${k}.`, `Deci −m = −${k}.`, `m = ${k}.`] } };
       },
     },
   ],

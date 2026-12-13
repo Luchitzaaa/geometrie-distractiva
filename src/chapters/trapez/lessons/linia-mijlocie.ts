@@ -335,7 +335,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: B + b, msg: `Ai adunat bazele (${n(B)} + ${n(b)} = ${n(B + b)}), dar n-ai împărțit la 2.` },
-          { value: segmentDiagonale(B, b), msg: 'Ai scăzut bazele. (B − b) : 2 e segmentul dintre mijloacele diagonalelor, nu linia mijlocie.' },
+          { value: segmentDiagonale(B, b), msg: 'Ai scăzut bazele și apoi ai împărțit la 2. La linia mijlocie, bazele se adună.' },
           { value: B - b, msg: 'Ai scăzut bazele. La linia mijlocie bazele se adună.' },
         ],
         hints: [
@@ -421,7 +421,7 @@ export const lmQuiz: QuestionGen[] = [
           { value: B + b, msg: 'Ai adunat bazele, dar n-ai împărțit la 2.' },
           { value: hh, msg: 'Înălțimea nu intră în formula liniei mijlocii. E o dată în plus, pusă ca să te încurce.' },
           { value: (B + b + hh) / 2, msg: 'Ai adunat și înălțimea. Linia mijlocie depinde doar de baze.' },
-          { value: segmentDiagonale(B, b), msg: '(B − b) : 2 e segmentul dintre mijloacele diagonalelor. La linia mijlocie bazele se adună.' },
+          { value: segmentDiagonale(B, b), msg: 'Ai scăzut bazele. La linia mijlocie, bazele se adună.' },
           { value: (Lm * hh), msg: 'Ai calculat Lm · h, adică aria. Întrebarea cere doar linia mijlocie.' },
         ],
         explain: `<p>${calc(`Lm = (${n(B)} + ${n(b)}) : 2 = ${n(Lm)} cm`)} Înălțimea nu ne trebuie aici.</p>`,
@@ -436,7 +436,7 @@ export const lmQuiz: QuestionGen[] = [
       options: [
         { text: 'mijloacele laturilor neparalele', correct: true },
         { text: 'mijloacele bazelor', why: 'Nu. Segmentul dintre mijloacele bazelor nu e paralel cu bazele și nu e linia mijlocie.' },
-        { text: 'mijloacele diagonalelor', why: 'Acela e alt segment: are lungimea (B − b) : 2 și stă pe linia mijlocie, dar nu e ea.' },
+        { text: 'două vârfuri opuse', why: 'Acela e o diagonală. Linia mijlocie unește mijloacele laturilor neparalele.' },
         { text: 'un vârf cu mijlocul bazei opuse', why: 'Nu. Un astfel de segment nu are nimic special în trapez.' },
       ],
       explain: '<i>M</i> pe <i>AD</i>, <i>N</i> pe <i>BC</i>: laturile care nu sunt baze.',
@@ -487,8 +487,7 @@ export const liniaMijlocie: LessonDef = {
   statement: `
     <p>Ia ${g('mijloc', 'mijlocul')} fiecărei ${g('latura-neparalela', 'laturi neparalele')}: <i>M</i> pe <i>AD</i> și <i>N</i> pe <i>BC</i>.
     Segmentul <i>MN</i> se numește ${g('linia-mijlocie-trapez', '<b>linia mijlocie</b>')} a ${g('trapez', 'trapezului')}.</p>
-    <p>La orice trapez sunt adevărate două lucruri: <i>MN</i> e <b>${g('paralele', 'paralelă')} cu bazele</b>, iar lungimea ei e <b>jumătate din suma bazelor</b>.</p>
-    <p>Apasă pe literele din formulă: se aprind și pe desen.</p>`,
+    <p>La orice trapez sunt adevărate două lucruri: <i>MN</i> e <b>${g('paralele', 'paralelă')} cu bazele</b>, iar lungimea ei e <b>jumătate din suma bazelor</b>.</p>`,
   formula: `${LM}<small>adică ${g('media', 'media bazelor')}</small>`,
   margin: {
     statement: 'Lm stă exact la jumătatea drumului dintre b și B. De exemplu, cu b = 4 și B = 10 iese Lm = 7.',
@@ -497,7 +496,7 @@ export const liniaMijlocie: LessonDef = {
     pitfalls: 'Verificare rapidă: Lm trebuie să iasă între b și B.',
   },
   explore: {
-    intro: 'Trage de colțuri. Linia roșie e linia mijlocie. Apasă pe o latură, pe linia mijlocie sau pe <i>M</i> și <i>N</i>: afli ce sunt și cât au acum.',
+    intro: 'Trage de colțuri. Linia roșie e linia mijlocie. Apasă pe o latură, pe linia mijlocie sau pe <i>M</i> și <i>N</i>: afli ce sunt și cât au acum. Apasă și pe literele din formulă: se aprind pe desen.',
     mount: exploreMount,
   },
   lifeScene: etajera,

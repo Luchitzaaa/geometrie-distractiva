@@ -19,7 +19,7 @@ function render(n: Node): string {
     case 'neg':
       return row(mo('−') + render(n.arg));
     case 'pow':
-      return `<msup>${row(render(n.base))}<mn>${n.exp}</mn></msup>`;
+      return `<msup>${row(render(n.base))}${n.exp < 0 ? row(mo('−') + `<mn>${-n.exp}</mn>`) : `<mn>${n.exp}</mn>`}</msup>`;
     case 'bin': {
       if (n.op === '/') {
         // la fracție, parantezele din jurul numărătorului și numitorului nu mai sunt necesare

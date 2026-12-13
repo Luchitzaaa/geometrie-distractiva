@@ -300,7 +300,7 @@ export const centrulDeGreutateLesson: LessonDef = {
         prompt: '<p>Centrul de greutate al unui triunghi este punctul în care se taie:</p>',
         options: [
           { text: 'medianele', correct: true },
-          { text: 'înălțimile', why: 'Acela e alt punct, ortocentrul.' },
+          { text: 'înălțimile', why: 'Înălțimile se întâlnesc în alt punct, nu în centrul de greutate.' },
           { text: 'bisectoarele', why: 'Acela e centrul cercului înscris.' },
           { text: 'mediatoarele', why: 'Acela e centrul cercului circumscris.' },
         ],

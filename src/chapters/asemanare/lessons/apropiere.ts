@@ -195,7 +195,7 @@ const quiz: QuestionGen[] = [
         '<p>De ce sunt asemenea triunghiurile formate de un băț și de un copac cu umbrele lor?</p>',
         'au aceleași unghiuri: unul drept și unul la capătul umbrei',
         [
-          ['au aceleași laturi', 'Laturile diferă: copacul e mai înalt decât bățul.'],
+          ['au toate laturile egale, pentru că stau în același loc la soare', 'Laturile diferă: copacul e mai înalt decât bățul.'],
           ['sunt congruente', 'Nu au aceeași mărime, doar aceeași formă.'],
         ],
         'Razele soarelui sunt paralele, deci unghiul de la capătul umbrei e același.',

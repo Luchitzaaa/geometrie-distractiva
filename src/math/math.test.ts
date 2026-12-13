@@ -99,6 +99,12 @@ describe('forma răspunsului', () => {
 });
 
 describe('MathML', () => {
+  it('scrie exponentul negativ cu semnul „−”, nu cu cratimă', () => {
+    const html = mm('4^−2');
+    expect(html).toContain('<mo>−</mo><mn>2</mn></mrow></msup>');
+    expect(html).not.toContain('-2');
+  });
+
   it('radical, fracție, putere, litere', () => {
     expect(mm('√(a²·b) = a√b')).toContain('<msqrt>');
     expect(mm('1/2')).toContain('<mfrac>');

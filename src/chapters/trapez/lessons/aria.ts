@@ -385,7 +385,7 @@ export const ariaLesson: LessonDef = {
   statement: `
     <p>Aria trapezului e <b>suma bazelor înmulțită cu înălțimea, totul împărțit la 2</b>.</p>
     <p>Cum (<i>B</i> + <i>b</i>) : 2 e chiar linia mijlocie, aria se poate scrie mai scurt: <b>linia mijlocie ori înălțimea</b>.</p>
-    <p><b>Perimetrul</b> trapezului e suma celor patru laturi. Se măsoară în cm, iar aria în cm².</p>`,
+    <p><b>Perimetrul</b> trapezului e suma celor patru laturi. Lungimile se măsoară în cm, aria în cm².</p>`,
   formula: `aria = ${frac('(B + b) · h', '2')} <span class="nw">= Lm · h</span><br><span class="nw">P = AB + BC + CD + DA</span>`,
   margin: {
     statement: 'Cele două formule dau același rezultat. Folosește-o pe cea pentru care ai datele.',

@@ -182,7 +182,7 @@ export const dreptQuiz: QuestionGen[] = [
       prompt: '<p>Trapezul <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) e dreptunghic. Unde sunt unghiurile drepte?</p>',
       options: [
         { text: 'la capetele aceleiași laturi neparalele, de exemplu ∢A și ∢D', correct: true },
-        { text: '∢A și ∢C', why: 'Dacă ∢A = 90°, atunci și ∢D = 90°, pentru că ∢A + ∢D = 180°. Perechea e pe aceeași latură.' },
+        { text: 'în două vârfuri opuse ale trapezului, de exemplu în ∢A și ∢C', why: 'Dacă ∢A = 90°, atunci și ∢D = 90°, pentru că ∢A + ∢D = 180°. Perechea e pe aceeași latură.' },
         { text: '∢A și ∢B', why: 'Atunci și BC ar fi perpendiculară pe baze, iar figura ar fi dreptunghi.' },
         { text: 'toate patru', why: 'Asta e dreptunghiul. Trapezul are bazele de lungimi diferite.' },
       ],

@@ -21,7 +21,7 @@ const feDiag: QuestionGen = {
       reasons: reasons(
         'O e mijlocul lui BD, deci OB e jumătate din BD.',
         ['Diagonalele dreptunghiului nu sunt egale.', 'Ba sunt: asta e chiar proprietatea dreptunghiului.'],
-        ['Diagonalele nu se înjumătățesc.', 'Se înjumătățesc la orice paralelogram.'],
+        ['Diagonalele dreptunghiului nu se înjumătățesc una pe alta.', 'Se înjumătățesc la orice paralelogram.'],
       ),
       explain: `${calc(`OB = ${ac} : 2 = ${ac / 2} cm`)}`,
     };

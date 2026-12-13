@@ -34,7 +34,7 @@ const fePatrat: QuestionGen = {
       reasons: reasons(
         'Radicalul unei sume nu se desface în suma radicalilor.',
         [`√${a * a} nu este ${a}.`, `Ba da: ${a} · ${a} = ${a * a}.`],
-        ['A adunat greșit la final.', `${a} + ${b} = ${a + b} e corect; greșeala e mai devreme.`],
+        ['A adunat greșit cele două numere în ultimul pas al calculului.', `${a} + ${b} = ${a + b} e corect; greșeala e mai devreme.`],
       ),
       explain: `Întâi se adună: ${mm(`√${a * a + b * b}`)}, apoi se extrage radicalul.`,
     };
@@ -72,7 +72,7 @@ const feEstimare: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         `${num(v)} este doar o aproximare: pătratul lui nu este ${n}.`,
-        ['Calculatorul nu poate aproxima radicali.', 'Poate aproxima, dar rotunjește.'],
+        ['Calculatorul nu poate aproxima radicalii, deci numărul afișat e greșit.', 'Poate aproxima, dar rotunjește.'],
         ['Numerele cu zecimale nu sunt raționale.', 'Zecimalele finite se scriu ca fracție, deci sunt raționale.'],
       ),
       explain: `${num(v)}² = ${num(Math.round(v * v * 10000) / 10000, 4)}, nu ${n}. Se scrie ${mm(`√${n} ≈ ${num(v)}`)}.`,
@@ -112,7 +112,7 @@ const feComparare: QuestionGen = {
       reasons: reasons(
         `Nu a ținut cont de factorul ${a}: trebuie introdus sub radical.`,
         [`2 nu este mai mic decât ${2 * a + 1}.`, 'Ba da, dar nu asta se compară.'],
-        ['Radicalii nu se pot compara niciodată.', 'Se compară, prin numerele de sub radical.'],
+        ['Radicalii nu se pot compara niciodată cu alți radicali care au număr în față.', 'Se compară, prin numerele de sub radical.'],
       ),
       explain: `${mm(`${a}√2 = √${2 * a * a}`)} și ${2 * a * a} > ${2 * a + 1}, deci primul este mai mare.`,
     };
@@ -159,7 +159,7 @@ const feModul: QuestionGen = {
       reasons: reasons(
         'Pentru o expresie negativă, modulul este opusul ei.',
         [`√${b} nu este mai mic decât ${k}.`, `${b} < ${k * k}, deci este.`],
-        ['Modulul nu se poate scoate niciodată.', 'Se poate, după ce afli semnul.'],
+        ['Modulul nu se poate scoate niciodată dintr-o expresie cu radicali.', 'Se poate, după ce afli semnul.'],
       ),
       explain: mm(`|√${b} − ${k}| = ${k} − √${b}`),
     };
@@ -199,7 +199,7 @@ const feOperatii: QuestionGen = {
       wrongIndex: 2,
       reasons: reasons(
         'La adunarea radicalilor asemenea, numărul de sub radical rămâne neschimbat.',
-        ['Radicalii nu sunt asemenea.', `Sunt: amândoi au ${b} sub radical.`],
+        ['Radicalii nu sunt asemenea, deci nu aveam voie să adunăm numerele din fața lor.', `Sunt: amândoi au ${b} sub radical.`],
         ['Numerele din față se înmulțesc.', 'La adunare, se adună.'],
       ),
       explain: mm(`${a}√${b} + ${c}√${b} = ${a + c}√${b}`),
@@ -273,7 +273,7 @@ const feRat: QuestionGen = {
       reasons: reasons(
         'Și numărătorul trebuie înmulțit cu același radical, altfel se schimbă valoarea.',
         [`√${b} · √${b} nu este ${b}.`, 'Ba da, din definiția radicalului.'],
-        ['Fracția nu se poate simplifica.', 'După pași corecți se poate simplifica.'],
+        ['Fracția nu se mai poate simplifica la final, deci pasul făcut nu avea niciun rost.', 'După pași corecți se poate simplifica.'],
       ),
       explain: mm(`${k * b}/√${b} = ${k * b}√${b}/${b} = ${k}√${b}`),
     };
@@ -311,7 +311,7 @@ const feMedie: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Se împarte la suma ponderilor, 4, nu la numărul de note.',
-        ['Produsele sunt calculate greșit.', 'Sunt corecte.'],
+        ['Produsele dintre fiecare notă și ponderea ei sunt calculate greșit.', 'Sunt corecte.'],
         ['Ponderile trebuie adunate la note.', 'Ponderile se înmulțesc cu notele.'],
       ),
       explain: `${a + 3 * b} : 4 = ${num(weightedMean([a, b], [1, 3]))}. Rezultatul trebuie să fie între note.`,
@@ -382,7 +382,7 @@ const feEcuatie: QuestionGen = {
       reasons: reasons(
         `A pierdut soluția negativă: și (−${k})² = ${k * k}.`,
         ['Nu avea voie să împartă.', `Împărțirea la ${q}, număr nenul, păstrează soluțiile.`],
-        ['Radicalul este calculat greșit.', `√${k * k} = ${k} e corect.`],
+        ['Radicalul numărului din dreapta este calculat greșit.', `√${k * k} = ${k} e corect.`],
       ),
       explain: `x = ±${k}, deci S = {−${k}, ${k}}.`,
     };

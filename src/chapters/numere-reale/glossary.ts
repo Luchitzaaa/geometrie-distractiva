@@ -26,7 +26,7 @@ export const REALE_GLOSSARY: GlossEntry[] = [
     id: 'radicali-asemenea',
     title: 'radicali asemenea',
     aliases: ["asemenea"],
-    short: 'Radicali cu același număr sub semn, ca 3√5 și 7√5. Doar ei se adună, prin numerele din față.',
+    short: 'Radicali cu același număr sub semn, ca 3√5 și 7√5. Doar ei se adună: aduni numerele din față.',
     long: '3√5 + 7√5 = 10√5. În schimb, √5 + √3 rămâne scris așa.',
     alt: 'Poți aduna mere cu mere: trei mere și șapte mere fac zece mere. Cu pere nu merge.',
     see: [{ chapter: 'numere-reale', lesson: 'operatii-numere-reale' }],

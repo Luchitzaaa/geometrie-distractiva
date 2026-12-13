@@ -26,7 +26,7 @@ const feInaltime = fe(
   (k) => `<p>Filip: <i>BD</i> = ${4 * k}, <i>DC</i> = ${9 * k}. Caută înălțimea <i>AD</i>.</p>`,
   (k) => ['Scrie teorema înălțimii.', `Calculează <i>AD</i> = ${4 * k} · ${9 * k}.`, 'Scrie rezultatul în centimetri.'],
   'Produsul proiecțiilor dă AD², nu AD.',
-  [['Teorema înălțimii nu se aplică.', 'Se aplică în triunghiul dreptunghic.'], ['Trebuia adunat.', 'Se înmulțește.']],
+  [['Teorema înălțimii nu se aplică în acest triunghi.', 'Se aplică în triunghiul dreptunghic.'], ['Trebuia adunat.', 'Se înmulțește.']],
   (k) => calc(`AD² = ${36 * k * k}, AD = ${6 * k}`),
 );
 const feCateta = fe(
@@ -34,7 +34,7 @@ const feCateta = fe(
   (k) => `<p>Gina: <i>BD</i> = ${9 * k}, <i>DC</i> = ${16 * k}. Caută cateta <i>AB</i>.</p>`,
   (k) => ['Scrie că folosește teorema catetei.', `Scrie <i>AB</i>² = ${9 * k} · ${16 * k}.`, 'Extrage radicalul.'],
   'La teorema catetei intră toată ipotenuza: AB² = BD · BC.',
-  [['Trebuia proiecția DC.', 'Proiecția lui AB este BD.'], ['Nu se poate folosi teorema catetei.', 'Se poate.']],
+  [['Trebuia proiecția DC.', 'Proiecția lui AB este BD.'], ['Nu se poate folosi teorema catetei când știm doar proiecțiile.', 'Se poate.']],
   (k) => calc(`AB² = ${9 * k} · ${25 * k}, AB = ${15 * k}`),
 );
 const fePitagora = fe(
@@ -42,7 +42,7 @@ const fePitagora = fe(
   (k) => `<p>Horia verifică triunghiul cu laturile ${5 * k}, ${12 * k}, ${13 * k}.</p>`,
   (k) => ['Calculează pătratele laturilor.', `Compară ${5 * k}² cu ${12 * k}² + ${13 * k}².`, 'Spune că triunghiul nu e dreptunghic.'],
   'Latura cea mai lungă trebuie să fie singură de o parte a egalității.',
-  [['Se compară lungimile, nu pătratele.', 'Reciproca folosește pătratele.'], ['Trei laturi nu ajung.', 'Ajung.']],
+  [['Se compară lungimile laturilor între ele, nu pătratele lor, ca la orice triunghi.', 'Reciproca folosește pătratele.'], ['Trei laturi nu ajung.', 'Ajung.']],
   (k) => `${(13 * k) ** 2} = ${(5 * k) ** 2} + ${(12 * k) ** 2}: este dreptunghic.`,
 );
 const feTrig = fe(
@@ -50,7 +50,7 @@ const feTrig = fe(
   (k) => `<p>Ina: ∢<i>A</i> = 90°, <i>AB</i> = ${4 * k}, <i>AC</i> = ${3 * k}, <i>BC</i> = ${5 * k}. Caută sin <i>B</i>.</p>`,
   (k) => ['Se uită la unghiul <i>B</i>.', `Ia cateta alăturată: sin <i>B</i> = ${4 * k}/${5 * k}.`, 'Simplifică fracția.'],
   'La sinus intră cateta opusă unghiului B, adică AC.',
-  [['Ipotenuza este AB.', 'Ipotenuza este opusă unghiului drept: BC.'], ['Fracția nu se simplifică.', 'Simplificarea fracției nu e problema. Greșeala e la alegerea catetei.']],
+  [['Ipotenuza este AB.', 'Ipotenuza este opusă unghiului drept: BC.'], ['Fracția nu se poate simplifica, deci rezultatul rămâne neterminat.', 'Simplificarea fracției nu e problema. Greșeala e la alegerea catetei.']],
   (k) => calc(`sin B = AC/BC = ${3 * k}/${5 * k} = 3/5`),
 );
 const feRezolvare = fe(
@@ -58,7 +58,7 @@ const feRezolvare = fe(
   (k) => `<p>Luca: ipotenuza ${8 * k}, unghiul <i>B</i> = 30°. Caută cateta opusă.</p>`,
   (k) => ['Scrie cateta = ipotenuza · sin 30°.', `Ia sin 30° = √3/2 și obține ${4 * k}√3.`, 'Scrie răspunsul.'],
   'sin 30° este 1/2; √3/2 este cos 30°.',
-  [['Trebuia împărțit.', 'Se înmulțește.'], ['Lipsește o latură.', 'Datele ajung.']],
+  [['Trebuia împărțit.', 'Se înmulțește.'], ['Lipsește lungimea unei laturi, deci nu se poate calcula.', 'Datele ajung.']],
   (k) => calc(`${8 * k} · 1/2 = ${4 * k}`),
 );
 const feRegulate = fe(
@@ -66,7 +66,7 @@ const feRegulate = fe(
   (k) => `<p>Mara caută aria hexagonului regulat cu latura ${2 * k}.</p>`,
   (k) => ['Îl împarte în șase triunghiuri echilaterale.', `Ia aria unui triunghi: ${2 * k} · ${2 * k} : 2 = ${2 * k * k}.`, 'Înmulțește cu 6.'],
   'Latura ori latura nu dă aria. La triunghiul echilateral, aria este a²√3/4.',
-  [['Sunt patru triunghiuri.', 'Sunt șase.'], ['Aria nu se înmulțește.', 'Se adună șase arii egale.']],
+  [['Sunt doar patru triunghiuri în hexagon, deci a înmulțit cu un număr greșit de arii.', 'Sunt șase.'], ['Aria nu se înmulțește.', 'Se adună șase arii egale.']],
   (k) => calc(`6 · ${k === 1 ? '' : k * k}√3 = ${6 * k * k}√3`),
 );
 

@@ -224,7 +224,7 @@ const quiz: QuestionGen[] = [
       figure: () => figParFormula(8, 5, 60),
       options: [
         { text: 'AB · înălțimea dusă din D pe AB', correct: true },
-        { text: '8 · 5', why: 'AD nu e perpendiculară pe AB (∢A = 60°), deci nu e înălțime.' },
+        { text: 'AB · lungimea laturii alăturate AD', why: 'AD nu e perpendiculară pe AB (∢A = 60°), deci nu e înălțime.' },
         { text: '8 · 5 : 2', why: 'Împărțirea la 2 e de la triunghi. Iar AD tot nu e înălțime.' },
         { text: '(8 + 5) · 2', why: 'Acesta e perimetrul.' },
       ],

@@ -25,7 +25,7 @@ const feSegmente = fe(
   (a) => `<p>Andra află <i>x</i> din ${a}/${2 * a} = ${a + 3}/<i>x</i>.</p>`,
   (a) => ['Observă că al doilea termen e cu ' + a + ' mai mare decât primul.', `Adună aceeași diferență: <i>x</i> = ${a + 3} + ${a}.`, `Răspunde: <i>x</i> = ${2 * a + 3}.`],
   'Într-o proporție se înmulțește, nu se adună aceeași diferență.',
-  [['Diferența nu e aceea.', 'Diferența e calculată corect, dar nu ea se păstrează.'], ['Proporția nu se poate rezolva.', 'Se poate: are o singură necunoscută.']],
+  [['Diferența nu e aceea.', 'Diferența e calculată corect, dar nu ea se păstrează.'], ['Proporția nu se poate rezolva, pentru că are prea puține numere cunoscute.', 'Se poate: are o singură necunoscută.']],
   (a) => calc(`x = ${2 * a} · ${a + 3} : ${a} = ${2 * (a + 3)}`),
 );
 const feThales = fe(
@@ -33,7 +33,7 @@ const feThales = fe(
   (a) => `<p>Bogdan: <i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${a}, <i>MB</i> = ${2 * a}, <i>AN</i> = ${a + 1}. Caută <i>NC</i>.</p>`,
   (a) => ['Scrie că teorema lui Thales se aplică.', `Scrie ${a}/${2 * a} = <i>NC</i>/${a + 1}.`, 'Calculează NC din această proporție.'],
   'Pe a doua latură a inversat ordinea: trebuie AN/NC.',
-  [['Thales nu se aplică aici.', 'Se aplică: MN este paralelă cu BC.'], ['AM și MB nu pot intra în același raport.', 'Pot: sunt pe aceeași latură.']],
+  [['Thales nu se aplică aici.', 'Se aplică: MN este paralelă cu BC.'], ['AM și MB nu pot intra în același raport, pentru că au lungimi diferite.', 'Pot: sunt pe aceeași latură.']],
   (a) => calc(`NC = 2 · ${a + 1} = ${2 * a + 2}`),
 );
 const feReciproca = fe(
@@ -41,7 +41,7 @@ const feReciproca = fe(
   (a) => `<p>Cora verifică dacă <i>MN</i> ∥ <i>BC</i>: <i>AM</i> = ${a}, <i>MB</i> = ${a + 1}, <i>AN</i> = ${a + 2}, <i>NC</i> = ${a + 3}.</p>`,
   () => [`Calculează MB − AM = 1 și NC − AN = 1.`, `Spune că diferențele egale înseamnă segmente proporționale.`, 'Trage concluzia că MN ∥ BC.'],
   'Proporționalitatea se verifică prin rapoarte, nu prin diferențe.',
-  [['Diferențele sunt calculate greșit.', 'Sunt corecte.'], ['Reciproca lui Thales nu există.', 'Există și e în programă.']],
+  [['Diferențele sunt calculate greșit, altfel cele două drepte ar ieși paralele.', 'Sunt corecte.'], ['Reciproca lui Thales nu există.', 'Există și e în programă.']],
   (a) => `${a}/${a + 1} ≠ ${a + 2}/${a + 3}, deci MN nu e paralelă cu BC.`,
 );
 const feFund = fe(
@@ -49,7 +49,7 @@ const feFund = fe(
   (a) => `<p>Doru: <i>MN</i> ∥ <i>BC</i>, <i>AM</i> = ${a}, <i>MB</i> = ${a}, <i>BC</i> = ${4 * a}. Caută <i>MN</i>.</p>`,
   (a) => ['Observă că Δ<i>AMN</i> ∼ Δ<i>ABC</i>.', `Scrie MN/BC = AM/MB = 1.`, `Răspunde: MN = ${4 * a}.`],
   'MN/BC este egal cu AM/AB, unde AB e toată latura.',
-  [['Triunghiurile nu sunt asemenea.', 'Sunt: teorema fundamentală.'], ['MN nu se poate afla.', 'Se poate, cu raportul corect.']],
+  [['Triunghiurile nu sunt asemenea, deci laturile nu se compară.', 'Sunt: teorema fundamentală.'], ['MN nu se poate afla.', 'Se poate, cu raportul corect.']],
   (a) => calc(`MN = ${4 * a} · ${a}/${2 * a} = ${2 * a}`),
 );
 const feCriterii = fe(
@@ -57,7 +57,7 @@ const feCriterii = fe(
   (a) => `<p>Ema compară triunghiurile cu laturile ${a + 1}, ${a + 2}, ${a + 3} și ${a + 3}, ${a + 4}, ${a + 5}.</p>`,
   () => ['Așază laturile crescător în ambele.', 'Vede că fiecare latură e cu 2 mai mare, deci spune că sunt proporționale.', 'Trage concluzia că triunghiurile sunt asemenea.'],
   'Laturi proporționale înseamnă același raport, nu aceeași diferență.',
-  [['Laturile nu trebuie ordonate.', 'Ordonarea ajută la potrivirea lor.'], ['Trei laturi nu ajung niciodată.', 'Criteriul LLL folosește exact trei laturi.']],
+  [['Laturile nu trebuie ordonate.', 'Ordonarea ajută la potrivirea lor.'], ['Trei laturi nu ajung niciodată ca să arăți că triunghiurile sunt asemenea.', 'Criteriul LLL folosește exact trei laturi.']],
   (a) => `${a + 3}/${a + 1} ≠ ${a + 5}/${a + 3}, deci nu sunt asemenea.`,
 );
 
@@ -162,7 +162,7 @@ const feArii: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Aria se înmulțește cu pătratul raportului de asemănare.',
-        ['Raportul de asemănare este altul.', `Este ${k}, chiar cel dat.`],
+        ['Raportul de asemănare este altul decât cel dat în problemă.', `Este ${k}, chiar cel dat.`],
         ['Ariile nu se pot compara.', 'Se pot: triunghiurile sunt asemenea.'],
       ),
       explain: calc(`Aria = ${k}² · ${aria} = ${k * k * aria} cm²`),
@@ -184,7 +184,7 @@ const feApropiere: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Asemănarea păstrează raportul, nu diferența.',
-        ['Triunghiurile nu sunt asemenea.', 'Sunt: razele soarelui sunt paralele și bățul, ca și copacul, stă drept.'],
+        ['Triunghiurile nu sunt asemenea, pentru că au mărimi diferite.', 'Sunt: razele soarelui sunt paralele și bățul, ca și copacul, stă drept.'],
         ['Umbrele nu se pot compara.', 'Se pot, cu același tip de măsurătoare.'],
       ),
       explain: calc(`${nm(u * k)} : ${nm(u)} = ${k}, ${nm(h)} · ${k} = ${nm(h * k)} m`),

@@ -221,7 +221,7 @@ const quiz: QuestionGen[] = [
       figure: () => figSegmenteDinA(),
       options: [
         { text: 'segmentul dus din A perpendicular pe dreapta BC', correct: true },
-        { text: 'segmentul dintre A și mijlocul lui BC', why: 'Aceea e mediana. Ea coincide cu înălțimea doar în anumite cazuri (de exemplu, în triunghiul isoscel, cea dusă din vârf).' },
+        { text: 'segmentul care unește vârful A cu mijlocul lui BC', why: 'Aceea e mediana. Ea coincide cu înălțimea doar în anumite cazuri (de exemplu, în triunghiul isoscel, cea dusă din vârf).' },
         { text: 'latura AB', why: 'AB e înălțime doar dacă ∢B = 90°.' },
         { text: 'segmentul care împarte unghiul A în două', why: 'Aceea e bisectoarea.' },
       ],

@@ -22,7 +22,7 @@ const feUnghi: QuestionGen = {
       reasons: reasons(
         '∢A și ∢B sunt alăturate unei laturi, deci suplementare, nu egale.',
         ['∢C nu e egal cu ∢A.', 'Ba da: ∢A și ∢C sunt opuse, deci egale.'],
-        ['Suma unghiurilor patrulaterului nu e 360°.', 'Este 360°. Greșeala e mai devreme.'],
+        ['Suma unghiurilor din orice patrulater nu e 360°, deci calculul nu merge.', 'Este 360°. Greșeala e mai devreme.'],
       ),
       explain: `${calc(`∢B = 180° − ${a}° = ${180 - a}°`)} și ∢<i>D</i> = ∢<i>B</i> = ${180 - a}°. Verificare: ${a} + ${180 - a} + ${a} + ${180 - a} = 360.`,
     };
@@ -45,7 +45,7 @@ const feLm: QuestionGen = {
       reasons: reasons(
         'Dacă MN e jumătate din BC, atunci BC e dublul lui MN, nu jumătatea.',
         ['MN nu e linie mijlocie.', 'Este: unește mijloacele laturilor AB și AC.'],
-        ['MN nu e paralelă cu BC.', 'Linia mijlocie e paralelă cu a treia latură, adică BC.'],
+        ['MN nu e paralelă cu BC, deci lungimile lor nu au nicio legătură între ele.', 'Linia mijlocie e paralelă cu a treia latură, adică BC.'],
       ),
       explain: `${calc(`BC = 2 · ${mn} = ${2 * mn} cm`)}`,
     };
@@ -61,7 +61,7 @@ const feCentru: QuestionGen = {
       prompt: `<p>Mediana <i>AD</i> are ${3 * k} cm, iar <i>G</i> e centrul de greutate. Radu caută <i>AG</i>.</p>`,
       steps: ['<i>G</i> se află pe mediana <i>AD</i>.', `<i>G</i> e la mijlocul medianei, deci <i>AG</i> = ${3 * k} : 2.`, `Răspunde: <i>AG</i> = ${num((3 * k) / 2)} cm.`],
       wrongIndex: 1,
-      reasons: reasons('G e la două treimi din mediană, pornind de la vârf, nu la mijloc.', ['G nu e pe mediană.', 'Este: toate medianele trec prin G.'], ['AD nu e mediană.', 'Enunțul spune că este.']),
+      reasons: reasons('G e la două treimi din mediană, pornind de la vârf, nu la mijloc.', ['G nu se află pe mediană, deci nu o poate împărți în două segmente.', 'Este: toate medianele trec prin G.'], ['AD nu e mediană.', 'Enunțul spune că este.']),
       explain: `${calc(`AG = ⅔ · ${3 * k} = ${2 * k} cm`)}`,
     };
   },

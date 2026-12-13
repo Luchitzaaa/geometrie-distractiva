@@ -40,7 +40,7 @@ const feInscris: QuestionGen = {
       wrongIndex: 2,
       reasons: reasons(
         'Unghiul înscris e jumătate din arcul cuprins, nu egal cu el.',
-        ['∢AMB nu e unghi înscris.', 'Este: vârful M e pe cerc.'],
+        ['∢AMB nu e unghi înscris, deci nu are nicio legătură cu arcul dintre A și B.', 'Este: vârful M e pe cerc.'],
         ['Arcul mic nu e egal cu unghiul la centru.', 'Ba da, au aceeași măsură.'],
       ),
       explain: `${calc(`∢AMB = ${u}° : 2 = ${u / 2}°`)}`,
@@ -60,7 +60,7 @@ const feArie: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'A pus diametrul în locul razei.',
-        ['Formula ariei e greșită.', 'π · r² e formula corectă.'],
+        ['A folosit o formulă greșită pentru arie.', 'π · r² e formula corectă.'],
         ['A ridicat greșit la pătrat.', `${2 * r}² = ${4 * r * r} e corect; doar că nu trebuia ${2 * r}.`],
       ),
       explain: `${calc(`r = ${r} cm, A = π · ${r}² = ${r * r}π cm²`)}`,
@@ -90,7 +90,7 @@ const feParalele: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Egale sunt arcele cuprinse între coarde: BD este egal cu AC.',
-        ['Coardele nu sunt paralele.', 'Sunt: scrie în enunț.'],
+        ['Coardele nu sunt paralele, deci arcele dintre ele nu au cum să fie egale.', 'Sunt: scrie în enunț.'],
         ['Arcul BD nu se poate afla.', 'Se poate, din arcul AC.'],
       ),
       explain: calc(`arcul BD = arcul AC = ${ac}°`),

@@ -26,7 +26,7 @@ const feArie: QuestionGen = {
       reasons: reasons(
         'Produsul diagonalelor trebuie împărțit la 2.',
         ['Diagonalele rombului nu sunt perpendiculare.', 'Ba sunt: asta e proprietatea rombului.'],
-        ['Trebuia folosită latura la pătrat.', 'a² e aria pătratului, nu a rombului.'],
+        ['Trebuiau adunate diagonalele.', 'Aria folosește produsul diagonalelor, nu suma lor.'],
       ),
       explain: `${calc(`${d1} · ${d2} : 2 = ${(d1 * d2) / 2} cm²`)}`,
     };
@@ -48,7 +48,7 @@ const feLatura: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Catetele triunghiului AOB sunt jumătăți de diagonale.',
-        ['Unghiul O nu e drept.', 'Diagonalele rombului sunt perpendiculare, deci e drept.'],
+        ['Unghiul O nu e drept, deci Pitagora nu se poate folosi aici.', 'Diagonalele rombului sunt perpendiculare, deci e drept.'],
         ['Radicalul e calculat greșit.', `√${4 * c * c} = ${2 * c} e corect; greșeala e înainte.`],
       ),
       explain: `${calc(`AB² = ${a}² + ${b}² = ${c * c}, AB = ${c} cm`)}`,

@@ -176,7 +176,7 @@ export const dependenteLesson: LessonDef = {
   quiz: [
     { id: 'tab-q-citire', make: (rng) => { const ys = Array.from({ length: 5 }, () => rng.int(1, 9)); const i = rng.int(0, 4); return { ...number(`<p>Ce valoare are graficul în dreptul lui ${i + 1}?</p>`, ys[i], `<p>Punctul de deasupra lui ${i + 1} este la înălțimea ${ys[i]}, deci valoarea este ${ys[i]}.</p>`, []), figure: () => chartSketch([1, 2, 3, 4, 5], ys, 10) }; } },
     { id: 'tab-q-fel', make: () => choice('<p>Care reprezentare îți dă cel mai repede valorile exacte?</p>', 'tabelul', [['graficul', 'Din grafic citești uneori aproximativ.'], ['desenul fără axe', 'Fără axe nu poți citi valori.']], 'În tabel numerele sunt scrise.') },
-    { id: 'tab-q-axa', make: () => choice('<p>Pe axa verticală punem de obicei:</p>', 'mărimea care depinde de cealaltă', [['mărimea aleasă de noi', 'Aceea stă pe orizontală.'], ['numele graficului', 'Pe axe stau valori.']], 'Prețul depinde de cantitate: prețul pe verticală.') },
+    { id: 'tab-q-axa', make: () => choice('<p>Pe axa verticală punem de obicei:</p>', 'mărimea care depinde de cealaltă', [['mărimea pe care o alegem noi la început', 'Aceea stă pe orizontală.'], ['numele graficului', 'Pe axe stau valori.']], 'Prețul depinde de cantitate: prețul pe verticală.') },
   ],
   lifeScene: walk,
   links: { needs: [{ chapter: 'date', lesson: 'sistemul-de-axe', why: ': fiecare pereche e un punct.' }], next: [{ chapter: 'date', lesson: 'poligonul-frecventelor', why: ': date numărate.' }] },
@@ -289,7 +289,7 @@ export const poligonLesson: LessonDef = {
   ],
   quiz: [
     { id: 'fr-q-max', make: (rng) => { const f = rng.shuffle([1, 2, 3, 5, 7]); const i = f.indexOf(7); return { ...number('<p>Care notă apare cel mai des?</p>', NOTES[i], `<p>Cel mai înalt punct este deasupra notei ${NOTES[i]}.</p>`, [[7, 'Aceasta este frecvența; se cere nota.']]), figure: () => chartSketch(NOTES, f, 8, { join: true, xName: 'nota' }) }; } },
-    { id: 'fr-q-def', make: () => choice('<p>Frecvența unei valori arată:</p>', 'de câte ori apare ea', [['cât de mare este', 'Mărimea este valoarea însăși.'], ['poziția ei în listă', 'Poziția nu contează.']], 'Numărăm aparițiile.') },
+    { id: 'fr-q-def', make: () => choice('<p>Frecvența unei valori arată:</p>', 'de câte ori apare ea', [['cât de mare este', 'Mărimea este valoarea însăși.'], ['pe ce poziție stă în listă', 'Poziția nu contează.']], 'Numărăm aparițiile.') },
     { id: 'fr-q-punct', make: (rng) => { const n = rng.pick(NOTES); const k = rng.int(2, 5); return choice(`<p>Nota ${n} apare de ${k} ori. Ce punct punem?</p>`, `(${n}; ${k})`, [[`(${k}; ${n})`, 'Valoarea pe orizontală, frecvența pe verticală.'], [`(${n}; ${n})`, 'Pe verticală stă frecvența.']], 'Punctul (valoare; frecvență).'); } },
   ],
   lifeScene: dice,

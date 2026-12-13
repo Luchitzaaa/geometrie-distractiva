@@ -132,3 +132,30 @@ describe('fiecare lecție are o comparație din viața reală', () => {
     }
   });
 });
+
+// Textul pe care îl vede elevul: virgulă zecimală și minus adevărat, nu cratimă.
+const INTERNAL = new Set(['answer', 'expr', 'of', 'value', 'check', 'accept', 'id', 'type', 'figure', 'draw']);
+
+function visible(v: unknown, out: string[] = []): string[] {
+  if (typeof v === 'string') out.push(v.replace(/<[^>]*>/g, ''));
+  else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!INTERNAL.has(k)) visible(x, out);
+  return out;
+}
+
+describe('textul vizibil: virgulă zecimală și minus „−”', () => {
+  for (const c of chapters.filter((c) => c.ready)) {
+    it(c.title, () => {
+      const bad = new Set<string>();
+      for (const l of c.lessons) {
+        const p = l.practice;
+        const gens = [...(l.quiz ?? []), ...(l.exercises ?? []), ...(p?.findError ?? []), ...(p?.multi ?? []), ...(p?.draw ?? []), ...(p?.exam ?? [])];
+        for (const g of gens) {
+          for (const s of SEEDS.slice(0, 100)) {
+            for (const t of visible(g.make(makeRng(s)))) if (/\d\.\d|-\d/.test(t)) bad.add(`${g.id}: ${t}`);
+          }
+        }
+      }
+      expect([...bad].slice(0, 10)).toEqual([]);
+    });
+  }
+});

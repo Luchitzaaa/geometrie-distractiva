@@ -58,7 +58,7 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   'relatii-metrice': {
     'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos. Dacă bucățile au 2 m și 8 m, stâlpul are 4 m, pentru că 2 · 8 = 16 = 4².</p>',
-    'teorema-catetei': '<p>Teorema catetei nu prea apare direct în viața de zi cu zi. E o unealtă de calcul: dacă aduni AB² = BD · BC cu AC² = DC · BC, obții AB² + AC² = BC · (BD + DC) = BC², adică teorema lui Pitagora, pe care o folosești mult mai des.</p>',
+    'teorema-catetei': '<p>Teorema catetei nu apare des direct în viața de zi cu zi. E o unealtă de calcul: dacă aduni AB² = BD · BC cu AC² = DC · BC, obții AB² + AC² = BC · (BD + DC) = BC², adică teorema lui Pitagora, pe care o folosești mult mai des.</p>',
     'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități, pentru că 3² + 4² = 5².</p>',
     'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează, adică prin tangenta unghiului rampei. O rampă care urcă 0,5 m în timp ce înaintează 5 m are panta 0,5 : 5 = 0,1.</p>',
     'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept. De pildă, dacă topograful vede acoperișul sub un unghi de 45° de la 20 m depărtare, clădirea are 20 · tg 45° = 20 · 1 = 20 m.</p>',

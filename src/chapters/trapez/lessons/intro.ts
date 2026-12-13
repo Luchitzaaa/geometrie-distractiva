@@ -200,7 +200,7 @@ export const introQuiz: QuestionGen[] = [
       options: rng.shuffle([
         { text: 'unul cu o singură pereche de laturi paralele', correct: true },
         { text: 'unul cu ambele perechi de laturi paralele', why: 'Acela e un paralelogram. La trapez, a doua pereche nu e paralelă.' },
-        { text: 'unul fără nicio pereche de laturi paralele', why: 'Fără laturi paralele nu există baze.' },
+        { text: 'unul care nu are nicio pereche de laturi paralele', why: 'Fără laturi paralele nu există baze.' },
         { text: 'orice patrulater cu două laturi egale', why: 'Definiția trapezului vorbește despre laturi paralele, nu despre laturi egale.' },
       ]),
       explain: 'Trapezul are exact o pereche de laturi paralele.',
@@ -252,7 +252,7 @@ export const introQuiz: QuestionGen[] = [
       options: rng.shuffle([
         { text: 'un segment perpendicular pe baze, dus de la o bază la cealaltă', correct: true },
         { text: 'latura cea mai lungă dintre cele neparalele', why: 'O latură oblică nu face unghi drept cu bazele.' },
-        { text: 'segmentul care unește mijloacele bazelor', why: 'În general acel segment e înclinat, deci nu e perpendicular pe baze.' },
+        { text: 'un segment care unește mijlocul unei baze cu mijlocul celeilalte', why: 'În general acel segment e înclinat, deci nu e perpendicular pe baze.' },
         { text: 'diagonala trapezului', why: 'Diagonala unește două vârfuri opuse și e înclinată față de baze.' },
       ]),
       explain: 'Înălțimea măsoară distanța dintre baze, pe perpendiculară.',

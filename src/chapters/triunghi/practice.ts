@@ -22,7 +22,7 @@ const feSuma: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Suma unghiurilor unui triunghi e 180°, nu 360°.',
-        ['A adunat greșit.', `${a} + ${b} = ${a + b} e corect.`],
+        ['A adunat greșit cele două unghiuri date în problemă.', `${a} + ${b} = ${a + b} e corect.`],
         ['Trebuia să împartă la 3.', 'Unghiurile nu sunt egale. Se scade din suma lor totală.'],
       ),
       explain: `${calc(`∢C = 180° − ${a + b}° = ${180 - a - b}°`)} Se vede și din desen: un unghi de ${360 - a - b}° nici n-ar încăpea într-un triunghi.`,
@@ -45,7 +45,7 @@ const feIso: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         `Din 180° rămân ${180 - v}° pentru două unghiuri egale. Trebuia împărțit la 2.`,
-        ['∢B nu e egal cu ∢C.', 'Ba da, sunt unghiurile de la baza BC.'],
+        ['∢B nu e egal cu ∢C, deci ce rămâne nu se poate împărți în părți egale.', 'Ba da, sunt unghiurile de la baza BC.'],
         ['Trebuia scăzut din 360°.', 'Suma unghiurilor triunghiului e 180°.'],
       ),
       explain: `${calc(`∢B = (180° − ${v}°) : 2 = ${unghiBaza(v)}°`)} Verificare: ${v} + ${unghiBaza(v)} + ${unghiBaza(v)} = 180.`,
@@ -69,7 +69,7 @@ const fePit: QuestionGen = {
       reasons: reasons(
         'Din BC² se află BC cu radicalul, nu împărțind la 2.',
         ['Pătratele au fost calculate greșit.', `${a}² = ${a * a} și ${b}² = ${b * b}, corect.`],
-        ['Teorema e scrisă greșit.', 'Pentru ipotenuză, BC² = AB² + AC² e corect.'],
+        ['Teorema e scrisă greșit, cu pătratele puse în ordine inversă.', 'Pentru ipotenuză, BC² = AB² + AC² e corect.'],
       ),
       explain: `${calc(`BC = √${c * c} = ${c} cm`)}`,
     };

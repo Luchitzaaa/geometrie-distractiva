@@ -162,7 +162,7 @@ const quiz: QuestionGen[] = [
       options: rng.shuffle([
         { text: 'un paralelogram cu două laturi alăturate egale', correct: true },
         { text: 'un paralelogram cu două laturi opuse egale', why: 'Orice paralelogram are laturile opuse egale.' },
-        { text: 'un patrulater cu două laturi alăturate egale', why: 'Dacă nu e paralelogram, celelalte două laturi pot avea altă lungime.' },
+        { text: 'un patrulater oarecare cu două laturi alăturate egale', why: 'Dacă nu e paralelogram, celelalte două laturi pot avea altă lungime.' },
         { text: 'un dreptunghi oarecare', why: 'Laturile alăturate ale dreptunghiului pot fi diferite.' },
       ]),
       explain: 'La un paralelogram, două laturi alăturate egale le fac egale pe toate patru.',

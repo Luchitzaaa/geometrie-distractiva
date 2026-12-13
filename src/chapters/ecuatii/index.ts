@@ -1,4 +1,4 @@
-import { cuNumar } from '../../core/format';
+import { cuNumar, num } from '../../core/format';
 import type { Chapter, LessonDef, QuestionGen, ExamGen } from '../../core/types';
 import { attachPractice, reasons } from '../common';
 import { withLife } from '../life';
@@ -23,7 +23,7 @@ const feEgal: QuestionGen = {
       reasons: reasons(
         `x este înmulțit cu ${k}, deci se împarte la ${k}, nu se scade ${k}.`,
         [`Nu avea voie să scadă ${b}.`, 'Scăderea din ambii membri păstrează egalitatea.'],
-        ['Rezultatul de la primul pas e greșit.', `${k * x + b} − ${b} = ${k * x}, corect.`],
+        ['Rezultatul scăderii de la primul pas este calculat greșit.', `${k * x + b} − ${b} = ${k * x}, corect.`],
       ),
       explain: mm(`x = ${k * x} : ${k} = ${x}`),
     };
@@ -42,7 +42,7 @@ const feGradul: QuestionGen = {
       reasons: reasons(
         `Când x trece în stânga își schimbă semnul: trebuie scăzut.`,
         ['Nu poți muta termeni dintr-un membru în altul.', 'Poți, scăzând același termen din ambii membri.'],
-        ['Termenii liberi nu se mută.', 'Se mută, cu semn schimbat.'],
+        ['Termenii liberi nu se mută niciodată în celălalt membru al ecuației.', 'Se mută, cu semn schimbat.'],
       ),
       explain: `${mm(`${lin(e.a - e.c, 0)} = ${lin(0, e.d - e.b)}`)}, deci ${mm(`x = ${e.x}`)}.`,
     };
@@ -60,7 +60,7 @@ const feSub: QuestionGen = {
       wrongIndex: 0,
       reasons: reasons(
         `Termenul ${s.a1}x trece în dreapta cu semn schimbat.`,
-        ['Nu se poate scoate y din prima ecuație.', 'Se poate, pentru că are coeficientul 1.'],
+        ['Din prima ecuație nu se poate scoate y în niciun fel.', 'Se poate, pentru că are coeficientul 1.'],
         ['Trebuia să scoată x.', 'Poate scoate oricare necunoscută; y e cea mai comodă.'],
       ),
       explain: mm(`y = ${lin(-s.a1, s.c1)}`),
@@ -82,7 +82,7 @@ const feRed: QuestionGen = {
       reasons: reasons(
         'A uitat să adune și membrii drepți.',
         ['Termenii cu y nu dispar.', `${s.b1}y și −${s.b1}y se anulează.`],
-        ['Coeficienții lui x se scad.', 'La adunarea ecuațiilor se adună.'],
+        ['Coeficienții lui x se scad între ei.', 'La adunarea ecuațiilor se adună.'],
       ),
       explain: mm(`${s.a1 + s.a2}x = ${s.c1 + s.c2}`),
     };
@@ -101,7 +101,7 @@ const fePr: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         `„Cu ${d} mai mare” înseamnă x + ${d}, nu ${d} ori x.`,
-        ['Nu avea voie să noteze cu x.', 'Orice literă e bună.'],
+        ['Nu avea voie să noteze numărul necunoscut cu x.', 'Orice literă e bună.'],
         ['Suma se scrie ca produs.', 'Suma este adunare.'],
       ),
       explain: mm(`x + (x + ${d}) = ${2 * x + d}`),
@@ -121,7 +121,7 @@ const multiPr: QuestionGen = {
       prompt: `<p>Într-o curte sunt găini și iepuri: ${cuNumar(heads, 'capete')} și ${cuNumar(legs, 'picioare')}.</p>`,
       parts: [
         { label: 'a)', prompt: 'Câte picioare ar fi dacă toate ar fi găini?', answer: 2 * heads, unit: '', explain: `2 · ${heads} = ${2 * heads}.`, mistakes: [{ value: 4 * heads, msg: 'O găină are două picioare.' }] },
-        { label: 'b)', prompt: 'Câți iepuri sunt?', answer: rabbits, unit: '', explain: `(${legs} − ${2 * heads}) : 2 = ${rabbits}.`, mistakes: [chickens, legs - 2 * heads].filter((v) => v !== rabbits).map((value) => ({ value, msg: 'Fiecare iepure aduce două picioare în plus față de o găină.' })) },
+        { label: 'b)', prompt: 'Câți iepuri sunt?', answer: rabbits, unit: '', explain: `(${legs} − ${2 * heads}) : 2 = ${rabbits}.`, mistakes: [chickens, legs - 2 * heads].filter((v) => v !== rabbits).map((value) => ({ value, msg: value === chickens ? 'Acesta e numărul de găini, nu de iepuri.' : 'Diferența de picioare se împarte la 2: fiecare iepure are cu 2 picioare mai mult.' })) },
         { label: 'c)', prompt: 'Câte găini sunt?', answer: chickens, unit: '', explain: `${heads} − ${rabbits} = ${chickens}.`, mistakes: [rabbits].filter((v) => v !== chickens).map((value) => ({ value, msg: 'Acesta este numărul de iepuri.' })) },
       ],
     };
@@ -172,8 +172,8 @@ const enEc: ExamGen = {
           label: 'a)',
           task: `Verifică dacă ${mm(`x = ${e.x}`)} este soluție.`,
           barem: [
-            { text: `membrul stâng: ${e.a} · ${e.x} ${e.b < 0 ? `− ${-e.b}` : `+ ${e.b}`} = ${e.a * e.x + e.b}`, points: 1 },
-            { text: `membrul drept: ${e.c} · ${e.x} ${e.d < 0 ? `− ${-e.d}` : `+ ${e.d}`} = ${e.c * e.x + e.d}; sunt egale`, points: 1 },
+            { text: `membrul stâng: ${e.a} · ${e.x} ${e.b < 0 ? `− ${-e.b}` : `+ ${e.b}`} = ${num(e.a * e.x + e.b)}`, points: 1 },
+            { text: `membrul drept: ${e.c} · ${e.x} ${e.d < 0 ? `− ${-e.d}` : `+ ${e.d}`} = ${num(e.c * e.x + e.d)}; sunt egale`, points: 1 },
           ],
         },
         {

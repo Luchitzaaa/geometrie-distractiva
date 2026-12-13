@@ -57,7 +57,7 @@ const feLm: QuestionGen = {
       wrongIndex: 2,
       reasons: reasons(
         `Dacă jumătatea sumei e ${n(Lm)}, suma întreagă e dublul: ${n(2 * Lm)}.`,
-        ['Formula de la început e greșită.', 'Formula Lm = (B + b) : 2 e bună.'],
+        ['Formula de la început a liniei mijlocii este scrisă greșit.', 'Formula Lm = (B + b) : 2 e bună.'],
         ['Trebuia scăzut, nu adunat, în formulă.', 'La linia mijlocie bazele se adună.'],
         ['Greșeala e la ultimul pas, scăderea.', `Scăderea e bună: din sumă scazi baza mare. Greșeala e la pasul 3, unde suma trebuia să fie dublul, 2 · Lm.`],
       ),
@@ -82,7 +82,7 @@ const feLs: QuestionGen = {
       reasons: reasons(
         'A folosit formula liniei mijlocii. Pentru PQ bazele se scad: (B − b) : 2.',
         ['P și Q nu stau pe linia mijlocie.', 'Ba da, stau pe ea: asta e corect.'],
-        ['Trebuia înmulțit cu înălțimea.', 'Înălțimea nu intră în calculul lui PQ.'],
+        ['Trebuiau adunate bazele și apoi înmulțită suma lor cu înălțimea trapezului.', 'Înălțimea nu intră în calculul lui PQ.'],
       ),
       explain: `${calc(`PQ = (${n(B)} − ${n(b)}) : 2 = ${n(segmentDiagonale(B, b))} cm`)}`,
     };
@@ -101,7 +101,7 @@ const feUnghi: QuestionGen = {
       reasons: reasons(
         'Unghiurile alăturate unei laturi neparalele sunt suplementare, nu egale.',
         ['∢A și ∢D nu sunt pe aceeași latură.', 'Ba da: amândouă sunt la capetele lui AD.'],
-        ['Suma lor ar trebui să fie 90°.', 'Suma e 180°, nu 90°.'],
+        ['Suma celor două unghiuri alăturate aceleiași laturi ar trebui să fie 90°.', 'Suma e 180°, nu 90°.'],
       ),
       explain: `${calc(`∢D = 180° − ${A}° = ${180 - A}°`)}`,
     };
@@ -119,7 +119,7 @@ const feIsoOarecare: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         'Proprietatea merge doar la trapezul isoscel, iar aici nu știm că e isoscel.',
-        ['AB și CD nu sunt baze.', 'Sunt baze: sunt laturile paralele.'],
+        ['AB și CD nu sunt bazele trapezului, deci unghiurile nu se pot lega între ele.', 'Sunt baze: sunt laturile paralele.'],
         ['Trebuia ∢B = 180° − ∢A.', 'Și asta e greșit: 180° − ∢A e ∢D, perechea lui ∢A de pe latura AD.'],
       ),
       explain: 'Din datele problemei, ∢B nu se poate afla. Se poate afla doar ∢D = 180° − ∢A.',
@@ -142,7 +142,7 @@ const feProj: QuestionGen = {
       wrongIndex: 1,
       reasons: reasons(
         `AE e doar jumătate din diferența bazelor: (AB − CD) : 2 = ${n(t.p)} cm.`,
-        ['Înălțimea trebuia dusă din C.', 'Se poate duce din D sau din C: iese la fel.'],
+        ['Înălțimea trebuia dusă din C, din D iese alt rezultat decât cel corect.', 'Se poate duce din D sau din C: iese la fel.'],
         ['Pitagora nu merge în triunghiul ADE.', 'Merge: triunghiul ADE e dreptunghic în E.'],
       ),
       explain: `${calc(`AE = ${n(t.p)}`)}${calc(`DE² = ${n(t.l * t.l)} − ${n(t.p * t.p)} = ${n(t.h * t.h)}, DE = ${n(t.h)} cm`)}`,
@@ -166,7 +166,7 @@ const feDrept: QuestionGen = {
       reasons: reasons(
         `La trapezul dreptunghic toată diferența e în colțul de lângă B: FB = AB − CD = ${n(t.B - t.b)} cm.`,
         ['CF nu e egal cu AD.', 'Este: AFCD e dreptunghi.'],
-        ['În triunghiul CFB nu se poate aplica Pitagora.', 'Se poate: triunghiul e dreptunghic în F.'],
+        ['În triunghiul CFB nu se poate aplica Pitagora, pentru că nu știm dacă are un unghi drept.', 'Se poate: triunghiul e dreptunghic în F.'],
       ),
       explain: `${calc(`FB = ${n(t.B - t.b)}`)}${calc(`BC² = ${n(t.h * t.h)} + ${n((t.B - t.b) ** 2)} = ${n(t.c * t.c)}, BC = ${n(t.c)} cm`)}`,
     };

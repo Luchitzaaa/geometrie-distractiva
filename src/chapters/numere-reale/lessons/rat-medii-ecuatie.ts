@@ -383,9 +383,9 @@ export const ecuatiaLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'ec-q-nr', make: (rng) => { const a = rng.int(2, 40); return choice(`<p>Câte soluții reale are ${mm(`x² = −${a}`)}?</p>`, 'niciuna', [['una', 'Un pătrat nu poate fi negativ.'], ['două', 'Două soluții apar când a > 0.']], 'x² ≥ 0 pentru orice x real.'); } },
+    { id: 'ec-q-nr', make: (rng) => { const a = rng.int(2, 40); return choice(`<p>Câte soluții reale are ${mm(`x² = −${a}`)}?</p>`, 'niciuna', [['una', 'Un pătrat nu poate fi negativ.'], ['exact două', 'Două soluții apar când a > 0.']], 'x² ≥ 0 pentru orice x real.'); } },
     { id: 'ec-q-sol', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Rezolvă: ${mm(`x² = ${b}`)}.</p>`, `√${b}`, `±√${b}`, `<p>${mm(`x = ±√${b}`)}</p>`, [[`√${b}`, 'Sunt două soluții.']]); } },
-    { id: 'ec-q-zero', make: () => choice('<p>Ecuația x² = 0 are:</p>', 'o singură soluție', [['două soluții', '0 și −0 sunt același număr.'], ['niciuna', '0² = 0, deci 0 este soluție.']], 'Singura soluție este 0.') },
+    { id: 'ec-q-zero', make: () => choice('<p>Ecuația x² = 0 are:</p>', 'o singură soluție', [['două soluții diferite', '0 și −0 sunt același număr.'], ['niciuna', '0² = 0, deci 0 este soluție.']], 'Singura soluție este 0.') },
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'modulul', why: ': soluțiile au același modul.' }, { chapter: 'numere-reale', lesson: 'scoaterea-factorilor', why: ': soluțiile se scriu simplificat.' }],

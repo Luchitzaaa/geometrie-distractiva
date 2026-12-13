@@ -198,7 +198,7 @@ export const radQuiz: QuestionGen[] = [
       const { a, b, n } = pickRoot(rng, 7, 400);
       return {
         type: 'expr',
-        prompt: `<p>Scoate factorii de sub radical: ${mm(`√${n}`)}.</p>`,
+        prompt: `<p>Scrie ${mm(`√${n}`)} în forma cea mai simplă.</p>`,
         of: `√${n}`,
         answer: root(a, b),
         form: 'simplest',
@@ -234,7 +234,7 @@ export const radQuiz: QuestionGen[] = [
       const { a, b, n } = pickRoot(rng, 7, 400);
       return {
         type: 'expr',
-        prompt: `<p>Introdu factorul sub radical: ${mm(root(a, b))}.</p>`,
+        prompt: `<p>Scrie ${mm(root(a, b))} ca un singur radical.</p>`,
         of: root(a, b),
         answer: `√${n}`,
         form: 'entire',

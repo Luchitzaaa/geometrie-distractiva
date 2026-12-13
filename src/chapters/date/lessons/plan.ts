@@ -142,7 +142,7 @@ export const produsLesson: LessonDef = {
   quiz: [
     { id: 'pc-q-apartine', make: (rng) => { const a = rng.int(1, 4); const b = rng.int(6, 9); return choice(`<p>Fie <i>A</i> = {${a}; ${a + 1}} și <i>B</i> = {${b}; ${b + 1}}. Care pereche este în <i>A</i> × <i>B</i>?</p>`, `(${a}; ${b})`, [[`(${b}; ${a})`, 'Primul element trebuie să fie din A.'], [`(${a}; ${a + 1})`, 'Al doilea element trebuie să fie din B.']], 'Primul din A, al doilea din B.'); } },
     { id: 'pc-q-nr', make: (rng) => { const m = rng.int(2, 6); return number(`<p>Câte elemente are <i>A</i> × <i>A</i> dacă <i>A</i> are ${m} elemente?</p>`, m * m, `<p>${m} · ${m} = ${m * m}.</p>`, [[2 * m, 'Numerele de elemente se înmulțesc.']]); } },
-    { id: 'pc-q-ordine', make: () => choice('<p>Când este (x; y) egală cu (y; x)?</p>', 'numai când x = y', [['mereu', 'De exemplu (1; 2) și (2; 1) diferă.'], ['niciodată', '(3; 3) este egală cu ea însăși inversată.']], 'Două perechi sunt egale când au elementele egale pe aceleași locuri.') },
+    { id: 'pc-q-ordine', make: () => choice('<p>Când este (x; y) egală cu (y; x)?</p>', 'numai când x = y', [['mereu', 'De exemplu (1; 2) și (2; 1) diferă.'], ['niciodată, ordinea diferă', '(3; 3) este egală cu ea însăși inversată.']], 'Două perechi sunt egale când au elementele egale pe aceleași locuri.') },
   ],
   lifeScene: outfits,
   links: { next: [{ chapter: 'date', lesson: 'sistemul-de-axe', why: ': perechile devin puncte.' }] },
@@ -475,7 +475,7 @@ export const distantaLesson: LessonDef = {
         const x1 = rng.int(-9, -1);
         const x2 = rng.int(1, 9);
         const y = rng.int(-5, 5);
-        return { ...expr(`<p>Cât este distanța dintre <i>C</i>${pair(x1, y)} și <i>D</i>${pair(x2, y)}?</p>`, `${x2} - (${x1})`, `${x2 - x1}`, `<p>Ordonatele sunt egale: ${mm(`|${x2} − (${x1})| = ${x2 - x1}`)}.</p>`, [...(x2 + x1 === x2 - x1 ? [] : ([[`${x2 + x1}`, 'Scăderea unui număr negativ înseamnă adunare.']] as [string, string][]))], 'any'), hints: ['Punctele sunt pe aceeași orizontală.', 'Distanța e diferența absciselor.', 'Atenție la semnul minus.'], help: { words: `Punctele sunt pe aceeași orizontală. Distanța e diferența absciselor.`, life: `Doi copii pe aceeași stradă. Distanța e câți pași îi despart.`, steps: [`Ordonatele sunt egale: ${y}.`, `Distanța = ${x2 < 0 ? `−${-x2}` : x2} − (${x1 < 0 ? `−${-x1}` : x1}).`, `Minus cu minus dă plus: ${x2} + ${-x1}.`, `Distanța este ${x2 - x1}.`] } };
+        return { ...expr(`<p>Cât este distanța dintre <i>C</i>${pair(x1, y)} și <i>D</i>${pair(x2, y)}?</p>`, `${x2} - (${x1})`, `${x2 - x1}`, `<p>Ordonatele sunt egale: ${mm(`|${x2} − (${x1})| = ${x2 - x1}`)}.</p>`, [...(x2 + x1 === x2 - x1 ? [] : ([[`${x2 + x1}`, 'Scăderea unui număr negativ înseamnă adunare.']] as [string, string][]))], 'any'), hints: ['Punctele sunt pe aceeași orizontală.', 'Distanța e diferența absciselor.', 'Atenție la semnul minus.'], help: { words: `Punctele sunt pe aceeași orizontală. Distanța e diferența absciselor.`, life: `Doi copii pe aceeași stradă. Distanța e câți pași îi despart.`, steps: [`Ordonatele sunt egale: ${num(y)}.`, `Distanța = ${x2 < 0 ? `−${-x2}` : x2} − (${x1 < 0 ? `−${-x1}` : x1}).`, `Minus cu minus dă plus: ${x2} + ${-x1}.`, `Distanța este ${x2 - x1}.`] } };
       },
     },
   ],

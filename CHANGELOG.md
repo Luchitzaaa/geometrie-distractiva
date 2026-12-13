@@ -1,5 +1,15 @@
 # Ce s-a schimbat
 
+## 13 decembrie 2026
+
+- Virgulă zecimală și semnul „−” în tot textul problemelor, inclusiv la exponenți negativi. Un test nou verifică asta.
+- La „comparare cu numere negative” apare numărul real în locul lui n, cu un singur text de întrebare.
+- Formulări corectate la trapez, paralelogram, romb, cerc, relații metrice, numere reale, ecuații și asemănare.
+- Enunțuri diferite pentru perechile care erau identice (trapez isoscel, scoaterea și introducerea factorilor).
+- Distractori mai lungi la întrebările cu variante și la „găsește greșeala”, ca varianta corectă să nu se ghicească după lungime.
+- Dicționarul găsește criteriile de congruență și cu cratimă („latură-latură-latură”).
+- Adresa serverului AI e goală cât timp ajutorul AI e oprit.
+
 ## 3 decembrie 2026
 
 - Site-ul e găzduit pe Cloudflare Pages (https://geometrie-distractiva.pages.dev/); GitHub Pages e oprit, iar workflow-ul de publicare a fost înlocuit cu unul care doar rulează testele și build-ul.

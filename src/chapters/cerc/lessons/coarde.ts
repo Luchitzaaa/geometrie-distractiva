@@ -7,6 +7,7 @@ import { rightAnglePath, ticksPath } from '../../../core/svg';
 import { calc, lenCm, cmText, scaledTriple } from '../../common';
 import { CO, CR, at, dragOnCircle } from '../kit';
 import { distantaCoarda } from '../formulas';
+import { num } from '../../../core/format';
 
 const PHIS = [30, 20, 45, 15];
 
@@ -235,7 +236,7 @@ const quiz: QuestionGen[] = [
         answer: ab / 2,
         unit: 'cm',
         mistakes: [{ value: ab, msg: 'M e mijlocul coardei.' }],
-        explain: `<p>Perpendiculara din centru împarte coarda în două: ${calc(`AM = ${ab} : 2 = ${ab / 2} cm`)}</p>`,
+        explain: `<p>Perpendiculara din centru împarte coarda în două: ${calc(`AM = ${ab} : 2 = ${num(ab / 2)} cm`)}</p>`,
       };
     },
   },

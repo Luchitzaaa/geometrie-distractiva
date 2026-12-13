@@ -220,7 +220,7 @@ const quiz: QuestionGen[] = [
         { text: 'AO = OC și BO = OD', correct: true },
         { text: 'AC = BD', why: 'Diagonalele egale le are dreptunghiul. La un paralelogram oarecare, una e mai lungă.' },
         { text: 'AC ⊥ BD', why: 'Diagonalele perpendiculare le are rombul.' },
-        { text: 'AO = BO', why: 'Asta ar însemna diagonale egale, ca la dreptunghi.' },
+        { text: 'AO = BO și CO = DO', why: 'Asta ar însemna diagonale egale, ca la dreptunghi.' },
       ],
       explain: 'Diagonalele oricărui paralelogram se înjumătățesc: O e mijlocul fiecăreia.',
     }),

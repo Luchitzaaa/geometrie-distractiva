@@ -183,7 +183,7 @@ const quiz: QuestionGen[] = [
       options: rng.shuffle([
         { text: 'un dreptunghi cu două laturi alăturate egale', correct: true },
         { text: 'un dreptunghi cu două laturi opuse egale', why: 'Orice dreptunghi are laturile opuse egale.' },
-        { text: 'un patrulater cu toate laturile egale', why: 'Poate fi un romb fără unghiuri drepte.' },
+        { text: 'un patrulater oarecare cu toate laturile egale', why: 'Poate fi un romb fără unghiuri drepte.' },
         { text: 'un paralelogram cu un unghi drept', why: 'Acesta este un dreptunghi; laturile pot fi diferite.' },
       ]),
       explain: 'Dacă două laturi alăturate ale unui dreptunghi sunt egale, atunci toate patru sunt egale.',

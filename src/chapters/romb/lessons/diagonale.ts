@@ -239,7 +239,7 @@ const quiz: QuestionGen[] = [
       prompt: '<p>Care afirmație e adevărată pentru <b>orice</b> romb?</p>',
       options: [
         { text: 'diagonalele sunt perpendiculare', correct: true },
-        { text: 'diagonalele sunt egale', why: 'Sunt egale doar dacă rombul e pătrat.' },
+        { text: 'diagonalele sunt egale între ele', why: 'Sunt egale doar dacă rombul e pătrat.' },
         { text: 'toate unghiurile sunt drepte', why: 'Doar la pătrat.' },
         { text: 'diagonala e egală cu latura', why: 'Latura e ipotenuza triunghiului AOB, format din jumătăți de diagonale.' },
       ],

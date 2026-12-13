@@ -120,7 +120,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
   {
     id: 'cazul-lul',
     title: 'cazul LUL',
-    aliases: ['LUL', 'latura unghi latura'],
+    aliases: ['LUL', 'latura unghi latura', 'latură-unghi-latură'],
     short: 'Două triunghiuri sunt congruente dacă au câte două laturi egale și unghiul dintre ele egal.',
     long: 'Două triunghiuri cu laturile de 4 cm și 6 cm care fac între ele 50° se suprapun exact.',
     alt: 'Deschizi două foarfece identice la același unghi: vârfurile ajung la aceeași depărtare.',
@@ -129,7 +129,7 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
   {
     id: 'cazul-lll',
     title: 'cazul LLL',
-    aliases: ['LLL', 'latura latura latura'],
+    aliases: ['LLL', 'latura latura latura', 'latură-latură-latură'],
     short: 'Două triunghiuri sunt congruente dacă au cele trei laturi egale, două câte două.',
     long: 'Două triunghiuri cu laturile 5 cm, 6 cm și 7 cm sunt congruente, oricum ar fi așezate.',
     alt: 'Cu trei bețe date poți face un singur triunghi. Nu ai cum să-l strâmbi.',
