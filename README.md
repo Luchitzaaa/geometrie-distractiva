@@ -8,8 +8,8 @@ Aplicație statică: fără server, fără conturi, fără colectare de date. Ce
 
 ## Cine a făcut ce
 
-- **Codul** (aplicația, desenele, generatoarele de probleme și testele) a fost scris de Claude (AI), la cererea și după indicațiile lui Luchitzaaa.
-- **Textele lecțiilor** au fost scrise și corectate cu ajutorul lui Claude (un AI) și revizuite de Luchitzaaa. Nu le-a verificat un profesor.
+- **Codul** (aplicația, desenele, generatoarele de probleme și testele) a fost scris cu ajutorul unui asistent AI, la cererea și după indicațiile lui Luchitzaaa.
+- **Textele lecțiilor** au fost scrise cu ajutorul unui asistent AI și revizuite de Luchitzaaa. Nu le-a verificat un profesor.
 
 ## Rulare
 
