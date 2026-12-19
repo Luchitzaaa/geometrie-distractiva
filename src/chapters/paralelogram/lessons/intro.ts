@@ -241,7 +241,7 @@ const quiz: QuestionGen[] = [
       options: rng.shuffle([
         { text: 'orice pătrat', correct: true },
         { text: 'orice trapez', why: 'Trapezul are o singură pereche de laturi paralele.' },
-        { text: 'orice patrulater cu un unghi drept', why: 'Celelalte laturi pot fi oricum.' },
+        { text: 'orice patrulater cu un unghi drept', why: 'Un singur unghi drept nu face din patrulater un paralelogram: laturile pot să nu fie paralele.' },
         { text: 'orice patrulater cu două laturi egale', why: 'Egalitatea a două laturi nu ajunge.' },
       ]),
       explain: 'Pătratul are toate unghiurile drepte, deci laturile opuse sunt paralele.',
@@ -299,7 +299,7 @@ export const introPar: LessonDef = {
     {
       wrong: 'ABCD are AB ∥ CD, deci este paralelogram.',
       why: 'O singură pereche de laturi paralele poate însemna și trapez.',
-      right: 'Mai trebuie AD ∥ BC. De exemplu, dacă ∢A = 70° și ∢B = 110°, atunci AD ∥ BC.',
+      right: 'Trebuie să fie paralele și AD cu BC. De exemplu, dacă ∢A = 70° și ∢B = 110°, atunci AD ∥ BC.',
     },
     {
       wrong: 'Paralelogramul ABCD are diagonalele AB și CD.',

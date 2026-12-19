@@ -327,7 +327,7 @@ export const pitagoraLesson: LessonDef = {
           const ac = lenCm(p.A, p.C);
           const bc = Math.hypot(ab, ac);
           return Number.isInteger(Math.round(bc * 1e6) / 1e6)
-            ? `Aici ipotenuza iese număr întreg: ${num(bc)} cm. Ai găsit un triplet pitagoreic.`
+            ? `Aici ipotenuza iese număr întreg: ${num(bc)} cm. Ai găsit trei numere întregi care verifică teorema lui Pitagora.`
             : 'Cele două valori sunt mereu egale. Încearcă să găsești catete pentru care BC iese număr întreg.';
         },
       });

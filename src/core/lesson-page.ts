@@ -18,7 +18,7 @@ import { findMeta } from '../chapters/catalog';
 
 const TITLES: Record<SectionKey, string> = {
   statement: 'Ce spune regula',
-  explore: 'Încearcă pe orice trapez',
+  explore: 'Încearcă pe desen',
   proof: 'Demonstrație',
   example: 'Problemă rezolvată',
   pitfalls: 'Greșeli frecvente',

@@ -63,7 +63,7 @@ const proofBalance: ProofDef = {
           await Promise.all(Array.from({ length: d }, (_, i) => s.move(`ru${i}`, tr(0, 32), animated, 600)));
         } },
         { text: `Scoatem ${b} bile de pe fiecare taler: ${mm(`${lin(k, 0)} = ${d - b}`)}.`, why: 'Din nou aceeași operație pe ambele părți: balanța rămâne în echilibru.', apply: (s) => s.hide(balls) },
-        { text: `Împărțim ambele talere la ${k}: ${mm(`x = ${v.x}`)}.`, why: `Dacă împarți două cantități egale în același număr de părți, și părțile sunt egale. Împărțim la un număr diferit de zero. Verificare: ${a}·${v.x} + ${b} = ${a * v.x + b} și ${c === 1 ? '' : `${c}·`}${v.x} + ${d} = ${c * v.x + d}.`, apply: (s) => s.hide(rest) },
+        { text: `Împărțim ambele talere la ${k}: ${mm(`x = ${v.x}`)}.`, why: `Dacă împarți două cantități egale în același număr de părți, fiecare parte e egală cu celelalte. Împărțim la un număr diferit de zero. Verificare: ${a}·${v.x} + ${b} = ${a * v.x + b} și ${c === 1 ? '' : `${c}·`}${v.x} + ${d} = ${c * v.x + d}.`, apply: (s) => s.hide(rest) },
       ],
     };
   },

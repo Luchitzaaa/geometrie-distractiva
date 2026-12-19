@@ -301,8 +301,8 @@ export const centrulDeGreutateLesson: LessonDef = {
         options: [
           { text: 'medianele', correct: true },
           { text: 'înălțimile', why: 'Înălțimile se întâlnesc în alt punct, nu în centrul de greutate.' },
-          { text: 'bisectoarele', why: 'Acela e centrul cercului înscris.' },
-          { text: 'mediatoarele', why: 'Acela e centrul cercului circumscris.' },
+          { text: 'bisectoarele', why: 'Bisectoarele se taie într-un alt punct, nu în centrul de greutate.' },
+          { text: 'mediatoarele', why: 'Mediatoarele se taie într-un alt punct, nu în centrul de greutate.' },
         ],
         explain: 'Medianele sunt concurente în G.',
       }),

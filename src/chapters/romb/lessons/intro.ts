@@ -165,7 +165,7 @@ const quiz: QuestionGen[] = [
         { text: 'un patrulater oarecare cu două laturi alăturate egale', why: 'Dacă nu e paralelogram, celelalte două laturi pot avea altă lungime.' },
         { text: 'un dreptunghi oarecare', why: 'Laturile alăturate ale dreptunghiului pot fi diferite.' },
       ]),
-      explain: 'La un paralelogram, două laturi alăturate egale le fac egale pe toate patru.',
+      explain: 'Dacă un paralelogram are două laturi alăturate egale, toate cele patru laturi sunt egale.',
     }),
   },
   {
@@ -205,7 +205,7 @@ const quiz: QuestionGen[] = [
         { text: 'un dreptunghi cu laturi diferite', why: 'Rombul are toate laturile egale.' },
         { text: 'un trapez dreptunghic', why: 'Rombul are ambele perechi de laturi paralele.' },
       ]),
-      explain: 'Un unghi drept într-un paralelogram le face drepte pe toate, iar laturile sunt deja egale.',
+      explain: 'Dacă un paralelogram are un unghi drept, toate unghiurile lui sunt drepte. Laturile sunt deja egale.',
     }),
   },
 ];

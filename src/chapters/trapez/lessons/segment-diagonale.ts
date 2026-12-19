@@ -149,7 +149,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: b, msg: `${n(b)} e baza mică (Lm − Ls). Baza mare e Lm + Ls.` },
-          { value: (Lm + Ls) / 2, msg: 'Nu mai trebuie împărțit la 2: împărțirea e deja „în” Lm și Ls.' },
+          { value: (Lm + Ls) / 2, msg: 'Ai împărțit la 2 suma Lm + Ls. Baza mare e chiar Lm + Ls, fără împărțire.' },
           { value: 2 * (Lm + Ls), msg: 'Nu mai trebuie dublat. Adună doar cele două segmente.' },
         ],
         hints: [

@@ -206,7 +206,7 @@ const exercises: ExerciseGen[] = [
           `În total sunt ${p + q + r} părți, care fac 180°.`,
           `O parte = 180° : ${p + q + r} = ${part}°. Cel mai mare are ${r} părți.`,
         ],
-        help: { words: `Unghiurile sunt în raportul ${p} : ${q} : ${r}. Împreună au 180°.`, life: `Împarți o jumătate de pizza (180°) în ${p + q + r} părți egale. Eu iau ${p} părți, tu ${q}, el ${r}.`, steps: [`Numărul total de părți: ${p} + ${q} + ${r} = ${p + q + r}.`, `O parte = 180° : ${p + q + r} = ${part}°.`, `Cel mai mare unghi are ${r} părți.`, `${r} · ${part}° = ${big}°.`] },
+        help: { words: `Unghiurile sunt în raportul ${p} : ${q} : ${r}. Împreună au 180°.`, life: `Împarți o jumătate de pizza (180°) în ${p + q + r} părți egale. Prima primește ${p} părți, a doua ${q}, a treia ${r}.`, steps: [`Numărul total de părți: ${p} + ${q} + ${r} = ${p + q + r}.`, `O parte = 180° : ${p + q + r} = ${part}°.`, `Cel mai mare unghi are ${r} părți.`, `${r} · ${part}° = ${big}°.`] },
         explain: `<p>${calc(`${p + q + r} părți = 180°, deci o parte = ${part}°`)}${calc(`cel mai mare unghi = ${r} · ${part}° = ${big}°`)}</p>`,
       };
     },

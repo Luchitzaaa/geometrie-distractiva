@@ -225,7 +225,7 @@ export const isoDiagQuiz: QuestionGen[] = [
         answer: t.d,
         unit: 'cm',
         mistakes: [{ value: t.l, msg: 'Asta e latura neparalelă. Diagonala e egală cu cealaltă diagonală, nu cu o latură.' }],
-        explain: `<p>La trapezul isoscel diagonalele sunt egale: BD = AC = ${n(t.d)} cm. Latura neparalelă e o dată în plus.</p>`,
+        explain: `<p>La trapezul isoscel diagonalele sunt egale: BD = AC = ${n(t.d)} cm. Latura neparalelă nu e necesară aici.</p>`,
       };
     },
   },

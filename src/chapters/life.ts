@@ -6,7 +6,7 @@ const LIFE: Record<string, Record<string, string>> = {
   trapez: {
     'ce-este-trapezul': `<p>O găleată sau un abajur văzute din profil au formă de trapez: marginea de sus e paralelă cu cea de jos, iar lateralele sunt înclinate. La un acoperiș cu patru pante, unele dintre ele sunt tot trapeze.</p>`,
     'linia-mijlocie': `<p>Ai o etajeră mai lată jos decât sus, cu lateralele drepte. Dacă polița de jos are 80 cm, cea de sus 40 cm, iar a treia stă exact la jumătatea înălțimii, aceasta trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
-    'segmentul-dintre-diagonale': `<p>Pentru segmentul acesta nu avem un exemplu bun din viața de zi cu zi. E o unealtă: te antrenează să folosești de două ori linia mijlocie în triunghi și te ajută la problemele în care afli bazele din linia mijlocie și din <i>PQ</i>.</p>`,
+    'segmentul-dintre-diagonale': `<p>Un blat de masă în formă de trapez are bazele de 80 cm și 50 cm. Segmentul dintre mijloacele diagonalelor are (80 − 50) : 2 = 15 cm. Linia mijlocie are (80 + 50) : 2 = 65 cm, iar segmentul se află pe ea.</p>`,
     'aria-si-perimetrul': `<p>O pantă de acoperiș în formă de trapez are streașina (jos) de 8 m, coama (sus) de 5 m, iar distanța dintre ele, măsurată pe pantă, de 4 m. Aria este (8 + 5) · 4 : 2 = 26 m². Atâta tablă trebuie pentru pantă, fără pierderile de la tăiat.</p>`,
     'unghiurile-alaturate': `<p>O scândură sprijinită oblic între două polițe paralele: dacă face 70° cu polița de jos, atunci, de aceeași parte, face 180° − 70° = 110° cu polița de sus.</p>`,
     'isoscel-unghiurile': `<p>Fața unui acoperiș simetric cu vârful retezat: cele două margini înclinate au aceeași lungime, deci fac același unghi cu streașina. Dacă una ar fi mai abruptă, lungimile n-ar mai fi egale.</p>`,
@@ -37,7 +37,7 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   romb: {
     'ce-este-rombul': `<p>Romburile apar pe unele zmeie și pe gardurile din plasă de sârmă, unde ochiurile plasei sunt romburi. Semnul de „drum cu prioritate” e un pătrat pus pe colț, adică un romb cu unghiuri drepte.</p>`,
-    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare îl taie pe celălalt exact la mijloc. Cu bețe de 80 cm și 60 cm, o latură are 50 cm, pentru că 30² + 40² = 50², iar sfoara din jur are 4 · 50 = 200 cm.</p>`,
+    'diagonalele-rombului': `<p>Un zmeu are două bețe prinse în cruce. La zmeul în formă de romb, bețele stau perpendicular și fiecare îl taie pe celălalt exact la mijloc. Cu bețe de 80 cm și 60 cm, jumătățile lor sunt de 40 cm și 30 cm. O latură are 50 cm, pentru că 30² + 40² = 50², iar sfoara din jur are 4 · 50 = 200 cm.</p>`,
     'aria-rombului': `<p>Câtă hârtie îți trebuie pentru un zmeu în formă de romb? Jumătate din dreptunghiul care are laturile cât cele două bețe: d₁ · d₂ : 2. Pentru bețe de 80 cm și 60 cm îți trebuie 80 · 60 : 2 = 2400 cm² de hârtie.</p>`,
   },
   date: {
@@ -58,7 +58,7 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   'relatii-metrice': {
     'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos. Dacă bucățile au 2 m și 8 m, stâlpul are 4 m, pentru că 2 · 8 = 16 = 4².</p>',
-    'teorema-catetei': '<p>Teorema catetei nu apare des direct în viața de zi cu zi. E o unealtă de calcul: dacă aduni AB² = BD · BC cu AC² = DC · BC, obții AB² + AC² = BC · (BD + DC) = BC², adică teorema lui Pitagora, pe care o folosești mult mai des.</p>',
+    'teorema-catetei': '<p>Teorema catetei e mai ales o unealtă de calcul: dacă aduni AB² = BD · BC cu AC² = DC · BC, obții AB² + AC² = BC · (BD + DC) = BC², adică teorema lui Pitagora, pe care o folosești mult mai des.</p>',
     'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități, pentru că 3² + 4² = 5².</p>',
     'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează, adică prin tangenta unghiului rampei. O rampă care urcă 0,5 m în timp ce înaintează 5 m are panta 0,5 : 5 = 0,1.</p>',
     'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept. De pildă, dacă topograful vede acoperișul sub un unghi de 45° de la 20 m depărtare, clădirea are 20 · tg 45° = 20 · 1 = 20 m.</p>',
@@ -77,7 +77,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'compararea-numerelor': '<p>Care e mai lung: diagonala unei foi pătrate cu latura 3, adică √18, sau un băț de 4? Compari 18 cu 16, fără să măsori.</p>',
     'modulul': '<p>Diferența de temperatură dintre −3 grade și 5 grade este |−3 − 5| = 8 grade. Nu contează în ce ordine scazi.</p>',
     'operatii-numere-reale': '<p>Operațiile cu radicali îți trebuie mai ales când aduni lungimi ieșite din teorema lui Pitagora, de exemplu diagonalele a două pătrate.</p>',
-    'rationalizarea': '<p>Raționalizarea e o regulă de scriere și nu apare direct în viața de zi cu zi. Te ajută să compari și să aduni fracții cu radicali, pentru că numitorii devin numere naturale.</p>',
+    'rationalizarea': '<p>Raționalizarea e o regulă de scriere. Te ajută să compari și să aduni fracții cu radicali, pentru că numitorii devin numere naturale.</p>',
     'mediile': '<p>Mediile ponderate apar la note, când o lucrare contează mai mult decât alta.</p>',
     'ecuatia-x-patrat': '<p>Vrei un strat pătrat de 20 de metri pătrați. Latura rezolvă x² = 20, iar în practică păstrezi doar soluția pozitivă, pentru că o lungime nu e negativă.</p>',
     'scoaterea-factorilor': '<p>Latura unei grădini pătrate de 50 m² este √50 m. Scrisă ca 5√2 m, vezi dintr-o privire că e de 5 ori latura unei grădini de 2 m².</p>',

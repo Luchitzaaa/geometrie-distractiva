@@ -189,7 +189,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
         aiBtn.disabled = false;
       }
     });
-    controls.appendChild(h('p', { class: 'no-print' }, aiBtn, ' ', h('span', { class: 'muted' }, 'Folosește din limita zilnică de cereri AI.')));
+    controls.appendChild(h('p', { class: 'no-print' }, aiBtn, ' ', h('span', { class: 'muted' }, 'Se scade din limita zilnică de cereri AI.')));
   }
 
   const root = h('div', { class: 'fisa' }, controls, page, barem, aiBox);

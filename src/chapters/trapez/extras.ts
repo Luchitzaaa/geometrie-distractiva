@@ -97,7 +97,7 @@ export const EXTRAS: Record<string, Extra> = {
     ],
     proofWhy: [
       'Pentru triunghi știm formula ariei, deci transformăm trapezul într-un triunghi cu aceeași arie.',
-      'Obținem un triunghi mare, ADE, a cărui arie știm s-o calculăm.',
+      'Obținem un triunghi mare, ADE, a cărui arie o putem calcula.',
       'ULU: o latură și cele două unghiuri alăturate ei.',
       'Triunghiurile congruente au aceeași arie.',
       'Formula ariei triunghiului: bază ori înălțime, împărțit la 2.',

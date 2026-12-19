@@ -167,7 +167,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: P - a, msg: 'Latura de ' + a + ' cm apare de două ori în perimetru.' },
-          { value: (P - a) / 3, msg: 'Nu sunt trei laturi necunoscute egale: două sunt de ' + a + ' cm și două sunt necunoscute.' },
+          { value: (P - a) / 3, msg: 'Două laturi au ' + a + ' cm. Celelalte două sunt egale între ele, dar nu au ' + a + ' cm.' },
           { value: P / 2, msg: 'Acesta e semiperimetrul. Mai scazi latura cunoscută.' },
         ],
         hints: ['Paralelogramul are două laturi de câte ' + a + ' cm și două laturi necunoscute, egale.', `Semiperimetrul: ${P} : 2 = ${P / 2} cm = ${a} + latura necunoscută.`, `${P / 2} − ${a}.`],

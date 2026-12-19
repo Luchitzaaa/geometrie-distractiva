@@ -18,7 +18,7 @@ export const DREPTUNGHI_GLOSSARY: GlossEntry[] = [
   {
     id: 'lungime-latime',
     title: 'lungime și lățime',
-    short: 'Cele două dimensiuni ale unui dreptunghi: de obicei L este latura mai lungă, iar l cea mai scurtă.',
+    short: 'Cele două dimensiuni ale unui dreptunghi: de obicei L (litera mare) este latura mai lungă, iar l (litera mică „ele”) cea mai scurtă.',
     long: 'Un dreptunghi cu L = 8 cm și l = 6 cm are aria 8 · 6 = 48 cm².',
     alt: 'La o masă dreptunghiulară, lungimea e marginea mare, lățimea e marginea mică.',
     see: [at('dreptunghiul')],

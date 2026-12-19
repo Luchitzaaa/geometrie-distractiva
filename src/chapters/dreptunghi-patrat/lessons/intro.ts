@@ -135,7 +135,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: distinct(b, [
           { value: 4 * s - a, msg: 'Latura cunoscută apare de două ori în perimetrul dreptunghiului.' },
-          { value: s, msg: 'Latura alăturată ar fi egală cu latura pătratului doar dacă și latura cunoscută ar fi egală cu ea.' },
+          { value: s, msg: 'Ai luat latura pătratului. Dreptunghiul nu e pătrat, deci latura alăturată are altă lungime.' },
           { value: 4 * s - 2 * a, msg: 'Ai aflat cele două laturi necunoscute la un loc. Mai împarte la 2.' },
         ]),
         hints: [`Perimetrul pătratului este 4 · ${s} cm.`, `Semiperimetrul dreptunghiului este ${4 * s} : 2 = ${2 * s} cm.`, `${2 * s} − ${a} = ?`],
@@ -254,7 +254,7 @@ export const introDP: LessonDef = {
     {
       wrong: 'Un patrulater cu un unghi drept este dreptunghi.',
       why: 'Un singur unghi drept ajunge numai dacă patrulaterul este deja paralelogram.',
-      right: 'Un trapez dreptunghic are ∢A = ∢D = 90° și totuși nu e dreptunghi dacă bazele au 8 cm și 5 cm.',
+      right: 'Un patrulater cu ∢A = ∢D = 90°, AB = 8 cm și CD = 5 cm nu e dreptunghi. Laturile opuse AB și CD nu sunt egale.',
     },
     {
       wrong: 'Pătratul cu latura de 5 cm nu este dreptunghi, că are laturile egale.',

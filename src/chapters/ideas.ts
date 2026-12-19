@@ -51,7 +51,7 @@ export const IDEAS: Record<string, [string, string]> = {
   "dr-q-diag": ["Diagonalele dreptunghiului sunt egale și se taie în două părți egale.", "Oglindește dreptunghiul față de o axă de simetrie. O diagonală ajunge peste cealaltă."],
   "pat-q-diag": ["Diagonalele pătratului sunt perpendiculare, ca la romb.", "Pătratul e romb. Diagonalele rombului formează patru unghiuri drepte."],
   // Exerciții numerice (83), text corectat de utilizator. Formularea 1 = regula, formularea 2 = altă cale.
-  "par-in-paralele": ["Laturile AD și BC sunt paralele. Unghiurile A și B stau pe aceeași parte.", "Două unghiuri între paralele, de aceeași parte, fac împreună 180°."],
+  "par-in-paralele": ["Laturile AD și BC sunt paralele. Unghiurile A și B sunt între aceleași paralele. Stau de aceeași parte a laturii AB.", "Două unghiuri între paralele, de aceeași parte, fac împreună 180°."],
   "par-in-al-patrulea": ["Suma unghiurilor unui patrulater e 360°.", "Adună cele trei unghiuri date. Ce mai lipsește până la 360°?"],
   "par-in-inaltime": ["Distanța dintre două laturi paralele se măsoară perpendicular.", "Laturile alăturate ale dreptunghiului sunt perpendiculare. BC face 90° cu AB."],
   "par-unghi-b": ["Unghiurile alăturate unei laturi ale paralelogramului fac 180°.", "B și A stau pe latura AB. Completează unghiul A până la 180°."],
@@ -130,7 +130,7 @@ export const IDEAS: Record<string, [string, string]> = {
   "tan-op": ["Triunghiul OAP are unghi drept în A.", "Aplică Pitagora cu raza și tangenta."],
   "tan-unghi": ["Patrulaterul OAPB are două unghiuri drepte.", "Suma unghiurilor patrulaterului e 360°."],
   "pol-central": ["Unghiurile la centru fac 360°. Ele sunt egale.", "Împarte 360° la numărul de laturi."],
-  "pol-interior": ["Unghiul interior și unghiul la centru fac împreună 180°.", "Triunghiul AOB e isoscel. Unghiul interior are două unghiuri de la baza lui."],
+  "pol-interior": ["Unghiul interior și unghiul la centru fac împreună 180°.", "Triunghiul AOB e isoscel. Unghiul interior e cât suma unghiurilor de la baza triunghiului AOB."],
   "pol-hexagon": ["În hexagonul regulat, latura e egală cu raza.", "Hexagonul are șase laturi egale cu raza."],
   "cerc-lungime": ["Lungimea cercului e de două ori raza înmulțită cu π.", "Un diametru încape de π ori în cerc."],
   "cerc-aria-d": ["Aria cercului e raza la pătrat, înmulțită cu π.", "Mai întâi află raza din diametru."],

@@ -51,7 +51,7 @@ export const popLaturaInscris = (p: Points, x: 'A' | 'B'): Explanation => ({
   live: `Acum: P${x} ${eqCm(lenCm(p.P, p[x]))}`,
   short: 'O latură a unghiului înscris: pleacă din vârful P, aflat pe cerc, și ajunge tot pe cerc.',
   long: `P${x} ${eqCm(lenCm(p.P, p[x]))}. Lungimea ei se schimbă când muți P, dar unghiul nu, cât timp P rămâne pe același arc.`,
-  alt: 'Una dintre cele două priviri cu care te uiți spre capetele arcului.',
+  alt: 'Una dintre cele două direcții din care privești spre capetele arcului.',
 });
 
 export const popTangenta = (p: Points): Explanation => ({

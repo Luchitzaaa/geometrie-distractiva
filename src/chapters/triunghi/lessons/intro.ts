@@ -199,7 +199,7 @@ const quiz: QuestionGen[] = [
         type: 'choice',
         prompt: `<p>Un triunghi are laturile ${sides.join(' cm, ')} cm. Cum este, după laturi (alege cel mai precis nume)?</p>`,
         options: (['isoscel', 'echilateral', 'oarecare'] as const).map((k) => (k === kind ? { text: k, correct: true } : { text: k, why: k === 'isoscel' && kind === 'echilateral' ? 'E și isoscel, dar are toate trei laturile egale: numele mai precis este echilateral.' : why[k] })),
-        idea: ['Exact două laturi egale: isoscel. Trei laturi egale: echilateral. Nicio pereche de laturi egale: oarecare.', 'Pune laturile una lângă alta. Câte au aceeași lungime?'],
+        idea: ['Cel puțin două laturi egale: isoscel (cu trei egale e și echilateral). Toate trei diferite: oarecare.', 'Pune laturile una lângă alta. Câte au aceeași lungime?'],
         explain: why[kind],
       };
     },
@@ -308,7 +308,7 @@ export const introTri: LessonDef = {
     {
       wrong: 'Înălțimea cade mereu în interiorul triunghiului.',
       why: 'Dacă un unghi de la bază e obtuz, perpendiculara din vârf ajunge pe prelungirea bazei.',
-      right: 'Într-un triunghi cu ∢B = 120°, înălțimea din A cade în afara laturii BC.',
+      right: 'Într-un triunghi cu ∢B = 120°, înălțimea din A cade în afara triunghiului, pe prelungirea laturii BC.',
     },
   ],
   exercises,

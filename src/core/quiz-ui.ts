@@ -283,7 +283,7 @@ export function renderFindError(q: FindErrorQuestion, seed: number, onAnswer?: (
       } else {
         missed = true;
         feedback.classList.add('bad');
-        feedback.textContent = 'Pasul ăsta e corect. Caută mai departe.';
+        feedback.textContent = 'Pasul acesta e corect. Caută mai departe.';
         haptic('error');
         nudge(b);
       }
@@ -293,7 +293,7 @@ export function renderFindError(q: FindErrorQuestion, seed: number, onAnswer?: (
   const reasonQ: ChoiceQuestion = { type: 'choice', prompt: '<p>De ce e greșit pasul ăsta?</p>', options: q.reasons, explain: q.explain };
   reasonsBox.appendChild(
     renderChoice(reasonQ, seed, (e) =>
-      onAnswer?.({ firstTry: e.firstTry && !missed, mistake: e.firstTry && !missed ? undefined : e.mistake ?? 'N-a găsit din prima pasul greșit.' }),
+      onAnswer?.({ firstTry: e.firstTry && !missed, mistake: e.firstTry && !missed ? undefined : e.mistake ?? 'Nu ai găsit din prima pasul greșit.' }),
     ),
   );
   root.append(list, feedback, reasonsBox);

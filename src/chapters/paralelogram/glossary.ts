@@ -25,7 +25,7 @@ export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
   {
     id: 'unghiuri-opuse',
     title: 'unghiuri opuse',
-    short: 'Într-un patrulater, unghiurile din vârfurile care nu sunt capetele aceleiași laturi.',
+    short: 'Într-un patrulater, unghiurile din vârfuri care nu sunt vecine: ∢A cu ∢C și ∢B cu ∢D.',
     long: 'În ABCD, ∢A este opus lui ∢C, iar ∢B lui ∢D. La paralelogram, dacă ∢A = 70°, atunci și ∢C = 70°.',
     alt: 'Sunt colțurile aflate pe diagonală unul față de celălalt, ca stânga-jos și dreapta-sus.',
     see: [at('laturile-si-unghiurile')],
@@ -42,7 +42,7 @@ export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
     id: 'dreptunghi',
     title: 'dreptunghi',
     aliases: ['dreptunghiul'],
-    short: 'Un patrulater cu toate cele patru unghiuri drepte. Este un paralelogram special.',
+    short: 'Un paralelogram cu un unghi drept. Atunci toate cele patru unghiuri sunt drepte.',
     long: 'Un dreptunghi cu laturile de 6 cm și 4 cm are perimetrul 20 cm și aria 24 cm².',
     why: 'Două laturi perpendiculare pe aceeași dreaptă sunt paralele, deci laturile opuse ale dreptunghiului sunt paralele.',
     alt: 'Foaia de caiet, ușa, ecranul: toate au colțurile drepte.',

@@ -55,7 +55,7 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     aliases: ['sistem', 'sisteme'],
     short: 'Două ecuații care trebuie să fie adevărate în același timp. Cu necunoscutele x și y, soluția este o pereche de numere.',
     long: 'Pentru x + y = 5 și x − y = 1, perechea (3; 2) verifică amândouă ecuațiile.',
-    alt: 'Două condiții puse deodată: caut ceva care le îndeplinește pe amândouă.',
+    alt: 'Două condiții puse deodată: cauți ceva care le îndeplinește pe amândouă.',
     see: [at('sisteme-substitutie'), at('sisteme-reducere')],
   },
   {

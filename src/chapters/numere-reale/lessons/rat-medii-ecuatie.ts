@@ -55,7 +55,7 @@ export const rationalizareLesson: LessonDef = {
       { show: '2√3', text: 'Simplificăm cu 3.', why: '6 : 3 = 2, iar radicalul rămâne la numărător.' },
     ],
     [
-      { show: '5/(2√5)', text: 'Și factorul 2 e la numitor.', why: 'Radicalul de la numitor este tot ce trebuie scos.' },
+      { show: '5/(2√5)', text: 'Numitorul are și factorul 2, pe lângă √5.', why: 'Radicalul de la numitor este tot ce trebuie scos.' },
       { show: '(5·√5)/(2·√5·√5)', text: 'Amplificăm cu √5.', why: 'Doar radicalul trebuie eliminat; 2 poate rămâne.' },
       { show: '5√5/10', text: 'Numitorul devine 2 · 5.', why: '√5 · √5 = 5.' },
       { show: '√5/2', text: 'Simplificăm cu 5.', why: '5 și 10 au divizorul comun 5.' },
@@ -290,7 +290,7 @@ export const ecuatiaLesson: LessonDef = {
   margin: { statement: 'Scrii mulțimea soluțiilor: S = {−√a, √a}.', pitfalls: 'Nu uita soluția negativă.' },
   explore: {
     title: 'Care numere au pătratul a?',
-    intro: 'Mută <i>a</i>, și peste zero, și sub zero.',
+    intro: 'Mută <i>a</i> pe axă: o dată peste zero, o dată sub zero.',
     mount(host) {
       let a = 9;
       const draw = visual(host, {

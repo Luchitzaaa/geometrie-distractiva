@@ -17,7 +17,7 @@ test('găsește greșeala, probleme în pași, atelier peste lecție, barem EN, 
   const fe = page.locator('.q-find').first();
   await fe.scrollIntoViewIfNeeded();
   await fe.locator('.fe-step').nth(0).click();
-  await expect(fe.locator('.q-feedback').first()).toContainText('Pasul ăsta e corect');
+  await expect(fe.locator('.q-feedback').first()).toContainText('Pasul acesta e corect');
   await fe.locator('.fe-step').nth(1).click();
   await expect(fe.locator('.fe-step.is-wrong-step')).toHaveCount(1);
   await expect(fe.locator('.fe-reasons')).toBeVisible();

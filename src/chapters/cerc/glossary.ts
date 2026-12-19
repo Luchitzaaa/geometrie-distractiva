@@ -43,7 +43,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
   {
     id: 'arce-intre-paralele',
     title: 'arce cuprinse între coarde paralele',
-    short: 'Cele două arce rămase între două coarde paralele, de o parte și de alta. Sunt egale.',
+    short: 'Arcele cuprinse între două coarde paralele (unul în stânga, unul în dreapta) sunt egale.',
     long: 'Dacă AB ∥ CD și arcul AC are 70°, atunci și arcul BD are 70°.',
     why: 'Secanta AD face cu cele două coarde unghiuri alterne interne egale. Fiecare e jumătate din unul dintre arce.',
     alt: 'Tai o pizza cu două tăieturi paralele. Cele două margini rotunjite dintre tăieturi sunt la fel de lungi.',
@@ -74,7 +74,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     aliases: ['raport', 'în raportul', 'raportul'],
     short: 'Arată câte părți egale are fiecare bucată. Spui „în raportul a : b : c” când bucățile au a, b și c părți egale.',
     long: 'Trei arce în raportul 1 : 2 : 3 au 1, 2 și 3 părți egale, deci 6 părți în total.',
-    alt: 'O pizza tăiată în 6 felii egale. Eu iau 1 felie, tu iei 2, fratele 3. Feliile sunt în raportul 1 : 2 : 3.',
+    alt: 'O pizza tăiată în 6 felii egale. Prima persoană ia 1 felie, a doua 2, a treia 3. Feliile sunt în raportul 1 : 2 : 3.',
     see: [at('elementele-cercului')],
   },
   {

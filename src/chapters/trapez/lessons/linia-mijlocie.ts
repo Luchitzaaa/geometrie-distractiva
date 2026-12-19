@@ -419,7 +419,7 @@ export const lmQuiz: QuestionGen[] = [
         unit: 'cm',
         mistakes: [
           { value: B + b, msg: 'Ai adunat bazele, dar n-ai împărțit la 2.' },
-          { value: hh, msg: 'Înălțimea nu intră în formula liniei mijlocii. E o dată în plus, pusă ca să te încurce.' },
+          { value: hh, msg: 'Înălțimea nu intră în formula liniei mijlocii. Enunțul o dă, dar nu e necesară.' },
           { value: (B + b + hh) / 2, msg: 'Ai adunat și înălțimea. Linia mijlocie depinde doar de baze.' },
           { value: segmentDiagonale(B, b), msg: 'Ai scăzut bazele. La linia mijlocie, bazele se adună.' },
           { value: (Lm * hh), msg: 'Ai calculat Lm · h, adică aria. Întrebarea cere doar linia mijlocie.' },

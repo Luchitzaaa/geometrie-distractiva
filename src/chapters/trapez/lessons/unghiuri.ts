@@ -136,7 +136,7 @@ const exercises: ExerciseGen[] = [
           { value: C, msg: '∢B și ∢C sunt suplementare, nu egale.' },
           { value: 360 - A - C, msg: 'Din 360° mai trebuia scăzut și ∢D. Mai simplu: ∢B + ∢C = 180°.' },
         ],
-        hints: ['Care unghi stă pe aceeași latură neparalelă cu ∢B?', '∢B și ∢C sunt la capetele laturii BC.', `∢B = 180° − ${C}°. ∢A e o dată în plus.`],
+        hints: ['Care unghi stă pe aceeași latură neparalelă cu ∢B?', '∢B și ∢C sunt la capetele laturii BC.', `∢B = 180° − ${C}°. ∢A nu e necesar.`],
         help: { words: `∢B și ∢C stau pe latura BC. Ele fac împreună 180°.`, life: `O linie dreaptă traversează două șine paralele. Unghiurile de aceeași parte a ei fac împreună 180°.`, steps: [`BC e secanta bazelor AB și CD.`, `∢B + ∢C = 180°.`, `∢B = 180° − ${C}°.`, `∢B = ${180 - C}°.`] },
         explain: `<p>${calc(`∢B = 180° − ∢C = 180° − ${C}° = ${180 - C}°`)} ∢<i>A</i> nu ne-a trebuit.</p>`,
       };

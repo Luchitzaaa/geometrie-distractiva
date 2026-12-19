@@ -131,7 +131,7 @@ export const irationaleLesson: LessonDef = {
         let n = rng.int(40, 200);
         while (Number.isInteger(Math.sqrt(n))) n++;
         const lo = Math.floor(Math.sqrt(n));
-        return { ...number(`<p>${mm(`√${n}`)} este între două numere naturale consecutive. Care este cel mai mare dintre ele?</p>`, lo + 1, `<p>${lo}² = ${lo * lo} &lt; ${n} &lt; ${(lo + 1) ** 2} = ${lo + 1}², deci √${n} e între ${lo} și ${lo + 1}. Cel mai mare este ${lo + 1}.</p>`, [[lo, 'Acesta este cel mai mic dintre cele două.']]), hints: ['Caută pătratele perfecte din jurul numărului.', `${lo}² = ${lo * lo}.`, `Următorul pătrat este ${(lo + 1) ** 2}.`], help: { words: `Caută pătratele perfecte între care se află ${n}. Radicalul e între rădăcinile lor.`, life: `Un teren pătrat are aria ${n} m². Latura lui e între ${lo} și ${lo + 1} metri.`, steps: [`${lo}² = ${lo * lo} și ${lo + 1}² = ${(lo + 1) ** 2}.`, `${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, `Deci ${lo} < √${n} < ${lo + 1}.`, `Cel mai mare număr este ${lo + 1}.`] } };
+        return { ...number(`<p>${mm(`√${n}`)} este între două numere naturale consecutive. Care este cel mai mare dintre ele?</p>`, lo + 1, `<p>${lo}² = ${lo * lo} &lt; ${n} &lt; ${(lo + 1) ** 2} = ${lo + 1}², deci √${n} e între ${lo} și ${lo + 1}. Cel mai mare este ${lo + 1}.</p>`, [[lo, 'Acesta este cel mai mic dintre cele două.']]), hints: ['Caută pătratele perfecte din jurul numărului.', `${lo}² = ${lo * lo}.`, `Următorul pătrat este ${(lo + 1) ** 2}.`], help: { words: `Caută pătratele perfecte între care se află ${n}. Radicalul e între rădăcinile lor.`, life: `Un teren pătrat are aria ${n} m². Latura lui e între ${lo} și ${lo + 1} metri.`, steps: [`${lo}² = ${lo * lo} și ${lo + 1}² = ${(lo + 1) ** 2}.`, `${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, `Deci ${lo} < √${n} < ${lo + 1}.`, `Cel mai mare dintre cele două numere este ${lo + 1}.`] } };
       },
     },
     {
@@ -197,7 +197,7 @@ export const comparareLesson: LessonDef = {
           axisPoint(bd, X(sgn * Math.sqrt(a)), 70, show(a), 'lbl val em', 14);
           axisPoint(bd, X(sgn * Math.sqrt(b)), 70, show(b), 'lbl val', 34);
           const rel = a === b ? '=' : sgn * a < sgn * b ? '<' : '>';
-          info.innerHTML = `${mm(`${show(a)} ${rel} ${show(b)}`)}. Sub radical: ${a} și ${b}.${neg ? ' La numere negative, cel cu radicalul mai mare este mai mic.' : ''}`;
+          info.innerHTML = `${mm(`${show(a)} ${rel} ${show(b)}`)}. Sub radical: ${a} și ${b}.${neg ? ' La numere negative, e mai mic numărul care are sub radical valoarea mai mare.' : ''}`;
         },
       });
     },
@@ -240,7 +240,7 @@ export const comparareLesson: LessonDef = {
   },
   pitfalls: [
     { wrong: '3√2 < √5, pentru că 2 < 5', right: '3√2 = √18 > √5', why: 'Nu compari doar ce e sub radical: factorul din față contează.' },
-    { wrong: '−√3 < −√8', right: '−√8 < −√3', why: 'La negative, numărul cu valoarea mai mare fără semn este mai mic.' },
+    { wrong: '−√3 < −√8', right: '−√8 < −√3', why: 'La negative, cu cât numărul de sub radical e mai mare, cu atât numărul e mai mic.' },
   ],
   exercises: [
     {
@@ -257,7 +257,7 @@ export const comparareLesson: LessonDef = {
           y = rng.pick(SQUAREFREE);
         } while (sq(a, b) === sq(x, y));
         const big = Math.max(sq(a, b), sq(x, y));
-        return { ...expr(`<p>Care este mai mare dintre ${mm(`${a}√${b}`)} și ${mm(`${x}√${y}`)}? Scrie răspunsul sub forma unui singur radical.</p>`, `√${big}`, `√${big}`, `<p>${mm(`${a}√${b} = √${sq(a, b)}`)}, ${mm(`${x}√${y} = √${sq(x, y)}`)}.</p>`, [[`√${Math.min(sq(a, b), sq(x, y))}`, 'Acesta este cel mai mic.']], 'entire'), hints: ['Introdu factorul sub radical la fiecare.', `${a}√${b} = √${sq(a, b)}.`, `${x}√${y} = √${sq(x, y)}.`], help: { words: `Introdu factorul sub radical la fiecare număr. Apoi compară numerele de sub radical.`, life: `Compari două terenuri pătrate după arie. Latura mai mare are aria mai mare.`, steps: [`${a}√${b} = √${sq(a, b)}.`, `${x}√${y} = √${sq(x, y)}.`, `Mai mare e numărul de sub radical mai mare.`, `Răspuns: √${big}.`] } };
+        return { ...expr(`<p>Care este mai mare dintre ${mm(`${a}√${b}`)} și ${mm(`${x}√${y}`)}? Scrie răspunsul sub forma unui singur radical.</p>`, `√${big}`, `√${big}`, `<p>${mm(`${a}√${b} = √${sq(a, b)}`)}, ${mm(`${x}√${y} = √${sq(x, y)}`)}.</p>`, [[`√${Math.min(sq(a, b), sq(x, y))}`, 'Acesta este cel mai mic.']], 'entire'), hints: ['Introdu factorul sub radical la fiecare.', `${a}√${b} = √${sq(a, b)}.`, `${x}√${y} = √${sq(x, y)}.`], help: { words: `Introdu factorul sub radical la fiecare număr. Apoi compară numerele de sub radical.`, life: `Compari două terenuri pătrate după arie. Latura mai mare are aria mai mare.`, steps: [`${a}√${b} = √${sq(a, b)}.`, `${x}√${y} = √${sq(x, y)}.`, `Mai mare este numărul cu valoarea mai mare sub radical.`, `Răspuns: √${big}.`] } };
       },
     },
     {
@@ -267,7 +267,7 @@ export const comparareLesson: LessonDef = {
         const b = rng.pick(SQUAREFREE);
         const n = sq(a, b);
         const lo = Math.floor(Math.sqrt(n));
-        return { ...number(`<p>Care este cel mai mare număr întreg mai mic decât ${mm(`${a}√${b}`)}?</p>`, lo, `<p>${mm(`${a}√${b} = √${n}`)}, iar ${lo}² = ${lo * lo} &lt; ${n} &lt; ${(lo + 1) ** 2}.</p>`, [[a * Math.floor(Math.sqrt(b)), 'Nu rotunji radicalul înainte să înmulțești. Introdu factorul sub radical.'], [lo + 1, 'Acesta este deja mai mare decât numărul.']]), hints: ['Introdu factorul sub radical.', `Obții √${n}.`, 'Caută pătratele perfecte din jur.'], help: { words: `Introdu factorul sub radical. Apoi caută pătratele perfecte din jur.`, life: `Un teren pătrat cu aria ${n} m². Latura lui e între doi întregi.`, steps: [`${a}√${b} = √${n}.`, `${lo}² = ${lo * lo} și ${lo + 1}² = ${(lo + 1) ** 2}.`, `${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, `Cel mai mare întreg mai mic este ${lo}.`] } };
+        return { ...number(`<p>Care este cel mai mare număr întreg mai mic decât ${mm(`${a}√${b}`)}?</p>`, lo, `<p>${mm(`${a}√${b} = √${n}`)}, iar ${lo}² = ${lo * lo} &lt; ${n} &lt; ${(lo + 1) ** 2}.</p>`, [[a * Math.floor(Math.sqrt(b)), 'Nu rotunji radicalul înainte să înmulțești. Introdu factorul sub radical.'], [lo + 1, 'Acesta este deja mai mare decât numărul.']]), hints: ['Introdu factorul sub radical.', `Obții √${n}.`, 'Caută pătratele perfecte din jur.'], help: { words: `Introdu factorul sub radical. Apoi caută pătratele perfecte din jur.`, life: `Un teren pătrat cu aria ${n} m². Latura lui e între doi întregi.`, steps: [`${a}√${b} = √${n}.`, `${lo}² = ${lo * lo} și ${lo + 1}² = ${(lo + 1) ** 2}.`, `${lo * lo} < ${n} < ${(lo + 1) ** 2}.`, `Cel mai mare întreg mai mic decât numărul dat este ${lo}.`] } };
       },
     },
     {
@@ -281,7 +281,7 @@ export const comparareLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'cmp-q-neg', make: (rng) => { const a = rng.int(2, 20); const b = a + rng.int(1, 15); return choice('<p>Care număr este mai mare?</p>', mm(`−√${a}`), [[mm(`−√${b}`), 'La numere negative, cel cu radicalul mai mare este mai mic.'], ['sunt egale', `${a} și ${b} sunt diferite.`]], `−√${a} este mai aproape de zero.`); } },
+    { id: 'cmp-q-neg', make: (rng) => { const a = rng.int(2, 20); const b = a + rng.int(1, 15); return choice('<p>Care număr este mai mare?</p>', mm(`−√${a}`), [[mm(`−√${b}`), 'La numere negative, e mai mic numărul care are sub radical valoarea mai mare.'], ['sunt egale', `${a} și ${b} sunt diferite.`]], `−√${a} este mai aproape de zero.`); } },
     { id: 'cmp-q-intreg', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>Ce semn se pune: ${mm(`${k}`)} … ${mm(`√${k * k + 1}`)}</p>`, '&lt;', [['&gt;', `${k} = √${k * k}, iar ${k * k} < ${k * k + 1}.`], ['=', `Doar √${k * k} este egal cu ${k}.`]], `${k} = √${k * k} < √${k * k + 1}.`); } },
     { id: 'cmp-q-suma', make: (rng) => { const k = rng.int(2, 8); return choice(`<p>Care afirmație este adevărată?</p>`, mm(`√${k * k + 1} + 1 > ${k + 1}`), [[mm(`√${k * k + 1} < ${k}`), `√${k * k + 1} este mai mare decât √${k * k} = ${k}.`], [mm(`√${k * k + 1} = ${k + 1}`), `(${k + 1})² = ${(k + 1) ** 2}, nu ${k * k + 1}.`]], `√${k * k + 1} > ${k}, deci adunând 1 treci de ${k + 1}.`); } },
   ],

@@ -122,7 +122,7 @@ const exercises: ExerciseGen[] = [
         mistakes: distinct(ariaDreptunghi(L, l), [
           { value: perimetruDreptunghi(L, l), msg: 'Acesta e perimetrul. Aria e lungimea ori lățimea.' },
           { value: L + l, msg: 'Aria e un produs, nu o sumă.' },
-          { value: (L * l) / 2, msg: 'Fără împărțire la 2: aceea e aria unui triunghi, jumătate din dreptunghi.' },
+          { value: (L * l) / 2, msg: 'Aria dreptunghiului nu se împarte la 2. Împărțirea la 2 e pentru triunghi.' },
         ]),
         hints: ['Aria dreptunghiului = lungimea · lățimea.', `${L} · ${l}.`],
         help: { words: `Aria dreptunghiului = lungimea · lățimea. Aria măsoară suprafața.`, life: `Numeri plăcile de 1 cm pe 1 cm care acoperă podeaua: ${L} pe fiecare rând, în ${cuNumar(l, 'rânduri')}.`, steps: [`Lungimea e ${L} cm, lățimea ${l} cm.`, `Aria = L · l.`, `${L} · ${l} = ${L * l}.`, `Aria este ${L * l} cm².`] },
@@ -143,7 +143,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: distinct(l, [
           { value: S - L, msg: 'Aria e lungimea ori lățimea, deci lățimea = aria : lungime.' },
-          { value: (2 * S) / L, msg: 'Nu se dublează aria: la dreptunghi nu există împărțire la 2.' },
+          { value: (2 * S) / L, msg: 'Ai dublat aria. Lățimea = aria : lungimea, fără înmulțire cu 2.' },
         ]),
         hints: ['Aria = L · l.', `${S} = ${L} · l.`, `l = ${S} : ${L}.`],
         help: { words: `Aria = L · l. Cunoști aria și lungimea, cauți lățimea.`, life: `Podeaua are plăci pătrate, ${S} în total. Pe un rând sunt ${L}. Afli câte rânduri sunt.`, steps: [`Aria = L · l, deci ${S} = ${L} · l.`, `l = aria : L.`, `l = ${S} : ${L}.`, `Lățimea are ${l} cm.`] },
@@ -165,7 +165,7 @@ const exercises: ExerciseGen[] = [
         mistakes: distinct(l, [
           { value: P - L, msg: 'Lungimea apare de două ori în perimetru.' },
           { value: P - 2 * L, msg: 'Ai scăzut corect lungimile, dar rămân două lățimi. Mai împarți la 2.' },
-          { value: P / 2, msg: 'Acesta e semiperimetrul, adică L + l. Mai scazi lungimea.' },
+          { value: P / 2, msg: 'Acesta e semiperimetrul, adică L + l. Scade din el lungimea.' },
         ]),
         hints: ['P = 2 · (L + l).', `L + l = ${P} : 2 = ${P / 2}.`, `l = ${P / 2} − ${L}.`],
         help: { words: `Perimetrul = 2 · (L + l). Jumătate din perimetru e L + l.`, life: `Pui gard în jurul unui teren dreptunghiular. Jumătate din gard acoperă o lungime și o lățime.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = L + l.`, `l = ${P / 2} − ${L}.`, `Lățimea are ${l} cm.`] },

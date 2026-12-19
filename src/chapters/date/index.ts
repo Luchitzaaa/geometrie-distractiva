@@ -67,7 +67,7 @@ const feTabel: QuestionGen = {
       prompt: `<p>Iris citește tabelul ${table('kg', 'lei', [1, 2, 3], [k, 2 * k, 3 * k])} și caută prețul a 6 kg.</p>`,
       steps: [`1 kg costă ${k} lei.`, `Pentru 6 kg adună 6: ${k} + 6.`, `Răspunde: ${k + 6} lei.`],
       wrongIndex: 1,
-      reasons: reasons('Prețul crește cu același număr la fiecare kilogram: se înmulțește cu 6.', ['1 kg nu costă atât.', 'Tabelul arată exact acest preț.'], ['Nu se poate afla din tabel, pentru că lipsește prețul pentru cantitatea cerută.', 'Se poate, prețul pe kilogram e constant.']),
+      reasons: reasons('Fiecare kilogram costă la fel, deci prețul a 6 kg este de 6 ori prețul unui kilogram.', ['1 kg nu costă atât.', 'Tabelul arată exact acest preț.'], ['Nu se poate afla din tabel, pentru că lipsește prețul pentru exact cantitatea cerută în problemă.', 'Se poate, prețul pe kilogram e constant.']),
       explain: `6 · ${k} = ${6 * k} lei.`,
     };
   },
@@ -114,7 +114,7 @@ const enDist: ExamGen = {
     // triunghi isoscel: A(−x; 0), B(x; 0), C(0; y)
     const area = x * y;
     return {
-      prompt: `<p>În reperul cartezian se dau <i>A</i>(−${x}; 0), <i>B</i>(${x}; 0) și <i>C</i>(0; ${y}).</p>`,
+      prompt: `<p>Într-un sistem de axe ortogonale se dau <i>A</i>(−${x}; 0), <i>B</i>(${x}; 0) și <i>C</i>(0; ${y}).</p>`,
       figure: () => planeSketch([{ x: -x, y: 0, name: 'A' }, { x, y: 0, name: 'B' }, { x: 0, y, name: 'C' }], [[0, 1], [1, 2], [2, 0]]),
       parts: [
         { label: 'a)', task: 'Arată că triunghiul <i>ABC</i> este isoscel.', barem: [{ text: mm(`AC² = ${x}² + ${y}² = ${x * x + y * y}`), points: 1 }, { text: `${mm(`BC² = ${x * x + y * y}`)}, deci <i>AC</i> = <i>BC</i>`, points: 1 }] },

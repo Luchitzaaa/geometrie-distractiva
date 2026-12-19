@@ -132,7 +132,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
     ],
     proofWhy: [
       'Pătratul mare are aria fixă, oricum am așeza piesele în el.',
-      'Căutăm o primă arie rămasă liberă, ca s-o putem compara cu alta.',
+      'Notăm aria rămasă liberă în prima așezare, ca s-o comparăm cu alta.',
       'Mutarea nu schimbă ariile triunghiurilor.',
       'În a doua așezare, locul liber se vede ca două pătrate.',
       'Din aceeași arie scădem aceleași patru triunghiuri, deci resturile sunt egale.',

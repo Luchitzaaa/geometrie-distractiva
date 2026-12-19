@@ -133,7 +133,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: d1 * d2, msg: 'Aceasta e aria dreptunghiului în care stă rombul. Rombul e jumătate.' },
-          { value: (d1 * d2) / 4, msg: 'Împarte doar la 2.' },
+          { value: (d1 * d2) / 4, msg: 'Ai împărțit la 4, nu la 2.' },
         ],
         hints: ['Aria rombului se poate calcula din diagonale.', 'aria = d₁ · d₂ : 2.', `${d1} · ${d2} : 2.`],
         help: { words: `Aria rombului = d₁ · d₂ : 2. Diagonalele sunt perpendiculare.`, life: `Un zmeu are două bețe prinse în cruce. Hârtia lui e jumătate din dreptunghiul cu laturile cât bețele.`, steps: [`Diagonalele sunt ${d1} cm și ${d2} cm.`, `Aria = d₁ · d₂ : 2.`, `${d1} · ${d2} : 2.`, `Aria este ${num(ariaRomb(d1, d2))} cm².`] },
@@ -154,7 +154,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: S / d1, msg: 'Nu uita de împărțirea la 2 din formulă: d₂ = 2 · aria : d₁.' },
-          { value: 2 * S, msg: 'Mai împarți la diagonala cunoscută.' },
+          { value: 2 * S, msg: 'Ai aflat produsul diagonalelor. Împarte-l la diagonala cunoscută.' },
         ],
         hints: ['aria = d₁ · d₂ : 2.', `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`],
         help: { words: `Aria = d₁ · d₂ : 2. Cunoști aria și o diagonală.`, life: `Știi câtă hârtie are un zmeu și cât are un băț. Afli lungimea celuilalt băț.`, steps: [`${num(S)} = ${d1} · d₂ : 2.`, `${d1} · d₂ = 2 · ${num(S)} = ${num(2 * S)}.`, `d₂ = ${num(2 * S)} : ${d1}.`, `Cealaltă diagonală are ${d2} cm.`] },

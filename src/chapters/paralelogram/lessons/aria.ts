@@ -123,7 +123,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm²',
         mistakes: [
           { value: b * l, msg: 'Ai înmulțit cele două laturi. Aria e baza ori înălțimea, iar latura oblică nu e înălțime.' },
-          { value: (b * h) / 2, msg: 'Fără împărțire la 2: aceea e formula triunghiului.' },
+          { value: (b * h) / 2, msg: 'Aria paralelogramului nu se împarte la 2. Împărțirea la 2 e pentru triunghi.' },
         ],
         hints: ['Aria paralelogramului = baza · înălțimea dusă pe ea.', `Baza e ${b} cm. Înălțimea pe ea are ${h} cm.`, `Latura de ${l} cm nu-ți trebuie.`],
         help: { words: `Aria paralelogramului = baza · înălțimea dusă pe ea. Latura oblică nu intră în calcul.`, life: `Un covor în formă de paralelogram. Aria e cât un dreptunghi cu aceeași bază și înălțime.`, steps: [`Baza e ${b} cm, înălțimea pe ea ${h} cm.`, `Aria = baza · înălțimea.`, `${b} · ${h} = ${b * h}.`, `Aria este ${b * h} cm².`] },

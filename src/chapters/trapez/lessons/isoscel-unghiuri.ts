@@ -238,7 +238,7 @@ export const isoUnghiQuiz: QuestionGen[] = [
         { text: '∢A = ∢D și ∢B = ∢C', why: '∢A și ∢D sunt suplementare (180°). Ar fi egale doar dacă ar avea 90° fiecare.' },
         { text: 'toate patru', why: 'Atunci ar avea toate 90°, iar figura ar fi dreptunghi, nu trapez.' },
       ],
-      explain: 'Egalitatea merge „de-a lungul” fiecărei baze.',
+      explain: 'Unghiurile egale sunt cele de lângă aceeași bază: două la baza mare, două la baza mică.',
     }),
   },
 ];
@@ -283,7 +283,7 @@ export const isoUnghiuri: LessonDef = {
             ? 'Laturile neparalele sunt egale, deci ∢<i>A</i> = ∢<i>B</i> și ∢<i>C</i> = ∢<i>D</i>.'
             : Math.abs(m.angA - m.angB) < 0.5
               ? 'Ai tras colțurile până când a ieșit simetric, deci acum e chiar isoscel.'
-              : '<i>AD</i> ≠ <i>BC</i>, deci trapezul nu e isoscel. Vezi că nici ∢<i>A</i> ≠ ∢<i>B</i>.',
+              : '<i>AD</i> ≠ <i>BC</i>, deci trapezul nu e isoscel. Vezi că nici unghiurile ∢<i>A</i> și ∢<i>B</i> nu sunt egale.',
       });
       host.appendChild(fig.el);
     },
@@ -293,7 +293,7 @@ export const isoUnghiuri: LessonDef = {
   pitfalls: [
     {
       wrong: 'ABCD e trapez și ∢A = 70°, deci ∢B = 70°.',
-      why: 'Egalitatea e adevărată la trapezul isoscel. Enunțul trebuie să spună „isoscel” sau AD = BC.',
+      why: 'Egalitatea e adevărată doar la trapezul isoscel. Enunțul trebuie să spună „isoscel” sau AD = BC.',
       right: 'Dacă AD = BC, atunci ∢B = 70°. Fără această informație nu știm cât e ∢B.',
     },
     {

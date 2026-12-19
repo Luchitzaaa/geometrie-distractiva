@@ -220,7 +220,7 @@ const exercises: ExerciseGen[] = [
         unit: '°',
         mistakes: [
           { value: (180 / (p + q + s)) * s, msg: 'Tot cercul are 360°, nu 180°.' },
-          { value: part, msg: `O singură parte are ${part}°.` },
+          { value: part, msg: `${part}° e doar o parte. Cel mai mare arc are mai multe părți.` },
         ],
         help: { words: `Raportul ${p} : ${q} : ${s} arată câte părți egale are fiecare arc. O parte are aceeași măsură la toate arcele. Cerem arcul cu cele mai multe părți.`, life: `Pizza are ${p + q + s} felii egale. Un copil ia o felie, altul ${q}, altul ${s}. Cel cu cele mai multe felii are cel mai mare arc.`, steps: [`Adunăm părțile: ${p} + ${q} + ${s} = ${p + q + s}.`, `Cele ${p + q + s} părți umplu tot cercul: 360°.`, `O parte are 360° : ${p + q + s} = ${part}°.`, `Cel mai mare arc are ${s} părți.`, `${s} · ${part}° = ${s * part}°.`] },
         hints: [`Arcele au ${p}, ${q} și ${s} părți egale.`, `În total ${p + q + s} părți = 360°.`, `O parte = ${part}°; cel mai mare arc are ${s} părți.`],

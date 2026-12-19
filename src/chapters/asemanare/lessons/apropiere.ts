@@ -275,7 +275,7 @@ export const apropiereLesson: LessonDef = {
             text(pt(stickX + 8, base - stickH * k - 8), `${num(stickH)} m`, 'lbl val'),
             text(pt(stickX + (stickU * k) / 2, base + 16), `${num(stickU)} m`, 'lbl val small'),
           );
-          info.innerHTML = `Copacul : ${num(stickH)} m = ${num(big)} : ${num(stickU)}, deci copacul are <b>${num(treeH)} m</b>, aproximativ.`;
+          info.innerHTML = `Copacul : ${num(stickH)} m = ${num(big)} : ${num(stickU)}, deci copacul are aproximativ <b>${num(treeH)} m</b>.`;
         },
       });
     },
@@ -294,7 +294,7 @@ export const apropiereLesson: LessonDef = {
       'Laturile omoloage sunt proporționale.',
       'Copacul e de 6 ori mai înalt decât bățul, ca și umbra lui.',
     ],
-    answer: 'Răspuns: <span class="mono">9 m</span>, aproximativ.',
+    answer: 'Răspuns: aproximativ <span class="mono">9 m</span>.',
   },
   pitfalls: [
     {

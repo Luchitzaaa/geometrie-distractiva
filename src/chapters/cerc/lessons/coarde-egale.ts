@@ -157,7 +157,7 @@ const exercises: ExerciseGen[] = [
           { value: h, msg: `${h} cm este jumătatea coardei.` },
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
-        help: { words: `Coardele egal depărtate de centru au aceeași lungime. AB și CD sunt la câte ${d} cm de centru. Deci sunt egale, iar noi cerem lungimea lui CD.`, life: `Două tăieturi drepte într-un tort rotund. Sunt la aceeași distanță de mijloc. Deci au aceeași lungime.`, steps: [`AB și CD sunt la ${d} cm de centru. Deci au aceeași lungime.`, `Triunghi dreptunghic: ipotenuza ${r} (raza), o catetă ${d}. (CD : 2)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea lui CD e ${h} cm.`, `CD = 2 · ${h} = ${2 * h} cm.`] },
+        help: { words: `Coardele egal depărtate de centru au aceeași lungime. AB și CD sunt la câte ${d} cm de centru. Deci sunt egale, iar tu cauți lungimea lui CD.`, life: `Două tăieturi drepte într-un tort rotund. Sunt la aceeași distanță de mijloc. Deci au aceeași lungime.`, steps: [`AB și CD sunt la ${d} cm de centru. Deci au aceeași lungime.`, `Triunghi dreptunghic: ipotenuza ${r} (raza), o catetă ${d}. (CD : 2)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea lui CD e ${h} cm.`, `CD = 2 · ${h} = ${2 * h} cm.`] },
         hints: ['Ce știi despre coardele egal depărtate de centru?', `Află jumătatea coardei: (CD : 2)² = ${r}² − ${d}².`, `Jumătatea este ${h} cm.`],
         explain: `<p>${calc(`(CD : 2)² = ${r * r} − ${d * d} = ${h * h}`)}<br>${calc(`CD = ${2 * h} cm`)}<br>La fel are și {seg:AB}.</p>`,
       };

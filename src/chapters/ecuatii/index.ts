@@ -120,7 +120,7 @@ const multiPr: QuestionGen = {
       type: 'multi',
       prompt: `<p>Într-o curte sunt găini și iepuri: ${cuNumar(heads, 'capete')} și ${cuNumar(legs, 'picioare')}.</p>`,
       parts: [
-        { label: 'a)', prompt: 'Câte picioare ar fi dacă toate ar fi găini?', answer: 2 * heads, unit: '', explain: `2 · ${heads} = ${2 * heads}.`, mistakes: [{ value: 4 * heads, msg: 'O găină are două picioare.' }] },
+        { label: 'a)', prompt: 'Câte picioare ar fi dacă toate ar fi găini?', answer: 2 * heads, unit: '', explain: `2 · ${heads} = ${2 * heads}.`, mistakes: [{ value: 4 * heads, msg: 'Ai folosit 4 picioare pentru fiecare. O găină are doar 2.' }] },
         { label: 'b)', prompt: 'Câți iepuri sunt?', answer: rabbits, unit: '', explain: `(${legs} − ${2 * heads}) : 2 = ${rabbits}.`, mistakes: [chickens, legs - 2 * heads].filter((v) => v !== rabbits).map((value) => ({ value, msg: value === chickens ? 'Acesta e numărul de găini, nu de iepuri.' : 'Diferența de picioare se împarte la 2: fiecare iepure are cu 2 picioare mai mult.' })) },
         { label: 'c)', prompt: 'Câte găini sunt?', answer: chickens, unit: '', explain: `${heads} − ${rabbits} = ${chickens}.`, mistakes: [rabbits].filter((v) => v !== chickens).map((value) => ({ value, msg: 'Acesta este numărul de iepuri.' })) },
       ],

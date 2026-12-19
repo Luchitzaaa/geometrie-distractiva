@@ -76,7 +76,7 @@ const proof: ProofDef = {
         },
         {
           text: `Fiecare pătrat mic are aria ${mm(`${n} : ${k * k} = ${b}`)}, deci latura lui este ${mm(`√${b}`)}.`,
-          why: 'Aria totală se împarte egal între pătratele la fel. Latura fiecăruia vine iar din definiția radicalului.',
+          why: 'Pătratele mici sunt egale, deci aria totală se împarte egal între ele. Latura fiecăruia vine iar din definiția radicalului.',
           apply: (s, a) => s.show(['small', 'smallA', 'smallS', 'smallL'], a),
         },
         {
@@ -220,7 +220,7 @@ export const radQuiz: QuestionGen[] = [
         answer: root(a + c, b),
         form: 'simplest',
         mistakes: [
-          mistake(`√${(a * a + c * c) * b}`, 'Radicalii nu se adună punând numerele sub același radical: √(x + y) nu e √x + √y.'),
+          mistake(`√${(a * a + c * c) * b}`, 'Nu poți aduna radicalii punând numerele sub un singur radical: √(x + y) nu e √x + √y.'),
           mistake(root(a + c, 2 * b), `Când aduni radicali la fel, sub radical rămâne ${b}. Se adună doar numerele din față.`),
           mistake(root(a * c, b), 'Numerele din față se adună, nu se înmulțesc.'),
         ],
