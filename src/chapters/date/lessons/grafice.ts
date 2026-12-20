@@ -97,8 +97,6 @@ function chartProof(intro: string, xs: number[], variants: number[][], join: boo
   };
 }
 
-// ——— dependențe ———
-
 const walk: LifeScene = {
   title: 'La școală pe jos',
   intro: 'Într-un model simplificat, mergi cu aceeași viteză tot drumul: în fiecare minut parcurgi același număr de metri. Alege viteza și urmărește tabelul și graficul.',
@@ -181,8 +179,6 @@ export const dependenteLesson: LessonDef = {
   lifeScene: walk,
   links: { needs: [{ chapter: 'date', lesson: 'sistemul-de-axe', why: ': fiecare pereche e un punct.' }], next: [{ chapter: 'date', lesson: 'poligonul-frecventelor', why: ': date numărate.' }] },
 };
-
-// ——— poligonul frecvențelor ———
 
 const NOTES = [6, 7, 8, 9, 10];
 

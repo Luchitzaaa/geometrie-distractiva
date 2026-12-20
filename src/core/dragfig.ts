@@ -222,8 +222,6 @@ export function dragFig(o: DragFigOpts): DragFig {
   return api;
 }
 
-// ——— constrângeri și măsurători ———
-
 export const BOUNDS = { minX: 20, maxX: 380, minY: 30, maxY: 250 };
 
 /** Punct liber, prins de pătrățele și ținut în foaie. */
@@ -236,8 +234,6 @@ export const fmtCm = (v: number, approxIfNeeded = true): string => {
   return `${approxIfNeeded && !exact ? '≈ ' : ''}${num(v)} cm`;
 };
 export const ang = (a: Pt, v: Pt, b: Pt): number => angleDeg(a, v, b);
-
-// ——— piese de desen ———
 
 /** `shape`: cheia din text (de ex. 'seg:AB'); cu ea, segmentul se aprinde la hover și primește țintă mai groasă. */
 export function segOv(get: (p: Points) => [Pt, Pt], cls = 'ink-line', layer: keyof Layers = 'main', shape?: string): Ov {

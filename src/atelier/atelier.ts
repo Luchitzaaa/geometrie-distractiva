@@ -140,7 +140,6 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   const gridStep = () => (snapGrid ? SQUARE : null);
   const inSheet = (p: Pt): Pt => clampToSheet(p, viewW, viewH, 4 * u);
 
-  // ——— desenarea ———
   function drawGrid(): void {
     clear(gridG);
     let d = '';
@@ -287,7 +286,6 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
     render();
   };
 
-  // ——— gesturile ———
   const capture = (e: PointerEvent) => {
     try {
       svg.setPointerCapture(e.pointerId);
@@ -414,7 +412,6 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
     say(TOOLS[2].hint);
   }
 
-  // ——— bara de unelte, lipită sub foaie ———
   const toolBtns = new Map<Tool, HTMLButtonElement>();
   const setTool = (t: Tool) => {
     tool = t;
@@ -445,7 +442,6 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
   }
   toolsRow.append(undoBtn, redoBtn);
 
-  // ——— modurile: liber / provocări ———
   let current: Challenge = CHALLENGES[0];
   const taskText = h('p', { class: 'at-task' });
   taskText.textContent = current.task;
@@ -482,7 +478,6 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
 
   const bar = h('div', { class: 'at-bar', role: 'toolbar', 'aria-label': 'unelte de desen' }, toolsRow);
 
-  // ——— sub foaie: opțiuni rar folosite ———
   const gridChip = h('button', { type: 'button', class: 'chip', 'aria-pressed': 'true' }, 'Prinde de pătrățele');
   gridChip.addEventListener('click', () => {
     snapGrid = !snapGrid;
@@ -516,7 +511,6 @@ export function atelierPage(opts: { task?: string } = {}): HTMLElement {
     e.preventDefault();
   });
 
-  // ——— tastatura: N alege următorul punct, săgețile îl mută cu un pătrățel ———
   const movablePoints = () => hist.current.objs.filter((o) => isMovable(o)).map((o) => o.id);
   const announce = (id: Id) => {
     const dr = hist.current;

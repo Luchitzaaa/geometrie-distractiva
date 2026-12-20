@@ -10,8 +10,6 @@ import { squareAndAxis, gridSquare, gardenScene } from '../figures';
 
 const calc = (x: string) => ` <span class="calc">${mm(x)}</span> `;
 
-// ——— Demonstrația animată: pătratul de arie k²·b ———
-
 const VARIANTS: [number, number][] = [
   [2, 3],
   [3, 2],
@@ -97,8 +95,6 @@ const proof: ProofDef = {
   },
 };
 
-// ——— Problema rezolvată ———
-
 const ex = {
   problem: `<p>Scoate factorii de sub radical: ${mm('√72')}.</p>`,
   steps: [
@@ -115,8 +111,6 @@ const ex = {
   ],
   answer: `Răspuns: ${mm('6√2')}.`,
 };
-
-// ——— Exerciții ———
 
 const exercises: ExerciseGen[] = [
   {
@@ -188,8 +182,6 @@ const exercises: ExerciseGen[] = [
     },
   },
 ];
-
-// ——— Mini-quiz ———
 
 export const radQuiz: QuestionGen[] = [
   {

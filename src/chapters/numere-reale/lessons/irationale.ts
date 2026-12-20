@@ -162,8 +162,6 @@ export const irationaleLesson: LessonDef = {
   },
 };
 
-// ——— compararea și ordonarea ———
-
 /** a√b (negativ dacă sign < 0), ca valoare pentru desen și ca pătrat exact pentru comparare. */
 export const sq = (a: number, b: number) => a * a * b;
 

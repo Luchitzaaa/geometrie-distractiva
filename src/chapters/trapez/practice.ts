@@ -13,8 +13,6 @@ const reasons = (good: string, ...bad: [string, string][]): ChoiceOption[] => [
   ...bad.map(([text, why]) => ({ text, why })),
 ];
 
-// ——— Găsește greșeala ———
-
 const feAria: QuestionGen = {
   id: 'fe-aria',
   make(rng) {
@@ -173,8 +171,6 @@ const feDrept: QuestionGen = {
   },
 };
 
-// ——— Probleme în mai mulți pași ———
-
 const multiIso: QuestionGen = {
   id: 'multi-iso',
   make(rng) {
@@ -295,7 +291,6 @@ const multiDreptPit: QuestionGen = {
   },
 };
 
-// ——— Fără desen dat: elevul desenează în atelier ———
 // Numerele sunt alese ca desenul să încapă în atelier pe telefon (cel mult 8 cm).
 
 /** Triplete pitagoreice mici, și cele înjumătățite (1,5 · 2 · 2,5). */
@@ -348,8 +343,6 @@ const drawDrept: QuestionGen = {
     }
   },
 };
-
-// ——— Ca la Evaluarea Națională (Subiectul al III-lea: a) 2 p, b) 3 p) ———
 
 const enIso: ExamGen = {
   id: 'en-iso',
@@ -448,8 +441,6 @@ const enLmLs: ExamGen = {
     };
   },
 };
-
-// ——— Demonstrațiile scrise ca în caiet ———
 
 const SP: Record<string, SchoolProof[]> = {
   'linia-mijlocie': [

@@ -112,8 +112,6 @@ export const rationalizareLesson: LessonDef = {
   },
 };
 
-// ——— mediile ———
-
 const noteScene: LifeScene = {
   title: 'Media la un test care contează dublu',
   intro: 'Într-un model simplificat, un profesor face media a două note. Testul mare contează de două ori mai mult decât cel mic. Mută notele și vezi cum se schimbă media. Regulile reale de la școala ta pot fi altele.',
@@ -275,8 +273,6 @@ export const mediiLesson: LessonDef = {
     next: [{ chapter: 'numere-reale', lesson: 'ecuatia-x-patrat', why: ': h² = ab este o ecuație de forma x² = a.' }],
   },
 };
-
-// ——— x² = a ———
 
 export const ecuatiaLesson: LessonDef = {
   id: 'ecuatia-x-patrat',

@@ -19,8 +19,6 @@ const part = (label: string, prompt: string, answer: number, explain: string, mi
 });
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
-// ——— pătrate perfecte ———
-
 const fePatrat: QuestionGen = {
   id: 'pp-fe',
   make(rng) {
@@ -57,8 +55,6 @@ const multiPodea: QuestionGen = {
     };
   },
 };
-
-// ——— estimare ———
 
 const feEstimare: QuestionGen = {
   id: 'ir-fe',
@@ -97,8 +93,6 @@ const multiEstimare: QuestionGen = {
     };
   },
 };
-
-// ——— comparare ———
 
 const feComparare: QuestionGen = {
   id: 'cmp-fe',
@@ -144,8 +138,6 @@ const enComparare: ExamGen = {
   },
 };
 
-// ——— modul ———
-
 const feModul: QuestionGen = {
   id: 'mod-fe',
   make(rng) {
@@ -183,8 +175,6 @@ const multiTemperatura: QuestionGen = {
     };
   },
 };
-
-// ——— operații ———
 
 const feOperatii: QuestionGen = {
   id: 'op-fe',
@@ -258,8 +248,6 @@ const multiOperatii: QuestionGen = {
   },
 };
 
-// ——— raționalizare ———
-
 const feRat: QuestionGen = {
   id: 'rat-fe',
   make(rng) {
@@ -296,8 +284,6 @@ const multiRat: QuestionGen = {
     };
   },
 };
-
-// ——— medii ———
 
 const feMedie: QuestionGen = {
   id: 'med-fe',
@@ -366,8 +352,6 @@ const enMedii: ExamGen = {
     };
   },
 };
-
-// ——— ecuația x² = a ———
 
 const feEcuatie: QuestionGen = {
   id: 'ec-fe',

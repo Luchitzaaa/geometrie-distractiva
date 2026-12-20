@@ -22,8 +22,6 @@ const tableHtml = `<table class="vtable"><tr><th></th><td>30°</td><td>45°</td>
   .map((f) => `<tr><th>${f}</th>${([30, 45, 60] as const).map((a) => `<td>${value(f, a)}</td>`).join('')}</tr>`)
   .join('')}</table>`;
 
-// ——— definiții ———
-
 const ratioProof: ProofDef = {
   intro: 'Arătăm că raportul depinde doar de unghi, nu de mărimea triunghiului.',
   otherLabel: 'cu alt unghi',
@@ -145,8 +143,6 @@ export const functiiLesson: LessonDef = {
   lifeScene: ramp,
   links: { needs: [link('teorema-fundamentala', ': rapoartele nu depind de mărime.', 'asemanare')], next: [link('rezolvarea-triunghiului', ': valorile pentru 30°, 45°, 60° și calcule.')] },
 };
-
-// ——— rezolvarea triunghiului dreptunghic ———
 
 const halfProof: ProofDef = {
   intro: 'Valorile pentru 30° și 60° ies dintr-un triunghi echilateral tăiat în două.',
@@ -273,8 +269,6 @@ export const rezolvareLesson: LessonDef = {
   lifeScene: tower,
   links: { needs: [link('functii-trigonometrice', ': definițiile.')], next: [link('figuri-regulate', ': aplicații la figuri regulate.')] },
 };
-
-// ——— triunghi echilateral, pătrat, hexagon ———
 
 const hexPoints = (c: Pt, r: number) => Array.from({ length: 6 }, (_, i) => pt(c.x + r * Math.cos((i * Math.PI) / 3), c.y - r * Math.sin((i * Math.PI) / 3)));
 

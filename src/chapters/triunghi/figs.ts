@@ -46,7 +46,6 @@ export const rightAngleShape = (x: number): Pts => {
   return t <= 1 ? { A: pt(0, 0), B: pt(4, 0), C: pt(0, 4 * t) } : { A: pt(0, 0), B: pt(4 / t, 0), C: pt(0, 4) };
 };
 
-// ——— intro ———
 export const figPerimetruIso = (base: number, leg: number) =>
   sketchFig({
     pts: isoSides(base, leg),
@@ -98,7 +97,6 @@ export const figMediana = () =>
     dots: ['M'],
   });
 
-// ——— suma unghiurilor ———
 export const figAlTreilea = (a: number, b: number) =>
   sketchFig({
     pts: triFromAngles(a, b),
@@ -148,7 +146,6 @@ export const figEchiUnghi = (a: number) =>
     ],
   });
 
-// ——— isoscel ———
 export const figIsoBaza = (v: number) =>
   sketchFig({
     pts: isoApex(v),
@@ -217,7 +214,6 @@ export const figIsoBisectoare = (v: number) => {
 
 export const figIsoSimplu = () => sketchFig({ pts: isoApex(50), shape: ABC, ticks: ticksIso });
 
-// ——— dreptunghic ———
 export const figDrAscutit = (x: number) =>
   sketchFig({
     pts: rightAngleShape(x),
@@ -287,7 +283,6 @@ export const figDrQ30 = () =>
     angles: [{ v: 'B', a: 'C', b: 'A', t: '30°' }],
   });
 
-// ——— Pitagora ———
 export const figPitIso = (l: number, p: number) => {
   const h = Math.sqrt(l * l - p * p);
   return sketchFig({
@@ -312,7 +307,6 @@ export const figPitRelatie = () =>
     rights: [['B', 'A', 'C']],
   });
 
-// ——— aria ———
 export const figBazaInaltime = (b: number, h: number, note?: string, hq = false) =>
   sketchFig({
     pts: { B: pt(0, 0), C: pt(b, 0), A: pt(b * 0.35, h), D: pt(b * 0.35, 0) },

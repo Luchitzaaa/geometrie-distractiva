@@ -18,8 +18,6 @@ const triScene = (variant: number, label: string) => {
   return { P, A, D };
 };
 
-// ——— teorema înălțimii ———
-
 const heightProof: ProofDef = {
   intro: 'Înălțimea taie triunghiul în două triunghiuri mici, asemenea între ele.',
   otherLabel: 'pe alt triunghi',
@@ -134,8 +132,6 @@ export const inaltimeLesson: LessonDef = {
   links: { needs: [link('criterii-de-asemanare', ': demonstrația folosește criteriul UU.', 'asemanare')], next: [link('teorema-catetei', ': legătura dintre catetă și proiecția ei.')] },
 };
 
-// ——— teorema catetei ———
-
 const legProof: ProofDef = {
   intro: 'Triunghiul mic de lângă catetă e asemenea cu tot triunghiul.',
   otherLabel: 'pe alt triunghi',
@@ -223,8 +219,6 @@ export const catetaLesson: LessonDef = {
   ],
   links: { needs: [link('teorema-inaltimii', ': aceleași proiecții.')], next: [link('pitagora-si-reciproca', ': adunând cele două relații obții Pitagora.')] },
 };
-
-// ——— Pitagora și reciproca ———
 
 const reciprocalProof: ProofDef = {
   intro: 'Construim lângă triunghiul dat unul dreptunghic cu aceleași două laturi.',

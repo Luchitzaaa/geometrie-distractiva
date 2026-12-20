@@ -7,8 +7,6 @@ import { calc, lenCm, cmText } from '../../common';
 import { distinct } from '../../mistakes';
 import { rhomb, dragRhomb, RHOMB_START, RHOMBS } from '../kit';
 
-// ——— De ce toate cele patru laturi sunt egale ———
-
 export const INTRO_ROMB_STEPS = [
   'Luăm un paralelogram <i>ABCD</i> în care știm doar că <i>AB</i> = <i>AD</i>.',
   'Laturile opuse ale paralelogramului sunt egale, deci <i>CD</i> = <i>AB</i>.',
@@ -55,8 +53,6 @@ const proof: ProofDef = {
   },
 };
 
-// ——— Problema rezolvată ———
-
 const ex = {
   problem: '<p>Rombul <i>MNPQ</i> are perimetrul de 36 cm și ∢<i>M</i> = 60°. Află latura și celelalte unghiuri.</p>',
   figure: () => {
@@ -82,8 +78,6 @@ const ex = {
   ],
   answer: 'Răspuns: <span class="mono">latura 9 cm, ∢P = 60°, ∢N = ∢Q = 120°</span>.',
 };
-
-// ——— Exerciții și quiz ———
 
 /** Un unghi diferit de 90°, ca greșelile tipice să dea alt număr decât răspunsul. */
 const slanted = (rng: { int(a: number, b: number): number }): number => {

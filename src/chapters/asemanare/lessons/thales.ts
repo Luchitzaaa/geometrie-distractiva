@@ -11,8 +11,6 @@ import { lenCm, cmText } from '../../common';
 import { slider, visual } from '../../numere-reale/kit';
 import { calc, ratioText, paramOf, dragCut, cutStart, cutSketch, side, numQ, ex, choiceQ, link } from '../kit';
 
-// ——— segmente proporționale ———
-
 const ratioProof: ProofDef = {
   hypothesis: `segmentele AB și CD au lungimile a și b, în aceeași unitate; d este un divizor comun al lui a și b.`,
   conclusion: `AB/CD = (a : d)/(b : d), adică fracția a/b simplificată cu d.`,
@@ -151,8 +149,6 @@ export const segmenteLesson: LessonDef = {
   lifeScene: photo,
   links: { next: [link('teorema-lui-thales', ': paralele care taie segmente proporționale.')] },
 };
-
-// ——— Thales ———
 
 const T_VARIANTS = [
   [5, 2],
@@ -309,8 +305,6 @@ export const thalesLesson: LessonDef = {
   lifeScene: notebook,
   links: { needs: [link('segmente-proportionale', ': rapoarte și proporții.')], next: [link('reciproca-lui-thales', ': cum recunoști o paralelă.')] },
 };
-
-// ——— reciproca ———
 
 const reciprocalProof: ProofDef = {
   hypothesis: `ΔABC; M ∈ (AB), N ∈ (AC); AM/MB = AN/NC.`,

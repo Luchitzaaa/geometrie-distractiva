@@ -195,8 +195,6 @@ export function movePoint(dr0: Drawing, id: Id, to: Pt): Drawing {
 
 export const isMovable = (o: Obj): boolean => o.kind === 'point' && o.def.type !== 'mid';
 
-// ——— Căutarea obiectului atins ———
-
 export function nearestPoint(dr: Drawing, r: Resolved, p: Pt, tol: number): PointObj | null {
   let best: PointObj | null = null;
   let bd = tol;
@@ -269,8 +267,6 @@ export function angleValue(r: Resolved, o: AngleObj): number | null {
   if (!a || !v || !b) return null;
   return angleDeg(a, v, b);
 }
-
-// ——— Istoric (anulează / refă) ———
 
 export class History {
   private past: Drawing[] = [];

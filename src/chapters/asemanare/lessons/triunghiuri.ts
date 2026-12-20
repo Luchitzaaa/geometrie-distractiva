@@ -150,8 +150,6 @@ export const fundamentalaLesson: LessonDef = {
   links: { needs: [link('teorema-lui-thales', ': demonstrația o folosește de două ori.')], next: [link('criterii-de-asemanare', ': asemănare fără paralelă.')] },
 };
 
-// ——— criterii ———
-
 const critProof: ProofDef = {
   hypothesis: `ΔABC, ΔDEF; ∢A = ∢D, ∢B = ∢E.`,
   conclusion: `ΔDEF ∼ ΔABC (criteriul UU).`,

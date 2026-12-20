@@ -140,8 +140,6 @@ export function prepareIntro(svg: SVGSVGElement): void {
   if (!reducedMotion()) svg.classList.add('intro-wait');
 }
 
-// ——— butonul „reia” ———
-
 const replays = new WeakMap<Element, () => void>();
 
 /** Leagă de un desen funcția care îi reia animația; o folosesc butoanele „reia”. */

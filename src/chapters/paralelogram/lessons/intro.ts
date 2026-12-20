@@ -8,8 +8,6 @@ import { calc, dragParallelogram, lenCm, cmText } from '../../common';
 import { PAR_START, parFromAngle } from '../kit';
 import { figDreptunghiDistanta, figPatrulater3, figPatrulaterAB } from '../figs';
 
-// ——— De ce orice dreptunghi e paralelogram ———
-
 /** «AB» devine <i>AB</i>. */
 const it = (s: string): string => s.replace(/«([^»]+)»/g, '<i>$1</i>');
 
@@ -83,8 +81,6 @@ const proof: ProofDef = {
   },
 };
 
-// ——— Problema rezolvată ———
-
 const ex = (() => {
   const a = 70;
   const b = 180 - a;
@@ -110,8 +106,6 @@ const ex = (() => {
     answer: `Răspuns: este paralelogram, <span class="mono">∢D = ${b}°</span>.`,
   };
 })();
-
-// ——— Exerciții și quiz ———
 
 const keep = (answer: number, list: Mistake[]): Mistake[] => list.filter((m, i) => m.value !== answer && m.value > 0 && list.findIndex((x) => x.value === m.value) === i);
 

@@ -84,8 +84,6 @@ async function countAndCheck(env: Env, ip: string, day: string): Promise<'ok' | 
 
 export const isoDay = (t: number) => new Date(t).toISOString().slice(0, 10);
 
-// ——— validarea cererii ———
-
 const SLUG = /^[a-z0-9-]{1,60}$/;
 const isStr = (v: unknown, max: number): v is string => typeof v === 'string' && v.length > 0 && v.length <= max;
 
@@ -120,8 +118,6 @@ export function parseExplain(b: unknown): ExplainReq | null {
   return { tip: o.tip, enunt: o.enunt, raspunsElev: o.raspunsElev, raspunsCorect: o.raspunsCorect };
 }
 
-// ——— filtre pe ieșire ———
-
 const numberTokens = (s: string): string[] => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((t) => t.replace(',', '.'));
 
 /** Explicația scurtă: cel mult 4 propoziții și fără rezultatul final scris ca număr. */
@@ -148,8 +144,6 @@ export function checkProblem(raw: unknown, req: ProblemReq): ProblemOut | null {
   if (!o.params.every((p) => typeof p === 'number' && Number.isFinite(p))) return null;
   return { enunt: o.enunt, params: o.params as number[] };
 }
-
-// ——— apelul spre model ———
 
 const SYSTEM_PROBLEM =
   'Ești un profesor de matematică pentru clasa a VII-a, în România. Scrii în română, cu diacritice. ' +
@@ -207,8 +201,6 @@ const extractJson = (text: string): unknown => {
     return null;
   }
 };
-
-// ——— punctul de intrare ———
 
 export async function handle(req: Request, env: Env, deps: Deps = {}): Promise<Response> {
   const origin = req.headers.get('Origin');

@@ -18,7 +18,6 @@ const below = (pts: Pt[], gap = 1.7): { pts: Record<string, Pt>; hide: string[];
 /** Paralelogram oarecare (AB = 8, înălțime 4), pentru desenele fără unghi dat. */
 const basePar = () => ({ A: pt(0, 0), B: pt(8, 0), D: pt(2.5, 4), C: pt(10.5, 4) });
 
-// ——— ce este paralelogramul ———
 /** Enunțul spune AD ∥ BC: trapez cu AD și BC paralele (semnul scris sub figură), ∢A dat și ∢B cu „?”. */
 export const figPatrulaterAB = (a: number) => {
   const r = (a * Math.PI) / 180;
@@ -68,7 +67,6 @@ export const figDreptunghiDistanta = (ab: number, bc: number) =>
     ],
   });
 
-// ——— laturi și unghiuri ———
 /** Paralelogram cu ∢A dat și unghiul cerut (B sau C) cu „?”. */
 export const figParUnghi = (a: number, ask: 'B' | 'C') => {
   const p = parFromAngle(7, 4, a);
@@ -98,7 +96,6 @@ export const figParPerimetru = (a: number | string, b: number | string, opts: { 
   });
 };
 
-// ——— diagonale ———
 const parDiag = () => {
   const p = basePar();
   return { ...p, O: mid(p.A, p.C) };
@@ -123,7 +120,6 @@ export const figParDiag = (sides: SideLabel[], opts: { aob?: boolean; note?: str
   });
 };
 
-// ——— linia mijlocie în triunghi ———
 /** Triunghi ABC cu M mijlocul lui AB, N mijlocul lui AC și MN trasat. */
 export const figLiniaMijlocie = (labels: SideLabel[]) => {
   const A = pt(3, 5);
@@ -190,7 +186,6 @@ export const figMNparalel = () => {
   });
 };
 
-// ——— centrul de greutate ———
 /** Triunghi cu mediana AD și G la două treimi de A. Valorile date sau cerute se scriu pe AD, AG, GD. */
 export const figMediana = (labels: SideLabel[]) => {
   const A = pt(4, 6);
@@ -210,7 +205,6 @@ export const figMediana = (labels: SideLabel[]) => {
   });
 };
 
-// ——— aria ———
 /** Paralelogram cu baza AB, înălțimea DH (pătrățel) și, la cerere, latura oblică. */
 export const figParAria = (opts: { b?: string; h: string; hEm?: boolean; l?: string; note: string }) => {
   const dx = 2.2;

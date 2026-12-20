@@ -8,8 +8,6 @@ import { calc, lenCm } from '../../common';
 import { dragRect, RECT_START, rectPoints } from '../kit';
 import { distinct } from '../../mistakes';
 
-// ——— De ce un paralelogram cu un unghi drept le are pe toate drepte ———
-
 export const INTRO_DR_STEPS = [
   'Luăm un paralelogram <i>ABCD</i> în care știm doar că ∢<i>A</i> = 90°.',
   '∢<i>B</i> și ∢<i>A</i> sunt alăturate laturii <i>AB</i>, deci ∢<i>B</i> = 180° − 90° = 90°.',
@@ -55,8 +53,6 @@ const proof: ProofDef = {
   },
 };
 
-// ——— Problema rezolvată ———
-
 const ex = {
   problem: '<p>Paralelogramul <i>MNPQ</i> are ∢<i>M</i> = 90°, <i>MN</i> = 7 cm și <i>NP</i> = 7 cm. Ce figură este și cât are perimetrul?</p>',
   figure: () =>
@@ -78,8 +74,6 @@ const ex = {
   ],
   answer: 'Răspuns: pătrat, cu <span class="mono">P = 28 cm</span>.',
 };
-
-// ——— Exerciții și quiz ———
 
 const exercises: ExerciseGen[] = [
   {

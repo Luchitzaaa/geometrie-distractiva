@@ -226,8 +226,6 @@ export function trapFigure(opts: TrapFigureOpts): TrapFigure {
   return api;
 }
 
-// ——— Piese de desen refolosite de lecții ———
-
 /** Segment între două puncte calculate din măsurători. */
 export function segOverlay(get: (m: Measures) => [Pt, Pt], cls: string, layer: keyof OverlayLayers = 'main'): Overlay {
   let el: SVGLineElement;

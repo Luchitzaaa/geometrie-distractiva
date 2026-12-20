@@ -130,8 +130,6 @@ export const egalitatiLesson: LessonDef = {
   links: { next: [{ chapter: 'ecuatii', lesson: 'ecuatia-de-gradul-intai', why: ': aceleași operații rezolvă ecuații.' }] },
 };
 
-// ——— ax + b = 0 ———
-
 /** Soluția ecuației a·x + b = 0 (a ≠ 0), exact. */
 export const solveLinear = (a: number, b: number): string => fraction(-b, a);
 

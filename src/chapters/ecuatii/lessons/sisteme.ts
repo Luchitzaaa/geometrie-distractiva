@@ -216,8 +216,6 @@ export const reducereLesson: LessonDef = {
   },
 };
 
-// ——— probleme ———
-
 const tickets: LifeScene = {
   title: 'Bilete la spectacol',
   intro: 'Prețuri inventate: biletul de elev costă 15 lei, cel de adult 25 de lei. S-au vândut 20 de bilete. Mută numărul de bilete de elev și vezi încasările. Când se strâng exact 360 de lei?',

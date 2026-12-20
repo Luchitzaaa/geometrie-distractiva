@@ -14,8 +14,6 @@ import { explainable } from '../../core/explain';
 export { mm, num };
 export const calc = (x: string) => ` <span class="calc">${mm(x)}</span> `;
 
-// ——— întrebări ———
-
 export const expr = (prompt: string, of: string, answer: string, explain: string, mistakes: [string, string][] = [], form: ExprQuestion['form'] = 'simplest'): ExprQuestion => ({
   type: 'expr',
   prompt,
@@ -42,8 +40,6 @@ export const choice = (prompt: string, good: string, bad: [string, string][], ex
   options: [{ text: good, correct: true }, ...bad.map(([t, why]): ChoiceOption => ({ text: t, why }))],
   explain,
 });
-
-// ——— desene ———
 
 export function slider(label: string, min: number, max: number, value: number, onInput: (v: number) => void, fmt: (v: number) => string = num, step = 1): HTMLElement {
   const out = h('output', { class: 'mono' }, fmt(value));
@@ -112,8 +108,6 @@ export function square(bd: Board, x: number, y: number, side: number): void {
     long: 'Un pătrat cu latura 7 are aria 49. Dacă știi doar aria, 49, latura este radical din 49, adică 7.',
   }));
 }
-
-// ——— demonstrații scrise rând cu rând ———
 
 export interface Line {
   /** Rândul de calcul care apare pe foaie (text simplu, cu √ și ²). */

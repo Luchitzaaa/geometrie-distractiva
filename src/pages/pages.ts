@@ -189,8 +189,6 @@ export function testPage(c: Chapter, seed?: number): HTMLElement {
   );
 }
 
-// ——— Caietul de greșeli ———
-
 const BOX_LABEL = ['Cutia 1', 'Cutia 2', 'Cutia 3'];
 const BOX_NOTE = ['se repetă azi', 'revine după o zi', 'revine după trei zile'];
 

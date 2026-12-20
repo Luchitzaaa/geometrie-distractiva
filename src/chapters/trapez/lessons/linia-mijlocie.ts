@@ -18,8 +18,6 @@ import { etajera } from '../scenes/etajera';
 // Literele din formulă sunt apăsabile: B, b și Lm se aprind și pe desen.
 const LM = `${sym('Lm', 'Lm', 'linia-mijlocie-trapez')} = ${frac(`${sym('B', 'B', 'baza-mare')} + ${sym('b', 'b', 'baza-mica')}`, '2')}`;
 
-// ——— Desenul interactiv: linia mijlocie + un segment care se plimbă între baze ———
-
 function exploreMount(host: HTMLElement): void {
   let t = 0.5; // poziția segmentului plimbăreț: 0 = pe baza mică, 1 = pe baza mare
   const walker: Overlay = (() => {
@@ -183,8 +181,6 @@ function exploreMount(host: HTMLElement): void {
   host.append(fig.el, h('div', { class: 'slider-row' }, h('span', { class: 'hand' }, 'b'), range, h('span', { class: 'hand' }, 'B'), play), say);
 }
 
-// ——— Demonstrația ———
-
 const proof: LessonDef['proof'] = {
   intro: 'Folosim linia mijlocie în triunghi (clasa a VII-a): ea unește mijloacele a două laturi, e paralelă cu a treia și are jumătate din ea.',
   hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>; <i>M</i> mijlocul lui <i>AD</i>, <i>N</i> mijlocul lui <i>BC</i>.',
@@ -287,8 +283,6 @@ const proof: LessonDef['proof'] = {
   },
 };
 
-// ——— Exemplul rezolvat (numerele sunt calculate, nu scrise de mână) ———
-
 const ex = (() => {
   const B = 14;
   const Lm = 10;
@@ -318,8 +312,6 @@ const ex = (() => {
     answer: `Răspuns: <span class="mono">CD = ${n(b)} cm</span>, <span class="mono">P = ${n(P)} cm</span>.`,
   };
 })();
-
-// ——— Exerciții ———
 
 const exercises: ExerciseGen[] = [
   {
@@ -402,8 +394,6 @@ const exercises: ExerciseGen[] = [
     },
   },
 ];
-
-// ——— Mini-quiz ———
 
 export const lmQuiz: QuestionGen[] = [
   {

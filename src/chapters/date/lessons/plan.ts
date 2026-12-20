@@ -19,8 +19,6 @@ export const rootText = (d2: number): string => {
   return r === 1 ? `${k}` : `${k === 1 ? '' : k}√${r}`;
 };
 
-// ——— produsul cartezian ———
-
 function pairsScene(a: number, b: number): { scene: Scene; ids: string[][] } {
   const sc = new Scene(400, 96 + b * 40, 'tabelul perechilor');
   const cw = Math.min(70, 280 / a);
@@ -151,8 +149,6 @@ export const produsLesson: LessonDef = {
 function range(n: number): number[] {
   return Array.from({ length: n }, (_, i) => i + 1);
 }
-
-// ——— sistemul de axe ———
 
 const projections: Ov[] = [
   segOv((p) => [p.A, pt(p.A.x, p.O.y)], 'aux dashed', 'aux'),
@@ -291,8 +287,6 @@ export const axeLesson: LessonDef = {
   lifeScene: treasure,
   links: { needs: [{ chapter: 'date', lesson: 'produsul-cartezian', why: ': coordonatele sunt perechi ordonate.' }], next: [{ chapter: 'date', lesson: 'distanta-dintre-puncte', why: ': cât de departe sunt două puncte.' }] },
 };
-
-// ——— distanța ———
 
 const distOvs: Ov[] = [
   segOv((p) => [p.A, pt(p.B.x, p.A.y)], 'aux dashed', 'aux'),

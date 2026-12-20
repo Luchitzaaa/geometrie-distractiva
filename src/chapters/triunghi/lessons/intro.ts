@@ -17,8 +17,6 @@ export function classify(sides: number[], angles: number[]): { bySides: string; 
   return { bySides, byAngles };
 }
 
-// ——— De ce fiecare latură e mai mică decât suma celorlalte două ———
-
 export const INTRO_TRI_STEPS = [
   'Avem un triunghi <i>ABC</i>. Vrem să arătăm că <i>BC</i> este mai mic decât <i>AB</i> + <i>AC</i>.',
   'Din <i>B</i> în <i>C</i> poți merge drept, pe latura <i>BC</i>.',
@@ -69,8 +67,6 @@ const proof: ProofDef = {
   },
 };
 
-// ——— Problema rezolvată ———
-
 const ex = (() => {
   const [ab, ac, bc] = [5, 5, 8];
   const angA = Math.round((Math.acos((ab * ab + ac * ac - bc * bc) / (2 * ab * ac)) * 180) / Math.PI);
@@ -92,8 +88,6 @@ const ex = (() => {
     answer: `Răspuns: isoscel și obtuzunghic, <span class="mono">P = ${ab + ac + bc} cm</span>.`,
   };
 })();
-
-// ——— Exerciții și quiz ———
 
 const keep = (answer: number, list: Mistake[]): Mistake[] => list.filter((m, i) => m.value !== answer && m.value > 0 && list.findIndex((x) => x.value === m.value) === i);
 

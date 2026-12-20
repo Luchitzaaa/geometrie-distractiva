@@ -109,8 +109,6 @@ export function pivot(el: SVGElement, o: Pt): void {
   el.style.transformOrigin = `${o.x}px ${o.y}px`;
 }
 
-// ——— Numere pentru probleme ———
-
 /** Baze întregi, cu B > b, potrivite pentru clasa a VII-a. */
 export function bases(rng: Rng, opts: { minB?: number; maxB?: number; even?: boolean } = {}): { B: number; b: number } {
   const minB = opts.minB ?? 7;

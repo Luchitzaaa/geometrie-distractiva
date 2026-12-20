@@ -7,8 +7,6 @@ import { TrapScene, shapeVerts, trapWithLegs, n, calc } from '../kit';
 import { sketch } from '../sketch';
 import { perimetru } from '../formulas';
 
-// ——— De ce înălțimea are aceeași lungime oriunde ———
-
 export const INTRO_STEPS = [
   'Avem un trapez cu <i>AB</i> ∥ <i>CD</i>. Vrem să arătăm că înălțimea are aceeași lungime, de oriunde am duce-o.',
   'Din <i>D</i> ducem perpendiculara <i>DE</i> pe dreapta <i>AB</i>, iar din <i>C</i> perpendiculara <i>CF</i>.',
@@ -88,8 +86,6 @@ const schoolProofs: SchoolProof[] = [
   },
 ];
 
-// ——— Problema rezolvată (numerele sunt calculate de cod) ———
-
 const ex = (() => {
   const B = 12;
   const b = B / 2;
@@ -110,8 +106,6 @@ const ex = (() => {
     answer: `Răspuns: bazele sunt <i>AB</i> și <i>CD</i>, <span class="mono">CD = ${n(b)} cm</span>, <span class="mono">BC = ${n(BC)} cm</span>, <span class="mono">P = ${n(P)} cm</span>.`,
   };
 })();
-
-// ——— Exerciții ———
 
 /** Păstrează doar greșelile care dau un număr diferit de răspuns și între ele. */
 const distinct = (answer: number, list: Mistake[]): Mistake[] => list.filter((m, i) => m.value !== answer && list.findIndex((x) => x.value === m.value) === i);
@@ -186,8 +180,6 @@ const exercises: ExerciseGen[] = [
     },
   },
 ];
-
-// ——— Mini-quiz ———
 
 const LETTERS = ['EFGH', 'MNPQ', 'RSTU', 'KLMN'];
 
