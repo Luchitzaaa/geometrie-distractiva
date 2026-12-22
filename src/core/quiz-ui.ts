@@ -290,7 +290,7 @@ export function renderFindError(q: FindErrorQuestion, seed: number, onAnswer?: (
     });
     list.appendChild(h('li', {}, b));
   });
-  const reasonQ: ChoiceQuestion = { type: 'choice', prompt: '<p>De ce e greșit pasul ăsta?</p>', options: q.reasons, explain: q.explain };
+  const reasonQ: ChoiceQuestion = { type: 'choice', prompt: '<p>De ce e greșit pasul acesta?</p>', options: q.reasons, explain: q.explain };
   reasonsBox.appendChild(
     renderChoice(reasonQ, seed, (e) =>
       onAnswer?.({ firstTry: e.firstTry && !missed, mistake: e.firstTry && !missed ? undefined : e.mistake ?? 'Nu ai găsit din prima pasul greșit.' }),

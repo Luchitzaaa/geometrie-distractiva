@@ -117,7 +117,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
       h('button', { type: 'button', class: 'btn btn-main', onclick: () => window.print() }, 'Printează'),
     ),
     h('p', { class: 'muted' }, 'Ușoară: aplicare directă. Medie: exerciții și probleme în mai mulți pași. Grea: probleme în mai mulți pași și fără desen dat.'),
-    usedLevel(c, level) !== level ? h('p', { class: 'hand-note red' }, 'Capitolul ăsta n-are încă probleme grele: fișa le folosește pe cele medii.') : null,
+    usedLevel(c, level) !== level ? h('p', { class: 'hand-note red' }, 'Capitolul acesta nu are încă probleme grele: fișa le folosește pe cele medii.') : null,
     h('p', {}, shareLinkButton(href.fisa(c.id, n, seed, en, level), 'Copiază linkul fișei')),
   );
 
@@ -225,7 +225,7 @@ function renderAiSheet(c: Chapter, seed: number, ai: AiSheet): HTMLElement[] {
     { class: 'ai-report no-print' },
     h('p', {}, h('b', {}, `Raport: ${ai.items.length} probleme acceptate, ${ai.rejected.length} respinse.`)),
     reasons.size ? h('ul', {}, ...[...reasons].map(([why, k]) => h('li', {}, `${k} × ${why}`))) : null,
-    ai.noSolver ? h('p', { class: 'muted' }, `${ai.noSolver} tipuri de exerciții din capitol n-au solver și n-au intrat în fișă.`) : null,
+    ai.noSolver ? h('p', { class: 'muted' }, `${ai.noSolver} tipuri de exerciții din capitol nu se pot verifica automat și nu au intrat în fișă.`) : null,
     !ai.items.length ? h('p', { class: 'hand-note red' }, 'Nicio problemă nu a trecut verificarea. Folosește fișa obișnuită.') : null,
   );
   return [report, sheet, barem];
