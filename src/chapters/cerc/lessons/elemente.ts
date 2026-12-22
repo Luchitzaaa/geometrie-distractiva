@@ -183,7 +183,7 @@ const exercises: ExerciseGen[] = [
           circFig({
             on: { A: 180, B: 0 },
             segs: [['A', 'B']],
-            sides: fromR ? [{ a: 'O', b: 'B', t: `${r} cm` }, { a: 'A', b: 'B', t: '?', em: true }] : [{ a: 'A', b: 'B', t: `${2 * r} cm` }, { a: 'O', b: 'B', t: '?', em: true }],
+            sides: fromR ? [{ a: 'O', b: 'B', t: `${r} cm` }, { a: 'A', b: 'B', t: '?', em: true, at: 0.2 }] : [{ a: 'A', b: 'B', t: `${2 * r} cm`, at: 0.2 }, { a: 'O', b: 'B', t: '?', em: true }],
             dashed: [['O', 'B']],
           }),
         unit: 'cm',
