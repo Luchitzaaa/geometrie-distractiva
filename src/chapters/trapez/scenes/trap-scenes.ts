@@ -190,7 +190,7 @@ export const scenes = {
       ['tablă', `${num(arieM2(d.B, d.b, d.h))} m²`, true],
     ],
     check: (d) =>
-      `Aria: <span class="mono">(${num(d.B / 10)} + ${num(d.b / 10)}) · ${num(d.h / 10)} : 2 = ${num(arieM2(d.B, d.b, d.h))} m²</span>. Verificare de bun-simț: e mai mică decât un dreptunghi cât streașina (${num((d.B * d.h) / 100)} m²) și mai mare decât unul cât coama (${num((d.b * d.h) / 100)} m²). Meșterul comandă puțin peste, pentru resturi.`,
+      `Aria: <span class="mono">(${num(d.B / 10)} + ${num(d.b / 10)}) · ${num(d.h / 10)} : 2 = ${num(arieM2(d.B, d.b, d.h))} m²</span>. Verificare de bun-simț: e mai mică decât un dreptunghi cât streașina (${num((d.B * d.h) / 100)} m²) și mai mare decât unul cât coama (${num((d.b * d.h) / 100)} m²). Meșterul comandă puțin mai mult, ca să acopere pierderile de la tăiat.`,
     extras: ['h'],
   }),
   scara: trapScene({

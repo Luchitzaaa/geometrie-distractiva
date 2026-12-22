@@ -49,7 +49,7 @@ export const popDiagonalaAC = (m: Measures): Explanation => ({
   live: `Acum: AC = ${cmv(m.AC)}, iar BD = ${cmv(m.BD)}`,
   short: 'Segmentul care unește două vârfuri opuse, A și C.',
   long: `AC merge de la A la C și are ${cmv(m.AC)}, iar BD are ${cmv(m.BD)}. Sunt egale doar la trapezul isoscel.`,
-  alt: 'E o scurtătură prin mijlocul figurii, de la un colț la colțul din fața lui.',
+  alt: 'E o scurtătură prin interiorul figurii, de la un colț la cel opus.',
 });
 
 export const popDiagonalaBD = (m: Measures): Explanation => ({

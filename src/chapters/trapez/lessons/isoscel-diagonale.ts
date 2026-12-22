@@ -255,7 +255,7 @@ export const isoDiagonale: LessonDef = {
   formula: 'AC = BD<small>numai dacă AD = BC</small>',
   margin: {
     statement: '≡ se citește „congruent”: segmentele au aceeași lungime.',
-    explore: 'La „oarecare”, diagonalele au aproape mereu lungimi diferite.',
+    explore: 'Dacă trapezul nu e isoscel, diagonalele au mereu lungimi diferite.',
     proof: 'Aceeași idee ca la lecția 5: triunghiuri care se suprapun prin răsturnare.',
   },
   explore: {

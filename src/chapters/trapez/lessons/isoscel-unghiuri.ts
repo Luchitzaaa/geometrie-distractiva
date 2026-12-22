@@ -210,7 +210,7 @@ export const isoUnghiQuiz: QuestionGen[] = [
         { text: '∢B = 110°', why: '110° e ∢D, perechea lui ∢A de pe latura AD. Despre ∢B nu știm nimic.' },
         { text: '∢B = 20°', why: 'Nu există nicio regulă care să lege așa ∢A și ∢B.' },
       ],
-      explain: 'Fără să știi că trapezul e isoscel, ∢A și ∢B pot fi oricât.',
+      explain: 'Dacă nu știi că trapezul e isoscel, ∢B poate avea și alte valori decât 70°.',
     }),
   },
   {
@@ -234,7 +234,7 @@ export const isoUnghiQuiz: QuestionGen[] = [
       prompt: '<p>În trapezul isoscel <i>ABCD</i> cu <i>AB</i> ∥ <i>CD</i>, care unghiuri sunt egale?</p>',
       options: [
         { text: '∢A = ∢B și ∢C = ∢D', correct: true },
-        { text: '∢A = ∢C și ∢B = ∢D', why: 'Ăsta ar fi paralelogramul: unghiurile opuse egale. La trapezul isoscel, unghiurile egale sunt cele de lângă aceeași bază.' },
+        { text: '∢A = ∢C și ∢B = ∢D', why: 'Așa e la paralelogram: unghiurile opuse sunt egale. La trapezul isoscel, unghiurile egale sunt cele de lângă aceeași bază.' },
         { text: '∢A = ∢D și ∢B = ∢C', why: '∢A și ∢D sunt suplementare (180°). Ar fi egale doar dacă ar avea 90° fiecare.' },
         { text: 'toate patru', why: 'Atunci ar avea toate 90°, iar figura ar fi dreptunghi, nu trapez.' },
       ],
@@ -255,7 +255,7 @@ export const isoUnghiuri: LessonDef = {
   margin: {
     statement: 'La trapezul oarecare nu e neapărat adevărat. Verifică în desen.',
     explore: 'Apasă „oarecare” și trage de C: unghiurile de jos nu mai sunt egale.',
-    pitfalls: 'Egalitatea e de-a lungul bazei: A cu B, C cu D.',
+    pitfalls: 'Sunt egale unghiurile de lângă aceeași bază: A cu B, C cu D.',
   },
   explore: {
     title: 'Compară cu un trapez oarecare',
