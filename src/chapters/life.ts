@@ -5,7 +5,7 @@ import type { LessonDef } from '../core/types';
 const LIFE: Record<string, Record<string, string>> = {
   trapez: {
     'ce-este-trapezul': `<p>O găleată sau un abajur văzute din profil au formă de trapez: marginea de sus e paralelă cu cea de jos, iar lateralele sunt înclinate. La un acoperiș cu patru pante, unele dintre ele sunt tot trapeze.</p>`,
-    'linia-mijlocie': `<p>Ai o etajeră mai lată jos decât sus, cu lateralele drepte. Dacă polița de jos are 80 cm, cea de sus 40 cm, iar a treia stă exact la jumătatea înălțimii, aceasta trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
+    'linia-mijlocie': `<p>Ai o etajeră mai lată jos decât sus, cu lateralele înclinate, fără curburi. Dacă polița de jos are 80 cm, cea de sus 40 cm, iar a treia stă exact la jumătatea înălțimii, aceasta trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
     'segmentul-dintre-diagonale': `<p>Un blat de masă în formă de trapez are bazele de 80 cm și 50 cm. Segmentul dintre mijloacele diagonalelor are (80 − 50) : 2 = 15 cm. Linia mijlocie are (80 + 50) : 2 = 65 cm, iar segmentul se află pe ea.</p>`,
     'aria-si-perimetrul': `<p>O pantă de acoperiș în formă de trapez are streașina (jos) de 8 m, coama (sus) de 5 m, iar distanța dintre ele, măsurată pe pantă, de 4 m. Aria este (8 + 5) · 4 : 2 = 26 m². Atâta tablă trebuie pentru pantă, fără pierderile de la tăiat.</p>`,
     'unghiurile-alaturate': `<p>O scândură sprijinită oblic între două polițe paralele: dacă face 70° cu polița de jos, atunci, de aceeași parte, face 180° − 70° = 110° cu polița de sus.</p>`,
@@ -49,19 +49,19 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   asemanare: {
     'segmente-proportionale': `<p>Pe o hartă la scara 1 : 100 000, un centimetru înseamnă un kilometru. Un drum de 3,5 cm pe hartă are 3,5 km: toate distanțele sunt micșorate în același raport.</p>`,
-    'teorema-lui-thales': `<p>Cu liniile paralele și egal depărtate ale caietului poți împărți un bețișor în părți egale, fără riglă: așază-l oblic, cu capetele pe două linii aflate la cinci spații distanță, și însemnează unde taie liniile. Obții cinci părți egale.</p>`,
+    'teorema-lui-thales': `<p>Cu liniile paralele și egal depărtate ale caietului poți împărți un bețișor în părți egale, fără riglă. Așază-l oblic, cu capetele pe două linii aflate la cinci spații distanță, și însemnează unde taie liniile. Obții cinci părți egale.</p>`,
     'reciproca-lui-thales': `<p>Vrei o poliță paralelă cu podeaua între un perete și o scară sprijinită de el. Măsori de sus, pe perete și pe scară, iar rapoartele trebuie să fie egale. Dacă de la vârful scării până la podea sunt 200 cm pe perete și 300 cm pe scară, celor 80 cm de pe perete le corespund 80 · 300 : 200 = 120 cm pe scară.</p>`,
     'teorema-fundamentala': `<p>Înălțimea unui turn se poate afla din umbra lui și din umbra unui băț, măsurate în același moment. Dacă un băț de 2 m are umbra de 3 m, iar turnul are umbra de 24 m, turnul are 24 : 3 · 2 = 16 m.</p>`,
-    'aproximarea-distantelor': `<p>Un pompier vrea să afle cât de înaltă e o clădire, fără să urce pe ea. Un băț de 2 m are umbra de 0,8 m, iar clădirea are umbra de 10 m: clădirea are 10 : 0,8 · 2 = 25 m, aproximativ.</p>`,
+    'aproximarea-distantelor': `<p>Un pompier vrea să afle cât de înaltă e o clădire, fără să urce pe ea. Un băț de 2 m are umbra de 0,8 m, iar clădirea are umbra de 10 m: clădirea are aproximativ 10 : 0,8 · 2 = 25 m.</p>`,
     'raportul-ariilor': `<p>Pe un plan la scara 1 : 50, o terasă în formă de triunghi are aria de 12 cm². Lungimile reale sunt de 50 de ori mai mari, iar aria de 50² ori: 12 · 2500 = 30000 cm², adică 3 m².</p>`,
     'criterii-de-asemanare': `<p>Un plan de casă și casa au aceleași unghiuri și lungimi în același raport. La scara 1 : 50, un perete desenat de 6 cm are în realitate 6 · 50 = 300 cm.</p>`,
   },
   'relatii-metrice': {
     'teorema-inaltimii': '<p>Într-un pod de casă cu pantele în unghi drept, înălțimea stâlpului de sub vârf se calculează din cele două bucăți în care el împarte grinda de jos. Dacă bucățile au 2 m și 8 m, stâlpul are 4 m, pentru că 2 · 8 = 16 = 4².</p>',
-    'teorema-catetei': '<p>Teorema catetei e mai ales o unealtă de calcul: dacă aduni AB² = BD · BC cu AC² = DC · BC, obții AB² + AC² = BC · (BD + DC) = BC², adică teorema lui Pitagora, pe care o folosești mult mai des.</p>',
+    'teorema-catetei': '<p>Teorema catetei e mai ales o unealtă de calcul. Dacă aduni AB² = BD · BC cu AC² = DC · BC, obții AB² + AC² = BC · (BD + DC) = BC², adică teorema lui Pitagora, pe care o folosești mult mai des.</p>',
     'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități, pentru că 3² + 4² = 5².</p>',
     'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează, adică prin tangenta unghiului rampei. O rampă care urcă 0,5 m în timp ce înaintează 5 m are panta 0,5 : 5 = 0,1.</p>',
-    'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul se consideră drept. De pildă, dacă topograful vede acoperișul sub un unghi de 45° de la 20 m depărtare, clădirea are 20 · tg 45° = 20 · 1 = 20 m.</p>',
+    'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul e drept, iar unghiul se măsoară de la nivelul solului. De pildă, dacă topograful vede vârful clădirii sub un unghi de 45° de la 20 m depărtare, clădirea are 20 · tg 45° = 20 · 1 = 20 m.</p>',
     'figuri-regulate': '<p>Plăcile hexagonale și piulițele au dimensiuni care se calculează cu apotema hexagonului regulat, adică distanța de la centru la mijlocul unei laturi. O placă cu latura de 10 cm are între două laturi opuse 2 · 5√3 = 10√3 cm, cam 17,3 cm.</p>',
   },
   ecuatii: {
@@ -74,7 +74,7 @@ const LIFE: Record<string, Record<string, string>> = {
   'numere-reale': {
     'radical-din-patrat-perfect': '<p>Pui gresie într-o cameră pătrată și ai numărat 144 de plăci. Pe o latură sunt √144 = 12 plăci.</p>',
     'numere-irationale': '<p>Un calculator îți arată √2 = 1,414213562, dar și el rotunjește. Când măsori în metri, o aproximare cu două zecimale înseamnă o precizie de un centimetru.</p>',
-    'compararea-numerelor': '<p>Care e mai lung: diagonala unei foi pătrate cu latura 3, adică √18, sau un băț de 4? Compari 18 cu 16, fără să măsori.</p>',
+    'compararea-numerelor': '<p>Care e mai lung: diagonala unei foi pătrate cu latura de 3 dm, adică √18 dm, sau un băț de 4 dm? Compari 18 cu 16, fără să măsori.</p>',
     'modulul': '<p>Diferența de temperatură dintre −3 grade și 5 grade este |−3 − 5| = 8 grade. Nu contează în ce ordine scazi.</p>',
     'operatii-numere-reale': '<p>Operațiile cu radicali îți trebuie mai ales când aduni lungimi ieșite din teorema lui Pitagora, de exemplu diagonalele a două pătrate.</p>',
     'rationalizarea': '<p>Raționalizarea e o regulă de scriere. Te ajută să compari și să aduni fracții cu radicali, pentru că numitorii devin numere naturale.</p>',
@@ -87,7 +87,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'unghiul-inscris': `<p>Imaginează-ți un cerc care trece prin cei doi stâlpi ai unei porți. Din orice punct al arcului mare vezi poarta sub același unghi, iar din centrul cercului ai vedea-o sub un unghi dublu. Dacă din centru ar fi 60°, de pe arc ar fi 60° : 2 = 30°.</p>`,
     coardele: `<p>Tai o pizza cu o linie dreaptă care nu trece prin centru: tăietura e o coardă. Linia dusă din centru perpendicular pe tăietură o împarte exact în două. Într-o pizza cu raza de 15 cm, o tăietură de 24 cm trece la 9 cm de centru, pentru că 12² + 9² = 15².</p>`,
     'coarde-egale-paralele': `<p>O fereastră rotundă cu raza de 50 cm are două stinghii orizontale, la 30 cm deasupra și la 30 cm dedesubtul centrului. Fiind la aceeași distanță, au aceeași lungime: 80 cm, pentru că 40² + 30² = 50². Și bucățile de ramă dintre capetele stinghiilor, cea din stânga și cea din dreapta, au aceeași lungime.</p>`,
-    'tangenta-la-cerc': `<p>O roată care merge pe asfalt: drumul e tangent la roată, iar spița care atinge drumul stă perpendicular pe el. Tot așa, o minge de pe masă atinge masa într-un singur punct, chiar sub centrul ei.</p>`,
+    'tangenta-la-cerc': `<p>O roată care merge pe asfalt: drumul e tangent la roată, iar raza dusă în punctul de atingere e perpendiculară pe drum. Tot așa, o minge de pe masă atinge masa într-un singur punct, chiar sub centrul ei.</p>`,
     'poligoane-regulate': `<p>Celulele unui fagure de miere sunt hexagoane, iar multe piulițe au formă de hexagon. Semnul STOP e un octogon regulat. Hexagoanele regulate acoperă un plan fără goluri, pentru că în fiecare colț se întâlnesc trei: 3 · 120° = 360°.</p>`,
     'lungimea-si-aria-cercului': `<p>O roată cu raza de 30 cm înaintează la fiecare tură cu lungimea cercului, adică 2 · π · 30 ≈ 188,5 cm. Aria discului îți spune cât aluat întinzi: o pizza cu raza de 16 cm are π · 16² ≈ 804 cm², de patru ori cât una cu raza de 8 cm.</p>`,
   },
