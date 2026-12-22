@@ -58,7 +58,7 @@ const roof: LifeScene = {
         bd.layer('main').append(polygon([A, B, C], 'trap'), line(A, D, 'em-line'));
         bd.layer('marks').appendChild(s('path', { d: rightAnglePath(A, B, C, 10), class: 'mark' }));
         bd.layer('labels').append(text(pt((B.x + D.x) / 2, 218), `${p} m`, 'lbl val'), text(pt((D.x + C.x) / 2, 218), `${10 - p} m`, 'lbl val'), text(pt(D.x + 30, (A.y + D.y) / 2 + 8), approx(ht), 'lbl val em'));
-        info.innerHTML = `Stâlpul² = ${p} · ${10 - p} = ${p * (10 - p)}, deci are <b>${approx(ht)} m</b>. Cel mai înalt iese la mijloc.`;
+        info.innerHTML = `Înălțimea stâlpului la pătrat: ${p} · ${10 - p} = ${p * (10 - p)}, deci are <b>${approx(ht)} m</b>. Cel mai înalt iese la mijloc.`;
       },
     });
   },
@@ -177,7 +177,7 @@ export const catetaLesson: LessonDef = {
               { label: 'DC · BC', value: num((10 - bd) * 10) },
             ];
           },
-          check: () => 'Adună ultimele două produse: ies mereu 100, adică <i>BC</i>².',
+          check: () => 'Adună ultimele două produse: suma e mereu 100, adică <i>BC</i>².',
         }).el,
       );
     },
@@ -221,7 +221,7 @@ export const catetaLesson: LessonDef = {
 };
 
 const reciprocalProof: ProofDef = {
-  intro: 'Construim lângă triunghiul dat unul dreptunghic cu aceleași două laturi.',
+  intro: 'Construim un triunghi dreptunghic cu catetele cât AB și AC, apoi îl comparăm cu cel dat.',
   otherLabel: 'pe alt desen',
   build(variant) {
     const [c, b] = [
@@ -331,7 +331,7 @@ export const pitagoraReciprocaLesson: LessonDef = {
   ],
   exercises: [
     { id: 'rm-p-ip', make: (rng) => { const [a, b, c] = rng.pick([[9, 40, 41], [11, 60, 61], [20, 21, 29], [12, 35, 37], [5, 12, 13], [8, 15, 17]]); return ex(numQ(`<p>Catetele au ${a} cm și ${b} cm. Cât are ipotenuza?</p>`, c, `<p>${calc(`c² = ${a * a} + ${b * b} = ${c * c}, deci c = ${c} cm`)}.</p>`, [[a + b, 'Se adună pătratele, apoi se extrage radicalul.']]), 'Pitagora.', 'Adună pătratele catetelor.', 'Extrage radicalul.', { words: `Teorema lui Pitagora: c² = a² + b². Ipotenuza e latura opusă unghiului drept.`, life: `O scară sprijinită de un perete. Peretele și podeaua fac 90°.`, steps: [`c² = ${a}² + ${b}².`, `c² = ${a * a} + ${b * b} = ${c * c}.`, `c = √${c * c}.`, `Ipotenuza are ${c} cm.`] }); } },
-    { id: 'rm-p-aria', make: (rng) => { const [a, b, c] = rng.pick([[9, 40, 41], [20, 21, 29], [12, 35, 37], [5, 12, 13], [8, 15, 17], [7, 24, 25]]); return ex(numQ(`<p>Un triunghi are laturile ${a} cm, ${c} cm și ${b} cm. Arată că e dreptunghic și află aria.</p>`, (a * b) / 2, `<p>${calc(`${a}² + ${b}² = ${c}²`)}, deci catetele sunt ${a} și ${b}. Aria: ${num((a * b) / 2)} cm².</p>`, [[(a * c) / 2, 'Ipotenuza nu e catetă.'], [a * b, 'Împarte la 2.']], 'cm²'), 'Care e latura cea mai lungă?', 'Verifică reciproca lui Pitagora.', 'Aria = produsul catetelor : 2.', { words: `Latura cea mai lungă e ipotenuza. Verifici reciproca lui Pitagora, apoi calculezi aria.`, life: `Un colț de teren de 90°. Aria e jumătate din dreptunghiul catetelor.`, steps: [`${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c} = ${c}².`, `Deci triunghiul e dreptunghic, cu catetele ${a} și ${b}.`, `Aria = ${a} · ${b} : 2.`, `Aria este ${num((a * b) / 2)} cm².`] }); } },
+    { id: 'rm-p-aria', make: (rng) => { const [a, b, c] = rng.pick([[9, 40, 41], [20, 21, 29], [12, 35, 37], [5, 12, 13], [8, 15, 17], [7, 24, 25]]); return ex(numQ(`<p>Un triunghi are laturile ${a} cm, ${c} cm și ${b} cm. Arată că e dreptunghic și află aria.</p>`, (a * b) / 2, `<p>${calc(`${a}² + ${b}² = ${c}²`)}, deci catetele sunt ${a} și ${b}. Aria: ${num((a * b) / 2)} cm².</p>`, [[(a * c) / 2, 'Ipotenuza nu e catetă.'], [a * b, 'Împarte la 2.']], 'cm²'), 'Care e latura cea mai lungă?', 'Verifică reciproca lui Pitagora.', 'Aria = produsul catetelor : 2.', { words: `Latura cea mai lungă e ipotenuza. Verifici reciproca lui Pitagora, apoi calculezi aria.`, life: `Un colț de teren de 90°. Aria lui e jumătate din aria dreptunghiului cu laturile cât catetele.`, steps: [`${a}² + ${b}² = ${a * a} + ${b * b} = ${c * c} = ${c}².`, `Deci triunghiul e dreptunghic, cu catetele ${a} și ${b}.`, `Aria = ${a} · ${b} : 2.`, `Aria este ${num((a * b) / 2)} cm².`] }); } },
     { id: 'rm-p-inaltime', make: (rng) => { const k = rng.int(1, 6); return ex(numQ(`<p>Triunghiul cu laturile ${15 * k}, ${20 * k}, ${25 * k} (cm) este dreptunghic. Cât are înălțimea pe latura cea mai lungă?</p>`, 12 * k, `<p>${calc(`h = ${15 * k} · ${20 * k} : ${25 * k} = ${12 * k} cm`)}</p>`, [[(15 * k * 20 * k) / 2, 'Aceasta e aria. Scrie-o și cu ipotenuza ca bază, apoi află înălțimea.']]), 'Aria se poate scrie în două feluri.', 'AB · AC = BC · h.', 'Împarte la ipotenuză.', { words: `Aria triunghiului dreptunghic se scrie în două feluri. Egalezi cele două scrieri.`, life: `Același colț de teren, măsurat pe două laturi. Suprafața rămâne aceeași.`, steps: [`Aria = ${15 * k} · ${20 * k} : 2, cu catetele.`, `Aria = ${25 * k} · h : 2, cu ipotenuza.`, `h = ${15 * k} · ${20 * k} : ${25 * k}.`, `Înălțimea are ${12 * k} cm.`] }); } },
   ],
   quiz: [
