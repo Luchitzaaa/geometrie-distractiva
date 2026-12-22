@@ -185,7 +185,7 @@ const feApropiere: QuestionGen = {
       reasons: reasons(
         'Asemănarea păstrează raportul, nu diferența.',
         ['Triunghiurile nu sunt asemenea, pentru că au mărimi diferite.', 'Sunt: razele soarelui sunt paralele și bățul, ca și copacul, stă drept.'],
-        ['Umbrele nu se pot compara.', 'Se pot, cu același tip de măsurătoare.'],
+        ['Umbrele nu se pot compara.', 'Se pot: sunt măsurate în același moment.'],
       ),
       explain: calc(`${nm(u * k)} : ${nm(u)} = ${k}, ${nm(h)} · ${k} = ${nm(h * k)} m`),
     };
