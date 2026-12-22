@@ -32,7 +32,7 @@ export const ROMB_EXTRAS: Record<string, Extra> = {
     ],
     exampleWhy: [
       'Perimetrul este de patru ori latura.',
-      '∢P stă în colțul de peste drum față de ∢M.',
+      '∢P este opus lui ∢M, deci au aceeași măsură.',
       '∢N e la celălalt capăt al laturii MN, iar ∢Q la celălalt capăt al laturii MQ. Fiecare face cu ∢M o pereche de unghiuri suplementare.',
       'Suma unghiurilor unui patrulater este 360°.',
     ],

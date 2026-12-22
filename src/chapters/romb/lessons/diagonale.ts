@@ -177,7 +177,7 @@ const exercises: ExerciseGen[] = [
           { value: 180 - A, msg: 'Acesta e tot unghiul B. Diagonala BD îl împarte în două.' },
         ]),
         hints: [
-          'Δ AOB are un unghi drept în O.',
+          'ΔAOB are un unghi drept în O.',
           `∢BAO = ${A}° : 2 = ${A / 2}°.`,
           `∢ABO = 90° − ${A / 2}°.`,
         ],
