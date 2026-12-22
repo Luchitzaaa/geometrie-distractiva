@@ -173,7 +173,7 @@ const exercises: ExerciseGen[] = [
         unit: '°',
         mistakes: [
           { value: 180 - a - b, msg: 'Acesta e ∢C, unghiul din interior. Unghiul exterior e lângă el și împreună fac 180°.' },
-          { value: 180 - a, msg: 'Unghiul exterior din C e suma lui ∢A și ∢B, cele două unghiuri care nu stau lângă el.' },
+          { value: 180 - a, msg: 'Ai scăzut doar ∢A din 180°. Unghiul exterior din C e suma lui ∢A și ∢B, cele două unghiuri care nu stau lângă el.' },
         ],
         hints: [
           'Unghiul exterior din C și ∢C sunt suplementare.',
