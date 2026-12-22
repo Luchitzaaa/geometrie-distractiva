@@ -579,7 +579,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "date",
   "title": "Elemente de organizare a datelor",
-  "blurb": "Produsul cartezian, reperul cu axe, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.",
+  "blurb": "Produsul cartezian, sistemul de axe ortogonale, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.",
   "ready": true,
   "subject": "algebra",
   "lessons": [

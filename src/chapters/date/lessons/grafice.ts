@@ -276,7 +276,7 @@ export const poligonLesson: LessonDef = {
   },
   pitfalls: [
     { wrong: 'punctul (3; 8) pentru „nota 8 apare de 3 ori”', right: 'punctul (8; 3)', why: 'Valoarea pe orizontală, frecvența pe verticală.' },
-    { wrong: 'Notele 7, 8 și 9 apar de 2, 3 și 1 ori, deci sunt 7 + 8 + 9 = 24 de note.', right: 'Sunt 2 + 3 + 1 = 6 note.', why: 'Numărul notelor este suma frecvențelor, nu suma notelor.' },
+    { wrong: 'Nota 7 apare de 2 ori, nota 8 de 3 ori și nota 9 o dată, deci sunt 7 + 8 + 9 = 24 de note.', right: 'Sunt 2 + 3 + 1 = 6 note.', why: 'Numărul notelor este suma frecvențelor, nu suma notelor.' },
   ],
   exercises: [
     { id: 'fr-numar', make: (rng) => { const v = rng.pick(NOTES); const data = Array.from({ length: 12 }, () => rng.pick(NOTES)); data[0] = v; const f = data.filter((d) => d === v).length; return { ...number(`<p>Datele: ${data.join(', ')}. Care este frecvența valorii ${v}?</p>`, f, `<p>Valoarea ${v} apare ${f === 1 ? 'o dată' : `de ${f} ori`}.</p>`, v === f ? [] : [[v, 'Se cere de câte ori apare, nu valoarea.']]), hints: ['Caută fiecare apariție a valorii.', 'Bifează-le pe rând.', 'Numără bifele.'], help: { words: `Frecvența arată de câte ori apare o valoare în șir.`, life: `Numeri de câte ori apare o culoare într-un coș cu bile.`, steps: [`Cauți valoarea ${v} în șir.`, `Bifezi fiecare apariție.`, `Numeri bifele.`, `Frecvența este ${f}.`] } }; } },
