@@ -70,7 +70,7 @@ export const ladder: LifeScene = {
         bd.layer('aux').appendChild(line(O, M, 'aux dashed'));
         bd.layer('marks').append(s('path', { d: rightAnglePath(O, top, base, 9), class: 'mark' }), s('circle', { cx: M.x, cy: M.y, r: 4, class: 'pt' }));
         bd.layer('labels').appendChild(text(pt(M.x + 16, M.y - 8), 'M', 'lbl small'));
-        info.innerHTML = `Mijlocul scării e la <b>${num(ladderMiddle(L, foot) / 10)} m</b> de colț, oricât ai trage de picior: jumătate din scară. E mediana dusă pe ipotenuză.`;
+        info.innerHTML = `Mijlocul scării e la <b>${num(ladderMiddle(L, foot) / 10)} m</b> de colț, oricât ai trage de picior: jumătate din lungimea scării. Segmentul de la colț la mijloc e mediana dusă pe ipotenuză.`;
       },
     });
   },

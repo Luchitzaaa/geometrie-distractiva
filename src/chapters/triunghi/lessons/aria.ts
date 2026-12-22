@@ -178,7 +178,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: S / b, msg: 'Aria e baza ori înălțimea împărțit la 2. Deci înălțimea = 2 · aria : bază.' },
-          { value: 2 * S, msg: `${num(2 * S)} e baza ori înălțimea. Mai împarți la baza de ${b} cm.` },
+          { value: 2 * S, msg: `${num(2 * S)} e baza ori înălțimea. Împarte acest produs la baza de ${b} cm.` },
         ],
         hints: ['Scrie formula: aria = BC · h : 2.', `${num(S)} = ${b} · h : 2, deci ${b} · h = ${num(2 * S)}.`, `h = ${num(2 * S)} : ${b}.`],
         help: { words: `Cunoști aria și baza. Cauți înălțimea dusă pe acea bază.`, life: `Știi cât acoperă o pânză triunghiulară și cât e baza. Afli cât de înaltă e.`, steps: [`Aria · 2 = baza · înălțimea: ${num(S)} · 2 = ${num(2 * S)}.`, `${b} · h = ${num(2 * S)}.`, `h = ${num(2 * S)} : ${b}.`, `Înălțimea are ${h} cm.`] },

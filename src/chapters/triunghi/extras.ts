@@ -108,7 +108,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
     ],
     proofWhy: [
       'M este mijlocul ipotenuzei, deci știm deja că BM = MC.',
-      'Prelungirea creează un al doilea triunghi, egal cu primul.',
+      'Prelungirea creează un al doilea triunghi, congruent cu primul.',
       'Avem două laturi și unghiul dintre ele: exact cazul LUL.',
       'Unghiurile alterne interne egale arată că dreptele sunt paralele.',
       'Triunghiurile dreptunghice au catetele egale două câte două, deci au și ipotenuzele egale.',
