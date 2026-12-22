@@ -52,7 +52,7 @@ export const PARALELOGRAM_GLOSSARY: GlossEntry[] = [
     id: 'romb',
     title: 'romb',
     aliases: ['rombul'],
-    short: 'Un paralelogram cu toate cele patru laturi egale.',
+    short: 'Un paralelogram cu două laturi alăturate egale. Atunci toate cele patru laturi sunt egale.',
     long: 'Un romb cu latura de 5 cm are perimetrul 4 · 5 = 20 cm.',
     alt: 'Un pătrat din bețe prinse la colțuri, împins într-o parte: laturile rămân egale, colțurile se strâmbă.',
     see: [at('ce-este-rombul', 'romb')],

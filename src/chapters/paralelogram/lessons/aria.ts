@@ -24,7 +24,7 @@ const proof: ProofDef = {
         '<i>DH</i> ∥ <i>CH′</i> (perpendiculare pe <i>AB</i>) și <i>DC</i> ∥ <i>HH′</i>: <i>HH′CD</i> este dreptunghi. Rezultă <i>HH′</i> = <i>DC</i> = <i>AB</i> și <i>CH′</i> = <i>DH</i> = <i>h</i>.',
         'Δ<i>AHD</i> ≡ Δ<i>BH′C</i> (I.C.: <i>AD</i> = <i>BC</i>, <i>DH</i> = <i>CH′</i>, ∢<i>H</i> = ∢<i>H′</i> = 90°).',
         'Cazul <i>H</i> între <i>A</i> și <i>B</i>. 𝒜(<i>ABCD</i>) = 𝒜(<i>HBCD</i>) + 𝒜(<i>AHD</i>) și 𝒜(<i>HH′CD</i>) = 𝒜(<i>HBCD</i>) + 𝒜(<i>BH′C</i>). Cum Δ<i>AHD</i> ≡ Δ<i>BH′C</i>, 𝒜(<i>AHD</i>) = 𝒜(<i>BH′C</i>), deci 𝒜(<i>ABCD</i>) = 𝒜(<i>HH′CD</i>).',
-        'Cazul <i>H</i> în afara lui [<i>AB</i>] (∢<i>A</i> sau ∢<i>B</i> obtuz). 𝒜(<i>ABCD</i>) = 𝒜(<i>HBCD</i>) − 𝒜(<i>HAD</i>) și 𝒜(<i>HH′CD</i>) = 𝒜(<i>HBCD</i>) − 𝒜(<i>H′BC</i>), cu 𝒜(<i>HAD</i>) = 𝒜(<i>H′BC</i>) (aceeași congruență). Din nou 𝒜(<i>ABCD</i>) = 𝒜(<i>HH′CD</i>).',
+        'Celelalte cazuri. Dacă ∢<i>A</i> = 90°, <i>ABCD</i> este chiar dreptunghiul <i>HH′CD</i>. Dacă ∢<i>A</i> e obtuz, <i>H</i> e dincolo de <i>A</i> și 𝒜(<i>HBCD</i>) = 𝒜(<i>ABCD</i>) + 𝒜(<i>AHD</i>) = 𝒜(<i>HH′CD</i>) + 𝒜(<i>BH′C</i>). Dacă <i>H</i> e în <i>B</i> sau dincolo de <i>B</i>, 𝒜(<i>AH′CD</i>) = 𝒜(<i>ABCD</i>) + 𝒜(<i>BH′C</i>) = 𝒜(<i>HH′CD</i>) + 𝒜(<i>AHD</i>). Cum 𝒜(<i>AHD</i>) = 𝒜(<i>BH′C</i>), din nou 𝒜(<i>ABCD</i>) = 𝒜(<i>HH′CD</i>).',
         'Aria dreptunghiului <i>HH′CD</i> este <i>HH′</i> · <i>CH′</i> = <i>AB</i> · <i>h</i>. Deci 𝒜(<i>ABCD</i>) = <i>AB</i> · <i>h</i>. ∎',
       ],
     },

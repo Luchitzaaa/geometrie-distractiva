@@ -190,7 +190,7 @@ const exercises: ExerciseGen[] = [
             { value: (a + b + c) / 4, msg: 'Fiecare linie mijlocie e jumătate (nu un sfert) din latura paralelă cu ea.' },
           ],
           hints: ['Laturile triunghiului nou sunt cele trei linii mijlocii.', 'Fiecare linie mijlocie e jumătate din latura paralelă cu ea.', `Perimetrul = (${a} + ${b} + ${c}) : 2.`],
-          help: { words: `Când unim mijloacele laturilor, obținem trei linii mijlocii.`, life: `Ocolești micul triunghi din mijloc. Fiecare latură a lui e jumătate din una mare.`, steps: [`Fiecare linie mijlocie e jumătate din latura paralelă cu ea.`, `Perimetrul nou = (${a} + ${b} + ${c}) : 2.`, `${a + b + c} : 2.`, `Perimetrul este ${num((a + b + c) / 2)} cm.`] },
+          help: { words: `Când unim mijloacele laturilor, obținem trei linii mijlocii.`, life: `Ocolești triunghiul mic din mijloc. Fiecare latură a lui e jumătate dintr-o latură a triunghiului mare.`, steps: [`Fiecare linie mijlocie e jumătate din latura paralelă cu ea.`, `Perimetrul nou = (${a} + ${b} + ${c}) : 2.`, `${a + b + c} : 2.`, `Perimetrul este ${num((a + b + c) / 2)} cm.`] },
           explain: `<p>${calc(`${a} : 2 + ${b} : 2 + ${c} : 2 = ${num((a + b + c) / 2)} cm`)} E jumătate din perimetrul triunghiului mare.</p>`,
         };
       }
