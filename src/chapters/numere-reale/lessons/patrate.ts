@@ -15,7 +15,7 @@ const proof: ProofDef = {
       ipoteza: `n ∈ ℕ.`,
       concluzie: `√(n²) = n.`,
       pasi: [
-        `n ≥ 0 și n² = n².`,
+        `n ≥ 0, iar pătratul lui n este chiar n².`,
         `√(n²) este singurul număr x ≥ 0 cu x² = n². Cum n ≥ 0 are pătratul n², rezultă √(n²) = n. ∎`,
       ],
     },

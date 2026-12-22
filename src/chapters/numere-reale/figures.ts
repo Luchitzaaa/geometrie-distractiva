@@ -111,7 +111,7 @@ export function gridSquare(host: HTMLElement): void {
     for (let i = 1; i < k; i++) bd.layer('main').append(line(pt(x0 + i * c, y0), pt(x0 + i * c, y0 + S), 'aux dashed'), line(pt(x0, y0 + i * c), pt(x0 + S, y0 + i * c), 'aux dashed'));
     const small = polygon([pt(x0, y0 + S - c), pt(x0 + c, y0 + S - c), pt(x0 + c, y0 + S), pt(x0, y0 + S)], 'fill-piece em hit-piece');
     bd.layer('fill').appendChild(small);
-    explainable(small, 'un pătrat mic', () => ({ title: 'un pătrat mic', live: `aria = ${b}, latura = √${b}`, short: `Sunt ${k} · ${k} = ${k * k} pătrate la fel. Fiecare are aria ${b}.` }), 'b');
+    explainable(small, 'un pătrat mic', () => ({ title: 'un pătrat mic', live: `aria = ${b}, latura = √${b}`, short: `Pătratele mici sunt egale. Numărul lor e ${k} · ${k} = ${k * k}. Fiecare are aria ${b}.` }), 'b');
     const sideSmall = line(pt(x0, y0 + S + 12), pt(x0 + c, y0 + S + 12), 'em-line');
     sideSmall.setAttribute('data-sym', 'b');
     const sideBig = line(pt(x0 - 16, y0), pt(x0 - 16, y0 + S), 'ink-line');

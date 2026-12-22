@@ -97,13 +97,13 @@ export const rationalizareLesson: LessonDef = {
       return {
         ...expr(`<p>Raționalizează numitorul și scrie cât mai simplu: ${mm(src)}.</p>`, src, ans, `<p>${mm(`${src} = ${a}√${b}/${c * b} = ${ans}`)}</p>`, [[`${a}/${c * b}`, `Ai pierdut radicalul: amplifici și numărătorul cu √${b}.`], [`${a}√${b}/${c}`, `√${b} · √${b} = ${b} trebuie să apară la numitor.`]]),
         hints: [`Amplifică fracția cu √${b}.`, `La numitor obții ${c === 1 ? '' : `${c} · `}${b}.`, 'Simplifică numerele din afara radicalului.'],
-        help: { words: `Numitorul nu trebuie să aibă radical. Amplifici fracția cu √${b}.`, life: `Ca la fracții: înmulțești sus și jos cu același număr. Valoarea nu se schimbă.`, steps: [`Amplifici cu √${b}: ${src} = ${a}√${b} / ${c === 1 ? '' : `${c} · `}${b}.`, `√${b} · √${b} = ${b}, deci radicalul dispare jos.`, `Simplifici numerele din afara radicalului.`, `Răspuns: ${ans}.`] },
+        help: { words: `Numitorul nu trebuie să aibă radical. Amplifici fracția cu √${b}.`, life: `Ca la fracții: înmulțești sus și jos cu același număr. Valoarea nu se schimbă.`, steps: [`Amplifici cu √${b}: ${src} = ${a}√${b} / ${c === 1 ? b : `(${c} · ${b})`}.`, `√${b} · √${b} = ${b}, deci radicalul dispare jos.`, `Simplifici numerele din afara radicalului.`, `Răspuns: ${ans}.`] },
       };
     },
   })),
   quiz: [
     { id: 'rat-q1', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`1/√${b}`)}.</p>`, `1/√${b}`, `√${b}/${b}`, `<p>Amplifici cu √${b} și obții √${b}/${b}.</p>`, [[`1/${b}`, 'Numărătorul se înmulțește și el.']]); } },
-    { id: 'rat-q2', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`${b}/√${b}`)}.</p>`, `${b}/√${b}`, `√${b}`, `<p>${mm(`${b}√${b}/${b} = √${b}`)}</p>`, [['1', 'Radicalul nu se simplifică cu numărul din fața fracției.']]); } },
+    { id: 'rat-q2', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`${b}/√${b}`)}.</p>`, `${b}/√${b}`, `√${b}`, `<p>${mm(`${b}√${b}/${b} = √${b}`)}</p>`, [['1', 'Radicalul de la numitor nu se simplifică direct cu numărul de la numărător.']]); } },
     { id: 'rat-q3', make: (rng) => { const b = rng.pick([2, 5, 7]); return choice(`<p>Cu ce amplifici fracția ${mm(`4/(3√${b})`)}?</p>`, mm(`√${b}`), [[mm('3'), 'Factorul 3 nu e radical și poate rămâne.'], [mm(`${b}`), `Înmulțit cu ${b}, radicalul rămâne la numitor.`]], `√${b} · √${b} = ${b}, număr natural.`); } },
   ],
   links: {
@@ -286,7 +286,7 @@ export const ecuatiaLesson: LessonDef = {
   margin: { statement: 'Scrii mulțimea soluțiilor: S = {−√a, √a}.', pitfalls: 'Nu uita soluția negativă.' },
   explore: {
     title: 'Care numere au pătratul a?',
-    intro: 'Mută <i>a</i> pe axă: o dată peste zero, o dată sub zero.',
+    intro: 'Alege pentru <i>a</i> întâi o valoare pozitivă, apoi una negativă, și urmărește soluțiile.',
     mount(host) {
       let a = 9;
       const draw = visual(host, {
@@ -318,7 +318,7 @@ export const ecuatiaLesson: LessonDef = {
       { show: 'x = 5 sau x = −5', text: 'Două numere au modulul 5.', why: 'Pe axă, două puncte sunt la distanța 5 de zero.' },
     ],
     [
-      { show: 'x² = 7', text: 'Chiar dacă 7 nu e pătrat perfect.', why: 'Regula e aceeași pentru orice a pozitiv.' },
+      { show: 'x² = 7', text: 'Rezolvăm la fel, chiar dacă 7 nu e pătrat perfect.', why: 'Regula e aceeași pentru orice a pozitiv.' },
       { show: '|x| = √7', text: 'Modulul soluției este √7.', why: '√7 este singurul număr pozitiv cu pătratul 7.' },
       { show: 'x = ±√7', text: 'Soluțiile sunt opuse.', why: 'Au aceeași distanță față de zero.' },
     ],

@@ -34,13 +34,13 @@ export const modulLesson: LessonDef = {
           const X = axis(bd, -8, 8, 60, { every: 2 });
           if (x !== 0) bd.layer('main').appendChild(line(pt(X(0), 60), pt(X(x), 60), 'em-line'));
           axisPoint(bd, X(x), 60, `x = ${x}`);
-          bd.layer('labels').appendChild(text(pt((X(0) + X(x)) / 2, 102), `distanța ${Math.abs(x)}`, 'lbl val small'));
+          bd.layer('labels').appendChild(text(pt((X(0) + X(x)) / 2, 98), `distanța ${Math.abs(x)}`, 'lbl val small'));
           info.innerHTML = x >= 0 ? `${mm(`|${x}| = ${x}`)}: numărul nu e negativ, modulul este chiar el.` : `${mm(`|−${-x}| = ${-x}`)}: numărul e negativ, modulul este opusul lui.`;
         },
       });
     },
   },
-  proof: withMeta(linesProof('De ce modulul unei diferențe se scrie cu numărul mare în față.', [
+  proof: withMeta(linesProof('Arătăm de ce modulul unei diferențe se scrie cu numărul mare în față.', [
     [
       { show: '|√2 − 3|', text: 'Vrem să scriem fără bare |√2 − 3|.', why: 'Trebuie să știm semnul expresiei dintre bare.' },
       { show: '√2 < √9 = 3', text: 'Comparăm cele două numere, √2 și 3.', why: 'Introducem 3 sub radical: 3 = √9.' },
@@ -103,7 +103,7 @@ export const modulLesson: LessonDef = {
         const b = rng.int(5, 20);
         const c = rng.int(1, 9);
         const v = a + b - c;
-        return { ...number(`<p>Calculează ${mm(`|−${a}| + |${b}| − |−${c}|`)}.</p>`, v, `<p>${a} + ${b} − ${c} = ${v}.</p>`, [[-a + b + c, 'Fiecare modul este pozitiv: |−x| = x.'], [a + b + c, 'Ultimul modul se scade.']]), hints: ['Scoate fiecare modul separat.', `|−${a}| = ${a}.`, 'Apoi fă operațiile în ordine.'], help: { words: `Modulul unui număr e distanța lui de la zero. E mereu pozitiv.`, life: `Distanțele nu pot fi negative. Le aduni sau le scazi după semnul dintre ele.`, steps: [`|−${a}| = ${a}, |${b}| = ${b}, |−${c}| = ${c}.`, `Expresia devine ${a} + ${b} − ${c}.`, `${a + b} − ${c}.`, `Rezultatul este ${v}.`] } };
+        return { ...number(`<p>Calculează ${mm(`|−${a}| + |${b}| − |−${c}|`)}.</p>`, v, `<p>${a} + ${b} − ${c} = ${v}.</p>`, [[-a + b + c, 'Fiecare modul este pozitiv: |−x| = x.'], [a + b + c, 'Ultimul modul se scade.']]), hints: ['Scoate fiecare modul separat.', `|−${a}| = ${a}.`, 'Apoi fă operațiile în ordine.'], help: { words: `Modulul unui număr e distanța lui până la zero. Nu e niciodată negativ.`, life: `Distanțele nu pot fi negative. Le aduni sau le scazi după semnul dintre ele.`, steps: [`|−${a}| = ${a}, |${b}| = ${b}, |−${c}| = ${c}.`, `Expresia devine ${a} + ${b} − ${c}.`, `${a + b} − ${c}.`, `Rezultatul este ${v}.`] } };
       },
     },
   ],
@@ -125,7 +125,7 @@ export const operatiiLesson: LessonDef = {
   kind: 'full',
   scope: 'a ≥ 0, b ≥ 0',
   statement: `<p>Radicalii se adună doar dacă au <b>același număr sub radical</b>: aduni numerele din față. Aceștia sunt ${g('radicali-asemenea', 'radicali asemenea')}.</p>
-    <p>La înmulțire și împărțire: ${mm('√a·√b = √(a·b)')}, iar ${mm('√a : √b = √(a : b)')} (cu <i>b</i> &gt; 0).</p>
+    <p>La înmulțire și împărțire: ${mm('√a·√b = √(a·b)')}, iar ${mm('√a : √b = √(a : b)')} (cu <i>a</i> ≥ 0 și <i>b</i> &gt; 0).</p>
     <p>${g('putere-negativa', 'Puterea cu exponent negativ')}: ${mm('a^−1 = 1/a')} și ${mm('a^−2 = 1/a²')}, pentru <i>a</i> ≠ 0.</p>`,
   formula: `${mm('m√a + n√a = (m + n)√a')}<br>${mm('√a·√b = √(a·b)')}`,
   margin: { statement: 'Înainte să aduni, scoate factorii: √12 și √27 devin radicali asemenea.', pitfalls: '√a + √b nu este √(a + b).' },
@@ -227,7 +227,7 @@ export const operatiiLesson: LessonDef = {
         const a = rng.int(2, 5);
         const e = rng.int(1, a > 3 ? 2 : 3);
         const d = a ** e;
-        return { ...expr(`<p>Scrie ca fracție ${mm(`${a}^−${e}`)}.</p>`, `${a}^-${e}`, `1/${d}`, `<p>${mm(`${a}^−${e} = 1/${d}`)}</p>`, [[`-${d}`, 'Exponentul negativ nu schimbă semnul numărului.'], [`${d}`, 'La exponent negativ iei inversul.']]), hints: [`Calculează întâi ${a} la puterea ${e}.`, 'Exponentul negativ înseamnă inversul.', `Răspunsul este 1 supra ${a}^${e}.`], help: { words: `Exponentul negativ înseamnă inversul numărului. Nu schimbă semnul.`, life: `O pizza tăiată în ${d} felii. O felie e 1/${d} din ea.`, steps: [`${a}^${e} = ${a ** e}.`, `Exponent negativ: iei inversul.`, `${a}^−${e} = 1/${a}^${e}.`, `Răspuns: 1/${d}.`] } };
+        return { ...expr(`<p>Scrie ca fracție ${mm(`${a}^−${e}`)}.</p>`, `${a}^-${e}`, `1/${d}`, `<p>${mm(`${a}^−${e} = 1/${d}`)}</p>`, [[`-${d}`, 'Exponentul negativ nu schimbă semnul numărului.'], [`${d}`, 'La exponent negativ iei inversul.']]), hints: [`Calculează întâi ${a} la puterea ${e}.`, 'Exponentul negativ înseamnă inversul.', `Răspunsul este 1 supra ${a}^${e}.`], help: { words: `Exponentul negativ înseamnă inversul numărului. Nu schimbă semnul.`, life: `O pizza tăiată în felii egale, ${d} la număr. O felie e 1/${d} din ea.`, steps: [`${a}^${e} = ${a ** e}.`, `Exponent negativ: iei inversul.`, `${a}^−${e} = 1/${a}^${e}.`, `Răspuns: 1/${d}.`] } };
       },
     },
   ],
