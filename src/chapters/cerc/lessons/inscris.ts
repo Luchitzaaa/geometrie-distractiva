@@ -179,7 +179,7 @@ const exercises: ExerciseGen[] = [
           { value: u / 2, msg: 'Arcul e dublul unghiului înscris, nu jumătatea.' },
           { value: u, msg: 'Arcul e egal cu unghiul la centru, nu cu cel înscris.' },
         ],
-        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Ni se dă unghiul, cerem arcul.`, life: `Ai doar jumătate dintr-o felie de tort, de ${u}°. Felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
+        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Știm unghiul, căutăm arcul.`, life: `Ai doar jumătate dintr-o felie de tort, de ${u}°. Felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
         hints: ['Unghiul înscris = arcul : 2.', 'Deci arcul = 2 · unghiul înscris.', `2 · ${u}°.`],
         explain: `<p>${calc(`arcul AB = 2 · ${u}° = ${2 * u}°`)}</p>`,
       };

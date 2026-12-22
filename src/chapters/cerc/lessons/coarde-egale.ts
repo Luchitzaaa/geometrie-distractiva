@@ -178,7 +178,7 @@ const exercises: ExerciseGen[] = [
           { value: d, msg: 'Aceasta este distanța de la centru la o singură coardă.' },
           { value: 2 * (r - h), msg: 'Se scad pătratele, nu lungimile.' },
         ],
-        help: { words: `Coardele paralele și egale sunt la aceeași distanță de centru. Una stă de o parte a centrului, cealaltă de partea cealaltă. Cerem distanța dintre ele.`, life: `Două tăieturi drepte, egale și paralele. Una e de fiecare parte a mijlocului tortului. Distanța dintre ele trece prin mijloc.`, steps: [`Fiecare coardă are jumătatea ${h} cm.`, `Distanța de la centru la una: d² = ${r}² − ${h}² = ${r * r} − ${h * h} = ${d * d}. Deci d = ${d} cm.`, `Coardele sunt de o parte și de alta a centrului.`, `Distanța dintre ele: ${d} + ${d} = ${2 * d} cm.`] },
+        help: { words: `Coardele paralele și egale sunt la aceeași distanță de centru. Una stă de o parte a centrului, cealaltă de partea cealaltă. Căutăm distanța dintre ele.`, life: `Două tăieturi drepte, egale și paralele. Sunt de o parte și de alta a mijlocului tortului. Distanța dintre ele se măsoară pe o dreaptă care trece prin mijloc.`, steps: [`Fiecare coardă are jumătatea ${h} cm.`, `Distanța de la centru la una: d² = ${r}² − ${h}² = ${r * r} − ${h * h} = ${d * d}. Deci d = ${d} cm.`, `Coardele sunt de o parte și de alta a centrului.`, `Distanța dintre ele: ${d} + ${d} = ${2 * d} cm.`] },
         hints: ['Coardele egale sunt la aceeași distanță de centru.', `Distanța la o coardă: d² = ${r}² − ${h}².`, `d = ${d} cm. Coardele sunt de o parte și de alta a centrului, deci adună cele două distanțe.`],
         explain: `<p>${calc(`d² = ${r * r} − ${h * h} = ${d * d}, d = ${d} cm`)}<br>Între coarde: ${calc(`2 · ${d} = ${2 * d} cm`)}</p>`,
       };
