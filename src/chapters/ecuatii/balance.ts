@@ -118,7 +118,7 @@ export function balanceExplore(host: HTMLElement, start: Pans, x: number): void 
     act('împarte ambele talere', () => balanced() && divisor() > 0, () => {
       const k = divisor();
       p = { a: p.a / k, b: p.b / k, c: p.c / k, d: p.d / k };
-      return `Ai împărțit ambii membri la ${k}: de pe fiecare taler a rămas a ${k}-a parte.`;
+      return `Ai împărțit ambii membri la ${k}: pe fiecare taler a rămas 1/${k} din ce era.`;
     }),
     act('scoate o bilă doar din stânga', () => balanced() && p.b > 0, () => ((p = { ...p, b: p.b - 1 }), 'Balanța s-a înclinat: ai schimbat doar un membru, deci egalitatea nu mai e adevărată.')),
     act('pune bila înapoi', () => !balanced(), () => ((p = { ...p, b: p.b + 1 }), 'Din nou în echilibru.')),

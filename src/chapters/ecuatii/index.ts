@@ -56,10 +56,10 @@ const feSub: QuestionGen = {
     return {
       type: 'find-error',
       prompt: `<p>Cezar rezolvă prin substituție sistemul ${sysHtml(s, mm)}</p>`,
-      steps: [`Din prima ecuație: ${mm(`y = ${s.c1} + ${s.a1}x`)}.`, 'Înlocuiește y în a doua ecuație.', 'Rezolvă ecuația în x.'],
+      steps: [`Din prima ecuație: ${mm(`y = ${s.c1} + ${lin(s.a1, 0)}`)}.`, 'Înlocuiește y în a doua ecuație.', 'Rezolvă ecuația în x.'],
       wrongIndex: 0,
       reasons: reasons(
-        `Termenul ${s.a1}x trece în dreapta cu semn schimbat.`,
+        `Termenul cu x trece în dreapta cu semn schimbat.`,
         ['Din prima ecuație nu se poate scoate y în niciun fel.', 'Se poate, pentru că are coeficientul 1.'],
         ['Trebuia să scoată x.', 'Poate scoate oricare necunoscută; y e cea mai comodă.'],
       ),
@@ -81,7 +81,7 @@ const feRed: QuestionGen = {
       wrongIndex: 2,
       reasons: reasons(
         'A uitat să adune și membrii drepți.',
-        ['Termenii cu y nu dispar.', `${s.b1}y și −${s.b1}y se anulează.`],
+        ['Termenii cu y nu dispar.', 'Ba da: sunt opuși, deci suma lor e 0.'],
         ['Coeficienții lui x se scad între ei.', 'La adunarea ecuațiilor se adună.'],
       ),
       explain: mm(`${s.a1 + s.a2}x = ${s.c1 + s.c2}`),
@@ -172,8 +172,8 @@ const enEc: ExamGen = {
           label: 'a)',
           task: `Verifică dacă ${mm(`x = ${e.x}`)} este soluție.`,
           barem: [
-            { text: `membrul stâng: ${e.a} · ${e.x} ${e.b < 0 ? `− ${-e.b}` : `+ ${e.b}`} = ${num(e.a * e.x + e.b)}`, points: 1 },
-            { text: `membrul drept: ${e.c} · ${e.x} ${e.d < 0 ? `− ${-e.d}` : `+ ${e.d}`} = ${num(e.c * e.x + e.d)}; sunt egale`, points: 1 },
+            { text: `membrul stâng: ${e.a} · ${e.x}${e.b === 0 ? '' : e.b < 0 ? ` − ${-e.b}` : ` + ${e.b}`} = ${num(e.a * e.x + e.b)}`, points: 1 },
+            { text: `membrul drept: ${e.c} · ${e.x}${e.d === 0 ? '' : e.d < 0 ? ` − ${-e.d}` : ` + ${e.d}`} = ${num(e.c * e.x + e.d)}; sunt egale`, points: 1 },
           ],
         },
         {

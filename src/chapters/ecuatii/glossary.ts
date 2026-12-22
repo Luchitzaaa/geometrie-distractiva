@@ -28,7 +28,7 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     aliases: ['identitati'],
     short: 'O egalitate adevărată pentru orice valoare a literelor din ea.',
     long: '3(x + 2) = 3x + 6 este adevărată fie că x este 0, fie că este 100.',
-    alt: 'Aceeași expresie scrisă în două feluri: orice număr ai pune, ies la fel.',
+    alt: 'Aceeași expresie scrisă în două feluri: orice număr ai pune, cei doi membri dau același rezultat.',
     see: [at('egalitati-echivalente')],
   },
   {
