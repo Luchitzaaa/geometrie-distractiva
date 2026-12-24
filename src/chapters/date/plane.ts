@@ -31,7 +31,7 @@ function axisParts(): { lines: SVGElement[]; labels: SVGElement[] } {
   lines.push(s('path', { d: `M 378 ${O.y - 5} L 387 ${O.y} L 378 ${O.y + 5}`, class: 'mark' }), s('path', { d: `M ${O.x - 5} 20 L ${O.x} 11 L ${O.x + 5} 20`, class: 'mark' }));
   // toate gradațiile într-un singur traseu, ca animația de intrare să fie scurtă
   let ticks = '';
-  const labels: SVGElement[] = [text(pt(390, O.y - 10), 'x', 'lbl small'), text(pt(O.x + 14, 18), 'y', 'lbl small'), text(pt(O.x - 10, O.y - 8), 'O', 'lbl small')];
+  const labels: SVGElement[] = [text(pt(390, O.y - 10), 'x', 'lbl small'), text(pt(O.x + 14, 18), 'y', 'lbl small'), text(pt(O.x + 10, O.y + 16), 'O', 'lbl small')];
   for (let x = -XMAX; x <= XMAX; x++) {
     if (!x) continue;
     ticks += `M ${toSvg(x, 0).x} ${O.y - 3.5} v 7 `;
