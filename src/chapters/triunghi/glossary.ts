@@ -135,28 +135,4 @@ export const TRIUNGHI_GLOSSARY: GlossEntry[] = [
     alt: 'Cu trei bețe date poți face un singur triunghi. Nu ai cum să-l strâmbi.',
     see: [at('triunghiul-isoscel')],
   },
-  {
-    id: 'mediatoare',
-    title: 'mediatoare',
-    aliases: ['mediatoarea', 'mediatoarele'],
-    short: 'Dreapta perpendiculară pe un segment, care trece prin mijlocul lui.',
-  },
-  {
-    id: 'semidreapta',
-    title: 'semidreaptă',
-    aliases: ['semidreapta', 'semidrepte'],
-    short: 'Parte dintr-o dreaptă care pornește dintr-un punct și continuă la nesfârșit într-un sens.',
-  },
-  {
-    id: 'poligon-convex',
-    title: 'poligon convex',
-    aliases: ['convex', 'poligoane convexe'],
-    short: 'Segmentul dintre oricare două puncte ale lui rămâne în întregime în poligon.',
-  },
-  {
-    id: 'contraexemplu',
-    title: 'contraexemplu',
-    aliases: ['contraexemple'],
-    short: 'Un exemplu care arată că o afirmație nu e mereu adevărată.',
-  },
 ];
