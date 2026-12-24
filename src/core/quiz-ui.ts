@@ -77,7 +77,9 @@ export function freshQuestion<T extends { prompt: string }>(make: () => T, previ
 export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: AnswerEvent) => void, opts: NumericOpts = {}): HTMLElement {
   const id = nextId('q');
   const root = h('div', { class: q.type === 'expr' ? 'q q-numeric q-expr' : 'q q-numeric' });
-  root.appendChild(rich('div', q.prompt, 'q-prompt'));
+  const promptEl = rich('div', q.prompt, 'q-prompt');
+  promptEl.id = `${id}-prompt`;
+  root.appendChild(promptEl);
   mountFigure(root, q);
   if (q.type === 'numeric' && q.drawFirst) root.appendChild(drawFirstBox(q.prompt));
 
@@ -92,6 +94,7 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
     class: 'q-input',
     'aria-label': 'Răspunsul tău',
   });
+  input.setAttribute('aria-describedby', promptEl.id);
   const btn = h('button', { type: 'submit', class: 'btn' }, 'Verifică');
   const feedback = h('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
   const solution = h('div', { class: 'q-solution', hidden: true });

@@ -9,7 +9,7 @@ import { demoFiles, DEMO_NOTE } from './demo';
 import { currentCenter, localCenter, saveCenter, isEmpty, NAME_MAX, type Center } from '../core/center';
 
 const percent = (v: number) => `${Math.round(v * 100)}%`;
-const students = (n: number) => (n === 1 ? '1 elev' : `${n} elevi`);
+const students = (n: number) => (n === 1 ? '1 elev' : cuNumar(n, 'elevi'));
 const times = (n: number) => (n === 1 ? 'o dată' : `de ${cuNumar(n, 'ori')}`);
 
 function table(head: string[], rows: (Node | string)[][], numeric: number[]): HTMLElement {

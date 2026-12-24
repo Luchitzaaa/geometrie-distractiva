@@ -1,6 +1,6 @@
 // Progresul stă doar în localStorage-ul telefonului. Nu se trimite nimic nicăieri.
 
-import { STUDENT_KEYS } from './local-data';
+import { STUDENT_KEYS, isRecord, keepEntries } from './local-data';
 
 const KEY = STUDENT_KEYS.progress;
 
@@ -32,7 +32,9 @@ function load(): Store {
     const raw = localStorage.getItem(KEY);
     if (!raw) return empty();
     const data = JSON.parse(raw);
-    if (data && data.v === 1 && typeof data.lessons === 'object') return { ...empty(), ...data };
+    if (data && data.v === 1 && isRecord(data.lessons)) {
+      return { v: 1, lessons: keepEntries<LessonProgress>(data.lessons, isRecord), tests: keepEntries<number>(data.tests, (x) => typeof x === 'number' && Number.isFinite(x)) };
+    }
   } catch {
     /* fereastră privată sau date stricate: pornim de la zero */
   }

@@ -68,6 +68,16 @@ describe('caietul de greșeli (Leitner cu 3 cutii)', () => {
     expect(again.all().length).toBe(8);
   });
 
+  it('date stricate în browser: intrările fără formă sunt ignorate, caietul nu cade', () => {
+    const data = new Map<string, string>();
+    const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) };
+    for (const raw of ['{"v":1,"items":null}', '{"v":1,"items":{"a":null,"b":"x"}}', '{"v":1,"items":[1]}']) {
+      data.set('caiet-geometrie.greseli.v1', raw);
+      const book = new MistakeBook(storage);
+      expect(book.all()).toEqual([]);
+    }
+  });
+
   it('merge și fără stocare (fereastră privată)', () => {
     const book = new MistakeBook(null);
     book.record('c', 'l', 'g', 'x');

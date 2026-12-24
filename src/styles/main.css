@@ -763,7 +763,6 @@ figcaption {
   font: 600 1.15rem var(--mono);
 }
 .q-input:focus {
-  outline: none;
   border-bottom-color: var(--red);
 }
 .q-unit {
@@ -2765,7 +2764,7 @@ svg text.shape-hi {
 .xp-tabs button[aria-expanded='true'] {
   background: var(--red-wash);
   border-color: var(--red);
-  color: var(--red);
+  color: var(--text);
 }
 @media (max-width: 420px) {
   .proof-controls {

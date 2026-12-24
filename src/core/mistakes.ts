@@ -3,7 +3,7 @@
 // Răspuns bun: problema urcă o cutie (din cutia 3 iese, e învățată). Răspuns greșit: înapoi în cutia 1.
 // Problemele se refac cu alte numere, din același generator; contează tipul greșelii, nu numerele.
 
-import { STUDENT_KEYS } from './local-data';
+import { STUDENT_KEYS, isRecord, keepEntries } from './local-data';
 
 const KEY = STUDENT_KEYS.mistakes;
 const DAY = 24 * 60 * 60 * 1000;
@@ -47,7 +47,9 @@ export class MistakeBook {
       const raw = this.storage?.getItem(KEY);
       if (raw) {
         const d = JSON.parse(raw);
-        if (d?.v === 1 && d.items) return d;
+        if (d?.v === 1 && isRecord(d.items)) {
+          return { v: 1, items: keepEntries<MistakeEntry>(d.items, isRecord), learned: Number(d.learned) || 0 };
+        }
       }
     } catch {
       /* date stricate sau stocare blocată: pornim cu caietul gol */

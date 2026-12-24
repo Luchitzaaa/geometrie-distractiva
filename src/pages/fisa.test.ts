@@ -52,6 +52,16 @@ describe('fișierul de progres', () => {
     expect(typeof parseProgressFile(JSON.stringify({ app: 'altceva', v: 1 }))).toBe('string');
     expect(typeof parseProgressFile(JSON.stringify({ app: 'caiet-geometrie', v: 1 }))).toBe('string');
   });
+  it('un fișier cu intrări stricate: refuzat sau curățat, niciodată primit ca atare', () => {
+    expect(typeof parseProgressFile(JSON.stringify({ app: 'caiet-geometrie', v: 1, progress: { v: 1, lessons: null } }))).toBe('string');
+    const f = parseProgressFile(JSON.stringify({ app: 'caiet-geometrie', v: 1, progress: { v: 1, lessons: { a: null, b: { quiz: 1 } }, tests: { x: 'nu', y: 0.5 } }, mistakes: { v: 1, items: { z: null }, learned: 2 } }));
+    expect(typeof f).toBe('object');
+    if (typeof f === 'object') {
+      expect(Object.keys(f.progress.lessons)).toEqual(['b']);
+      expect(f.progress.tests).toEqual({ y: 0.5 });
+      expect(f.mistakes.items).toEqual({});
+    }
+  });
   it('un fișier fără greșeli e acceptat, cu caietul gol', () => {
     const f = parseProgressFile(JSON.stringify({ app: 'caiet-geometrie', v: 1, progress: { v: 1, lessons: {} } }));
     expect(typeof f === 'object' && f.mistakes.items).toEqual({});

@@ -1,6 +1,7 @@
 // Fișierul de progres: forma lui și verificarea unui fișier primit.
 import type { LessonProgress } from '../core/progress';
 import type { MistakeEntry } from '../core/mistakes';
+import { isRecord, keepEntries } from '../core/local-data';
 
 export interface ProgressFile {
   app: 'caiet-geometrie';
@@ -21,13 +22,17 @@ export function parseProgressFile(text: string): ProgressFile | string {
   }
   const f = d as Partial<ProgressFile>;
   if (f?.app !== 'caiet-geometrie' || f.v !== 1) return 'Fișierul nu vine din această aplicație.';
-  if (!f.progress || typeof f.progress.lessons !== 'object') return 'Fișierul nu are progresul pe lecții.';
+  if (!isRecord(f.progress) || !isRecord(f.progress.lessons)) return 'Fișierul nu are progresul pe lecții.';
   return {
     app: 'caiet-geometrie',
     v: 1,
     exported: String(f.exported ?? ''),
     name: typeof f.name === 'string' ? f.name.slice(0, 60) : undefined,
-    progress: { v: 1, lessons: f.progress.lessons, tests: f.progress.tests ?? {} },
-    mistakes: f.mistakes && typeof f.mistakes.items === 'object' ? { v: 1, items: f.mistakes.items, learned: Number(f.mistakes.learned) || 0 } : { v: 1, items: {}, learned: 0 },
+    progress: {
+      v: 1,
+      lessons: keepEntries<LessonProgress>(f.progress.lessons, isRecord),
+      tests: keepEntries<number>(f.progress.tests, (x) => typeof x === 'number' && Number.isFinite(x)),
+    },
+    mistakes: isRecord(f.mistakes) && isRecord(f.mistakes.items) ? { v: 1, items: keepEntries<MistakeEntry>(f.mistakes.items, isRecord), learned: Number(f.mistakes.learned) || 0 } : { v: 1, items: {}, learned: 0 },
   };
 }
