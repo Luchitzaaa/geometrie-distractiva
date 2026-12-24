@@ -306,7 +306,7 @@ export const elementeLesson: LessonDef = {
     <p>Un <b>cerc</b> cu centrul {pt:O} și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de {pt:O}. Raza e segmentul {seg:OA}, de la centru la un punct {pt:A} de pe cerc: <i>r</i> = {seg:OA}.</p>
     <p>O <b>coardă</b> unește două puncte de pe cerc. Coarda care trece prin centru e <b>diametrul</b>: d = 2r. O bucată de cerc dintre două puncte e un <b>arc</b>. Două puncte {pt:A} și {pt:B} împart cercul în două arce: <b>arcul mic</b> e cel mai scurt dintre ele, <b>arcul mare</b> e restul. Dacă {seg:AB} e diametru, arcele sunt egale.</p>
     <p>Un <b>unghi la centru</b> are vârful în {pt:O}. Măsura lui e egală cu <b>măsura arcului</b> dintre laturile lui. Tot cercul are 360°.</p>
-    <p>Coarde egale corespund unor arce egale (și invers).</p>`,
+    <p>Coarde egale corespund unor arce mici egale (și invers).</p>`,
   formula: 'd = 2r<br>m(∢AOB) = m(arc AB)',
   margin: {
     statement: 'Arcele se măsoară în grade, ca unghiurile.',
