@@ -93,9 +93,9 @@ const twins = (big: string, small: string) =>
       { a: 'E', b: 'F', cls: 'ink-line' },
       { a: 'F', b: 'D', cls: 'ink-line' },
     ],
-    notes: [
-      { at: pt(3, -0.6), t: big },
-      { at: pt(9.8, -0.6), t: small },
+    sides: [
+      { a: 'A', b: 'B', t: big },
+      { a: 'D', b: 'E', t: small },
     ],
   });
 

@@ -130,6 +130,13 @@ export class MistakeBook {
     this.save();
   }
 
+  /** Scoate o intrare fără să o numere ca învățată (de ex. generatorul ei nu mai există). */
+  remove(key: string): void {
+    if (!this.s.items[key]) return;
+    delete this.s.items[key];
+    this.save();
+  }
+
   all(): MistakeEntry[] {
     return Object.values(this.s.items).sort((a, b) => a.box - b.box || a.due - b.due);
   }

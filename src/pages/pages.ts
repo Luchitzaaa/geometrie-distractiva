@@ -275,7 +275,7 @@ export function mistakesPage(): HTMLElement {
       const gen = findGen(e.chapter, e.lesson, e.gen);
       if (!gen) {
         // generatorul nu mai există (de ex. după o actualizare): scoatem intrarea
-        mistakes.review(e.key, true);
+        mistakes.remove(e.key);
         i++;
         show();
         return;

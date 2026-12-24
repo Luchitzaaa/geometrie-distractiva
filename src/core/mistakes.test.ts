@@ -99,3 +99,14 @@ describe('date stricate cu câmpuri de tip greșit', () => {
     expect(() => parseHash('#/%E0%A4%A')).not.toThrow();
   });
 });
+
+describe('scoaterea unei intrări fără generator', () => {
+  it('remove șterge intrarea și nu o numără ca învățată', () => {
+    const { book } = setup();
+    book.record('trapez', 'aria', 'g', 'x');
+    const key = book.all()[0].key;
+    book.remove(key);
+    expect(book.all()).toHaveLength(0);
+    expect(book.learned).toBe(0);
+  });
+});

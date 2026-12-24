@@ -5,7 +5,7 @@ import type { LessonDef } from '../core/types';
 const LIFE: Record<string, Record<string, string>> = {
   trapez: {
     'ce-este-trapezul': `<p>O găleată sau un abajur văzute din profil au formă de trapez. Marginea de sus e paralelă cu cea de jos, iar lateralele sunt înclinate. La un acoperiș cu patru pante, unele dintre ele sunt tot trapeze.</p>`,
-    'linia-mijlocie': `<p>Ai o etajeră mai lată jos decât sus, cu lateralele înclinate, fără curburi. A treia poliță stă exact la jumătatea înălțimii. Polița de jos are 80 cm, iar cea de sus 40 cm. Atunci a treia trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
+    'linia-mijlocie': `<p>Ai o etajeră mai lată jos decât sus, cu lateralele înclinate, fără curburi. Polița de jos are 80 cm, iar cea de sus 40 cm. A treia poliță stă exact la jumătatea înălțimii. Atunci ea trebuie să aibă (80 + 40) : 2 = 60 cm.</p>`,
     'segmentul-dintre-diagonale': `<p>Un blat de masă în formă de trapez are bazele de 80 cm și 50 cm. Segmentul dintre mijloacele diagonalelor are (80 − 50) : 2 = 15 cm. Linia mijlocie are (80 + 50) : 2 = 65 cm, iar segmentul se află pe ea.</p>`,
     'aria-si-perimetrul': `<p>O pantă de acoperiș are formă de trapez. Streașina (jos) are 8 m, coama (sus) 5 m, iar distanța dintre ele, măsurată pe pantă, 4 m. Aria este (8 + 5) · 4 : 2 = 26 m². Atâta tablă trebuie pentru pantă, fără pierderile de la tăiat.</p>`,
     'unghiurile-alaturate': `<p>O scândură e sprijinită oblic între două polițe paralele. Dacă face 70° cu polița de jos, de aceeași parte face 180° − 70° = 110° cu polița de sus.</p>`,
@@ -23,7 +23,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'aria-triunghiului': `<p>O velă în formă de triunghi are baza de 3 m și înălțimea de 5 m. Ea are 3 · 5 : 2 = 7,5 m² de pânză. Asta e jumătate din dreptunghiul cu aceeași bază și înălțime.</p>`,
   },
   paralelogram: {
-    'centrul-de-greutate': '<p>Un triunghi de carton, la fel de gros peste tot, stă în echilibru pe un vârf de creion pus sub centrul de greutate.</p>',
+    'centrul-de-greutate': '<p>Un triunghi de carton, la fel de gros peste tot, stă în echilibru pe un vârf de creion. Vârful stă sub centrul de greutate.</p>',
     'ce-este-paralelogramul': `<p>Ia manșonul unei cutii de chibrituri și apasă-l ușor din lateral. Dreptunghiul de la capăt se „culcă”, dar marginile opuse rămân paralele. Așa obții un paralelogram. Îl vezi și la balustrada unei scări: doi stâlpi verticali și două bare oblice, paralele.</p>`,
     'laturile-si-unghiurile': `<p>O lampă de birou cu braț articulat sau un mecanism de foarfecă. Barele opuse sunt la fel de lungi, așa că oricum ai mișca brațul, figura rămâne paralelogram.</p>`,
     'diagonalele-paralelogramului': `<p>O poartă dreptunghiulară e întărită cu două diagonale de lemn puse în X. Ele sunt prinse cu un șurub în mijloc, care stă la mijlocul fiecărei diagonale.</p>`,
@@ -68,7 +68,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',
     'ecuatia-de-gradul-intai': '<p>Când compari două abonamente, rezolvi o ecuație ca să afli de la câte ore sau gigaocteți merită să-l alegi pe unul dintre ele.</p>',
     'sisteme-substitutie': '<p>Știi cât ai plătit pentru doi covrigi și un suc și cât costă sucul față de covrig. Înlocuiești prețul sucului și rămâne o singură necunoscută.</p>',
-    'sisteme-reducere': '<p>Ai două bonuri de la același magazin, cu aceleași produse în cantități diferite. Scăzând un bon din altul, un produs poate dispărea din calcul.</p>',
+    'sisteme-reducere': '<p>Ai două bonuri de la același magazin, cu aceleași produse în cantități diferite. Dacă un produs apare în aceeași cantitate pe ambele bonuri, scăzându-le el dispare din calcul.</p>',
     'probleme-cu-ecuatii': '<p>La problemele cu bani, bilete sau vârste, scrii relațiile dintre numere ca ecuații și afli ce lipsește.</p>',
   },
   'numere-reale': {
