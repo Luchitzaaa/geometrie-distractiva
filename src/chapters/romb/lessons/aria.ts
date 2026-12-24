@@ -176,8 +176,9 @@ const exercises: ExerciseGen[] = [
           answer: h,
           unit: 'cm',
           mistakes: [
-            { value: S / 2 / c, msg: 'Aria e d₁ · d₂ : 2 = ' + S + '. Înălțimea = aria : latură.' },
-            { value: 2 * b, msg: 'Diagonala nu e înălțime: nu e perpendiculară pe latură.' },
+            { value: S / 2 / c, msg: 'Ai împărțit la 2 de două ori. Produsul diagonalelor se împarte la 2 o singură dată.' },
+            { value: 2 * b, msg: 'Ai luat diagonala mare drept înălțime. Ea nu e perpendiculară pe latură.' },
+            { value: (2 * S) / c, msg: 'Ai uitat să împarți produsul diagonalelor la 2.' },
           ],
           hints: [
             'Rombul e paralelogram: aria = latura · înălțimea.',

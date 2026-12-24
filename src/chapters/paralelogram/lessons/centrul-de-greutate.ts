@@ -285,7 +285,7 @@ export const centrulDeGreutateLesson: LessonDef = {
             { value: 4 * k, msg: 'GD e bucata scurtă: jumătate din AG.' },
             { value: 2 * k, msg: 'GD nu e egală cu AG.' },
           ],
-          hints: ['AG = 2 · GD.', `${2 * k} = 2 · GD.`, 'Împarte la 2.'],
+          hints: ['AG = 2 · GD.', `${2 * k} = 2 · GD.`, `GD = ${2 * k} : 2.`],
           help: { words: `AG e de două ori GD. G e centrul de greutate.`, life: `O riglă din trei bucăți egale. AG are două, GD una.`, steps: [`AG = 2 · GD.`, `${2 * k} = 2 · GD.`, `GD = ${2 * k} : 2.`, `GD = ${k} cm.`] },
           explain: `<p>${calc(`GD = ${2 * k} : 2 = ${k} cm`)}</p>`,
         };

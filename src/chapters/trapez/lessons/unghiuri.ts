@@ -145,7 +145,7 @@ const exercises: ExerciseGen[] = [
   {
     id: 'unghi-de-k-ori',
     make(rng) {
-      const k = rng.pick([2, 3, 4, 5]);
+      const k = rng.pick([2, 3, 4, 5, 8, 9, 11]);
       const A = 180 / (k + 1);
       return {
         type: 'numeric',

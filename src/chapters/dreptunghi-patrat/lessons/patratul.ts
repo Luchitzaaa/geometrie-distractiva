@@ -181,8 +181,8 @@ const exercises: ExerciseGen[] = [
         answer: ariaPatratDinDiagonala(d),
         unit: 'cm²',
         mistakes: [
-          { value: d * d, msg: 'Diagonala nu e latura. Aria din diagonală e d² : 2.' },
-          { value: (d * d) / 4, msg: 'Pătratul e format din 4 triunghiuri cu catetele d : 2, deci aria e d² : 2.' },
+          { value: d * d, msg: 'Ai luat diagonala drept latură și ai ridicat-o la pătrat.' },
+          { value: (d * d) / 4, msg: 'Ai luat jumătatea diagonalei drept latură. Ea e doar o catetă a triunghiului dreptunghic.' },
         ],
         hints: ['Diagonalele pătratului sunt egale și perpendiculare.', 'Pătratul e făcut din 4 triunghiuri dreptunghice cu catetele d : 2.', `aria = ${d}² : 2.`],
         help: { words: `Diagonalele pătratului sunt egale. Aria = produsul diagonalelor : 2, adică d · d : 2.`, life: `Un zmeu pătrat are două bețe prinse în cruce: ele sunt diagonalele.`, steps: [`Diagonala are ${d} cm.`, `Aria = d · d : 2.`, `${d} · ${d} : 2 = ${d * d} : 2.`, `Aria este ${(d * d) / 2} cm².`] },
@@ -203,7 +203,7 @@ const quiz: QuestionGen[] = [
         figure: () => sqSketch(l, [{ a: 'A', b: 'B', t: `${l} cm` }]),
         answer: l * l,
         unit: 'cm²',
-        mistakes: distinct(l * l, [{ value: 4 * l, msg: 'Acesta e perimetrul.' }]),
+        mistakes: distinct(l * l, [{ value: 4 * l, msg: 'Ai calculat perimetrul, nu aria.' }, { value: 2 * l, msg: 'Ai înmulțit latura cu 2, nu cu ea însăși.' }]),
         explain: `<p>${calc(`${l}² = ${l * l} cm²`)}</p>`,
       };
     },
