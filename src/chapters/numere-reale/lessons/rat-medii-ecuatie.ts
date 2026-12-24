@@ -104,7 +104,7 @@ export const rationalizareLesson: LessonDef = {
   quiz: [
     { id: 'rat-q1', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`1/√${b}`)}.</p>`, `1/√${b}`, `√${b}/${b}`, `<p>Amplifici cu √${b} și obții √${b}/${b}.</p>`, [[`1/${b}`, 'Numărătorul se înmulțește și el.']]); } },
     { id: 'rat-q2', make: (rng) => { const b = rng.pick([2, 3, 5, 7]); return expr(`<p>Raționalizează: ${mm(`${b}/√${b}`)}.</p>`, `${b}/√${b}`, `√${b}`, `<p>${mm(`${b}√${b}/${b} = √${b}`)}</p>`, [['1', 'Radicalul de la numitor nu se simplifică direct cu numărul de la numărător.']]); } },
-    { id: 'rat-q3', make: (rng) => { const b = rng.pick([2, 5, 7]); return choice(`<p>Cu ce amplifici fracția ${mm(`4/(3√${b})`)}?</p>`, mm(`√${b}`), [[mm('3'), 'Factorul 3 nu e radical și poate rămâne.'], [mm(`${b}`), `Înmulțit cu ${b}, radicalul rămâne la numitor.`]], `√${b} · √${b} = ${b}, număr natural.`); } },
+    { id: 'rat-q3', make: (rng) => { const b = rng.pick([2, 5, 6, 7, 10, 11]); return choice(`<p>Cu ce amplifici fracția ${mm(`4/(3√${b})`)}?</p>`, mm(`√${b}`), [[mm('3'), 'Factorul 3 nu e radical și poate rămâne.'], [mm(`${b}`), `Înmulțit cu ${b}, radicalul rămâne la numitor.`]], `√${b} · √${b} = ${b}, număr natural.`); } },
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'operatii-numere-reale', why: ': √b · √b = b.' }],

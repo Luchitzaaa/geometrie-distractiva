@@ -108,7 +108,7 @@ export const modulLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'mod-q-neg', make: (rng) => { const a = rng.int(2, 30); return number(`<p>Cât este ${mm(`|−${a}|`)}?</p>`, a, `<p>Distanța de la −${a} la 0 este ${a}.</p>`); } },
+    { id: 'mod-q-neg', make: (rng) => { const a = rng.int(2, 30); return number(`<p>Cât este ${mm(`|−${a}|`)}?</p>`, a, `<p>Distanța de la −${a} la 0 este ${a}.</p>`, [[-a, 'Ai lăsat semnul minus. Distanța nu poate fi negativă.']]); } },
     { id: 'mod-q-care', make: (rng) => { const b = rng.pick([2, 3, 5, 6, 7]); return choice(`<p>${mm(`|√${b} − 4|`)} este egal cu:</p>`, mm(`4 − √${b}`), [[mm(`√${b} − 4`), 'Acesta este negativ.'], [mm(`4 + √${b}`), 'Ai schimbat semnul doar la 4. La opusul unei diferențe se schimbă semnul ambilor termeni.']], `√${b} < 4, deci modulul este 4 − √${b}.`); } },
     { id: 'mod-q-zero', make: () => choice('<p>Pentru câte numere reale <i>x</i> avem |<i>x</i>| = −3?</p>', 'pentru niciunul', [['pentru unul', 'Un modul nu poate fi negativ.'], ['pentru exact două', 'Asta se întâmplă la |x| = 3, nu la −3.']], 'Modulul este o distanță, deci nu poate fi negativ.') },
   ],
