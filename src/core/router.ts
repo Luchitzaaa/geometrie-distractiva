@@ -30,7 +30,13 @@ export function parseHash(hash: string): Route {
   const raw = hash.replace(/^#\/?/, '');
   const [path, qs = ''] = raw.split('?');
   const q = new URLSearchParams(qs);
-  const parts = path.split('/').filter(Boolean).map(decodeURIComponent);
+  const parts = path.split('/').filter(Boolean).map((x) => {
+    try {
+      return decodeURIComponent(x);
+    } catch {
+      return x;
+    }
+  });
   if (parts.length === 0) return { name: 'home' };
   if (parts[0] === 'atelier') return { name: 'atelier' };
   if (parts[0] === 'greseli') return { name: 'greseli' };

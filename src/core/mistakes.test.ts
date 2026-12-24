@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { MistakeBook } from './mistakes';
+import { MistakeBook, cleanMistakeEntry } from './mistakes';
+import { parseHash } from './router';
 
 /** Stocare în memorie și un ceas pe care îl mutăm noi. */
 function setup() {
@@ -82,5 +83,19 @@ describe('caietul de greșeli (Leitner cu 3 cutii)', () => {
     const book = new MistakeBook(null);
     book.record('c', 'l', 'g', 'x');
     expect(book.all().length).toBe(1);
+  });
+});
+
+describe('date stricate cu câmpuri de tip greșit', () => {
+  it('o intrare cu what sau lesson de alt tip primește valori sigure', () => {
+    const e = cleanMistakeEntry({ key: 'a/b/c', chapter: 'a', lesson: { x: 1 }, gen: 'c', what: ['x'], box: 7, due: 'azi', wrong: 2 }, 'k');
+    expect(e).toEqual({ key: 'a/b/c', chapter: 'a', lesson: '', gen: 'c', what: '', box: 1, due: 0, wrong: 2, added: 0 });
+    expect(cleanMistakeEntry(null, 'k')).toBeNull();
+    expect(cleanMistakeEntry([], 'k')).toBeNull();
+  });
+
+  it('un link cu % stricat nu aruncă eroare', () => {
+    expect(() => parseHash('#/%')).not.toThrow();
+    expect(() => parseHash('#/%E0%A4%A')).not.toThrow();
   });
 });

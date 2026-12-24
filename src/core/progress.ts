@@ -25,6 +25,12 @@ interface Store {
   tests: Record<string, number>;
 }
 
+/** Lecția e bună doar dacă fiecare câmp are tipul așteptat. */
+export function isLessonProgress(x: unknown): boolean {
+  if (!isRecord(x)) return false;
+  return (x.quiz === undefined || (typeof x.quiz === 'number' && Number.isFinite(x.quiz))) && (x.ex === undefined || isRecord(x.ex)) && (x.proof === undefined || x.proof === true) && (x.seen === undefined || x.seen === true);
+}
+
 const empty = (): Store => ({ v: 1, lessons: {}, tests: {} });
 
 function load(): Store {
@@ -33,7 +39,7 @@ function load(): Store {
     if (!raw) return empty();
     const data = JSON.parse(raw);
     if (data && data.v === 1 && isRecord(data.lessons)) {
-      return { v: 1, lessons: keepEntries<LessonProgress>(data.lessons, isRecord), tests: keepEntries<number>(data.tests, (x) => typeof x === 'number' && Number.isFinite(x)) };
+      return { v: 1, lessons: keepEntries<LessonProgress>(data.lessons, isLessonProgress), tests: keepEntries<number>(data.tests, (x) => typeof x === 'number' && Number.isFinite(x)) };
     }
   } catch {
     /* fereastră privată sau date stricate: pornim de la zero */

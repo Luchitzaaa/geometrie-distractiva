@@ -1,6 +1,6 @@
 // Fișierul de progres: forma lui și verificarea unui fișier primit.
-import type { LessonProgress } from '../core/progress';
-import type { MistakeEntry } from '../core/mistakes';
+import { isLessonProgress, type LessonProgress } from '../core/progress';
+import { cleanMistakeItems, type MistakeEntry } from '../core/mistakes';
 import { isRecord, keepEntries } from '../core/local-data';
 
 export interface ProgressFile {
@@ -30,9 +30,9 @@ export function parseProgressFile(text: string): ProgressFile | string {
     name: typeof f.name === 'string' ? f.name.slice(0, 60) : undefined,
     progress: {
       v: 1,
-      lessons: keepEntries<LessonProgress>(f.progress.lessons, isRecord),
+      lessons: keepEntries<LessonProgress>(f.progress.lessons, isLessonProgress),
       tests: keepEntries<number>(f.progress.tests, (x) => typeof x === 'number' && Number.isFinite(x)),
     },
-    mistakes: isRecord(f.mistakes) && isRecord(f.mistakes.items) ? { v: 1, items: keepEntries<MistakeEntry>(f.mistakes.items, isRecord), learned: Number(f.mistakes.learned) || 0 } : { v: 1, items: {}, learned: 0 },
+    mistakes: isRecord(f.mistakes) && isRecord(f.mistakes.items) ? { v: 1, items: cleanMistakeItems(f.mistakes.items), learned: Number(f.mistakes.learned) || 0 } : { v: 1, items: {}, learned: 0 },
   };
 }

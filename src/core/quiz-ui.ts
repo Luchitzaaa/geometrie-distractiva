@@ -150,7 +150,8 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
       haptic('success');
       solution.hidden = false;
       ideaBtn.hidden = true;
-      onAnswer?.({ firstTry: attempts === 1 });
+      // doar prima încercare se raportează: greșeala de dinainte a fost deja trimisă
+      if (attempts === 1) onAnswer?.({ firstTry: true });
     } else {
       feedback.classList.add('bad');
       feedback.textContent = v.msg;
