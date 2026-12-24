@@ -76,4 +76,10 @@ export const ECUATII_GLOSSARY: GlossEntry[] = [
     alt: 'Dacă într-o ecuație ai +2y și în cealaltă −2y, prin adunare ele dispar.',
     see: [at('sisteme-reducere')],
   },
+  {
+    id: 'coeficient',
+    title: 'coeficient',
+    aliases: ['coeficientul', 'coeficienți'],
+    short: 'Numărul care înmulțește necunoscuta. În 3x, coeficientul este 3.',
+  },
 ];

@@ -14,4 +14,10 @@ export const DATE_GLOSSARY: GlossEntry[] = [
   term('grafic', 'grafic', 'tabele-si-grafice', 'Desenul în reper al perechilor de valori dintr-o dependență, ca puncte, uneori unite.', 'Pentru perechile (1; 2), (2; 4), graficul are două puncte.', 'Un desen pe care fiecare pereche de valori își are locul ei.', ['grafice', 'diagrama']),
   term('frecventa', 'frecvență', 'poligonul-frecventelor', 'Numărul care arată de câte ori apare o valoare într-un set de date.', 'În 7, 8, 7, 7, frecvența lui 7 este 3.', 'La un vot, câte buletine a primit fiecare variantă.', ['frecventa', 'frecvente']),
   term('poligon-frecvente', 'poligonul frecvențelor', 'poligonul-frecventelor', 'Linia frântă care unește punctele (valoare; frecvență), în ordinea valorilor.', 'Pentru notele 8 (de 2 ori) și 9 (de 3 ori) se unesc (8; 2) și (9; 3).', 'Profilul unui deal: urcă unde valorile apar des.', ['poligon']),
+  {
+    id: 'cadran',
+    title: 'cadran',
+    aliases: ['cadrane', 'cadranul'],
+    short: 'Una dintre cele patru părți în care axele împart planul. Punctele de pe axe nu sunt în niciun cadran.',
+  },
 ];
