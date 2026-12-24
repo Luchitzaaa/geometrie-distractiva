@@ -86,7 +86,7 @@ export const modulLesson: LessonDef = {
       make(rng) {
         const b = rng.pick(SQUAREFREE);
         const k = rng.int(Math.ceil(Math.sqrt(b)) + 0, Math.ceil(Math.sqrt(b)) + 4);
-        return { ...expr(`<p>Scrie fără modul: ${mm(`|√${b} − ${k}|`)}.</p>`, `|√${b} - ${k}|`, `${k} - √${b}`, `<p>${mm(`√${b} < ${k}`)}, deci modulul este ${mm(`${k} − √${b}`)}.</p>`, [[`√${b} - ${k}`, 'Expresia aceasta este negativă. Modulul este opusul ei.'], [`${k} + √${b}`, 'Schimbi semnul întregii diferențe: rămâne tot o diferență.']]), hints: [`Compară √${b} cu ${k}.`, `${k} = √${k * k}.`, 'Expresia dintre bare este negativă, deci îi iei opusul.'], help: { words: `Modulul face numărul pozitiv. Dacă expresia e negativă, îi iei opusul.`, life: `Distanța pe axă nu e niciodată negativă. Contează cât ești de departe de zero.`, steps: [`Compari √${b} cu ${k}: ${k} = √${k * k}.`, `√${b} < ${k}, deci √${b} − ${k} e negativ.`, `Modulul = opusul expresiei.`, `Răspuns: ${k} − √${b}.`] } };
+        return { ...expr(`<p>Scrie fără modul: ${mm(`|√${b} − ${k}|`)}.</p>`, `|√${b} - ${k}|`, `${k} - √${b}`, `<p>${mm(`√${b} < ${k}`)}, deci modulul este ${mm(`${k} − √${b}`)}.</p>`, [[`√${b} - ${k}`, 'Expresia aceasta este negativă. Modulul este opusul ei.'], [`${k} + √${b}`, 'Ai schimbat semnul doar la k. La opusul unei diferențe se schimbă semnul ambilor termeni.']]), hints: [`Compară √${b} cu ${k}.`, `${k} = √${k * k}.`, 'Expresia dintre bare este negativă, deci îi iei opusul.'], help: { words: `Modulul face numărul pozitiv. Dacă expresia e negativă, îi iei opusul.`, life: `Distanța pe axă nu e niciodată negativă. Contează cât ești de departe de zero.`, steps: [`Compari √${b} cu ${k}: ${k} = √${k * k}.`, `√${b} < ${k}, deci √${b} − ${k} e negativ.`, `Modulul = opusul expresiei.`, `Răspuns: ${k} − √${b}.`] } };
       },
     },
     {
@@ -109,7 +109,7 @@ export const modulLesson: LessonDef = {
   ],
   quiz: [
     { id: 'mod-q-neg', make: (rng) => { const a = rng.int(2, 30); return number(`<p>Cât este ${mm(`|−${a}|`)}?</p>`, a, `<p>Distanța de la −${a} la 0 este ${a}.</p>`); } },
-    { id: 'mod-q-care', make: (rng) => { const b = rng.pick([2, 3, 5, 6, 7]); return choice(`<p>${mm(`|√${b} − 4|`)} este egal cu:</p>`, mm(`4 − √${b}`), [[mm(`√${b} − 4`), 'Acesta este negativ.'], [mm(`4 + √${b}`), 'Opusul unei diferențe inversează termenii.']], `√${b} < 4, deci modulul este 4 − √${b}.`); } },
+    { id: 'mod-q-care', make: (rng) => { const b = rng.pick([2, 3, 5, 6, 7]); return choice(`<p>${mm(`|√${b} − 4|`)} este egal cu:</p>`, mm(`4 − √${b}`), [[mm(`√${b} − 4`), 'Acesta este negativ.'], [mm(`4 + √${b}`), 'Ai schimbat semnul doar la 4. La opusul unei diferențe se schimbă semnul ambilor termeni.']], `√${b} < 4, deci modulul este 4 − √${b}.`); } },
     { id: 'mod-q-zero', make: () => choice('<p>Pentru câte numere reale <i>x</i> avem |<i>x</i>| = −3?</p>', 'pentru niciunul', [['pentru unul', 'Un modul nu poate fi negativ.'], ['pentru exact două', 'Asta se întâmplă la |x| = 3, nu la −3.']], 'Modulul este o distanță, deci nu poate fi negativ.') },
   ],
   links: {
