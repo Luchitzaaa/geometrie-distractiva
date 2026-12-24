@@ -11,7 +11,7 @@ import { ariaPar, aDouaInaltime } from '../formulas';
 import { figParAria, figParDouaInaltimi, figParFormula, figParJumatate } from '../figs';
 
 const proof: ProofDef = {
-  intro: 'Tăiem un triunghi și îl mutăm în partea cealaltă: din paralelogram iese un dreptunghi.',
+  intro: 'Aria paralelogramului vine din aria dreptunghiului (<a href="#/dreptunghi-patrat">capitolul Dreptunghi și pătrat</a>). Tăiem un triunghi și îl mutăm în partea cealaltă: din paralelogram iese un dreptunghi.',
   hypothesis: 'paralelogramul <i>ABCD</i>; <i>DH</i> ⊥ <i>AB</i>, <i>H</i> ∈ [<i>AB</i>]; <i>h</i> = <i>DH</i>.',
   conclusion: 'aria(<i>ABCD</i>) = <i>AB</i> · <i>h</i>.',
   academic: [

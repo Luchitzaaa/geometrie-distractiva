@@ -17,7 +17,7 @@ const SHAPES: [number, number][] = [
 ];
 
 const proof: ProofDef = {
-  intro: 'Aria triunghiului vine din aria dreptunghiului, pe care o știi deja.',
+  intro: 'Aria triunghiului vine din aria dreptunghiului (<a href="#/dreptunghi-patrat">capitolul Dreptunghi și pătrat</a>).',
   hypothesis: 'Δ<i>ABC</i>; <i>AH</i> ⊥ <i>BC</i>, <i>H</i> ∈ [<i>BC</i>]; <i>h</i> = <i>AH</i>.',
   conclusion: 'Aria Δ<i>ABC</i> = <i>BC</i> · <i>h</i> : 2.',
   academic: [
