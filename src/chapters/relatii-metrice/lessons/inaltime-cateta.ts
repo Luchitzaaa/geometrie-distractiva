@@ -236,15 +236,15 @@ const reciprocalProof: ProofDef = {
     const off = 200;
     const [Q, M, N] = [A, B, C].map((p: Pt) => pt(p.x + off, p.y));
     const P = new PolyScene({ A, B, C }, { shape: ['A', 'B', 'C'], label: 'reciproca teoremei lui Pitagora' });
-    P.poly('t', [Q, M, N]).point('Q', Q, "A'", N, 18).point('M', M, "B'", N, 18).point('N', N, "C'", Q, 18).right('rQ', Q, M, N, 11);
+    P.poly('t', [Q, M, N]).point('Q', Q, "A′", N, 18).point('M', M, "B′", N, 18).point('N', N, "C′", Q, 18).right('rQ', Q, M, N, 11);
     P.right('rA', A, B, C, 11);
     return {
       scene: P.sc,
       steps: [
         { text: 'Știm că <i>BC</i>² = <i>AB</i>² + <i>AC</i>². Vrem să arătăm că ∢<i>A</i> = 90°.', why: 'Aceasta e ipoteza: laturile, nu unghiul.', apply: () => undefined },
-        { text: "Construim Δ<i>A'B'C'</i> cu unghi drept în <i>A'</i>, <i>A'B'</i> = <i>AB</i> și <i>A'C'</i> = <i>AC</i>.", why: 'Un astfel de triunghi se poate desena oricând.', apply: (s2, a) => s2.show(['t', 'Q-dot', 'Q-lbl', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rQ'], a) },
-        { text: "Pitagora în el: <i>B'C'</i>² = <i>AB</i>² + <i>AC</i>² = <i>BC</i>², deci <i>B'C'</i> = <i>BC</i>.", why: 'Triunghiul nou este dreptunghic, deci aici teorema directă se aplică.', apply: () => undefined },
-        { text: "Δ<i>ABC</i> ≡ Δ<i>A'B'C'</i> (LLL), deci <b>∢<i>A</i> = ∢<i>A'</i> = 90°</b>.", why: 'Au toate cele trei laturi egale.', apply: (s2, a) => s2.show(['rA'], a) },
+        { text: "Construim Δ<i>A′B′C′</i> cu unghi drept în <i>A′</i>, <i>A′B′</i> = <i>AB</i> și <i>A′C′</i> = <i>AC</i>.", why: 'Un astfel de triunghi se poate desena oricând.', apply: (s2, a) => s2.show(['t', 'Q-dot', 'Q-lbl', 'M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'rQ'], a) },
+        { text: "Pitagora în el: <i>B′C′</i>² = <i>AB</i>² + <i>AC</i>² = <i>BC</i>², deci <i>B′C′</i> = <i>BC</i>.", why: 'Triunghiul nou este dreptunghic, deci aici teorema directă se aplică.', apply: () => undefined },
+        { text: "Δ<i>ABC</i> ≡ Δ<i>A′B′C′</i> (LLL), deci <b>∢<i>A</i> = ∢<i>A′</i> = 90°</b>.", why: 'Au toate cele trei laturi egale.', apply: (s2, a) => s2.show(['rA'], a) },
       ],
     };
   },
