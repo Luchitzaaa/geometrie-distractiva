@@ -260,7 +260,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: P + hh, msg: 'Ai adunat și înălțimea. Ea nu e latură a trapezului.' },
-          { value: B + b + 2 * hh, msg: 'Ai pus înălțimea în locul laturilor neparalele. Înălțimea nu e latură, iar o latură oblică e mai lungă decât ea.' },
+          { value: B + b + 2 * hh, msg: 'Ai pus înălțimea în locul laturilor neparalele. Înălțimea nu e latură, iar o latură oblică nu e mai scurtă decât ea.' },
           { value: B + b, msg: 'Lipsesc laturile neparalele.' },
         ],
         hints: ['Perimetrul înseamnă toate cele patru laturi.', 'Înălțimea nu e una dintre ele.', `${n(B)} + ${n(l2)} + ${n(b)} + ${n(l1)} = ?`],
