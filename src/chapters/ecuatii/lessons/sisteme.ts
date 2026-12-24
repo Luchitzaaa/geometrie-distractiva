@@ -298,8 +298,8 @@ export const problemeLesson: LessonDef = {
     {
       id: 'pr-varsta',
       make(rng) {
-        const child = rng.int(6, 16);
-        const k = rng.int(2, 4);
+        const child = rng.int(10, 15);
+        const k = rng.int(3, 4);
         const sum = child * (k + 1);
         return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, `În sumă intră și vârsta copilului: x + ${k}x.`], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`], help: { words: `Notezi vârsta copilului cu x. Părintele are de ${k} ori mai mult.`, life: `Un copil și un părinte la masă. Împreună au ${cuNumar(sum, 'ani')}.`, steps: [`Copilul are x, părintele ${k}x.`, `x + ${k}x = ${sum}.`, `${k + 1}x = ${sum}.`, `x = ${child}.`] } };
       },
