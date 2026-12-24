@@ -76,7 +76,7 @@ const feTabel: QuestionGen = {
 const feFrecventa: QuestionGen = {
   id: 'fr-fe',
   make(rng) {
-    const k = rng.int(2, 4);
+    const k = rng.int(2, 8);
     return {
       type: 'find-error',
       prompt: `<p>Jean reprezintă faptul că nota 9 apare de ${k} ori.</p>`,
