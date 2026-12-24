@@ -37,7 +37,7 @@ function pairsScene(a: number, b: number): { scene: Scene; ids: string[][] } {
 }
 
 const productProof: ProofDef = {
-  intro: 'Numărăm perechile coloană cu coloană, pentru A = {a; b; c} și o mulțime B cu 2 elemente.',
+  intro: 'Numărăm perechile coloană cu coloană, pentru două mulțimi A și B.',
   otherLabel: 'cu alte mulțimi',
   build(variant) {
     const [a, b] = [
