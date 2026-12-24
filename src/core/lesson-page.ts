@@ -42,11 +42,12 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
   const idx = chapter.lessons.indexOf(lesson);
   const art = h('article', { class: `lesson lesson-${lesson.kind}` });
 
+  const lessonNo = chapter.lessons[0].kind === 'intro' ? idx : idx + 1;
   art.appendChild(
     h(
       'header',
       { class: 'lesson-head' },
-      h('p', { class: 'crumbs' }, h('a', { href: href.chapter(chapter.id) }, chapter.title), ` · lecția ${chapter.lessons[0].kind === 'intro' ? idx : idx + 1}`),
+      h('p', { class: 'crumbs' }, h('a', { href: href.chapter(chapter.id) }, chapter.title), ` · ${lessonNo === 0 ? 'introducere' : `lecția ${lessonNo}`}`),
       h('h1', {}, lesson.title),
       lesson.scope ? h('p', { class: 'scope' }, lesson.scope) : null,
       lesson.badge ? h('p', { class: 'badge' }, lesson.badge) : null,

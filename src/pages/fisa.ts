@@ -98,7 +98,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
   // controalele (nu apar la print)
   const chSel = h('select', { 'aria-label': 'capitolul' }, ...ready.map((x) => h('option', { value: x.id, selected: x === c }, x.title)));
   chSel.addEventListener('change', () => go({ c: chSel.value }));
-  const nSel = h('select', { 'aria-label': 'câte probleme' }, ...[4, 6, 8, 10, 12].map((k) => h('option', { value: String(k), selected: k === n }, `${k} probleme`)));
+  const nSel = h('select', { 'aria-label': 'câte probleme' }, ...[...new Set([4, 6, 8, 10, 12, n])].sort((x, y) => x - y).map((k) => h('option', { value: String(k), selected: k === n }, `${k} probleme`)));
   nSel.addEventListener('change', () => go({ n: Number(nSel.value) }));
   const levels: [SheetLevel | '', string][] = [['', 'dificultate amestecată'], ['usor', 'ușoară'], ['mediu', 'medie'], ['greu', 'grea']];
   const dSel = h('select', { 'aria-label': 'dificultatea' }, ...levels.map(([v, t]) => h('option', { value: v, selected: v === (level ?? '') }, t)));
@@ -117,6 +117,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
       h('button', { type: 'button', class: 'btn btn-main', onclick: () => window.print() }, 'Printează'),
     ),
     h('p', { class: 'muted' }, 'Ușoară: aplicare directă. Medie: exerciții și probleme în mai mulți pași. Grea: probleme în mai mulți pași și fără desen dat.'),
+    opts.chapter && !findChapter(opts.chapter) ? h('p', { class: 'hand-note red' }, `Capitolul „${opts.chapter}” nu există. Fișa de mai jos e pentru ${c.title}.`) : null,
     usedLevel(c, level) !== level ? h('p', { class: 'hand-note red' }, 'Capitolul acesta nu are încă probleme grele: fișa le folosește pe cele medii.') : null,
     h('p', {}, shareLinkButton(href.fisa(c.id, n, seed, en, level), 'Copiază linkul fișei')),
   );
