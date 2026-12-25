@@ -127,7 +127,8 @@ export function findQuads(dr: Drawing, r: Resolved): QuadReport[] {
     adj.get(o.b)!.add(o.a);
   }
   const names = new Map(dr.objs.filter((o): o is PointObj => o.kind === 'point').map((o) => [o.id, o.name]));
-  const seen = new Set<string>();
+  // același set de 4 puncte poate forma 3 cicluri (cu ambele diagonale desenate): îl păstrăm pe cel convex
+  const seen = new Map<string, number>();
   const out: QuadReport[] = [];
   for (const [a, na] of adj) {
     for (const b of na) {
@@ -136,8 +137,8 @@ export function findQuads(dr: Drawing, r: Resolved): QuadReport[] {
         for (const d of adj.get(c) ?? []) {
           if (d === a || d === b || !adj.get(d)?.has(a)) continue;
           const key = [a, b, c, d].slice().sort().join('|');
-          if (seen.has(key)) continue;
-          seen.add(key);
+          const prev = seen.get(key);
+          if (prev !== undefined && out[prev].kind !== 'nu-e-convex') continue;
           const ids = [a, b, c, d] as [Id, Id, Id, Id];
           const p = ids.map((id) => r.points.get(id));
           if (p.some((x) => !x)) continue;
@@ -155,7 +156,13 @@ export function findQuads(dr: Drawing, r: Resolved): QuadReport[] {
             ordNm = [ordNm[0], ordNm[3], ordNm[2], ordNm[1]];
           }
           const { kind, why } = classify(ordPts, ordNm);
-          out.push({ ids: ordIds as [Id, Id, Id, Id], names: ordNm as [string, string, string, string], kind, why });
+          const rep: QuadReport = { ids: ordIds as [Id, Id, Id, Id], names: ordNm as [string, string, string, string], kind, why };
+          if (prev !== undefined) {
+            if (kind !== 'nu-e-convex') out[prev] = rep;
+          } else {
+            seen.set(key, out.length);
+            out.push(rep);
+          }
         }
       }
     }
