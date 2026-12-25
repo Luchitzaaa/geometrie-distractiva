@@ -60,6 +60,7 @@ export function privacyPage(): HTMLElement {
         ['progresul: lecțiile deschise, demonstrațiile parcurse, exercițiile rezolvate și scorurile;'],
         ['caietul de greșeli: ce problemă a ieșit greșit, de câte ori și când revine;'],
         ['desenul din atelier;'],
+        ['setarea pentru vibrații;'],
         ['numele și sigla centrului de meditații, dacă cineva le-a ales pe pagina profesorului.'],
       ),
       p('Toate stau în memoria browserului. Autorul aplicației și centrul de meditații nu le văd. Cine folosește același browser le poate vedea.'),

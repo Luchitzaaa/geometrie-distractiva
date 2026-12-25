@@ -124,8 +124,8 @@ const exercises: ExerciseGen[] = [
   {
     id: 'unghi-b-din-c',
     make(rng) {
-      const A = rng.int(40, 130);
-      const C = rng.int(40, 130);
+      const A = rng.int(40, 129);
+      const C = rng.int(A + 1, 130); // A ≠ C: altfel figura ar fi paralelogram
       return {
         type: 'numeric',
         prompt: `<p>În trapezul <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) știm ∢<i>A</i> = ${A}° și ∢<i>C</i> = ${C}°. Cât e ∢<i>B</i>?</p>`,

@@ -25,7 +25,7 @@ const feSuma: QuestionGen = {
         ['A adunat greșit cele două unghiuri date în problemă.', `${a} + ${b} = ${a + b} e corect.`],
         ['Trebuia să împartă la 3.', 'Unghiurile nu sunt egale. Se scade din suma lor totală.'],
       ),
-      explain: `${calc(`∢C = 180° − ${a + b}° = ${180 - a - b}°`)} Se vede și din desen: un unghi de ${360 - a - b}° nici n-ar încăpea într-un triunghi.`,
+      explain: `${calc(`∢C = 180° − ${a + b}° = ${180 - a - b}°`)} Un unghi de ${360 - a - b}° nici n-ar încăpea într-un triunghi.`,
     };
   },
 };
