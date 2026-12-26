@@ -7,7 +7,7 @@ import { lessonTitle } from '../chapters/catalog';
 import licenses from '../../LICENSES?raw';
 
 export const AUTHOR = 'Luchitzaaa';
-export const UPDATED = '4 decembrie 2026';
+export const UPDATED = '24 decembrie 2026';
 
 const section = (title: string, ...children: (Node | string)[]) => h('section', { class: 'sec' }, h('h2', {}, title), ...children);
 const p = (...children: (Node | string)[]) => h('p', {}, ...children);
@@ -60,6 +60,7 @@ export function privacyPage(): HTMLElement {
         ['progresul: lecțiile deschise, demonstrațiile parcurse, exercițiile rezolvate și scorurile;'],
         ['caietul de greșeli: ce problemă a ieșit greșit, de câte ori și când revine;'],
         ['desenul din atelier;'],
+        ['setarea pentru vibrații;'],
         ['numele și sigla centrului de meditații, dacă cineva le-a ales pe pagina profesorului.'],
       ),
       p('Toate stau în memoria browserului. Autorul aplicației și centrul de meditații nu le văd. Cine folosește același browser le poate vedea.'),
@@ -124,6 +125,7 @@ export function aboutPage(): HTMLElement {
         ['firmele și centrele de meditații o pot folosi în activitatea lor numai cu acordul scris al autorului;'],
         ['copierea, modificarea, publicarea în altă parte și vânzarea aplicației, a codului sau a textelor cer același acord.'],
       ),
+      p('„Folosire în activitate” înseamnă și folosirea la ore sau proiectarea în fața elevilor.'),
     ),
     section(
       'Fonturi și programe folosite',

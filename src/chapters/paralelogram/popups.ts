@@ -47,7 +47,7 @@ export const popAtreiaLatura = (p: Points): Explanation => ({
   live: `Acum: BC ${eqCm(lenCm(p.B, p.C))}`,
   short: 'A treia latură, cea pe care nu stau M și N. Linia mijlocie MN e paralelă cu ea.',
   long: `BC ${eqCm(lenCm(p.B, p.C))}, deci BC : 2 ${eqCm(lenCm(p.B, p.C) / 2)}, exact cât MN.`,
-  alt: 'E „baza” față de care linia mijlocie stă dreaptă, la aceeași depărtare peste tot.',
+  alt: 'E „baza” triunghiului. Linia mijlocie e paralelă cu ea, deci distanța dintre ele e aceeași peste tot.',
 });
 
 export const popMedianaBM = (p: Points): Explanation => {

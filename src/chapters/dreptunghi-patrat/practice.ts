@@ -83,6 +83,9 @@ const DRAW: [number, number, number][] = [
   [8, 6, 10],
   [6, 4.5, 7.5],
   [2, 1.5, 2.5],
+  [12, 5, 13],
+  [12, 9, 15],
+  [10, 7.5, 12.5],
 ];
 
 const drawDr: QuestionGen = {

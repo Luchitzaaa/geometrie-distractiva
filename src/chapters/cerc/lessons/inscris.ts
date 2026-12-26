@@ -115,18 +115,18 @@ const proof: ProofDef = {
   },
 };
 
-const inscSketch = (aDeg: number, cDeg: number, label: string, angle: string) => {
+const inscSketch = (aDeg: number, cDeg: number, label: string, angle: string, [V, A, C] = ['P', 'A', 'C']) => {
   const r = 3;
   return sketchFig({
-    pts: { O: pt(0, 0), P: cpt(90, r), A: cpt(aDeg, r), C: cpt(cDeg, r) },
+    pts: { O: pt(0, 0), [V]: cpt(90, r), [A]: cpt(aDeg, r), [C]: cpt(cDeg, r) },
     circle: { c: 'O', r },
     segs: [
-      { a: 'P', b: 'A', cls: 'ink-line' },
-      { a: 'P', b: 'C', cls: 'ink-line' },
+      { a: V, b: A, cls: 'ink-line' },
+      { a: V, b: C, cls: 'ink-line' },
     ],
-    angles: [{ v: 'P', a: 'A', b: 'C', t: angle, em: angle === '?' }],
+    angles: [{ v: V, a: A, b: C, t: angle, em: angle === '?' }],
     hlArc: { from: aDeg, to: cDeg },
-    dots: ['O', 'P', 'A', 'C'],
+    dots: ['O', V, A, C],
     notes: [{ at: cpt((aDeg + cDeg) / 2, r + 0.7), t: label, cls: 'lbl val small' }],
     w: 260,
   });
@@ -151,7 +151,7 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Punctele {pt:A}, {pt:B}, {pt:M} sunt pe un cerc. Arcul {arc:AB} de pe partea opusă lui {pt:M} (colorat în figură) are ${arc}°. Cât are {ang:AMB}?</p>`,
-        figure: () => inscSketch(270 - arc / 2, 270 + arc / 2, `${arc}°`, '?'),
+        figure: () => inscSketch(270 - arc / 2, 270 + arc / 2, `${arc}°`, '?', ['M', 'A', 'B']),
         answer: unghiInscris(arc),
         unit: '°',
         mistakes: [
@@ -172,14 +172,14 @@ const exercises: ExerciseGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Unghiul înscris {ang:APB} are ${u}°. Cât are arcul {arc:AB} cuprins între laturile lui?</p>`,
-        figure: () => inscSketch(270 - u, 270 + u, '?', `${u}°`),
+        figure: () => inscSketch(270 - u, 270 + u, '?', `${u}°`, ['P', 'A', 'B']),
         answer: 2 * u,
         unit: '°',
         mistakes: [
           { value: u / 2, msg: 'Arcul e dublul unghiului înscris, nu jumătatea.' },
           { value: u, msg: 'Arcul e egal cu unghiul la centru, nu cu cel înscris.' },
         ],
-        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Ni se dă unghiul, cerem arcul.`, life: `Ai doar jumătate dintr-o felie de tort, de ${u}°. Felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
+        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Știm unghiul, căutăm arcul.`, life: `Ai doar jumătate dintr-o felie de tort, de ${u}°. Felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
         hints: ['Unghiul înscris = arcul : 2.', 'Deci arcul = 2 · unghiul înscris.', `2 · ${u}°.`],
         explain: `<p>${calc(`arcul AB = 2 · ${u}° = ${2 * u}°`)}</p>`,
       };

@@ -168,7 +168,7 @@ const exercises: ExerciseGen[] = [
         mistakes: [
           { value: P - a, msg: 'Latura de ' + a + ' cm apare de două ori în perimetru.' },
           { value: (P - a) / 3, msg: 'Două laturi au ' + a + ' cm. Celelalte două sunt egale între ele, dar nu au ' + a + ' cm.' },
-          { value: P / 2, msg: 'Acesta e semiperimetrul. Mai scazi latura cunoscută.' },
+          { value: P / 2, msg: 'Acesta e semiperimetrul. Scade din el latura cunoscută.' },
         ],
         hints: ['Paralelogramul are două laturi de câte ' + a + ' cm și două laturi necunoscute, egale.', `Semiperimetrul: ${P} : 2 = ${P / 2} cm = ${a} + latura necunoscută.`, `${P / 2} − ${a}.`],
         help: { words: `Laturile opuse sunt egale, deci în perimetru fiecare lungime apare de două ori.`, life: `Știi cât are tot gardul din jurul unui teren și cât are o latură. Cauți latura vecină.`, steps: [`Semiperimetrul: ${P} : 2 = ${P / 2} cm.`, `Semiperimetrul = ${a} + latura căutată.`, `${P / 2} − ${a}.`, `Latura are ${b} cm.`] },
@@ -235,7 +235,7 @@ const quiz: QuestionGen[] = [
         { text: 'AB = CD și ∢A = ∢C', correct: true },
         { text: 'AB = BC', why: 'Laturile alăturate sunt egale doar la romb (și la pătrat).' },
         { text: 'diagonalele sunt egale', why: 'Asta e adevărat doar la dreptunghi (și la pătrat).' },
-        { text: '∢A = 90°', why: 'Unghiul drept îl are doar dreptunghiul.' },
+        { text: '∢A = 90°', why: 'Unghiuri drepte au doar dreptunghiul și pătratul.' },
       ],
       explain: 'La orice paralelogram, laturile opuse sunt egale și unghiurile opuse sunt egale.',
     }),

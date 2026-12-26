@@ -3,7 +3,7 @@
 // Răspuns bun: problema urcă o cutie (din cutia 3 iese, e învățată). Răspuns greșit: înapoi în cutia 1.
 // Problemele se refac cu alte numere, din același generator; contează tipul greșelii, nu numerele.
 
-import { STUDENT_KEYS } from './local-data';
+import { STUDENT_KEYS, isRecord } from './local-data';
 
 const KEY = STUDENT_KEYS.mistakes;
 const DAY = 24 * 60 * 60 * 1000;
@@ -33,6 +33,34 @@ interface Store {
 
 type Storage = Pick<globalThis.Storage, 'getItem' | 'setItem'>;
 
+/** Curăță o intrare citită din browser sau dintr-un fișier: fiecare câmp primește tipul așteptat, altfel o valoare sigură. */
+export function cleanMistakeEntry(x: unknown, key: string): MistakeEntry | null {
+  if (!isRecord(x)) return null;
+  const str = (v: unknown) => (typeof v === 'string' ? v : '');
+  const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+  return {
+    key: str(x.key) || key,
+    chapter: str(x.chapter),
+    lesson: str(x.lesson),
+    gen: str(x.gen),
+    what: str(x.what),
+    box: x.box === 2 || x.box === 3 ? x.box : 1,
+    due: num(x.due, 0),
+    wrong: num(x.wrong, 1),
+    added: num(x.added, 0),
+  };
+}
+
+/** Curăță toate intrările unui caiet citit de afară. */
+export function cleanMistakeItems(v: unknown): Record<string, MistakeEntry> {
+  const out: Record<string, MistakeEntry> = {};
+  if (isRecord(v)) for (const [k, x] of Object.entries(v)) {
+    const e = cleanMistakeEntry(x, k);
+    if (e) out[k] = e;
+  }
+  return out;
+}
+
 export class MistakeBook {
   private s: Store;
   constructor(
@@ -47,7 +75,9 @@ export class MistakeBook {
       const raw = this.storage?.getItem(KEY);
       if (raw) {
         const d = JSON.parse(raw);
-        if (d?.v === 1 && d.items) return d;
+        if (d?.v === 1 && isRecord(d.items)) {
+          return { v: 1, items: cleanMistakeItems(d.items), learned: Number(d.learned) || 0 };
+        }
       }
     } catch {
       /* date stricate sau stocare blocată: pornim cu caietul gol */
@@ -97,6 +127,13 @@ export class MistakeBook {
       e.box = (e.box + 1) as 2 | 3;
       e.due = this.now() + INTERVAL_DAYS[e.box - 1] * DAY;
     }
+    this.save();
+  }
+
+  /** Scoate o intrare fără să o numere ca învățată (de ex. generatorul ei nu mai există). */
+  remove(key: string): void {
+    if (!this.s.items[key]) return;
+    delete this.s.items[key];
     this.save();
   }
 

@@ -177,7 +177,7 @@ const exercises: ExerciseGen[] = [
           { value: 180 - A, msg: 'Acesta e tot unghiul B. Diagonala BD îl împarte în două.' },
         ]),
         hints: [
-          'Δ AOB are un unghi drept în O.',
+          'ΔAOB are un unghi drept în O.',
           `∢BAO = ${A}° : 2 = ${A / 2}°.`,
           `∢ABO = 90° − ${A / 2}°.`,
         ],
@@ -241,7 +241,7 @@ const quiz: QuestionGen[] = [
         { text: 'diagonalele sunt perpendiculare', correct: true },
         { text: 'diagonalele sunt egale între ele', why: 'Sunt egale doar dacă rombul e pătrat.' },
         { text: 'toate unghiurile sunt drepte', why: 'Doar la pătrat.' },
-        { text: 'diagonala e egală cu latura', why: 'Latura e ipotenuza triunghiului AOB, format din jumătăți de diagonale.' },
+        { text: 'diagonala e egală cu latura', why: 'Se întâmplă doar la rombul cu un unghi de 60°, și doar la diagonala mică.' },
       ],
       explain: 'La romb, diagonalele se înjumătățesc, sunt perpendiculare și sunt bisectoare.',
     }),

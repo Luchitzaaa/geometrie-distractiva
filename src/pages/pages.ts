@@ -11,6 +11,7 @@ import { centerBadge } from '../core/center';
 import { findGen, lessonOfGen } from '../chapters/loader';
 import { CATALOG, lessonTitle as titleOf, toLessonMeta, type ChapterMeta, type LessonMeta } from '../chapters/catalog';
 import type { Chapter, LessonDef } from '../core/types';
+import { cuNumar } from '../core/format';
 
 const isMeta = (l: LessonDef | LessonMeta): l is LessonMeta => typeof l.proof === 'boolean';
 
@@ -70,14 +71,14 @@ export function homePage(): HTMLElement {
         'p',
         {},
         h('a', { href: href.greseli() }, 'Caietul de greșeli'),
-        due ? `: ai ${due === 1 ? 'o problemă' : `${due} probleme`} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
+        due ? `: ai ${due === 1 ? 'o problemă' : cuNumar(due, 'probleme')} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
       ),
       h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul'), ': toți termenii din lecții, explicați pe înțeles.'),
     ),
     h(
       'aside',
       { class: 'side-note' },
-      h('p', {}, 'Capitolele sunt în ordinea din programă. Poți începe cu oricare.'),
+      h('p', {}, 'Poți începe cu orice capitol.'),
       h('p', {}, 'Cuvintele subliniate cu punctișoare se pot apăsa: îți explică ce înseamnă.'),
       h('p', {}, 'Progresul se salvează doar pe dispozitivul tău. Nu ai nevoie de cont.'),
       h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
@@ -217,7 +218,7 @@ export function mistakesPage(): HTMLElement {
     );
     if (!all.length) {
       root.appendChild(
-        h('p', { class: 'side-note' }, mistakes.learned ? `Caietul e gol. Ai scos din el ${mistakes.learned} ${mistakes.learned === 1 ? 'problemă' : 'probleme'}.` : 'Deocamdată n-ai nicio greșeală aici.'),
+        h('p', { class: 'side-note' }, mistakes.learned ? `Caietul e gol. Ai scos din el ${mistakes.learned === 1 ? '1 problemă' : cuNumar(mistakes.learned, 'probleme')}.` : 'Deocamdată n-ai nicio greșeală aici.'),
       );
       return;
     }
@@ -274,7 +275,7 @@ export function mistakesPage(): HTMLElement {
       const gen = findGen(e.chapter, e.lesson, e.gen);
       if (!gen) {
         // generatorul nu mai există (de ex. după o actualizare): scoatem intrarea
-        mistakes.review(e.key, true);
+        mistakes.remove(e.key);
         i++;
         show();
         return;

@@ -187,7 +187,7 @@ const exercises: ExerciseGen[] = [
           { value: (P - 2 * b), msg: 'Baza apare o singură dată în perimetru, nu de două ori.' },
         ],
         hints: ['Perimetrul = latura + latura + baza.', `Cele două laturi egale au împreună ${P} − ${b} cm.`, `Fiecare latură = (${P} − ${b}) : 2.`],
-        help: { words: `Perimetrul e suma laturilor. Scazi baza și rămân cele două laturi egale.`, life: `Pui gard în jurul unui teren cu două laturi egale și a treia, baza.`, steps: [`Cele două laturi egale fac ${P} − ${b} = ${P - b} cm.`, `Sunt două laturi egale, deci împarți la 2.`, `${P - b} : 2 = ${l}.`, `Fiecare latură egală are ${l} cm.`] },
+        help: { words: `Perimetrul e suma laturilor. Scazi baza și rămân cele două laturi egale.`, life: `Pui gard în jurul unui teren triunghiular. Două laturi sunt egale, iar a treia e baza.`, steps: [`Cele două laturi egale fac ${P} − ${b} = ${P - b} cm.`, `Sunt două laturi egale, deci împarți la 2.`, `${P - b} : 2 = ${l}.`, `Fiecare latură egală are ${l} cm.`] },
         explain: `<p>${calc(`${P} − ${b} = ${P - b} cm`)}${calc(`${P - b} : 2 = ${l} cm`)}</p>`,
       };
     },
@@ -225,7 +225,7 @@ const quiz: QuestionGen[] = [
         { text: '∢B și ∢C', correct: true },
         { text: '∢A și ∢B', why: 'Unghiurile egale sunt opuse laturilor egale. Laturii AC i se opune ∢B, iar laturii AB i se opune ∢C.' },
         { text: 'toate trei', why: 'Doar dacă și BC ar fi egală cu celelalte, adică la triunghiul echilateral.' },
-        { text: '∢A și ∢C', why: '∢A e unghiul din vârf, dintre laturile egale. El poate avea orice măsură.' },
+        { text: '∢A și ∢C', why: '∢A e unghiul din vârf, dintre laturile egale. El poate avea orice măsură mai mică de 180°.' },
       ],
       idea: ['Unghiurile egale stau în fața laturilor egale.', 'Îndoaie triunghiul pe jumătate, ca pe o foaie. Unghiurile care se suprapun sunt egale.'],
       explain: 'Unghiurile de la bază (aici baza e BC) sunt egale: ∢B = ∢C.',

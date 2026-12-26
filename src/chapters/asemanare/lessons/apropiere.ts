@@ -157,7 +157,7 @@ const exercises: ExerciseGen[] = [
         'Înălțimile și umbrele sunt în același raport.',
         `Raportul înălțimilor: ${h * k} : ${h}.`,
         `Înmulțește umbra bățului, ${u} m, cu acest raport.`,
-        { words: `Înălțimile și umbrele sunt în același raport. Aflăm întâi raportul.`, life: `Același soare, aceleași umbre. Ce e mai înalt are umbra mai lungă, în același raport.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra stâlpului e de ${k} ori mai lungă decât a bățului.`, `${u} · ${k} = ${u * k}.`, `Umbra stâlpului are ${u * k} m.`] },
+        { words: `Înălțimile și umbrele sunt în același raport. Aflăm întâi raportul.`, life: `Același soare, în același moment. Ce e mai înalt are umbra mai lungă, în același raport.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra stâlpului e de ${k} ori mai lungă decât a bățului.`, `${u} · ${k} = ${u * k}.`, `Umbra stâlpului are ${u * k} m.`] },
       );
     },
   },
@@ -181,7 +181,7 @@ const exercises: ExerciseGen[] = [
         'Bățul e mai scurt, deci și umbra lui e mai scurtă.',
         `Raportul înălțimilor: ${h * k} : ${h}.`,
         `Împarte umbra copacului, ${u * k} m, la acest raport.`,
-        { words: `Bățul e mai scurt decât copacul. Și umbra lui e mai scurtă, în același raport.`, life: `Același soare, aceleași umbre. Ce e mai scund are umbra mai scurtă, în același raport.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra bățului e de ${k} ori mai scurtă.`, `${u * k} : ${k} = ${u}.`, `Umbra bățului are ${u} m.`] },
+        { words: `Bățul e mai scurt decât copacul. Și umbra lui e mai scurtă, în același raport.`, life: `Același soare, în același moment. Ce e mai scund are umbra mai scurtă, în același raport.`, steps: [`Raportul înălțimilor: ${h * k} : ${h} = ${k}.`, `Umbra bățului e de ${k} ori mai scurtă.`, `${u * k} : ${k} = ${u}.`, `Umbra bățului are ${u} m.`] },
       );
     },
   },
@@ -290,7 +290,7 @@ export const apropiereLesson: LessonDef = {
       `Înălțimea copacului: ${calc('1,5 · 6 = 9 m')}`,
     ],
     why: [
-      'Razele soarelui sunt paralele și ambele stau drepte, deci au aceleași unghiuri: UU.',
+      'Razele soarelui sunt paralele, iar copacul și bățul stau drept. Triunghiurile lor au aceleași unghiuri: UU.',
       'Laturile omoloage sunt proporționale.',
       'Copacul e de 6 ori mai înalt decât bățul, ca și umbra lui.',
     ],

@@ -266,7 +266,7 @@ export const diagonaleLesson: LessonDef = {
         check: (p) =>
           Math.abs(lenCm(p.A, p.C) - lenCm(p.B, p.D)) < 1e-6
             ? 'Acum diagonalele sunt și egale: paralelogramul tău e dreptunghi.'
-            : 'Fiecare diagonală e tăiată în două jumătăți egale. Diagonalele între ele au lungimi diferite.',
+            : 'Fiecare diagonală e tăiată în două jumătăți egale. Cele două diagonale au lungimi diferite.',
       });
       host.appendChild(fig.el);
     },

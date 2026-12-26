@@ -73,7 +73,7 @@ const multiAsemanare: QuestionGen = {
     const mn = m * w;
     return {
       type: 'multi',
-      prompt: `<p>În triunghiul <i>ABC</i>, <i>AB</i> = ${ab} cm, <i>BC</i> = ${bc} cm, <i>AC</i> = ${ab} cm. <i>M</i> e pe <i>AB</i>, <i>AM</i> = ${m * u} cm, iar <i>MN</i> ∥ <i>BC</i>.</p>`,
+      prompt: `<p>În triunghiul <i>ABC</i>, <i>AB</i> = ${ab} cm, <i>BC</i> = ${bc} cm, <i>AC</i> = ${ab} cm. <i>M</i> e pe <i>AB</i>, <i>N</i> e pe <i>AC</i>, <i>AM</i> = ${m * u} cm, iar <i>MN</i> ∥ <i>BC</i>.</p>`,
       figure: () => cutSketch([side('A', 'M', m * u), side('B', 'C', bc)], m / (m + n)),
       parts: [
         { label: 'a)', prompt: 'Cât are MN?', answer: mn, unit: 'cm', mistakes: [{ value: bc, msg: 'MN e mai scurt decât BC.' }], explain: calc(`MN = ${bc} · ${m * u}/${ab} = ${mn} cm`) },
@@ -174,7 +174,7 @@ const feApropiere: QuestionGen = {
   id: 'ap-fe',
   make(rng) {
     const h = rng.pick([1, 1.5, 2]);
-    const u = rng.pick([2, 3, 4]);
+    const u = rng.pick(h === 2 ? [3, 4] : [2, 3, 4]); // la h = u pasul greșit ar da chiar răspunsul bun
     const k = rng.pick([3, 4, 5, 6]);
     const nm = (v: number) => String(v).replace('.', ',');
     return {
@@ -185,7 +185,7 @@ const feApropiere: QuestionGen = {
       reasons: reasons(
         'Asemănarea păstrează raportul, nu diferența.',
         ['Triunghiurile nu sunt asemenea, pentru că au mărimi diferite.', 'Sunt: razele soarelui sunt paralele și bățul, ca și copacul, stă drept.'],
-        ['Umbrele nu se pot compara.', 'Se pot, cu același tip de măsurătoare.'],
+        ['Umbrele nu se pot compara.', 'Se pot: sunt măsurate în același moment.'],
       ),
       explain: calc(`${nm(u * k)} : ${nm(u)} = ${k}, ${nm(h)} · ${k} = ${nm(h * k)} m`),
     };

@@ -50,7 +50,7 @@ const multiPodea: QuestionGen = {
       parts: [
         part('a)', 'Câte plăci sunt pe o latură a camerei?', n, `√${n * n} = ${n}.`, [[(n * n) / 4, 'Nu împărți la 4: cauți numărul care înmulțit cu el însuși dă numărul de plăci.']]),
         part('b)', 'Cât are latura camerei, în metri?', r2((n * l) / 100), `${n} · ${l} cm = ${n * l} cm = ${num(r2((n * l) / 100))} m.`, [[n * l, 'Ai rămas în centimetri.']], 'm'),
-        part('c)', 'Cât este perimetrul camerei, în metri?', r2((4 * n * l) / 100), `4 · ${num(r2((n * l) / 100))} = ${num(r2((4 * n * l) / 100))} m.`, [[r2((n * l) / 100) ** 2, 'Aceasta ar fi aria.']], 'm'),
+        part('c)', 'Cât este perimetrul camerei, în metri?', r2((4 * n * l) / 100), `4 · ${num(r2((n * l) / 100))} = ${num(r2((4 * n * l) / 100))} m.`, [[r2((n * l) / 100) ** 2, 'Ai calculat aria camerei, nu perimetrul.'], [4 * n * l, 'Ai rămas în centimetri. Răspunsul se cere în metri.']], 'm'),
       ],
     };
   },
@@ -97,7 +97,7 @@ const multiEstimare: QuestionGen = {
 const feComparare: QuestionGen = {
   id: 'cmp-fe',
   make(rng) {
-    const a = rng.int(3, 6);
+    const a = rng.int(2, 9);
     return {
       type: 'find-error',
       prompt: `<p>Luca compară ${mm(`${a}√2`)} cu ${mm('√(' + (2 * a + 1) + ')')}.</p>`,
@@ -116,7 +116,7 @@ const feComparare: QuestionGen = {
 const enComparare: ExamGen = {
   id: 'cmp-en',
   make(rng) {
-    const a = rng.int(2, 4);
+    const a = rng.int(2, 8);
     const x = 2 * a * a;
     const y = 3 * a * a;
     return {
@@ -384,7 +384,7 @@ const multiEcuatie: QuestionGen = {
       prompt: `<p>Un strat pătrat de flori, împreună cu o alee de ${extra} m², ocupă ${area + extra} m².</p>`,
       parts: [
         part('a)', 'Cât este aria stratului?', area, `${area + extra} − ${extra} = ${area} m².`, [[area + 2 * extra, 'Aleea se scade din total.']], 'm²'),
-        part('b)', 'Latura x verifică x² = aria. Care este latura stratului?', k, `x = ±${k}, iar lungimea este soluția pozitivă.`, [[area / 4, 'Latura este radicalul ariei.']], 'm'),
+        part('b)', 'Latura x verifică x² = aria. Care este latura stratului?', k, `x = ±${k}, iar lungimea este soluția pozitivă.`, [[area / 2, 'Ai împărțit aria la 2. Latura se află cu radicalul, nu cu împărțirea.'], [area / 4, 'Ai împărțit aria la 4, ca la perimetru. Latura se află cu radicalul.']], 'm'),
         part('c)', 'Câți metri de gard îți trebuie în jurul stratului?', 4 * k, `4 · ${k} = ${4 * k} m.`, [[2 * k, 'Pătratul are patru laturi.']], 'm'),
       ],
     };

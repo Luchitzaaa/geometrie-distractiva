@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { MistakeBook } from './mistakes';
+import { MistakeBook, cleanMistakeEntry } from './mistakes';
+import { parseHash } from './router';
 
 /** Stocare în memorie și un ceas pe care îl mutăm noi. */
 function setup() {
@@ -68,9 +69,44 @@ describe('caietul de greșeli (Leitner cu 3 cutii)', () => {
     expect(again.all().length).toBe(8);
   });
 
+  it('date stricate în browser: intrările fără formă sunt ignorate, caietul nu cade', () => {
+    const data = new Map<string, string>();
+    const storage = { getItem: (k: string) => data.get(k) ?? null, setItem: (k: string, v: string) => void data.set(k, v) };
+    for (const raw of ['{"v":1,"items":null}', '{"v":1,"items":{"a":null,"b":"x"}}', '{"v":1,"items":[1]}']) {
+      data.set('caiet-geometrie.greseli.v1', raw);
+      const book = new MistakeBook(storage);
+      expect(book.all()).toEqual([]);
+    }
+  });
+
   it('merge și fără stocare (fereastră privată)', () => {
     const book = new MistakeBook(null);
     book.record('c', 'l', 'g', 'x');
     expect(book.all().length).toBe(1);
+  });
+});
+
+describe('date stricate cu câmpuri de tip greșit', () => {
+  it('o intrare cu what sau lesson de alt tip primește valori sigure', () => {
+    const e = cleanMistakeEntry({ key: 'a/b/c', chapter: 'a', lesson: { x: 1 }, gen: 'c', what: ['x'], box: 7, due: 'azi', wrong: 2 }, 'k');
+    expect(e).toEqual({ key: 'a/b/c', chapter: 'a', lesson: '', gen: 'c', what: '', box: 1, due: 0, wrong: 2, added: 0 });
+    expect(cleanMistakeEntry(null, 'k')).toBeNull();
+    expect(cleanMistakeEntry([], 'k')).toBeNull();
+  });
+
+  it('un link cu % stricat nu aruncă eroare', () => {
+    expect(() => parseHash('#/%')).not.toThrow();
+    expect(() => parseHash('#/%E0%A4%A')).not.toThrow();
+  });
+});
+
+describe('scoaterea unei intrări fără generator', () => {
+  it('remove șterge intrarea și nu o numără ca învățată', () => {
+    const { book } = setup();
+    book.record('trapez', 'aria', 'g', 'x');
+    const key = book.all()[0].key;
+    book.remove(key);
+    expect(book.all()).toHaveLength(0);
+    expect(book.learned).toBe(0);
   });
 });

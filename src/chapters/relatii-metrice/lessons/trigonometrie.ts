@@ -66,7 +66,7 @@ const ramp: LifeScene = {
         bd.layer('marks').append(s('path', { d: rightAnglePath(C, A, B, 10), class: 'mark' }), s('path', { d: arcPath(A, C, B, 34), class: 'arc em' }));
         bd.layer('labels').append(text(pt(A.x + 56, A.y - 6), `${u}°`, 'lbl val em'), text(pt((A.x + C.x) / 2, 208), '4 m', 'lbl val'), text(pt(C.x + 36, (B.y + C.y) / 2 + 4), `${approx(4 * Math.tan((u * Math.PI) / 180))} m`, 'lbl val'));
         const tg = Math.tan((u * Math.PI) / 180);
-        info.innerHTML = `tg ${u}° ${isExact(tg) ? '=' : '≈'} ${num(tg)}: la fiecare metru urci cam atâția metri. Pentru alte unghiuri decât 30°, 45° și 60°, valorile se iau din calculator.`;
+        info.innerHTML = `tg ${u}° ${isExact(tg) ? '=' : '≈'} ${num(tg)}: la fiecare metru înaintat pe orizontală urci cam atâția metri. Pentru alte unghiuri decât 30°, 45° și 60°, valorile se iau din calculator.`;
       },
     });
   },
@@ -262,7 +262,7 @@ export const rezolvareLesson: LessonDef = {
     { id: 'rm-r-45', make: (rng) => { const c = rng.int(2, 15); return { ...expr(`<p>Triunghi dreptunghic cu un unghi de 45° și ipotenuza ${2 * c} cm. Cât are o catetă?</p>`, `${2 * c}·√2/2`, `${c}√2`, `<p>${calc(`c = ${2 * c} · √2/2 = ${c}√2 cm`)}</p>`, [[`${c}`, 'Înmulțește cu √2/2, nu cu 1/2.']]), hints: ['Catetele sunt egale.', 'cateta = ipotenuza · sin 45°.', 'sin 45° = √2/2.'], help: { words: `Triunghiul are unghiurile de 45°, 45° și 90°. Catetele sunt egale. Folosim sin 45° = √2/2.`, life: `O scară care face 45° cu podeaua urcă pe perete cât √2/2 din lungimea ei.`, steps: [`cateta = ipotenuza · sin 45°.`, `cateta = ${2 * c} · √2/2.`, `Simplifici cu 2.`, `Cateta are ${c}√2 cm.`] } }; } },
   ],
   quiz: [
-    { id: 'rm-r-q-val', make: (rng) => { const f = rng.pick(['sin', 'cos', 'tg'] as const); const a = rng.pick([30, 45, 60] as const); const v = value(f, a); return expr(`<p>Cât este ${f} ${a}°?</p>`, v, v, `<p>${f} ${a}° = ${v}.</p>`, []); } },
+    { id: 'rm-r-q-val', make: (rng) => { const f = rng.pick(['sin', 'cos', 'tg'] as const); const a = rng.pick([30, 45, 60] as const); const v = value(f, a); const other = f === 'sin' ? 'cos' : f === 'cos' ? 'sin' : 'ctg'; const msg = f === 'tg' ? 'Ai inversat catetele.' : 'Ai încurcat sin cu cos.'; return expr(`<p>Cât este ${f} ${a}°?</p>`, v, v, `<p>${f} ${a}° = ${v}.</p>`, a === 45 ? [] : [[value(other, a), msg]]); } },
     { id: 'rm-r-q-tg', make: () => choiceQ('<p>Pentru ce unghi tangenta este 1?</p>', '45°', [['30°', 'tg 30° = √3/3.'], ['60°', 'tg 60° = √3.']], 'La 45° catetele sunt egale.') },
     { id: 'rm-r-q-unghi', make: (rng) => { const c = rng.int(3, 15); return numQ(`<p>Ipotenuza are ${2 * c} cm și o catetă ${c} cm. Ce unghi se opune acelei catete?</p>`, 30, `<p>Raportul e 1/2, deci unghiul are 30°.</p>`, [[60, 'La 60° raportul opusă/ipotenuză e √3/2.']], '°'); } },
   ],
@@ -331,7 +331,7 @@ export const regulateLesson: LessonDef = {
   scope: 'figuri regulate',
   statement: `<p><b>Triunghi echilateral</b> cu latura <i>a</i>: înălțimea <i>a</i>√3/2, aria <i>a</i>²√3/4.</p>
     <p><b>Pătrat</b> cu latura <i>a</i>: diagonala <i>a</i>√2, aria <i>a</i>².</p>
-    <p><b>Hexagon regulat</b> cu latura <i>a</i>: raza cercului circumscris <i>a</i>, ${g('apotema', 'apotema')} <i>a</i>√3/2, aria 3<i>a</i>²√3/2.</p>`,
+    <p><b>Hexagon regulat</b> cu latura <i>a</i>: raza cercului circumscris (care trece prin toate vârfurile) e <i>a</i>, ${g('apotema', 'apotema')} <i>a</i>√3/2, aria 3<i>a</i>²√3/2.</p>`,
   formula: 'h = a√3/2, d = a√2',
   margin: { statement: 'Toate vin din Pitagora.', pitfalls: 'La arie se ridică latura la pătrat.' },
   explore: {
@@ -356,7 +356,7 @@ export const regulateLesson: LessonDef = {
             text(pt(200, 188), `latura ${l} cm`, 'lbl val'),
             text(pt(20 + u / 2 + 9, 146), 'h', 'lbl val em'),
             text(pt(130 + u / 2 - 9, 160 - u / 2 - 4), 'd', 'lbl val em'),
-            text(pt(c.x + 10, c.y + (u * Math.sqrt(3)) / 4 + 4), 'a', 'lbl val em'),
+            text(pt(c.x + 10, c.y + (u * Math.sqrt(3)) / 4 + 4), 'ap', 'lbl val em'),
           );
           const h2 = l / 2;
           info.innerHTML = `Triunghi: h = ${h2}√3. Pătrat: d = ${l}√2. Hexagon: apotema = ${h2}√3, aria = ${num((3 * l * l) / 2)}√3.`;
@@ -391,7 +391,7 @@ export const regulateLesson: LessonDef = {
   exercises: [
     { id: 'rm-f-h', make: (rng) => { const k = rng.int(1, 12); return { ...expr(`<p>Un triunghi echilateral are latura ${2 * k} cm. Cât are înălțimea?</p>`, `${2 * k}·√3/2`, surd(k, 3), `<p>${calc(`h = ${2 * k}√3/2 = ${surd(k, 3)} cm`)}</p>`, [[`${k}`, 'Ai uitat √3. Înmulțește și cu √3.']]), hints: ['h = a√3/2.', `a = ${2 * k}.`, 'Simplifică.'], help: { words: `Înălțimea triunghiului echilateral: h = a√3/2. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Înălțimea cade în mijlocul bazei.`, steps: [`h = l · √3/2.`, `h = ${2 * k} · √3/2.`, `Simplifici cu 2.`, `h = ${k}√3 cm.`] } }; } },
     { id: 'rm-f-aria', make: (rng) => { const k = rng.int(1, 9); return { ...expr(`<p>Aria triunghiului echilateral cu latura ${2 * k} cm:</p>`, `${4 * k * k}·√3/4`, surd(k * k, 3), `<p>${calc(`A = ${4 * k * k}√3/4 = ${surd(k * k, 3)} cm²`)}</p>`, [[surd(4 * k * k, 3), 'Împarte la 4.']]), hints: ['A = a²√3/4.', 'Ridică latura la pătrat.', 'Împarte la 4.'], help: { words: `Aria triunghiului echilateral: A = a²√3/4. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Aria depinde doar de latură.`, steps: [`a² = ${2 * k}² = ${4 * k * k}.`, `A = ${4 * k * k} · √3/4.`, `Simplifici cu 4.`, `Aria = ${k * k}√3 cm².`] } }; } },
-    { id: 'rm-f-patrat', make: (rng) => { const k = rng.int(2, 20); return ex(numQ(`<p>Diagonala unui pătrat este ${k}√2 cm. Cât este perimetrul pătratului?</p>`, 4 * k, `<p><i>a</i> = ${k}, perimetrul ${4 * k} cm.</p>`, [[2 * k, 'Pătratul are patru laturi.']]), 'd = a√2.', 'Află latura.', 'Înmulțește cu 4.', { words: `Diagonala pătratului: d = a√2. Din ea afli latura, apoi perimetrul.`, life: `O pânză pătrată întinsă pe diagonală. Diagonala e mai lungă decât latura.`, steps: [`d = a√2, deci a√2 = ${k}√2.`, `a = ${k} cm.`, `P = 4 · ${k}.`, `Perimetrul este ${4 * k} cm.`] }); } },
+    { id: 'rm-f-patrat', make: (rng) => { const k = rng.int(2, 20); return ex(numQ(`<p>Diagonala unui pătrat este ${k}√2 cm. Cât este perimetrul pătratului?</p>`, 4 * k, `<p><i>a</i> = ${k}, perimetrul ${4 * k} cm.</p>`, [[2 * k, 'Pătratul are patru laturi.']]), 'd = a√2.', 'Află latura.', 'Înmulțește cu 4.', { words: `Diagonala pătratului: d = a√2. Din ea afli latura, apoi perimetrul.`, life: `Traversezi un teren pătrat pe diagonală și o măsori. Din ea afli latura, apoi gardul din jur.`, steps: [`d = a√2, deci a√2 = ${k}√2.`, `a = ${k} cm.`, `P = 4 · ${k}.`, `Perimetrul este ${4 * k} cm.`] }); } },
   ],
   quiz: [
     { id: 'rm-f-q-raza', make: (rng) => { const l = rng.int(2, 20); return numQ(`<p>Un hexagon regulat are latura ${l} cm. Raza cercului circumscris:</p>`, l, `<p>Raza este egală cu latura: ${l} cm.</p>`, [[l / 2, 'Raza ajunge de la centru la un vârf.'], [2 * l, 'Acesta e diametrul.']]); } },

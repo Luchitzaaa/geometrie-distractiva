@@ -129,6 +129,8 @@ export function sketch(o: SketchOpts): SVGSVGElement {
     L('main').appendChild(ls);
     L('marks').appendChild(s('circle', { cx: Pp.x, cy: Pp.y, r: 3, class: 'pt' }));
     L('marks').appendChild(s('circle', { cx: Q.x, cy: Q.y, r: 3, class: 'pt' }));
+    L('labels').appendChild(text(pt(Pp.x + 8, Pp.y + 14), 'P', 'lbl small'));
+    L('labels').appendChild(text(pt(Q.x - 8, Q.y - 8), 'Q', 'lbl small'));
     if (o.labels?.Ls) L('labels').appendChild(text(pt((Pp.x + Q.x) / 2, Pp.y + 16), o.labels.Ls, `lbl val ${o.unknown === 'Ls' ? 'em' : ''}`));
   }
   for (const [n, a, b] of [

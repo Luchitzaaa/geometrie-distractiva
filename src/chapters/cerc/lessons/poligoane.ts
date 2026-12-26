@@ -183,7 +183,7 @@ const exercises: ExerciseGen[] = [
           { value: unghiCentralPoligon(n), msg: 'Acesta e unghiul la centru. Unghiul poligonului e 180° minus el.' },
           { value: (180 * n) / n, msg: 'Suma unghiurilor unui poligon cu n laturi e 180° · (n − 2), nu 180° · n.' },
         ],
-        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Cerem un singur unghi.`, life: `Un colț de cameră are 90°. Un poligon regulat cu mai multe laturi decât pătratul are colțurile mai deschise.`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
+        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Căutăm un singur unghi.`, life: `Un colț de cameră are 90°. Un poligon regulat cu mai multe laturi decât pătratul are colțurile mai deschise.`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
         hints: [
           'Suma unghiurilor unui poligon convex cu n laturi e 180° · (n − 2).',
           `Pentru n = ${n}: 180° · ${n - 2} = ${180 * (n - 2)}°.`,
@@ -212,7 +212,7 @@ const exercises: ExerciseGen[] = [
               { value: R, msg: `O singură latură are ${R} cm.` },
             ]
           : [{ value: 6 * R * 6, msg: 'Latura e perimetrul : 6, iar raza e egală cu latura.' }],
-        help: { words: `${fromR ? 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. La hexagonul regulat, latura e egală cu raza cercului.' : 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. Ni se dă perimetrul, cerem raza, care e egală cu latura.'}`, life: `${fromR ? 'Pui gard în jurul unui teren cu 6 laturi egale. De cât gard ai nevoie? Atât e perimetrul.' : 'Împarți gardul din jurul terenului în 6 bucăți egale. O bucată e o latură.'}`, steps: [`${fromR ? `La hexagonul regulat, latura e egală cu raza: ${R} cm.` : `Perimetrul e ${6 * R} cm, cu 6 laturi egale.`}`, `${fromR ? 'Are 6 laturi egale.' : `Latura: ${6 * R} : 6 = ${R} cm.`}`, `${fromR ? `P = 6 · ${R} = ${6 * R} cm.` : `La hexagonul regulat, latura e egală cu raza: ${R} cm.`}`] },
+        help: { words: `${fromR ? 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. La hexagonul regulat, latura e egală cu raza cercului.' : 'Hexagonul regulat are 6 laturi egale. Perimetrul e suma lor. Știm perimetrul, căutăm raza, care e egală cu latura.'}`, life: `${fromR ? 'Pui gard în jurul unui teren cu 6 laturi egale. De cât gard ai nevoie? Atât e perimetrul.' : 'Împarți gardul din jurul terenului în 6 bucăți egale. O bucată e o latură.'}`, steps: [`${fromR ? `La hexagonul regulat, latura e egală cu raza: ${R} cm.` : `Perimetrul e ${6 * R} cm, cu 6 laturi egale.`}`, `${fromR ? 'Are 6 laturi egale.' : `Latura: ${6 * R} : 6 = ${R} cm.`}`, `${fromR ? `P = 6 · ${R} = ${6 * R} cm.` : `La hexagonul regulat, latura e egală cu raza: ${R} cm.`}`] },
         hints: ['La hexagonul regulat, latura e egală cu raza cercului.', fromR ? `Latura = ${R} cm.` : `Latura = ${6 * R} : 6.`, fromR ? `P = 6 · ${R}.` : 'Raza = latura.'],
         explain: fromR ? `<p>${calc(`P = 6 · ${R} = ${6 * R} cm`)}</p>` : `<p>${calc(`a = ${6 * R} : 6 = ${R} cm = R`)}</p>`,
       };

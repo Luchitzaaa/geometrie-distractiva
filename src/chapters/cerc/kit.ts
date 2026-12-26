@@ -33,7 +33,7 @@ export interface CircSpec {
   /** Segmente punctate. */
   dashed?: [string, string][];
   /** Etichete pe segmente (lungimea sau „?”). */
-  sides?: { a: string; b: string; t: string; em?: boolean }[];
+  sides?: { a: string; b: string; t: string; em?: boolean; at?: number }[];
   /** Unghiuri: vârf, două puncte, text. */
   angles?: { v: string; a: string; b: string; t?: string; em?: boolean }[];
   /** Note pe arce: la mijlocul arcului dintre două unghiuri. */

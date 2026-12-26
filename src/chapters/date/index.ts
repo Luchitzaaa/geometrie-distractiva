@@ -68,7 +68,7 @@ const feTabel: QuestionGen = {
       steps: [`1 kg costă ${k} lei.`, `Pentru 6 kg adună 6: ${k} + 6.`, `Răspunde: ${k + 6} lei.`],
       wrongIndex: 1,
       reasons: reasons('Fiecare kilogram costă la fel, deci prețul a 6 kg este de 6 ori prețul unui kilogram.', ['1 kg nu costă atât.', 'Tabelul arată exact acest preț.'], ['Nu se poate afla din tabel, pentru că lipsește prețul pentru exact cantitatea cerută în problemă.', 'Se poate, prețul pe kilogram e constant.']),
-      explain: `6 · ${k} = ${6 * k} lei.`,
+      explain: `6 · ${k} = ${6 * k}. Atâția lei costă 6 kg.`,
     };
   },
 };
@@ -76,7 +76,7 @@ const feTabel: QuestionGen = {
 const feFrecventa: QuestionGen = {
   id: 'fr-fe',
   make(rng) {
-    const k = rng.int(2, 4);
+    const k = rng.int(2, 8);
     return {
       type: 'find-error',
       prompt: `<p>Jean reprezintă faptul că nota 9 apare de ${k} ori.</p>`,
@@ -177,7 +177,7 @@ export const date: Chapter = {
   title: 'Elemente de organizare a datelor',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Produsul cartezian, reperul cu axe, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.',
+  blurb: 'Produsul cartezian, sistemul de axe ortogonale, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.',
   lessons,
   glossary: DATE_GLOSSARY,
   notes: [{ text: 'Într-o pereche, ordinea contează.' }, { text: 'La grafice, citește întâi ce scrie pe axe.', red: true }],

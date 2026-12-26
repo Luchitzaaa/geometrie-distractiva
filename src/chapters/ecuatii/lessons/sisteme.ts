@@ -80,7 +80,7 @@ const sysChoice = (id: string, shape: 'substitution' | 'reduction'): QuestionGen
       pair(s.x, s.y),
       bad.map(([x, y]) => {
         const [ok1] = holds(s, x, y);
-        return [pair(x, y), ok1 ? 'Prima ecuație se verifică, dar a doua nu.' : 'Înlocuiește în prima ecuație: egalitatea nu iese.'] as [string, string];
+        return [pair(x, y), ok1 ? 'Prima ecuație se verifică, dar a doua nu.' : 'Înlocuiește în prima ecuație: egalitatea e falsă.'] as [string, string];
       }),
       'O soluție trebuie să verifice ambele ecuații.',
     );
@@ -140,7 +140,7 @@ export const substitutieLesson: LessonDef = {
   exercises: [
     sysExercise('sub-x', 'substitution', 'x', (s) => [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, 'Înlocuiește în a doua.', 'Desfă paranteza și rezolvă pentru x.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim substituția.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, `Înlocuiești y în a doua ecuație.`, `Rezolvi ecuația pentru x.`, `x = ${s.x}.`] })),
     sysExercise('sub-y', 'substitution', 'y', (s) => [`Scoate y din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, 'Rezolvă întâi pentru x.', 'Apoi calculează y din relația scoasă.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim substituția.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Din prima ecuație: y = ${lin(-s.a1, s.c1)}.`, `Înlocuiești în a doua și afli x = ${s.x}.`, `Revii la relația pentru y.`, `y = ${s.y}.`] })),
-    sysExercise('sub-suma', 'substitution', 'sum', () => ['Rezolvă sistemul prin substituție.', 'Află x, apoi y.', 'Adună cele două valori.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Cerem suma x + y.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Rezolvi sistemul prin substituție.`, `Afli x = ${s.x}.`, `Afli y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
+    sysExercise('sub-suma', 'substitution', 'sum', () => ['Rezolvă sistemul prin substituție.', 'Află x, apoi y.', 'Adună cele două valori.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Căutăm suma x + y.`, life: `Două indicii despre aceleași două numere. Un indiciu îl ajută pe celălalt.`, steps: [`Rezolvi sistemul prin substituție.`, `Afli x = ${s.x}.`, `Afli y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
   ],
   quiz: [
     sysChoice('sub-q-pereche', 'substitution'),
@@ -201,9 +201,9 @@ export const reducereLesson: LessonDef = {
     { wrong: 'scazi ecuațiile și semnul lui −2y rămâne', right: '(3x + 2y) − (x − 2y) = 2x + 4y', why: 'La scădere se schimbă semnul fiecărui termen din a doua.' },
   ],
   exercises: [
-    sysExercise('red-x', 'reduction', 'x', (s) => ['Uită-te la coeficienții lui y.', `Sunt opuși: ${sgn(s.b1)} și ${sgn(s.b2)}. Adună ecuațiile.`, `Obții ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Aduni două egalități ca pe două cântăriri: +${Math.abs(s.b1)}y dintr-una și −${Math.abs(s.b1)}y din cealaltă se anulează.`, steps: [`Coeficienții lui y sunt opuși: ${sgn(s.b1)} și ${sgn(s.b2)}.`, `Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Împarți la ${s.a1 + s.a2}.`, `x = ${s.x}.`] })),
-    sysExercise('red-y', 'reduction', 'y', (s) => ['Adună ecuațiile și află x.', `${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, 'Înlocuiește x într-una dintre ecuații.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Aduni două egalități ca pe două cântăriri: +${Math.abs(s.b1)}y dintr-una și −${Math.abs(s.b1)}y din cealaltă se anulează.`, steps: [`Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Afli x = ${s.x}.`, `Înlocuiești x într-una dintre ecuații.`, `y = ${s.y}.`] })),
-    sysExercise('red-general', 'general', 'sum', (s) => ['Alege o necunoscută de eliminat.', `De exemplu, înmulțește prima ecuație cu ${Math.abs(s.b2)} și a doua cu ${Math.abs(s.b1)}, apoi ${s.b1 * s.b2 < 0 ? 'adună-le' : 'scade-le'}: y dispare.`, 'După x, află y și adună-le.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Cerem suma x + y.`, life: `Înmulțești ecuațiile ca să se anuleze o necunoscută. Apoi aduni sau scazi.`, steps: [`Alegi o necunoscută de eliminat.`, `Înmulțești ecuațiile ca necunoscuta aleasă să aibă coeficienți opuși.`, `Afli x = ${s.x}, apoi y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
+    sysExercise('red-x', 'reduction', 'x', (s) => ['Uită-te la coeficienții lui y.', `Sunt opuși: ${sgn(s.b1)} și ${sgn(s.b2)}. Adună ecuațiile.`, `Obții ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Aduni două egalități ca pe două cântăriri: termenii cu y sunt opuși, deci se anulează.`, steps: [`Coeficienții lui y sunt opuși: ${sgn(s.b1)} și ${sgn(s.b2)}.`, `Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Împarți la ${s.a1 + s.a2}.`, `x = ${s.x}.`] })),
+    sysExercise('red-y', 'reduction', 'y', (s) => ['Adună ecuațiile și află x.', `${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, 'Înlocuiește x într-una dintre ecuații.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Folosim reducerea.`, life: `Aduni două egalități ca pe două cântăriri: termenii cu y sunt opuși, deci se anulează.`, steps: [`Aduni ecuațiile: ${s.a1 + s.a2}x = ${s.c1 + s.c2}.`, `Afli x = ${s.x}.`, `Înlocuiești x într-una dintre ecuații.`, `y = ${s.y}.`] })),
+    sysExercise('red-general', 'general', 'sum', (s) => ['Alege o necunoscută de eliminat.', `De exemplu, înmulțește prima ecuație cu ${Math.abs(s.b2)} și a doua cu ${Math.abs(s.b1)}, apoi ${s.b1 * s.b2 < 0 ? 'adună-le' : 'scade-le'}: y dispare.`, 'După x, află y și adună-le.'], (s) => ({ words: `Un sistem cere o pereche (x; y) care verifică amândouă ecuațiile. Căutăm suma x + y.`, life: `Înmulțești ecuațiile ca să se anuleze o necunoscută. Apoi aduni sau scazi.`, steps: [`Alegi o necunoscută de eliminat.`, `Înmulțești ecuațiile ca necunoscuta aleasă să aibă coeficienți opuși.`, `Afli x = ${s.x}, apoi y = ${s.y}.`, `x + y = ${s.x + s.y}.`] })),
   ],
   quiz: [
     sysChoice('red-q-pereche', 'reduction'),
@@ -298,8 +298,8 @@ export const problemeLesson: LessonDef = {
     {
       id: 'pr-varsta',
       make(rng) {
-        const child = rng.int(6, 16);
-        const k = rng.int(2, 4);
+        const child = rng.int(10, 15);
+        const k = rng.int(3, 4);
         const sum = child * (k + 1);
         return { ...expr(`<p>Un părinte are de ${k} ori vârsta copilului. Împreună au ${cuNumar(sum, 'ani')}. Câți ani are copilul?</p>`, `${sum}/(${k} + 1)`, `${child}`, `<p>${mm(`x + ${k}x = ${sum}`)}, deci ${mm(`x = ${child}`)}.</p>`, [[`${sum}/${k}`, `În sumă intră și vârsta copilului: x + ${k}x.`], [`${k * child}`, 'Aceasta este vârsta părintelui.']], 'any'), hints: ['Notează vârsta copilului cu x.', `Părintele are ${k}x.`, `x + ${k}x = ${sum}.`], help: { words: `Notezi vârsta copilului cu x. Părintele are de ${k} ori mai mult.`, life: `Un copil și un părinte la masă. Împreună au ${cuNumar(sum, 'ani')}.`, steps: [`Copilul are x, părintele ${k}x.`, `x + ${k}x = ${sum}.`, `${k + 1}x = ${sum}.`, `x = ${child}.`] } };
       },

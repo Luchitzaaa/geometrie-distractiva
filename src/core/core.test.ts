@@ -59,6 +59,14 @@ describe('verificarea și diagnosticul', () => {
   it('ignoră greșelile care coincid cu răspunsul bun', () => {
     expect(diagnose(q.mistakes, 9, 9)).toBeNull();
   });
+  it('o greșeală cu valoare irațională e recunoscută și când elevul rotunjește la două zecimale', () => {
+    const irational = { answer: 5, mistakes: [{ value: Math.sqrt(13), msg: 'ai adunat pătratele catetelor' }] };
+    for (const scris of ['3,61', '3.61', '3,6055']) {
+      const v = checkNumeric(irational, scris);
+      expect(v.status, scris).toBe('wrong');
+      expect(v.msg, scris).toBe('ai adunat pătratele catetelor');
+    }
+  });
   it('dă un mesaj general pentru o greșeală necunoscută', () => {
     const v = checkNumeric(q, '11');
     expect(v.status).toBe('wrong');

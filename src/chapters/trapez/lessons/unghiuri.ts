@@ -19,8 +19,8 @@ const proof: LessonDef['proof'] = {
       ipoteza: '<i>ABCD</i> trapez, <i>AB</i> ∥ <i>CD</i>.',
       concluzie: 'm(∢<i>A</i>) + m(∢<i>D</i>) = 180°; m(∢<i>B</i>) + m(∢<i>C</i>) = 180°.',
       pasi: [
-        'Fie <i>P</i> pe prelungirea lui [<i>AD</i>, cu <i>D</i> între <i>A</i> și <i>P</i>.',
-        '<i>AB</i> ∥ <i>CD</i>, secanta <i>AP</i>: ∢<i>DAB</i> și ∢<i>PDC</i> sunt corespondente (<i>P</i> și <i>C</i> sunt de aceeași parte a dreptei <i>AB</i>), deci m(∢<i>PDC</i>) = m(∢<i>A</i>).',
+        'Fie <i>P</i> pe prelungirea lui [<i>AD</i>], cu <i>D</i> între <i>A</i> și <i>P</i>.',
+        '<i>AB</i> ∥ <i>CD</i>, secanta <i>AP</i>: ∢<i>DAB</i> și ∢<i>PDC</i> sunt corespondente (<i>B</i> și <i>C</i> sunt de aceeași parte a secantei <i>AP</i>), deci m(∢<i>PDC</i>) = m(∢<i>A</i>).',
         '∢<i>PDC</i> și ∢<i>ADC</i> sunt adiacente suplementare (<i>A</i>, <i>D</i>, <i>P</i> coliniare), deci m(∢<i>PDC</i>) + m(∢<i>ADC</i>) = 180°.',
         'Înlocuind: m(∢<i>A</i>) + m(∢<i>D</i>) = 180°. La fel, cu secanta <i>BC</i>: m(∢<i>B</i>) + m(∢<i>C</i>) = 180°. ∎',
       ],
@@ -124,8 +124,8 @@ const exercises: ExerciseGen[] = [
   {
     id: 'unghi-b-din-c',
     make(rng) {
-      const A = rng.int(40, 130);
-      const C = rng.int(40, 130);
+      const A = rng.int(40, 129);
+      const C = rng.int(A + 1, 130); // A ≠ C: altfel figura ar fi paralelogram
       return {
         type: 'numeric',
         prompt: `<p>În trapezul <i>ABCD</i> (<i>AB</i> ∥ <i>CD</i>) știm ∢<i>A</i> = ${A}° și ∢<i>C</i> = ${C}°. Cât e ∢<i>B</i>?</p>`,
@@ -145,7 +145,7 @@ const exercises: ExerciseGen[] = [
   {
     id: 'unghi-de-k-ori',
     make(rng) {
-      const k = rng.pick([2, 3, 4, 5]);
+      const k = rng.pick([2, 3, 4, 5, 8, 9, 11]);
       const A = 180 / (k + 1);
       return {
         type: 'numeric',
@@ -195,7 +195,7 @@ export const unghiQuiz: QuestionGen[] = [
       prompt: '<p>În trapezul <i>ABCD</i> cu <i>AB</i> ∥ <i>CD</i>, care două unghiuri au <b>mereu</b> suma 180°?</p>',
       options: [
         { text: '∢A și ∢D', correct: true },
-        { text: '∢A și ∢B', why: 'Ele stau pe aceeași bază, AB. Suma lor poate fi orice; de exemplu 70° + 50°.' },
+        { text: '∢A și ∢B', why: 'Ele stau pe aceeași bază, AB. Suma lor nu e fixă; de exemplu, 70° + 50° = 120°.' },
         { text: '∢A și ∢C', why: 'Sunt unghiuri opuse. Suma lor nu e fixă la un trapez oarecare.' },
         { text: '∢C și ∢D', why: 'Stau pe baza CD. Suma lor nu e fixă.' },
       ],
@@ -250,7 +250,7 @@ export const unghiuriLesson: LessonDef = {
   margin: {
     statement: 'Se mai numesc „unghiuri interne de aceeași parte a secantei”.',
     explore: 'Când ∢A se mărește, ∢D se micșorează exact cu cât a crescut ∢A.',
-    pitfalls: 'Perechile merg pe laturile oblice, nu pe baze.',
+    pitfalls: 'Perechile stau la capetele laturilor neparalele, nu ale bazelor.',
   },
   explore: {
     intro: 'Trage de colțuri și urmărește unghiurile. Cele roșii sunt perechea de pe latura <i>AD</i>.',

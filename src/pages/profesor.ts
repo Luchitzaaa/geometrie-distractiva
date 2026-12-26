@@ -9,7 +9,7 @@ import { demoFiles, DEMO_NOTE } from './demo';
 import { currentCenter, localCenter, saveCenter, isEmpty, NAME_MAX, type Center } from '../core/center';
 
 const percent = (v: number) => `${Math.round(v * 100)}%`;
-const students = (n: number) => (n === 1 ? '1 elev' : `${n} elevi`);
+const students = (n: number) => (n === 1 ? '1 elev' : cuNumar(n, 'elevi'));
 const times = (n: number) => (n === 1 ? 'o dată' : `de ${cuNumar(n, 'ori')}`);
 
 function table(head: string[], rows: (Node | string)[][], numeric: number[]): HTMLElement {
@@ -177,7 +177,7 @@ function centerForm(): HTMLElement {
       status.textContent = 'Imaginea nu a putut fi citită. Alege un fișier PNG, JPG, WebP sau SVG de cel mult 4 MB.';
     }
   });
-  const remove = h('button', { type: 'button', class: 'linkish' }, 'șterge numele și sigla de pe dispozitivul ăsta');
+  const remove = h('button', { type: 'button', class: 'linkish' }, 'șterge numele și sigla de pe acest dispozitiv');
   remove.addEventListener('click', () => {
     value = { name: '', logo: '' };
     (name as HTMLInputElement).value = '';
@@ -190,7 +190,7 @@ function centerForm(): HTMLElement {
     'section',
     { class: 'sec no-print', id: 'centru' },
     h('h2', {}, 'Centrul tău'),
-    h('p', {}, 'Numele și sigla apar pe pagina de start și pe fișele printate. Ce alegi aici rămâne doar pe dispozitivul ăsta. Ca să le vadă toți elevii, cine publică aplicația le scrie în fișierul centru.json.'),
+    h('p', {}, 'Numele și sigla apar pe pagina de start și pe fișele printate. Ce alegi aici rămâne doar pe acest dispozitiv. Ca să le vadă toți elevii, cine publică aplicația le scrie în fișierul centru.json.'),
     h('label', { class: 'field' }, 'Numele', name),
     h('label', { class: 'field' }, 'Sigla', logo),
     preview,

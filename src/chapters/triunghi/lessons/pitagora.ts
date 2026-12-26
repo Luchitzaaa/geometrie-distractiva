@@ -297,7 +297,7 @@ export const pitagoraLesson: LessonDef = {
   margin: {
     statement: 'În clasa a VI-a Pitagora se învață fără demonstrație. Mai jos vezi totuși una, cu patru triunghiuri.',
     explore: 'Pe pătrățele, catetele ies din jumătate în jumătate de cm. Ipotenuza iese rar „rotundă”.',
-    pitfalls: 'Ridici la pătrat, aduni, apoi radical. Nu aduni laturile.',
+    pitfalls: 'Ridici la pătrat, aduni, apoi extragi radicalul. Nu aduni laturile.',
   },
   explore: {
     title: 'Încearcă pe orice triunghi dreptunghic',

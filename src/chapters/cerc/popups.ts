@@ -58,7 +58,7 @@ export const popTangenta = (p: Points): Explanation => ({
   title: 'tangenta în T',
   live: `Acum: distanța de la O la dreaptă ${eqCm(lenCm(p.O, p.T))}`,
   short: 'Dreapta atinge cercul doar în T și face unghi drept cu raza OT.',
-  long: `Raza OT ${eqCm(lenCm(p.O, p.T))}. Orice alt punct al dreptei e mai departe de O de atât.`,
+  long: `Raza OT ${eqCm(lenCm(p.O, p.T))}. Orice alt punct al dreptei e la o distanță mai mare de O.`,
   why: 'Dintre toate punctele dreptei, T este cel mai apropiat de O. Cel mai scurt drum de la un punct la o dreaptă este perpendiculara.',
   alt: 'Podeaua sub o minge: o atinge într-un singur punct, chiar sub centru.',
 });

@@ -197,7 +197,7 @@ export const lsQuiz: QuestionGen[] = [
       return {
         type: 'numeric',
         prompt: `<p>Trapezul <i>ABCD</i> are <i>AB</i> = ${n(B)} cm și <i>CD</i> = ${n(b)} cm. <i>M</i> este mijlocul lui <i>AD</i>, iar <i>Q</i> mijlocul diagonalei <i>AC</i>. Cât are <i>MQ</i>?</p>`,
-        figure: () => sketch({ kind: 'oarecare', B, b, h: Math.max(3, B / 3), Ls: true, labels: { AB: `${n(B)} cm`, CD: `${n(b)} cm` } }),
+        figure: () => sketch({ kind: 'oarecare', B, b, h: Math.max(3, B / 3), midline: true, Ls: true, labels: { AB: `${n(B)} cm`, CD: `${n(b)} cm` } }),
         answer: b / 2,
         unit: 'cm',
         mistakes: [

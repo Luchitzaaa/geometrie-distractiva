@@ -103,7 +103,7 @@ const enMetric: ExamGen = {
           label: 'b)',
           task: 'Calculează lungimile segmentelor <i>AD</i> și <i>BD</i>.',
           barem: [
-            { text: calc(`AD = AB · AC / BC = ${12 * k} cm`), points: 1 },
+            { text: `Aria în două feluri: <i>AB</i> · <i>AC</i> = <i>BC</i> · <i>AD</i>. ${calc(`AD = AB · AC / BC = ${12 * k} cm`)}`, points: 1 },
             { text: 'Teorema catetei: <i>AB</i>² = <i>BD</i> · <i>BC</i>', points: 1 },
             { text: calc(`BD = ${ab * ab} : ${bc} = ${9 * k} cm`), points: 1 },
           ],

@@ -59,4 +59,18 @@ describe('detectorul de patrulatere', () => {
     expect(q[0].names.join('')).toBe('ABCD');
     expect(q[0].kind).toBe('trapez isoscel');
   });
+
+  it('cu ambele diagonale desenate, pătratul rămâne pătrat (nu ciclul „fundă”)', () => {
+    let dr: Drawing = emptyDrawing();
+    const ids: string[] = [];
+    for (const p of [cm(1, 5), cm(4, 5), cm(4, 2), cm(1, 2)]) {
+      const r = addPoint(dr, { type: 'free', x: p.x, y: p.y });
+      dr = r.dr;
+      ids.push(r.id);
+    }
+    for (const [i, j] of [[0, 2], [1, 3], [0, 1], [1, 2], [2, 3], [3, 0]]) dr = addSegment(dr, ids[i], ids[j]);
+    const q = findQuads(dr, resolve(dr));
+    expect(q.length).toBe(1);
+    expect(q[0].kind).toBe('pătrat');
+  });
 });

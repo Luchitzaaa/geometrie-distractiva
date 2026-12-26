@@ -50,7 +50,7 @@ const proof: ProofDef = {
     }
     P.label('d1', pt(O.x + p / 2, O.y - 8), 'd₁', 'lbl val');
     P.label('d2', pt(O.x + 10, O.y + q / 2), 'd₂', 'lbl val start');
-    P.label('form', pt(200, 272), 'aria rombului = d₁ · d₂ : 2', 'lbl hand-lbl em');
+    P.label('form', pt(200, 265), 'aria rombului = d₁ · d₂ : 2', 'lbl hand-lbl em');
     return {
       scene: P.sc,
       steps: [
@@ -176,8 +176,9 @@ const exercises: ExerciseGen[] = [
           answer: h,
           unit: 'cm',
           mistakes: [
-            { value: S / 2 / c, msg: 'Aria e d₁ · d₂ : 2 = ' + S + '. Înălțimea = aria : latură.' },
-            { value: 2 * b, msg: 'Diagonala nu e înălțime: nu e perpendiculară pe latură.' },
+            { value: S / 2 / c, msg: 'Ai împărțit la 2 de două ori. Produsul diagonalelor se împarte la 2 o singură dată.' },
+            { value: 2 * b, msg: 'Ai luat diagonala mare drept înălțime. Ea nu e perpendiculară pe latură.' },
+            { value: (2 * S) / c, msg: 'Ai uitat să împarți produsul diagonalelor la 2.' },
           ],
           hints: [
             'Rombul e paralelogram: aria = latura · înălțimea.',
@@ -309,7 +310,7 @@ export const ariaRombLesson: LessonDef = {
     },
     {
       wrong: 'Latura rombului este 5 cm, deci aria = 5 · 5 = 25 cm².',
-      why: '5 · 5 este aria unui pătrat cu aceeași latură. Un romb înclinat are mai puțin.',
+      why: '5 · 5 este aria unui pătrat cu aceeași latură. Un romb cu aceeași latură, dar fără unghiuri drepte, are aria mai mică.',
       right: 'Cu înălțimea de 4 cm: aria = 5 · 4 = 20 cm².',
     },
     {

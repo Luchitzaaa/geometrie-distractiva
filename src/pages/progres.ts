@@ -107,7 +107,7 @@ export function progresPage(): HTMLElement {
       out.appendChild(h('p', { class: 'q-feedback bad' }, parsed));
       return;
     }
-    const use = h('button', { type: 'button', class: 'btn btn-quiet' }, 'Folosește acest progres pe dispozitivul ăsta');
+    const use = h('button', { type: 'button', class: 'btn btn-quiet' }, 'Folosește acest progres pe acest dispozitiv');
     use.addEventListener('click', () => {
       if (!confirm('Progresul din fișier îl înlocuiește pe cel de pe acest dispozitiv. Continui?')) return;
       try {

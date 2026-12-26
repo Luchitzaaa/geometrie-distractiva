@@ -98,6 +98,8 @@ export function dragFig(o: DragFigOpts): DragFig {
   const H = o.h ?? 280;
   let pts: Points = { ...o.start };
   const bd = board(W, H, { label: o.label ?? 'desen pe care îl poți modifica', cls: 'trap-fig', grid: o.grid });
+  // vârfurile sunt butoane: un `img` și-ar ascunde copiii de cititoarele de ecran
+  bd.svg.setAttribute('role', 'group');
   const L: Layers = { fill: bd.layer('fill'), aux: bd.layer('aux'), main: bd.layer('main'), marks: bd.layer('marks'), labels: bd.layer('labels') };
   const shape = o.shape ? polygon([], 'trap') : null;
   if (shape) L.main.appendChild(shape);

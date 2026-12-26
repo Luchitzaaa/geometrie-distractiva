@@ -88,7 +88,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
   {
     id: 'unghi-inscris',
     title: 'unghi înscris',
-    short: 'Unghi cu vârful pe cerc și laturile tăind cercul. Are jumătate din măsura arcului cuprins între laturi.',
+    short: 'Unghi cu vârful pe cerc, ale cărui laturi taie cercul. Are jumătate din măsura arcului cuprins între laturi.',
     long: 'Dacă arcul AB cuprins între laturi are 100°, unghiul înscris APB are 50°.',
     why: 'Cu diametrul dus prin vârf apar triunghiuri isoscele, iar unghiul la centru iese dublu față de cel înscris.',
     alt: 'Privești o poartă de pe un cerc care trece prin stâlpii ei. Ochii tăi sunt vârful unghiului, deci vârful e pe cerc.',
@@ -125,7 +125,7 @@ export const CERC_GLOSSARY: GlossEntry[] = [
     aliases: ['π'],
     short: 'Raportul dintre lungimea oricărui cerc și diametrul lui. Este aproximativ 3,14.',
     long: 'Un cerc cu diametrul de 10 cm are lungimea de aproximativ 31,4 cm.',
-    alt: 'Măsoară cu o sfoară în jurul unei cutii rotunde: sfoara iese de puțin peste trei ori lățimea cutiei.',
+    alt: 'Măsoară cu o sfoară în jurul unei cutii rotunde: sfoara e puțin mai lungă decât trei diametre ale cutiei.',
     see: [at('lungimea-si-aria-cercului')],
   },
   {

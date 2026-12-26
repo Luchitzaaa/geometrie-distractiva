@@ -15,7 +15,7 @@ const proof: ProofDef = {
       ipoteza: `n ∈ ℕ.`,
       concluzie: `√(n²) = n.`,
       pasi: [
-        `n ≥ 0 și n² = n².`,
+        `n ≥ 0, iar pătratul lui n este chiar n².`,
         `√(n²) este singurul număr x ≥ 0 cu x² = n². Cum n ≥ 0 are pătratul n², rezultă √(n²) = n. ∎`,
       ],
     },
@@ -126,7 +126,7 @@ export const patrateLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'pp-q-calc', make: (rng) => { const n = rng.int(2, 20); return number(`<p>Cât este ${mm(`√${n * n}`)}?</p>`, n, `<p>${n} · ${n} = ${n * n}.</p>`, [[(n * n) / 2, 'Radicalul nu e jumătatea numărului.']]); } },
+    { id: 'pp-q-calc', make: (rng) => { const n = rng.int(2, 20); return number(`<p>Cât este ${mm(`√${n * n}`)}?</p>`, n, `<p>${n} · ${n} = ${n * n}.</p>`, [[(n * n) / 2, `Ai împărțit ${n * n} la 2. Radicalul nu înseamnă jumătate.`]]); } },
     { id: 'pp-q-care', make: (rng) => { const n = rng.int(5, 14); const bad = [n * n + 1, n * n + 2 * n, n * n - 2]; return choice('<p>Care număr este pătrat perfect?</p>', `${n * n}`, bad.map((b) => [`${b}`, `${b} stă între două pătrate consecutive, deci nu e pătrat perfect.`] as [string, string]), `${n * n} = ${n} · ${n}.`); } },
     { id: 'pp-q-unu', make: () => number(`<p>Cât este ${mm('√1')}?</p>`, 1, '<p>1 · 1 = 1.</p>', [[0.5, 'Radicalul nu e jumătatea.']]) },
   ],

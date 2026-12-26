@@ -10,6 +10,7 @@ import { METRICE_GLOSSARY } from './relatii-metrice/glossary';
 import { REALE_GLOSSARY } from './numere-reale/glossary';
 import { ECUATII_GLOSSARY } from './ecuatii/glossary';
 import { DATE_GLOSSARY } from './date/glossary';
+import { TERMENI_COMUNI } from './termeni-comuni';
 
 export const GLOSSARIES: GlossEntry[][] = [
   TRIUNGHI_GLOSSARY,
@@ -22,6 +23,7 @@ export const GLOSSARIES: GlossEntry[][] = [
   REALE_GLOSSARY,
   ECUATII_GLOSSARY,
   DATE_GLOSSARY,
+  TERMENI_COMUNI,
 ];
 
 for (const list of GLOSSARIES) addGlossary(list);

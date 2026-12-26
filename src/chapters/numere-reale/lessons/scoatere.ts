@@ -106,7 +106,7 @@ const ex = {
   why: [
     'Cu cât scoatem un pătrat mai mare dintr-o dată, cu atât avem mai puțini pași. 4 și 9 merg și ele, dar mai trebuie un pas.',
     'Regula √(x·y) = √x·√y e adevărată când x și y sunt pozitive sau zero. Aici 36 și 2 sunt pozitive.',
-    '6 · 6 = 36, iar radicalul e numărul pozitiv care dă 36 la pătrat.',
+    '6 · 6 = 36, iar radicalul din 36 e numărul pozitiv care, ridicat la pătrat, dă 36.',
     'Verificare: 6√2 la pătrat este 36 · 2 = 72, exact numărul de sub radicalul de la început.',
   ],
   answer: `Răspuns: ${mm('6√2')}.`,
@@ -176,7 +176,7 @@ const exercises: ExerciseGen[] = [
           mistake(`√${a * a + b}`, `${a * a} se înmulțește cu ${b}, nu se adună cu el.`),
         ],
         hints: ['Orice număr pozitiv se poate scrie ca radicalul pătratului lui.', `${a} = √${a * a}.`, `√${a * a} · √${b} = √(${a * a} · ${b}).`],
-        help: { words: `Orice număr pozitiv e radicalul pătratului lui. Îl bagi sub radical ca ${a}².`, life: `Un teren de latură ${a}. Aria lui e ${a}², apoi o înmulțești cu ${b}.`, steps: [`${a} = √${a * a}.`, `√${a * a} · √${b} = √(${a * a} · ${b}).`, `${a * a} · ${b} = ${n}.`, `Răspuns: √${n}.`] },
+        help: { words: `Orice număr pozitiv e radicalul pătratului lui. Îl scrii sub radical ca ${a}².`, life: `Un teren pătrat are latura ${a}, deci aria ${a}². Apoi înmulțești aria cu ${b}.`, steps: [`${a} = √${a * a}.`, `√${a * a} · √${b} = √(${a * a} · ${b}).`, `${a * a} · ${b} = ${n}.`, `Răspuns: √${n}.`] },
         explain: `<p>${mm(`${root(a, b)} = √(${a}²·${b}) = √${n}`)}</p>`,
       };
     },

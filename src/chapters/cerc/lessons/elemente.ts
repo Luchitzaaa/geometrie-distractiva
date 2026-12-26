@@ -164,7 +164,7 @@ const exercises: ExerciseGen[] = [
           { value: u, msg: `Arcul mic are ${u}°. Arcul mare e restul cercului.` },
           { value: 180 - u, msg: 'Tot cercul are 360°, nu 180°.' },
         ],
-        help: { words: `A și B împart cercul în două arce. Unul e mic, unul e mare. Unghiul la centru AOB are tot atâtea grade cât arcul mic. Cerem arcul mare, adică restul cercului.`, life: `Tai o pizza în două bucăți. Felia mică are ${u}°, cât unghiul din centru. Cealaltă bucată e tot restul pizzei.`, steps: [`Tot cercul are 360°.`, `Arcul mic AB are ${u}°, ca unghiul la centru.`, `Arcul mare e restul cercului: 360° − ${u}°.`, `360° − ${u}° = ${360 - u}°. Arcul mare AB are ${360 - u}°.`] },
+        help: { words: `A și B împart cercul în două arce. Unul e mic, unul e mare. Unghiul la centru AOB are tot atâtea grade cât arcul mic. Căutăm arcul mare, adică restul cercului.`, life: `Tai o pizza în două bucăți. Felia mică are ${u}°, cât unghiul din centru. Cealaltă bucată e tot restul pizzei.`, steps: [`Tot cercul are 360°.`, `Arcul mic AB are ${u}°, ca unghiul la centru.`, `Arcul mare e restul cercului: 360° − ${u}°.`, `360° − ${u}° = ${360 - u}°. Arcul mare AB are ${360 - u}°.`] },
         hints: ['Arcul mic are măsura unghiului la centru.', 'Arcul mic și arcul mare formează tot cercul.', `360° − ${u}°.`],
         explain: `<p>${calc(`360° − ${u}° = ${360 - u}°`)}</p>`,
       };
@@ -183,12 +183,12 @@ const exercises: ExerciseGen[] = [
           circFig({
             on: { A: 180, B: 0 },
             segs: [['A', 'B']],
-            sides: fromR ? [{ a: 'O', b: 'B', t: `${r} cm` }, { a: 'A', b: 'B', t: '?', em: true }] : [{ a: 'A', b: 'B', t: `${2 * r} cm` }, { a: 'O', b: 'B', t: '?', em: true }],
+            sides: fromR ? [{ a: 'O', b: 'B', t: `${r} cm` }, { a: 'A', b: 'B', t: '?', em: true, at: 0.2 }] : [{ a: 'A', b: 'B', t: `${2 * r} cm`, at: 0.2 }, { a: 'O', b: 'B', t: '?', em: true }],
             dashed: [['O', 'B']],
           }),
         unit: 'cm',
         mistakes: fromR ? [{ value: r / 2, msg: 'Diametrul e dublul razei, nu jumătatea.' }] : [{ value: 4 * r, msg: 'Raza e jumătate din diametru.' }],
-        help: { words: `${fromR ? 'Raza merge din centru până la marginea cercului. Diametrul trece prin centru și unește două margini opuse. Ni se dă raza, cerem diametrul.' : 'Diametrul trece prin centru și unește două margini opuse. Raza e jumătate din el. Ni se dă diametrul, cerem raza.'}`, life: `${fromR ? 'La o roată de bicicletă, o spiță merge din mijloc la margine. Ea e raza. Două spițe opuse, puse cap la cap, fac diametrul.' : 'La o roată de bicicletă, linia peste toată roata e diametrul. O spiță, din mijloc până la margine, e jumătate din ea. Ea e raza.'}`, steps: [`${fromR ? `Raza e ${r} cm.` : `Diametrul e ${2 * r} cm.`}`, `${fromR ? 'Diametrul e format din două raze: d = 2 · r.' : 'Raza e jumătate din diametru: r = d : 2.'}`, `${fromR ? `d = 2 · ${r} = ${2 * r} cm.` : `r = ${2 * r} : 2 = ${r} cm.`}`] },
+        help: { words: `${fromR ? 'Raza merge din centru până la marginea cercului. Diametrul trece prin centru și unește două margini opuse. Știm raza, căutăm diametrul.' : 'Diametrul trece prin centru și unește două margini opuse. Raza e jumătate din el. Știm diametrul, căutăm raza.'}`, life: `${fromR ? 'La o roată de bicicletă, o spiță merge din mijloc la margine. Ea e raza. Două spițe opuse, puse cap la cap, fac diametrul.' : 'La o roată de bicicletă, linia peste toată roata e diametrul. O spiță, din mijloc până la margine, e jumătate din ea. Ea e raza.'}`, steps: [`${fromR ? `Raza e ${r} cm.` : `Diametrul e ${2 * r} cm.`}`, `${fromR ? 'Diametrul e format din două raze: d = 2 · r.' : 'Raza e jumătate din diametru: r = d : 2.'}`, `${fromR ? `d = 2 · ${r} = ${2 * r} cm.` : `r = ${2 * r} : 2 = ${r} cm.`}`] },
         hints: ['Diametrul trece prin centru, de la o margine la alta.', 'Diametrul e format din două raze.', fromR ? `d = 2 · ${r}.` : `r = ${2 * r} : 2.`],
         explain: fromR ? `<p>${calc(`d = 2 · ${r} = ${2 * r} cm`)}</p>` : `<p>${calc(`r = ${2 * r} : 2 = ${r} cm`)}</p>`,
       };
@@ -222,7 +222,7 @@ const exercises: ExerciseGen[] = [
           { value: (180 / (p + q + s)) * s, msg: 'Tot cercul are 360°, nu 180°.' },
           { value: part, msg: `${part}° e doar o parte. Cel mai mare arc are mai multe părți.` },
         ],
-        help: { words: `Raportul ${p} : ${q} : ${s} arată câte părți egale are fiecare arc. O parte are aceeași măsură la toate arcele. Cerem arcul cu cele mai multe părți.`, life: `Pizza are ${p + q + s} felii egale. Un copil ia o felie, altul ${q}, altul ${s}. Cel cu cele mai multe felii are cel mai mare arc.`, steps: [`Adunăm părțile: ${p} + ${q} + ${s} = ${p + q + s}.`, `Cele ${p + q + s} părți umplu tot cercul: 360°.`, `O parte are 360° : ${p + q + s} = ${part}°.`, `Cel mai mare arc are ${s} părți.`, `${s} · ${part}° = ${s * part}°.`] },
+        help: { words: `Raportul ${p} : ${q} : ${s} arată câte părți egale are fiecare arc. O parte are aceeași măsură la toate arcele. Căutăm arcul cu cele mai multe părți.`, life: `Pizza are ${p + q + s} felii egale. Un copil ia ${p === 1 ? 'o felie' : `${p} felii`}, altul ${q}, altul ${s}. Cel cu cele mai multe felii are cel mai mare arc.`, steps: [`Adunăm părțile: ${p} + ${q} + ${s} = ${p + q + s}.`, `Cele ${p + q + s} părți umplu tot cercul: 360°.`, `O parte are 360° : ${p + q + s} = ${part}°.`, `Cel mai mare arc are ${s} părți.`, `${s} · ${part}° = ${s * part}°.`] },
         hints: [`Arcele au ${p}, ${q} și ${s} părți egale.`, `În total ${p + q + s} părți = 360°.`, `O parte = ${part}°; cel mai mare arc are ${s} părți.`],
         explain: `<p>${calc(`360° : ${p + q + s} = ${part}°`)}${calc(`${s} · ${part}° = ${s * part}°`)}</p>`,
       };
@@ -304,9 +304,9 @@ export const elementeLesson: LessonDef = {
   scope: 'orice cerc',
   statement: `
     <p>Un <b>cerc</b> cu centrul {pt:O} și raza <i>r</i> e format din toate punctele aflate la distanța <i>r</i> de {pt:O}. Raza e segmentul {seg:OA}, de la centru la un punct {pt:A} de pe cerc: <i>r</i> = {seg:OA}.</p>
-    <p>O <b>coardă</b> unește două puncte de pe cerc. Coarda care trece prin centru e <b>diametrul</b>: d = 2r. O bucată de cerc dintre două puncte e un <b>arc</b>. Două puncte {pt:A} și {pt:B} împart cercul în două arce: <b>arcul mic</b> e cel mai scurt, <b>arcul mare</b> e restul. Dacă {seg:AB} e diametru, arcele sunt egale.</p>
+    <p>O <b>coardă</b> unește două puncte de pe cerc. Coarda care trece prin centru e <b>diametrul</b>: d = 2r. O bucată de cerc dintre două puncte e un <b>arc</b>. Două puncte {pt:A} și {pt:B} împart cercul în două arce: <b>arcul mic</b> e cel mai scurt dintre ele, <b>arcul mare</b> e restul. Dacă {seg:AB} e diametru, arcele sunt egale.</p>
     <p>Un <b>unghi la centru</b> are vârful în {pt:O}. Măsura lui e egală cu <b>măsura arcului</b> dintre laturile lui. Tot cercul are 360°.</p>
-    <p>Coarde egale corespund unor arce egale (și invers).</p>`,
+    <p>Coarde egale corespund unor arce mici egale (și invers).</p>`,
   formula: 'd = 2r<br>m(∢AOB) = m(arc AB)',
   margin: {
     statement: 'Arcele se măsoară în grade, ca unghiurile.',

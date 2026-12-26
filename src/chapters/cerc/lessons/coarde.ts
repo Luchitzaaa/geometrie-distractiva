@@ -176,10 +176,10 @@ const exercises: ExerciseGen[] = [
         answer: 2 * h,
         unit: 'cm',
         mistakes: [
-          { value: h, msg: `Ai aflat doar jumătatea coardei, ${h} cm. Mai dublează.` },
+          { value: h, msg: `Ai aflat doar jumătatea coardei, ${h} cm. Dubleaz-o ca să afli toată coarda.` },
           { value: 2 * (r - d), msg: 'Se scad pătratele, nu lungimile.' },
         ],
-        help: { words: `Coarda are capetele pe cerc. Distanța la centru se măsoară pe perpendiculara din centru pe coardă. Ni se dau raza și distanța, cerem lungimea coardei.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât de departe de mijloc ai tăiat. Din asta afli cât de lungă e tăietura.`, steps: [`Perpendiculara din centru taie coarda în două părți egale.`, `Se formează un triunghi dreptunghic. Ipotenuza e raza ${r}, o catetă e distanța ${d}.`, `(jumătatea coardei)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea coardei e ${h} cm.`, `Coarda întreagă: 2 · ${h} = ${2 * h} cm.`] },
+        help: { words: `Coarda are capetele pe cerc. Distanța la centru se măsoară pe perpendiculara din centru pe coardă. Știm raza și distanța, căutăm lungimea coardei.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât de departe de mijloc ai tăiat. Din asta afli cât de lungă e tăietura.`, steps: [`Perpendiculara din centru taie coarda în două părți egale.`, `Se formează un triunghi dreptunghic. Ipotenuza e raza ${r}, o catetă e distanța ${d}.`, `(jumătatea coardei)² = ${r}² − ${d}² = ${r * r} − ${d * d} = ${h * h}.`, `Jumătatea coardei e ${h} cm.`, `Coarda întreagă: 2 · ${h} = ${2 * h} cm.`] },
         hints: ['Desenează perpendiculara din centru pe coardă.', `Jumătatea coardei e o catetă: (c : 2)² = ${r}² − ${d}².`, 'Nu uita să dublezi la final.'],
         explain: `<p>${calc(`(c : 2)² = ${r * r} − ${d * d} = ${h * h}, c : 2 = ${h}`)}${calc(`c = ${2 * h} cm`)}</p>`,
       };
@@ -200,7 +200,7 @@ const exercises: ExerciseGen[] = [
           { value: Math.hypot(2 * h, d), msg: 'Folosește jumătatea coardei, nu toată coarda.' },
           { value: h + d, msg: 'Se adună pătratele, nu lungimile.' },
         ],
-        help: { words: `Ni se dau coarda și distanța ei la centru. Cerem raza. Raza spre capătul coardei e ipotenuza unui triunghi dreptunghic.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât e tăietura și cât de departe e de mijloc. Din ele afli raza tortului.`, steps: [`Jumătatea coardei: ${2 * h} : 2 = ${h} cm.`, `Raza e ipotenuza triunghiului cu catetele ${d} și ${h}.`, `r² = ${d}² + ${h}² = ${d * d} + ${h * h} = ${d * d + h * h}.`, `r = ${r} cm.`] },
+        help: { words: `Știm coarda și distanța ei până la centru. Căutăm raza. Raza spre capătul coardei e ipotenuza unui triunghi dreptunghic.`, life: `Tai un tort rotund cu un cuțit drept. Știi cât e tăietura și cât de departe e de mijloc. Din ele afli raza tortului.`, steps: [`Jumătatea coardei: ${2 * h} : 2 = ${h} cm.`, `Raza e ipotenuza triunghiului cu catetele ${d} și ${h}.`, `r² = ${d}² + ${h}² = ${d * d} + ${h * h} = ${d * d + h * h}.`, `r = ${r} cm.`] },
         hints: ['Raza spre capătul coardei e ipotenuza.', `Catetele: ${d} cm și jumătatea coardei, ${h} cm.`, `r² = ${d}² + ${h}².`],
         explain: `<p>${calc(`r² = ${d * d} + ${h * h} = ${r * r}, r = ${r} cm`)}</p>`,
       };

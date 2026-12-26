@@ -63,7 +63,7 @@ const proofBalance: ProofDef = {
           await Promise.all(Array.from({ length: d }, (_, i) => s.move(`ru${i}`, tr(0, 32), animated, 600)));
         } },
         { text: `Scoatem ${b} bile de pe fiecare taler: ${mm(`${lin(k, 0)} = ${d - b}`)}.`, why: 'Din nou aceeași operație pe ambele părți: balanța rămâne în echilibru.', apply: (s) => s.hide(balls) },
-        { text: `Împărțim ambele talere la ${k}: ${mm(`x = ${v.x}`)}.`, why: `Dacă împarți două cantități egale în același număr de părți, fiecare parte e egală cu celelalte. Împărțim la un număr diferit de zero. Verificare: ${a}·${v.x} + ${b} = ${a * v.x + b} și ${c === 1 ? '' : `${c}·`}${v.x} + ${d} = ${c * v.x + d}.`, apply: (s) => s.hide(rest) },
+        { text: `Împărțim ambele talere la ${k}: ${mm(`x = ${v.x}`)}.`, why: `Dacă împarți două cantități egale la același număr, obții rezultate egale. Împărțim la un număr diferit de zero. Verificare: ${a}·${v.x} + ${b} = ${a * v.x + b} și ${c === 1 ? '' : `${c}·`}${v.x} + ${d} = ${c * v.x + d}.`, apply: (s) => s.hide(rest) },
       ],
     };
   },
@@ -110,7 +110,7 @@ export const egalitatiLesson: LessonDef = {
       make(rng) {
         const k = rng.int(2, 9);
         const x = rng.int(-9, 9) || 4;
-        return { ...expr(`<p>Din ${mm(`${k}x = ${k * x < 0 ? `−${-k * x}` : k * x}`)}, ce valoare are <i>x</i>?</p>`, `${k * x}/${k}`, `${x}`, `<p>Împarți ambii membri la ${k}: x = ${sgn(k * x)} : ${k} = ${sgn(x)}.</p>`, [[`${k * x - k}`, 'Înmulțirea se desface prin împărțire, nu prin scădere.'], [`${k * x * k}`, 'Împarte, nu înmulți.']], 'any'), hints: [`x este înmulțit cu ${k}.`, `Operația inversă este împărțirea la ${k}.`, 'Fă-o în ambii membri.'], help: { words: `x e înmulțit cu ${k}. Anulezi înmulțirea împărțind la ${k}.`, life: x < 0 ? `Ai ${k} datorii egale care fac împreună ${sgn(k * x)} de lei. Împarți ca să afli o datorie.` : `${k} cutii la fel cântăresc ${k * x} kg. Împarți ca să afli o cutie.`, steps: [`${k}x = ${sgn(k * x)}.`, `Împarți ambii membri la ${k}.`, `x = ${sgn(k * x)} : ${k}.`, `x = ${sgn(x)}.`] } };
+        return { ...expr(`<p>Din ${mm(`${k}x = ${k * x < 0 ? `−${-k * x}` : k * x}`)}, ce valoare are <i>x</i>?</p>`, `${k * x}/${k}`, `${x}`, `<p>Împarți ambii membri la ${k}: x = ${sgn(k * x)} : ${k} = ${sgn(x)}.</p>`, [[`${k * x - k}`, 'Înmulțirea se desface prin împărțire, nu prin scădere.'], [`${k * x * k}`, 'Împarte, nu înmulți.']], 'any'), hints: [`x este înmulțit cu ${k}.`, `Operația inversă este împărțirea la ${k}.`, 'Fă-o în ambii membri.'], help: { words: `x e înmulțit cu ${k}. Anulezi înmulțirea împărțind la ${k}.`, life: x < 0 ? `Ai ${k} datorii egale, în total ${cuNumar(-k * x, 'lei')}. Împarți ca să afli o datorie, apoi o scrii cu minus.` : `${k} cutii la fel cântăresc ${k * x} kg. Împarți ca să afli o cutie.`, steps: [`${k}x = ${sgn(k * x)}.`, `Împarți ambii membri la ${k}.`, `x = ${sgn(k * x)} : ${k}.`, `x = ${sgn(x)}.`] } };
       },
     },
     {
@@ -240,14 +240,14 @@ export const gradulIntaiLesson: LessonDef = {
         let b = 0;
         while (b === 0) b = rng.int(-20, 20);
         const ans = solveLinear(a, b);
-        return { ...expr(`<p>Rezolvă: ${mm(`${lin(a, b)} = 0`)}.</p>`, `${-b}/(${a})`, ans, `<p>${mm(`x = ${ans}`)}</p>`, [[fraction(b, a), 'Semn greșit: când treci termenul în celălalt membru, semnul se schimbă.']]), hints: ['Lasă termenul cu x singur.', `Obții ${sgn(a)}x = ${sgn(-b)}.`, `Împarte la ${sgn(a)}.`], help: { words: `Lași termenul cu x singur. Treci numărul în partea cealaltă, cu semn schimbat.`, life: b < 0 ? `O balanță în echilibru. Ca să scapi de „− ${-b}” din stânga, adaugi ${-b} pe ambele talere.` : `O balanță în echilibru. Ca să scapi de „+ ${b}” din stânga, scazi ${b} de pe ambele talere.`, steps: [`${lin(a, b)} = 0.`, `Treci ${sgn(b)} în dreapta: ${sgn(a)}x = ${sgn(-b)}.`, `Împarți la ${sgn(a)}.`, `x = ${ans.replace('-', '−')}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${lin(a, b)} = 0`)}.</p>`, `${-b}/(${a})`, ans, `<p>${mm(`x = ${ans}`)}</p>`, [[fraction(b, a), 'Semn greșit: când treci termenul în celălalt membru, semnul se schimbă.']]), hints: ['Lasă termenul cu x singur.', a === 1 ? 'Treci numărul din stânga în dreapta, cu semnul schimbat.' : `Obții ${lin(a, 0)} = ${sgn(-b)}.`, a === 1 ? 'Coeficientul lui x este 1, deci nu mai ai ce împărți.' : `Împarte la ${sgn(a)}.`], help: { words: `Lași termenul cu x singur. Treci numărul în partea cealaltă, cu semn schimbat.`, life: b < 0 ? `O balanță în echilibru. Ca să scapi de „− ${-b}” din stânga, adaugi ${-b} pe ambele talere.` : `O balanță în echilibru. Ca să scapi de „+ ${b}” din stânga, scazi ${b} de pe ambele talere.`, steps: [`${lin(a, b)} = 0.`, `Treci ${sgn(b)} în dreapta: ${lin(a, 0)} = ${sgn(-b)}.`, a === 1 ? 'x e deja singur.' : `Împarți la ${sgn(a)}.`, `x = ${ans.replace('-', '−')}.`] } };
       },
     },
     {
       id: 'g1-doi-membri',
       make(rng) {
         const e = linearBoth(rng);
-        return { ...expr(`<p>Rezolvă: ${mm(`${lin(e.a, e.b)} = ${lin(e.c, e.d)}`)}.</p>`, `(${e.d} - (${e.b}))/(${e.a} - ${e.c})`, `${e.x}`, `<p>${mm(`${lin(e.a - e.c, 0)} = ${e.d - e.b}`)}, deci ${mm(`x = ${e.x}`)}.</p>`, [[fraction(e.d - e.b, e.a + e.c), 'Termenii cu x se scad când îi aduci în același membru.'], [fraction(e.d + e.b, e.a - e.c), 'Verifică semnul termenului liber mutat.']]), hints: ['Adu termenii cu x în stânga.', 'Adu numerele în dreapta, cu semnul schimbat.', `Împarte la ${e.a - e.c}.`], help: { words: `Adu termenii cu x într-o parte și numerele în cealaltă. Schimbi semnul când muți.`, life: `O balanță cu cutii și bile pe ambele talere. Scoți aceleași lucruri de pe ambele părți, până rămân cutiile într-o parte și bilele în cealaltă.`, steps: [`${lin(e.a, e.b)} = ${lin(e.c, e.d)}.`, `Termenii cu x în stânga: ${lin(e.a - e.c, 0)} = ${sgn(e.d - e.b)}.`, `Împarți la ${e.a - e.c}.`, `x = ${sgn(e.x)}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${lin(e.a, e.b)} = ${lin(e.c, e.d)}`)}.</p>`, `(${e.d} - (${e.b}))/(${e.a} - ${e.c})`, `${e.x}`, `<p>${mm(`${lin(e.a - e.c, 0)} = ${e.d - e.b}`)}, deci ${mm(`x = ${e.x}`)}.</p>`, [[fraction(e.d - e.b, e.a + e.c), 'Termenii cu x se scad când îi aduci în același membru.'], [fraction(e.d + e.b, e.a - e.c), 'Verifică semnul termenului liber mutat.']]), hints: ['Adu termenii cu x în stânga.', 'Adu numerele în dreapta, cu semnul schimbat.', e.a - e.c === 1 ? 'x e deja singur.' : `Împarte la ${e.a - e.c}.`], help: { words: `Adu termenii cu x într-o parte și numerele în cealaltă. Schimbi semnul când muți.`, life: `O balanță cu cutii și bile pe ambele talere. Scoți aceleași lucruri de pe ambele părți, până rămân cutiile într-o parte și bilele în cealaltă.`, steps: [`${lin(e.a, e.b)} = ${lin(e.c, e.d)}.`, `Termenii cu x în stânga: ${lin(e.a - e.c, 0)} = ${sgn(e.d - e.b)}.`, e.a - e.c === 1 ? 'x e deja singur.' : `Împarți la ${e.a - e.c}.`, `x = ${sgn(e.x)}.`] } };
       },
     },
     {

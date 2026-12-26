@@ -216,7 +216,7 @@ const exercises: ExerciseGen[] = [
           { value: B + b + hh, msg: 'Ai adunat totul. Aria se obține înmulțind.' },
         ],
         hints: ['Formula: (B + b) · h : 2.', `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} = ${n((B + b) * hh)}. Acum împarte la 2.`],
-        help: { words: `Aria trapezului = (B + b) · h : 2. B și b sunt bazele, h înălțimea.`, life: `Un teren trapez are aceeași arie ca un dreptunghi de aceeași înălțime și lungime egală cu media bazelor.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm. Înălțimea: ${n(hh)} cm.`, `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
+        help: { words: `Aria trapezului = (B + b) · h : 2. B și b sunt bazele, h înălțimea.`, life: `Un teren în formă de trapez are aria unui dreptunghi cu aceeași înălțime și cu lungimea cât media bazelor.`, steps: [`Bazele: ${n(B)} cm și ${n(b)} cm. Înălțimea: ${n(hh)} cm.`, `B + b = ${n(B + b)}.`, `${n(B + b)} · ${n(hh)} : 2.`, `Aria este ${n(A)} cm².`] },
         explain: `<p>${calc(`aria = (${n(B)} + ${n(b)}) · ${n(hh)} : 2 = ${n(B + b)} · ${n(hh)} : 2 = ${n(A)} cm²`)}</p>`,
       };
     },
@@ -260,7 +260,7 @@ const exercises: ExerciseGen[] = [
         unit: 'cm',
         mistakes: [
           { value: P + hh, msg: 'Ai adunat și înălțimea. Ea nu e latură a trapezului.' },
-          { value: B + b + 2 * hh, msg: 'Ai pus înălțimea în locul laturilor neparalele. Înălțimea nu e latură, iar o latură oblică e mai lungă decât ea.' },
+          { value: B + b + 2 * hh, msg: 'Ai pus înălțimea în locul laturilor neparalele. Înălțimea nu e latură, iar o latură oblică nu e mai scurtă decât ea.' },
           { value: B + b, msg: 'Lipsesc laturile neparalele.' },
         ],
         hints: ['Perimetrul înseamnă toate cele patru laturi.', 'Înălțimea nu e una dintre ele.', `${n(B)} + ${n(l2)} + ${n(b)} + ${n(l1)} = ?`],
@@ -390,7 +390,7 @@ export const ariaLesson: LessonDef = {
   margin: {
     statement: 'Cele două formule dau același rezultat. Folosește-o pe cea pentru care ai datele.',
     explore: 'Schimbă tipul trapezului: formula merge la toate.',
-    proof: 'Dacă o latură e perpendiculară pe baze, din partea aceea nu mai tai nimic.',
+    proof: 'Triunghiul de sus se rotește în jurul lui M și umple exact locul din dreapta. Aria nu se schimbă.',
     pitfalls: 'Aria iese în cm², perimetrul în cm. Nu le amesteca.',
   },
   explore: {

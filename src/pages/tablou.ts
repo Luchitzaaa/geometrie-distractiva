@@ -3,6 +3,7 @@
 import type { ProgressFile } from './progres-file';
 import { lessonScore, type LessonProgress } from '../core/progress';
 import { CATALOG, type ChapterMeta } from '../chapters/catalog';
+import { cuNumar } from '../core/format';
 
 export interface Student {
   label: string;
@@ -93,7 +94,7 @@ export function distinctStudents(files: ProgressFile[]): { list: { label: string
     if (old) notes.push(`„${name}” apare în mai multe fișiere. Am păstrat-o pe cea mai nouă; dacă sunt doi elevi, să scrie nume diferite când salvează.`);
     if (!old || file.exported > old.file.exported) named.set(key, { label: name, file });
   }
-  if (unnamed.length) notes.push(`${unnamed.length === 1 ? 'Un fișier nu are nume' : `${unnamed.length} fișiere nu au nume`}: apar ca „Fără nume”, numerotate în ordinea în care au fost deschise.`);
+  if (unnamed.length) notes.push(`${unnamed.length === 1 ? 'Un fișier nu are nume' : `${cuNumar(unnamed.length, 'fișiere')} nu au nume`}: apar ca „Fără nume”, numerotate în ordinea în care au fost deschise.`);
   return { list: [...named.values(), ...unnamed.map((file, i) => ({ label: `Fără nume ${i + 1}`, file }))], notes: [...new Set(notes)] };
 }
 

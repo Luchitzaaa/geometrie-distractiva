@@ -293,7 +293,7 @@ export const introPar: LessonDef = {
     {
       wrong: 'ABCD are AB ∥ CD, deci este paralelogram.',
       why: 'O singură pereche de laturi paralele poate însemna și trapez.',
-      right: 'Trebuie să fie paralele și AD cu BC. De exemplu, dacă ∢A = 70° și ∢B = 110°, atunci AD ∥ BC.',
+      right: 'Trebuie ca și AD să fie paralelă cu BC. De exemplu, dacă ∢A = 70° și ∢B = 110°, atunci AD ∥ BC.',
     },
     {
       wrong: 'Paralelogramul ABCD are diagonalele AB și CD.',

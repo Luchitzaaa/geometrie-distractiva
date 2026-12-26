@@ -4,6 +4,7 @@ import { h, rich, replaceInPlace } from './dom';
 import { makeRng, freshSeed } from './rng';
 import { withReplay } from './choreo';
 import type { ExamGen, SchoolProof } from './types';
+import { cuNumar } from './format';
 
 export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, total: number) => void): HTMLElement {
   const root = h('div', { class: 'exam' });
@@ -13,7 +14,7 @@ export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, t
     // problema nouă se construiește deoparte și intră în pagină dintr-o dată
     const next = h('div', {});
     next.append(
-      h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('span', { class: 'exam-pts' }, `${total} puncte`), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
+      h('div', { class: 'ex-head' }, h('span', { class: 'ex-n' }, `${n}.`), h('span', { class: 'exam-pts' }, cuNumar(total, 'puncte')), h('button', { type: 'button', class: 'linkish ex-new', onclick: draw }, 'alte numere')),
       rich('div', pb.prompt, 'q-prompt'),
     );
     if (pb.figure) next.appendChild(h('div', { class: 'q-figure' }, withReplay(pb.figure())));
@@ -33,7 +34,7 @@ export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, t
     }
     const update = () => {
       const got = boxes.filter((b) => b.el.checked).reduce((s, b) => s + b.points, 0);
-      sum.textContent = `Ai bifat ${got} din ${total} puncte.`;
+      sum.textContent = `Ai bifat ${got} din ${cuNumar(total, 'puncte')}.`;
       onScore?.(got, total);
     };
     boxes.forEach((b) => b.el.addEventListener('change', update));

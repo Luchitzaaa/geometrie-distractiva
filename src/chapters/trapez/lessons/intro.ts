@@ -16,7 +16,7 @@ export const INTRO_STEPS = [
 ];
 
 const proof: ProofDef = {
-  intro: 'Poți duce înălțimea din orice punct al bazei mici. Demonstrăm că iese de fiecare dată la fel de lungă.',
+  intro: 'Poți duce înălțimea din orice punct al bazei mici. Demonstrăm că are de fiecare dată aceeași lungime.',
   hypothesis: 'Trapez <i>ABCD</i>, <i>AB</i> ∥ <i>CD</i>; <i>DE</i> ⊥ <i>AB</i>, <i>CF</i> ⊥ <i>AB</i>, cu <i>E</i>, <i>F</i> pe dreapta <i>AB</i>.',
   conclusion: '<i>DE</i> = <i>CF</i>.',
   academic: [

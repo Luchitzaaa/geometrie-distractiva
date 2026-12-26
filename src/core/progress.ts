@@ -1,6 +1,6 @@
 // Progresul stă doar în localStorage-ul telefonului. Nu se trimite nimic nicăieri.
 
-import { STUDENT_KEYS } from './local-data';
+import { STUDENT_KEYS, isRecord, keepEntries } from './local-data';
 
 const KEY = STUDENT_KEYS.progress;
 
@@ -25,6 +25,12 @@ interface Store {
   tests: Record<string, number>;
 }
 
+/** Lecția e bună doar dacă fiecare câmp are tipul așteptat. */
+export function isLessonProgress(x: unknown): boolean {
+  if (!isRecord(x)) return false;
+  return (x.quiz === undefined || (typeof x.quiz === 'number' && Number.isFinite(x.quiz))) && (x.ex === undefined || isRecord(x.ex)) && (x.proof === undefined || x.proof === true) && (x.seen === undefined || x.seen === true);
+}
+
 const empty = (): Store => ({ v: 1, lessons: {}, tests: {} });
 
 function load(): Store {
@@ -32,7 +38,9 @@ function load(): Store {
     const raw = localStorage.getItem(KEY);
     if (!raw) return empty();
     const data = JSON.parse(raw);
-    if (data && data.v === 1 && typeof data.lessons === 'object') return { ...empty(), ...data };
+    if (data && data.v === 1 && isRecord(data.lessons)) {
+      return { v: 1, lessons: keepEntries<LessonProgress>(data.lessons, isLessonProgress), tests: keepEntries<number>(data.tests, (x) => typeof x === 'number' && Number.isFinite(x)) };
+    }
   } catch {
     /* fereastră privată sau date stricate: pornim de la zero */
   }
