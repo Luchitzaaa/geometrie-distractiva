@@ -1,5 +1,5 @@
 // Ce se scrie pe desen și unde: folosit de foaie și de imaginea salvată. Fără DOM.
-import { type Pt, pt, dist } from '../core/geometry';
+import { type Pt, pt, dist, distToSegment } from '../core/geometry';
 import { bisectorPoint } from '../core/svg';
 import { num, UNIT_PER_CM } from '../core/format';
 import { type Drawing, type Id, type Resolved, angleValue } from './model';
@@ -40,6 +40,12 @@ export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
     const p = r.points.get(o.id);
     if (p) placer.block(p, 6 * u);
   }
+  for (const o of dr.objs) {
+    if (o.kind !== 'segment') continue;
+    const a = r.points.get(o.a);
+    const b = r.points.get(o.b);
+    if (a && b) placer.blockLine(a, b, u);
+  }
   // numele punctelor primele: ele trebuie să stea lângă punctul lor
   for (const o of dr.objs) {
     if (o.kind !== 'point') continue;
@@ -67,7 +73,7 @@ export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
     // unghiul drept are pătrățelul lui: nu mai scriem 90°
     if (!a || !v || !b || val === null) continue;
     if (isRightAngle(val)) continue;
-    put(o.id, 'at-ang', degText(val), 14, [44, 62, 30, 80].map((d) => bisectorPoint(v, a, b, d * u)));
+    put(o.id, 'at-ang', degText(val), 14, [46, 58, 70, 34, 84].map((d) => bisectorPoint(v, a, b, d * u)));
   }
   for (const o of dr.objs) {
     if (o.kind === 'segment') {
@@ -75,7 +81,11 @@ export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
       const b = r.points.get(o.b);
       if (!a || !b) continue;
       const t = cmText(dist(a, b));
-      put(o.id, 'at-len', t, 14, beside(a, b, t, 14 * u, 5 * u));
+      const split = dr.objs.some((p) => {
+        const q = p.kind === 'point' && p.id !== o.a && p.id !== o.b ? r.points.get(p.id) : null;
+        return !!q && distToSegment(q, a, b) < 0.05;
+      });
+      put(o.id, 'at-len', t, 14, beside(a, b, t, 14 * u, 5 * u, split));
     } else if (o.kind === 'circle') {
       const c = r.points.get(o.c);
       if (!c) continue;

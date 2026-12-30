@@ -192,10 +192,15 @@ function cascade(dr0: Drawing, ids: Iterable<Id>): Set<Id> {
     }
   }
   // unghiul ține de cele două laturi ale lui: dacă dispare una, dispare și el
-  const cut = dr0.objs.filter((o): o is SegmentObj => o.kind === 'segment' && gone.has(o.id));
+  const segs = dr0.objs.filter((o): o is SegmentObj => o.kind === 'segment');
+  const r = segs.some((s) => gone.has(s.id)) ? resolve(dr0) : null;
+  if (!r) return gone;
+  // latura unui unghi poate fi și o bucată de segment (piciorul unei înălțimi stă pe bază)
+  const covers = (s: SegmentObj, v: Id, end: Id) => isOnSegment(r, s, v) && isOnSegment(r, s, end);
   for (const o of dr0.objs) {
     if (o.kind !== 'angle') continue;
-    if (cut.some((s) => [o.a, o.b].some((end) => (s.a === o.v && s.b === end) || (s.b === o.v && s.a === end)))) gone.add(o.id);
+    const lost = [o.a, o.b].some((end) => segs.some((s) => gone.has(s.id) && covers(s, o.v, end)) && !segs.some((s) => !gone.has(s.id) && covers(s, o.v, end)));
+    if (lost) gone.add(o.id);
   }
   return gone;
 }
@@ -215,6 +220,15 @@ export function remove(dr0: Drawing, id: Id): Drawing {
  * Ce ia Radiera când atinge obiectele date: ele, ce depinde de ele și punctele care rămân singure.
  * Un punct pus singur dinainte rămâne, dacă nu e atins.
  */
+/** Punctul e pe segment (la un capăt sau între ele). */
+export function isOnSegment(r: Resolved, s: SegmentObj, id: Id): boolean {
+  if (s.a === id || s.b === id) return true;
+  const p = r.points.get(id);
+  const a = r.points.get(s.a);
+  const b = r.points.get(s.b);
+  return !!p && !!a && !!b && distToSegment(p, a, b) < 0.05;
+}
+
 export function eraseSet(dr: Drawing, ids: Iterable<Id>): Set<Id> {
   const gone = cascade(dr, ids);
   for (;;) {

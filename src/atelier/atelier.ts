@@ -183,7 +183,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     svg.style.setProperty('--u', String(u()));
     drawGrid();
     for (const g of Object.values(L)) clear(g);
-    const cls = (base: string, id: Id) => [base, gone.has(id) ? 'gone' : '', known.has(id) ? '' : 'sel', buildRef === id ? 'sel' : '', kbSel === id ? 'kb' : ''].filter(Boolean).join(' ');
+    const cls = (base: string, id: Id) => [base, gone.has(id) ? 'gone' : '', known.has(id) ? '' : 'sel', known.has(id) || gesture?.kind !== 'angle' ? '' : 'at-preview', buildRef === id ? 'sel' : '', kbSel === id ? 'kb' : ''].filter(Boolean).join(' ');
 
     for (const o of dr.objs) {
       if (o.kind === 'line') {

@@ -24,6 +24,11 @@ export class Placer {
   block(p: Pt, r: number): void {
     this.taken.push({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r });
   }
+  /** O linie desenată: etichetele o ocolesc. */
+  blockLine(a: Pt, b: Pt, u: number): void {
+    const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (4 * u));
+    for (let i = 0; i <= steps; i++) this.block(pt(a.x + ((b.x - a.x) * i) / (steps || 1), a.y + ((b.y - a.y) * i) / (steps || 1)), 1.5 * u);
+  }
   /** Primul candidat liber; dacă niciunul nu e, cel care calcă cel mai puțin. */
   place(candidates: Pt[], text: string, size: number): Pt {
     let best = candidates[0];
@@ -54,14 +59,15 @@ export function around(p: Pt, prefer: number, r: number): Pt[] {
 }
 
 /** Locurile posibile pentru lungimea unui segment: deasupra la mijloc, apoi dedesubt, apoi spre capete. */
-export function beside(a: Pt, b: Pt, text: string, size: number, gap: number): Pt[] {
+/** `middle`: doar la mijloc, când pe segment mai e un punct și altfel lungimea ar părea a unei bucăți. */
+export function beside(a: Pt, b: Pt, text: string, size: number, gap: number, middle = false): Pt[] {
   const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
   let n = pt(-(b.y - a.y) / len, (b.x - a.x) / len);
   if (n.y > 0.05 || (Math.abs(n.y) <= 0.05 && n.x < 0)) n = pt(-n.x, -n.y);
   const d = text.length * size * 0.31 * Math.abs(n.x) + size * 0.58 * Math.abs(n.y) + gap;
   const out: Pt[] = [];
-  for (const k of [1, 1.7])
-    for (const t of [0.5, 0.32, 0.68])
+  for (const k of middle ? [1, 1.7, 2.4, 3.1] : [1, 1.7])
+    for (const t of middle ? [0.5] : [0.5, 0.32, 0.68])
       for (const side of [1, -1]) out.push(pt(a.x + (b.x - a.x) * t + n.x * d * k * side, a.y + (b.y - a.y) * t + n.y * d * k * side));
   return out;
 }

@@ -129,3 +129,41 @@ test('intrând din cuprins, atelierul stă de la început la locul lui', async (
   );
   expect(first).toEqual({ x: 0, y: 0, w: 375 });
 });
+
+test('unghi drept dintr-o singură atingere, cu pătrățel', async ({ page }) => {
+  const f = await open(page);
+  await f.drag([100, 440], [260, 440]);
+  await f.drag([100, 440], [100, 320]);
+  await tool(page, 'Unghi');
+  await f.tap([130, 410]);
+  await expect(count(page, '.at-arc')).toHaveCount(1);
+  expect(await count(page, '.at-arc').getAttribute('d')).not.toContain('A'); // pătrățel, nu arc
+  await expect(page.locator('.at-hint')).toContainText('90°');
+});
+
+test('înălțimea: unghi drept la picior, iar lungimea bazei nu pare a unei jumătăți', async ({ page }) => {
+  const f = await open(page);
+  await triangle(f);
+  await f.drag([180, 240], [180, 440]);
+  await tool(page, 'Unghi');
+  await f.tap([195, 425]);
+  await expect(count(page, '.at-arc.at-right')).toHaveCount(1);
+  const x = await page.locator('.atelier-board text.at-len').evaluateAll((els) => els.map((e) => [e.textContent, Number(e.getAttribute('x'))] as const));
+  const d = Number(await count(page, '.at-pt').last().getAttribute('cx'));
+  const bases = x.filter(([t]) => t === '5 cm').map(([, at]) => at);
+  expect(bases.some((at) => Math.abs(at - d) < 1), 'lungimea lui AB stă la mijlocul lui').toBe(true);
+});
+
+test('unghiul se vede cât ții degetul și se pune abia când îl ridici; merge și pe vârf', async ({ page }) => {
+  const f = await open(page);
+  await triangle(f);
+  await tool(page, 'Unghi');
+  await f.touch('touchStart', [110, 425]);
+  await expect(page.locator('.atelier-board .at-preview')).not.toHaveCount(0);
+  await expect(page.locator('.atelier-board text.at-bubble, .atelier-board text.at-ang').filter({ hasText: '°' })).not.toHaveCount(0);
+  await expect(count(page, '.at-arc:not(.at-preview)')).toHaveCount(0);
+  await f.touch('touchEnd');
+  await expect(count(page, '.at-arc:not(.at-preview)')).toHaveCount(1);
+  await f.tap([280, 440]); // chiar pe vârful B
+  await expect(count(page, '.at-arc:not(.at-preview)')).toHaveCount(2);
+});

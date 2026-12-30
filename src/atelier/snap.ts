@@ -1,7 +1,7 @@
 // Unde cade degetul și ce atinge. Fără DOM, ca să poată fi testat.
 // Razele primite sunt în unități de desen (pixeli de ecran împărțiți la zoom).
 import { type Pt, pt, dist, snap, distToSegment, distToLine, add, sub, scale, cross, angleDeg } from '../core/geometry';
-import { type Drawing, type Id, type Resolved, nearestPoint } from './model';
+import { type Drawing, type Id, type Resolved, nearestPoint, type SegmentObj, isOnSegment } from './model';
 import { type Spot } from './gesture';
 
 export const HALF_CM = 20;
@@ -187,11 +187,19 @@ export function pickAngle(dr: Drawing, r: Resolved, p: Pt, onVertex: number, rea
     const d = dist(p, v);
     if (d > reach || (best && d >= best.score)) continue;
     const rays: { id: Id; dir: number }[] = [];
-    for (const s of dr.objs) {
-      if (s.kind !== 'segment' || (s.a !== o.id && s.b !== o.id)) continue;
-      const id = s.a === o.id ? s.b : s.a;
-      const q = r.points.get(id);
-      if (q && dist(v, q) > 1) rays.push({ id, dir: norm(Math.atan2(q.y - v.y, q.x - v.x)) });
+    let ends = 0;
+    const segs = dr.objs.filter((s): s is SegmentObj => s.kind === 'segment' && isOnSegment(r, s, o.id));
+    // întâi segmentele care se termină în vârf, apoi cele care doar trec prin el
+    segs.sort((x, y) => Number(y.a === o.id || y.b === o.id) - Number(x.a === o.id || x.b === o.id));
+    for (const s of segs) {
+      const atEnd = s.a === o.id || s.b === o.id;
+      if (atEnd) ends++;
+      for (const id of [s.a, s.b]) {
+        const q = r.points.get(id);
+        if (id === o.id || !q || dist(v, q) <= 1) continue;
+        const dir = norm(Math.atan2(q.y - v.y, q.x - v.x));
+        if (!rays.some((x) => Math.abs(Math.atan2(Math.sin(x.dir - dir), Math.cos(x.dir - dir))) < 0.001)) rays.push({ id, dir });
+      }
     }
     if (rays.length < 2) continue;
     rays.sort((x, y) => x.dir - y.dir);
@@ -201,6 +209,8 @@ export function pickAngle(dr: Drawing, r: Resolved, p: Pt, onVertex: number, rea
     });
     // unghiurile de măsurat sunt cele de cel mult 180°; pe cele alungite nu le alegem cât există altele
     const usable = sectors.filter((s) => s.size < Math.PI - 0.01);
+    // un punct de la mijlocul unei laturi nu e vârf de unghi alungit
+    if (!usable.length && !ends) continue;
     const list = usable.length ? usable : sectors;
     let pick: (typeof sectors)[number] | undefined;
     if (d > onVertex) {

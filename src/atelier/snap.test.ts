@@ -102,6 +102,18 @@ describe('prinderea', () => {
 });
 
 describe('unghiul dintr-o atingere', () => {
+  it('piciorul înălțimii: unghi drept chiar dacă baza nu e tăiată în două', () => {
+    const t = triangle();
+    const d = free(t.dr, 200, 300);
+    const dr = addSegment(d.dr, t.c, d.id);
+    const r = resolve(dr);
+    const pick = pickAngle(dr, r, pt(215, 285), 18, 90)!;
+    expect(pick.v).toBe(d.id);
+    expect([pick.a, pick.b].sort()).toEqual([t.b, t.c].sort());
+    const marked = addAngle(dr, pick.a, pick.v, pick.b);
+    expect(count(erase(marked, [seg(marked, t.a, t.b)]), 'angle'), 'fără bază nu mai e unghi').toBe(0);
+    expect(count(erase(marked, [seg(marked, t.a, t.c)]), 'angle')).toBe(1);
+  });
   it('între două laturi sau pe vârf', () => {
     const t = triangle();
     const r = resolve(t.dr);

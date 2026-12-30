@@ -1232,6 +1232,10 @@ body:has(#app > .atelier) .footer {
   stroke: var(--red);
   stroke-width: calc(var(--u) * 2px);
 }
+.at-arc.at-preview {
+  fill: var(--red-wash);
+  stroke-dasharray: calc(var(--u) * 4px) calc(var(--u) * 3px);
+}
 .at-lbl {
   font-family: var(--mono);
   text-anchor: middle;
