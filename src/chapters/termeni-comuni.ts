@@ -20,7 +20,7 @@ export const TERMENI_COMUNI: GlossEntry[] = [
     id: 'poligon-convex',
     title: 'poligon convex',
     aliases: ['convex', 'poligoane convexe'],
-    short: 'Segmentul dintre oricare două puncte ale lui rămâne în întregime în poligon.',
+    short: 'Poligon în care segmentul dintre oricare două puncte ale lui rămâne în întregime înăuntru.',
     see: [{ chapter: 'trapez', lesson: 'ce-este-trapezul' }],
   },
   {

@@ -316,7 +316,7 @@ export const dreptunghiLesson: LessonDef = {
     },
     {
       wrong: 'Dreptunghiul de 8 cm și 6 cm are diagonalele perpendiculare.',
-      why: 'La dreptunghi diagonalele sunt perpendiculare numai dacă el este pătrat.',
+      why: 'La dreptunghi diagonalele sunt perpendiculare doar dacă el este pătrat.',
       right: 'Știm sigur că AC = BD = 10 cm. Perpendiculare ar fi dacă laturile ar fi egale.',
     },
   ],

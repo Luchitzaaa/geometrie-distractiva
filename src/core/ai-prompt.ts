@@ -12,10 +12,10 @@ export interface LessonInfo {
 export type Level = 'mic' | 'mediu' | 'mare' | 'olimpiada';
 
 export const LEVELS: { id: Level; label: string; describe: string }[] = [
-  { id: 'mic', label: 'Mic', describe: 'aplic direct regula din lecție, cu numere mici' },
+  { id: 'mic', label: 'Mic', describe: 'aplicare directă a regulii din lecție, cu numere mici' },
   { id: 'mediu', label: 'Mediu', describe: 'doi sau trei pași, ca la o lucrare în clasă' },
-  { id: 'mare', label: 'Mare', describe: 'mai mulți pași, combinați cu lecții mai vechi, ca la Evaluarea Națională' },
-  { id: 'olimpiada', label: 'Olimpiadă', describe: 'ca la olimpiada de gimnaziu: cer o idee isteață, nu doar calcule lungi' },
+  { id: 'mare', label: 'Mare', describe: 'mai mulți pași, cu noțiuni din lecții mai vechi, ca la Evaluarea Națională' },
+  { id: 'olimpiada', label: 'Olimpiadă', describe: 'ca la olimpiada de gimnaziu: întrebări care cer o idee isteață, nu doar calcule lungi' },
 ];
 
 const intro = (i: LessonInfo): string =>

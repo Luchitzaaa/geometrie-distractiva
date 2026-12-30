@@ -342,7 +342,7 @@ const reciprocalProof: ProofDef = {
       scene: P.sc,
       steps: [
         { text: 'Știm că <i>AM</i>/<i>MB</i> = <i>AN</i>/<i>NC</i>. Vrem să arătăm că <i>MN</i> ∥ <i>BC</i>.', why: 'Scriem ce știm și ce vrem să obținem.', apply: (s2, a) => s2.show(['M-dot', 'M-lbl', 'N-dot', 'N-lbl', 'MN'], a) },
-        { text: "Ducem prin <i>M</i> paralela la <i>BC</i>; ea taie <i>AC</i> în <i>N′</i>. În desen o punem, de probă, în alt loc, ca să vedem de ce asta nu se poate.", why: 'Prin M trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(['MQ', 'Q-dot', 'Q-lbl'], a) },
+        { text: "Ducem prin <i>M</i> paralela la <i>BC</i>; ea taie <i>AC</i> în <i>N′</i>. În desen o punem întâi în altă parte, ca să vedem de ce asta nu se poate.", why: 'Prin M trece o singură paralelă la BC (axioma paralelelor).', apply: (s2, a) => s2.show(['MQ', 'Q-dot', 'Q-lbl'], a) },
         { text: "Thales pentru <i>MN′</i>: <i>AM</i>/<i>MB</i> = <i>AN′</i>/<i>N′C</i>. Deci <i>AN′</i>/<i>N′C</i> = <i>AN</i>/<i>NC</i>.", why: 'Ambele rapoarte sunt egale cu AM/MB.', apply: () => undefined },
         { text: "Pe segmentul <i>AC</i> un singur punct îl împarte într-un raport dat, deci <i>N′</i> = <i>N</i> și <b><i>MN</i> ∥ <i>BC</i></b>.", why: "Din AN′/N′C = AN/NC, adunăm 1 în fiecare membru: AC/N′C = AC/NC, deci N′C = NC. N și N′ sunt pe [AC], la aceeași distanță de C, deci N′ = N.", apply: async (s2, a) => { s2.hide(['MQ', 'Q-dot', 'Q-lbl', 'MN']); await s2.show(['ok'], a); } },
       ],

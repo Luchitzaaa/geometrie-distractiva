@@ -41,7 +41,7 @@ export const popInaltime = (m: Measures): Explanation => ({
   short: 'Perpendiculara dusă din D pe baza mare. Lungimea ei e distanța dintre baze.',
   long: `De la D drept până la dreapta AB sunt ${cmv(m.h)}. Din C ai măsura tot ${cmv(m.h)}.`,
   why: 'Două perpendiculare pe baze și bucățile de baze dintre ele formează un dreptunghi, iar laturile opuse ale dreptunghiului sunt egale.',
-  alt: 'Cât de sus stă baza mică față de cea mare, măsurat drept în sus, nu pe latura înclinată.',
+  alt: 'Cât de sus stă baza mică față de cea mare, măsurat perpendicular pe baze, nu pe latura înclinată.',
 });
 
 export const popDiagonalaAC = (m: Measures): Explanation => ({

@@ -21,8 +21,8 @@ type Tool = 'line' | 'circle' | 'angle' | 'build' | 'move' | 'erase';
 type Build = 'mid' | 'parallel' | 'perp';
 
 const TOOLS: { id: Tool; label: string; hint: string }[] = [
-  { id: 'line', label: 'Linie', hint: 'Trage, sau atinge cele două capete.' },
-  { id: 'circle', label: 'Cerc', hint: 'Pune degetul în centru și trage.' },
+  { id: 'line', label: 'Linie', hint: 'Trage o linie sau atinge cele două capete.' },
+  { id: 'circle', label: 'Cerc', hint: 'Pune degetul în centru și trage raza.' },
   { id: 'angle', label: 'Unghi', hint: 'Atinge între două laturi sau pe vârf.' },
   { id: 'build', label: 'Construiește', hint: 'Alege ce construiești.' },
   { id: 'move', label: 'Mută', hint: 'Trage de un punct sau de foaie.' },
@@ -31,8 +31,8 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
 
 const BUILDS: { id: Build; label: string; first: string; second?: string }[] = [
   { id: 'mid', label: 'Mijloc', first: 'Atinge segmentul.' },
-  { id: 'parallel', label: 'Paralelă', first: 'Trage din punct pe segment.', second: 'Acum atinge punctul.' },
-  { id: 'perp', label: 'Perpendiculară', first: 'Trage din punct pe segment.', second: 'Acum atinge punctul.' },
+  { id: 'parallel', label: 'Paralelă', first: 'Trage din punct până pe segment.', second: 'Acum atinge punctul.' },
+  { id: 'perp', label: 'Perpendiculară', first: 'Trage din punct până pe segment.', second: 'Acum atinge punctul.' },
 ];
 
 const STORE = STUDENT_KEYS.drawing;
@@ -418,7 +418,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     if (g.kind === 'angle') {
       if (!g.pick) {
         render();
-        return say('Aici nu sunt două laturi unite.');
+        return say('Aici nu se întâlnesc două laturi.');
       }
       const next = addAngle(hist.current, g.pick.a, g.pick.v, g.pick.b);
       const dup = hist.current.objs.some((o) => o.kind === 'angle' && o.v === g.pick!.v && [o.a, o.b].sort().join() === [g.pick!.a, g.pick!.b].sort().join());
@@ -655,7 +655,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
       <ol>
         <li>Cu <b>Linie</b>, trage baza mare <i>AB</i>.</li>
         <li>Trage <i>AC</i> în sus, apoi <i>CD</i> paralelă cu <i>AB</i>, pe un rând de pătrățele, și <i>DB</i>.</li>
-        <li>Cu <b>Unghi</b>, atinge în colțul <i>A</i>, apoi în colțul <i>C</i>. Adună-le.</li>
+        <li>Cu <b>Unghi</b>, atinge în colțul <i>A</i>, apoi în colțul <i>C</i>. Adună cele două măsuri.</li>
         <li>Cu <b>Mută</b>, trage de <i>C</i> pe același rând: unghiurile se schimbă, suma rămâne 180°.</li>
       </ol>
       <p>Două degete măresc și mută foaia. Un pătrățel are 0,5 cm.</p>`;

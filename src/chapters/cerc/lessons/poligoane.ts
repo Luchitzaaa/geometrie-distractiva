@@ -348,7 +348,7 @@ export const poligoaneLesson: LessonDef = {
   pitfalls: [
     {
       wrong: 'Unghiul hexagonului regulat este de 60°.',
-      why: 'Unghiul la centru are 60°. La vârful hexagonului se alătură două unghiuri de 60°.',
+      why: 'Unghiul la centru are 60°. În vârful hexagonului se alătură două unghiuri de 60°.',
       right: '180° · (6 − 2) : 6 = 120°.',
     },
     {

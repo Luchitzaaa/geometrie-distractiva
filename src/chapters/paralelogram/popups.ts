@@ -84,7 +84,7 @@ export const popInaltimePar = (p: Points): Explanation => {
     live: `Acum: DH ${eqCm(h)}`,
     short: 'Perpendiculara din D pe dreapta AB. Ea arată distanța dintre laturile paralele AB și CD.',
     long: exact ? `Aria este ${num(base)} · ${num(h)} = ${num(area)} cm².` : `AB ${eqCm(base)} și DH ${eqCm(h)}, deci aria este ≈ ${num(area)} cm².`,
-    alt: 'Cât de sus stă latura CD față de AB, măsurat drept în jos, nu pe latura oblică.',
+    alt: 'Cât de sus stă latura CD față de AB, măsurat perpendicular pe AB, nu pe latura oblică.',
   };
 };
 

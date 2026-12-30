@@ -24,7 +24,7 @@ test('quiz: greșeala „B + b fără :2” e recunoscută, iar progresul se sal
   // acum corect, scris cu virgulă
   await q.locator('input').fill(String((B + b) / 2).replace('.', ','));
   await q.getByRole('button', { name: 'Verifică' }).click();
-  await expect(q.locator('.q-feedback.ok')).toContainText('Corect');
+  await expect(q.locator('.q-feedback.ok')).toContainText('Acum e corect');
 
   // restul întrebărilor: răspundem la variante până nimerim
   for (const item of await page.locator('#quiz .quiz-item').all()) {

@@ -79,7 +79,7 @@ const outfits: LifeScene = {
             bd.layer('main').appendChild(s('rect', { x, y, width: 46, height: 38, class: 'box' }));
             bd.layer('labels').appendChild(text(pt(x + 23, y + 24), `T${i + 1}P${j + 1}`, 'lbl val small'));
           }
-        info.innerHTML = `${mm(`${a}·${b} = ${a * b}`)} ținute diferite.`;
+        info.innerHTML = `${mm(`${a}·${b} = ${a * b}`)} ${a * b === 1 ? 'ținută' : `${a * b >= 20 ? 'de ' : ''}ținute diferite`}.`;
       },
     });
   },
@@ -116,7 +116,7 @@ export const produsLesson: LessonDef = {
             bd.layer('marks').appendChild(dot);
             explainable(dot, `perechea ${i}, ${j}`, () => ({ title: 'o pereche', live: `(${i}; ${j})`, short: 'Primul număr vine din A, al doilea din B. Ordinea lor contează.' }));
           }
-          info.innerHTML = `A × B are ${mm(`${a}·${b} = ${a * b}`)} perechi.`;
+          info.innerHTML = `A × B are ${mm(`${a}·${b} = ${a * b}`)} ${a * b === 1 ? 'pereche' : `${a * b >= 20 ? 'de ' : ''}perechi`}.`;
         },
       });
     },
@@ -133,14 +133,14 @@ export const produsLesson: LessonDef = {
     { wrong: 'A are 3 elemente și B are 4, deci A × B are 3 + 4 = 7 elemente.', right: 'A × B are 3 · 4 = 12 elemente, adică 12 perechi.', why: 'Fiecare element din A formează câte o pereche cu fiecare element din B.' },
   ],
   exercises: [
-    { id: 'pc-card', make: (rng) => { const m = rng.int(2, 9); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> are ${m} elemente, iar <i>B</i> are ${n}. Câte elemente are <i>A</i> × <i>B</i>?</p>`, m * n, `<p>${m} · ${n} = ${m * n}.</p>`, [[m + n, 'Ai adunat numerele de elemente. Fiecare element din A face pereche cu toate cele din B.']]), hints: ['Fiecare element din A face pereche cu toate din B.', `Pentru un element din A sunt ${n} perechi.`, `${m} · ${n}.`], help: { words: `Produsul cartezian A × B are perechi. Fiecare element din A se leagă de toate din B.`, life: `Ai ${m} tricouri și ${n} perechi de pantaloni. Fiecare tricou merge cu fiecare pereche.`, steps: [`Un element din A face ${n} perechi.`, `Sunt ${m} elemente în A.`, `${m} · ${n}.`, `Numărul de elemente: ${m * n}.`] } }; } },
-    { id: 'pc-invers', make: (rng) => { const m = rng.int(2, 8); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> × <i>B</i> are ${cuNumar(m * n, 'elemente')}, iar <i>A</i> are ${m}. Câte elemente are <i>B</i>?</p>`, n, `<p>${m * n} : ${m} = ${n}.</p>`, [[m * n - m, 'Operația inversă înmulțirii este împărțirea.']]), hints: ['card(A × B) = card A · card B.', `${m * n} = ${m} · card B.`, 'Împarte.'], help: { words: `Numărul de perechi = card A · card B. Cunoști produsul și un factor.`, life: `Ai ${m} tricouri și un număr de pantaloni. Știi câte ținute sunt.`, steps: [`card(A × B) = card A · card B.`, `${m * n} = ${m} · card B.`, `card B = ${m * n} : ${m}.`, `B are ${n} elemente.`] } }; } },
-    { id: 'pc-interval', make: (rng) => { const a = rng.int(3, 8); const b = rng.int(4, 8); return { ...number(`<p>Fie <i>A</i> mulțimea numerelor naturale mai mici decât ${a}. <i>B</i> este mulțimea numerelor naturale de la 1 la ${b}. Câte perechi are <i>A</i> × <i>B</i>?</p>`, a * b, `<p><i>A</i> = {0; …; ${a - 1}} are ${a} elemente: ${a} · ${b} = ${a * b}.</p>`, [[(a - 1) * b, 'Zero este și el număr natural: numără-l.']]), hints: ['Scrie întâi elementele lui A.', 'Nu uita pe 0.', 'Înmulțește numerele de elemente.'], help: { words: `Scrie întâi elementele lui A. Zero e număr natural.`, life: `Ai o listă care începe de la 0. Îl numeri și pe 0.`, steps: [`A = {0; …; ${a - 1}} are ${a} elemente.`, `B are ${b} elemente.`, `${a} · ${b}.`, `Numărul de perechi: ${a * b}.`] } }; } },
+    { id: 'pc-card', make: (rng) => { const m = rng.int(2, 9); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> are ${m} elemente, iar <i>B</i> are ${n}. Câte elemente are <i>A</i> × <i>B</i>?</p>`, m * n, `<p>${m} · ${n} = ${m * n}.</p>`, [[m + n, 'Ai adunat numerele de elemente. Fiecare element din A face pereche cu toate cele din B.']]), hints: ['Fiecare element din A face pereche cu toate din B.', `Pentru un element din A sunt ${n} perechi.`, `${m} · ${n}.`], help: { words: `Produsul cartezian A × B e format din perechi. Fiecare element din A se leagă de toate cele din B.`, life: `Ai ${m} tricouri și ${n} perechi de pantaloni. Fiecare tricou merge cu fiecare pereche.`, steps: [`Un element din A face ${n} perechi.`, `Sunt ${m} elemente în A.`, `${m} · ${n}.`, `Numărul de elemente: ${m * n}.`] } }; } },
+    { id: 'pc-invers', make: (rng) => { const m = rng.int(2, 8); const n = rng.int(2, 9); return { ...number(`<p><i>A</i> × <i>B</i> are ${cuNumar(m * n, 'elemente')}, iar <i>A</i> are ${m}. Câte elemente are <i>B</i>?</p>`, n, `<p>${m * n} : ${m} = ${n}.</p>`, [[m * n - m, 'Operația inversă înmulțirii este împărțirea.']]), hints: ['card(A × B) = card A · card B.', `${m * n} = ${m} · card B.`, 'Împarte.'], help: { words: `Numărul de perechi = card A · card B. Cunoști produsul și un factor.`, life: `Ai ${m} tricouri și câteva perechi de pantaloni. Știi câte ținute sunt.`, steps: [`card(A × B) = card A · card B.`, `${m * n} = ${m} · card B.`, `card B = ${m * n} : ${m}.`, `B are ${n} elemente.`] } }; } },
+    { id: 'pc-interval', make: (rng) => { const a = rng.int(3, 8); const b = rng.int(4, 8); return { ...number(`<p>Fie <i>A</i> mulțimea numerelor naturale mai mici decât ${a}. <i>B</i> este mulțimea numerelor naturale de la 1 la ${b}. Câte perechi are <i>A</i> × <i>B</i>?</p>`, a * b, `<p><i>A</i> = {0; …; ${a - 1}} are ${a} elemente: ${a} · ${b} = ${a * b}.</p>`, [[(a - 1) * b, 'Zero este și el număr natural: numără-l.']]), hints: ['Scrie întâi elementele lui A.', 'Nu-l uita pe 0.', 'Înmulțește numerele de elemente.'], help: { words: `Scrie întâi elementele lui A. Zero e număr natural.`, life: `Ai o listă care începe de la 0. Îl numeri și pe 0.`, steps: [`A = {0; …; ${a - 1}} are ${a} elemente.`, `B are ${b} elemente.`, `${a} · ${b}.`, `Numărul de perechi: ${a * b}.`] } }; } },
   ],
   quiz: [
     { id: 'pc-q-apartine', make: (rng) => { const a = rng.int(1, 4); const b = rng.int(6, 9); return choice(`<p>Fie <i>A</i> = {${a}; ${a + 1}} și <i>B</i> = {${b}; ${b + 1}}. Care pereche este în <i>A</i> × <i>B</i>?</p>`, `(${a}; ${b})`, [[`(${b}; ${a})`, 'Primul element trebuie să fie din A.'], [`(${a}; ${a + 1})`, 'Al doilea element trebuie să fie din B.']], 'Primul din A, al doilea din B.'); } },
     { id: 'pc-q-nr', make: (rng) => { const m = rng.int(2, 6); return number(`<p>Câte elemente are <i>A</i> × <i>A</i> dacă <i>A</i> are ${m} elemente?</p>`, m * m, `<p>${m} · ${m} = ${m * m}.</p>`, [[2 * m, `Ai adunat ${m} + ${m}. Fiecare element face pereche cu toate cele ${m} elemente.`]]); } },
-    { id: 'pc-q-ordine', make: () => choice('<p>Când este (x; y) egală cu (y; x)?</p>', 'numai când x = y', [['mereu', 'De exemplu (1; 2) și (2; 1) diferă.'], ['niciodată, ordinea diferă', '(3; 3) este egală cu ea însăși inversată.']], 'Două perechi sunt egale când au elementele egale pe aceleași locuri.') },
+    { id: 'pc-q-ordine', make: () => choice('<p>Când este (x; y) egală cu (y; x)?</p>', 'doar când x = y', [['mereu', 'De exemplu (1; 2) și (2; 1) diferă.'], ['niciodată, ordinea diferă', '(3; 3) este egală cu ea însăși inversată.']], 'Două perechi sunt egale când au elementele egale pe aceleași locuri.') },
   ],
   lifeScene: outfits,
   links: { next: [{ chapter: 'date', lesson: 'sistemul-de-axe', why: ': perechile devin puncte.' }] },
@@ -414,7 +414,7 @@ export const distantaLesson: LessonDef = {
   statement: `<p>${g('distanta-puncte', 'Distanța')} dintre <i>A</i>(<i>x</i>₁; <i>y</i>₁) și <i>B</i>(<i>x</i>₂; <i>y</i>₂) este lungimea segmentului <i>AB</i>.</p>
     <p>Ea se află cu teorema lui Pitagora: pe orizontală mergi |<i>x</i>₂ − <i>x</i>₁|, pe verticală |<i>y</i>₂ − <i>y</i>₁|.</p>`,
   formula: 'AB² = (x₂ − x₁)² + (y₂ − y₁)²',
-  margin: { statement: 'La pătrat, semnul diferenței nu mai contează.', pitfalls: 'Scăderea unui număr negativ devine adunare.' },
+  margin: { statement: 'După ridicarea la pătrat, semnul diferenței nu mai contează.', pitfalls: 'Scăderea unui număr negativ devine adunare.' },
   explore: { title: 'Trage punctele', intro: 'Trage <i>A</i> și <i>B</i> și compară distanța cu cele două catete punctate.', mount: (host) => host.appendChild(distFig([-3, -1], [3, 3]).el) },
   proof: distProof,
   example: {
@@ -469,7 +469,7 @@ export const distantaLesson: LessonDef = {
         const x1 = rng.int(-9, -1);
         const x2 = rng.int(1, 9);
         const y = rng.int(-5, 5);
-        return { ...expr(`<p>Cât este distanța dintre <i>C</i>${pair(x1, y)} și <i>D</i>${pair(x2, y)}?</p>`, `${x2} - (${x1})`, `${x2 - x1}`, `<p>Ordonatele sunt egale: ${mm(`|${x2} − (${x1})| = ${x2 - x1}`)}.</p>`, [...(x2 + x1 === x2 - x1 ? [] : ([[`${x2 + x1}`, 'Scăderea unui număr negativ înseamnă adunare.']] as [string, string][]))], 'any'), hints: ['Punctele sunt pe aceeași orizontală.', 'Distanța e diferența absciselor.', 'Atenție la semnul minus.'], help: { words: `Punctele sunt pe aceeași orizontală. Distanța e diferența absciselor.`, life: `Doi copii pe aceeași stradă. Distanța e câți pași îi despart.`, steps: [`Ordonatele sunt egale: ${num(y)}.`, `Distanța = ${x2 < 0 ? `−${-x2}` : x2} − (${x1 < 0 ? `−${-x1}` : x1}).`, `Minus cu minus dă plus: ${x2} + ${-x1}.`, `Distanța este ${x2 - x1}.`] } };
+        return { ...expr(`<p>Cât este distanța dintre <i>C</i>${pair(x1, y)} și <i>D</i>${pair(x2, y)}?</p>`, `${x2} - (${x1})`, `${x2 - x1}`, `<p>Ordonatele sunt egale, deci CD = ${mm(`|${x2} − (${x1})| = ${x2 - x1}`)}.</p>`, [...(x2 + x1 === x2 - x1 ? [] : ([[`${x2 + x1}`, 'Scăderea unui număr negativ înseamnă adunare.']] as [string, string][]))], 'any'), hints: ['Punctele sunt pe aceeași orizontală.', 'Distanța e diferența absciselor.', 'Atenție la semnul minus.'], help: { words: `Punctele sunt pe aceeași orizontală. Distanța e diferența absciselor.`, life: `Doi copii pe aceeași stradă. Distanța e câți pași îi despart.`, steps: [`Ordonatele sunt egale: ${num(y)}.`, `Distanța = ${x2 < 0 ? `−${-x2}` : x2} − (${x1 < 0 ? `−${-x1}` : x1}).`, `Minus cu minus dă plus: ${x2} + ${-x1}.`, `Distanța este ${x2 - x1}.`] } };
       },
     },
   ],

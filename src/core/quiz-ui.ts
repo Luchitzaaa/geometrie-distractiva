@@ -146,7 +146,7 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
       root.querySelector<HTMLElement>('.math-pad')?.setAttribute('hidden', '');
       btn.disabled = true;
       feedback.classList.add('ok');
-      feedback.append(checkMark(), h('span', {}, attempts === 1 ? 'Corect.' : 'Corect, acum da.'));
+      feedback.append(checkMark(), h('span', {}, attempts === 1 ? 'Corect.' : 'Acum e corect.'));
       haptic('success');
       solution.hidden = false;
       ideaBtn.hidden = true;
@@ -175,7 +175,7 @@ export function renderNumeric(q: NumericQuestion | ExprQuestion, onAnswer?: (e: 
     }
     twinBox.hidden = false;
     twinBox.append(
-      h('p', { class: 'hand' }, 'Uite una la fel, rezolvată. Vezi cum se face, apoi încearcă iar la a ta.'),
+      h('p', { class: 'hand' }, 'Uite o problemă la fel, rezolvată. Vezi cum se face, apoi mai încearcă la a ta.'),
       rich('div', tq.prompt, 'q-prompt'),
       rich('div', tq.explain, 'q-twin-sol'),
     );
@@ -234,7 +234,7 @@ export function renderChoice(q: ChoiceQuestion, rngSeed: number, onAnswer?: (e: 
         feedback.appendChild(rich('div', opt.why ?? 'Nu e asta. Mai încearcă.'));
         nudge(b);
         if (q.idea) ideaBtn.hidden = false;
-        if (first) onAnswer?.({ firstTry: false, mistake: opt.why ?? `A ales „${opt.text}”.` });
+        if (first) onAnswer?.({ firstTry: false, mistake: opt.why ?? `Răspunsul ales: „${opt.text}”.` });
       }
     });
     list.appendChild(b);
@@ -356,7 +356,7 @@ export function renderQuiz(
     const summary = h('div', { class: 'quiz-summary', hidden: true });
     const updateStatus = () => {
       const answered = results.filter((r) => r !== undefined).length;
-      status.textContent = `${answered} din ${chosen.length} răspunse`;
+      status.textContent = `Ai răspuns la ${answered} din ${chosen.length}`;
       if (answered === chosen.length) {
         const good = results.filter(Boolean).length;
         const score = good / chosen.length;
@@ -403,7 +403,7 @@ export function renderQuiz(
 function verdictLine(score: number): string {
   if (score === 1) return 'Le știi. Poți trece mai departe.';
   if (score >= 0.75) return 'Bine. Uită-te încă o dată la ce ai greșit.';
-  if (score >= 0.5) return 'Ai jumătate. Recitește greșelile frecvente.';
+  if (score >= 0.5) return 'Ai răspuns corect la cel puțin jumătate dintre întrebări. Recitește greșelile frecvente.';
   return 'Încă nu. Reia exemplul rezolvat, apoi încearcă din nou.';
 }
 

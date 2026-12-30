@@ -80,7 +80,7 @@ export const patrateLesson: LessonDef = {
             bd.layer('aux').append(line(pt(100 + i * c, 225), pt(100 + i * c, 225 - c * n), 'aux dashed'), line(pt(100, 225 - i * c), pt(100 + c * n, 225 - i * c), 'aux dashed'));
           }
           bd.layer('labels').append(text(pt(100 + (c * n) / 2, 244), `${n}`, 'lbl val em'));
-          info.innerHTML = `Aria: ${mm(`${n}² = ${n * n}`)} pătrățele. Latura: ${mm(`√${n * n} = ${n}`)}.`;
+          info.innerHTML = `Aria: ${mm(`${n}² = ${n * n}`)} ${n === 1 ? 'pătrățel' : `${n * n >= 20 ? 'de ' : ''}pătrățele`}. Latura: ${mm(`√${n * n} = ${n}`)}.`;
         },
       });
     },
@@ -121,7 +121,7 @@ export const patrateLesson: LessonDef = {
       id: 'pp-latura',
       make(rng) {
         const l = rng.int(6, 30);
-        return { ...number(`<p>Un teren pătrat are aria ${l * l} m². Cât are latura?</p>`, l, `<p>Latura este ${mm(`√${l * l} = ${l}`)} m.</p>`, [[(l * l) / 4, 'Împărțirea la 4 ar ajuta dacă ai avea perimetrul, nu aria.']], 'm'), hints: ['Aria pătratului = latura · latura.', 'Latura este radicalul ariei.', `Caută numărul cu pătratul ${l * l}.`], help: { words: `Aria pătratului = latura · latura. Latura e radicalul ariei.`, life: `Pe un teren pătrat de ${l * l} m² pui un gard. Afli cât are fiecare latură.`, steps: [`Aria = l · l = ${l * l}.`, `Cauți numărul cu pătratul ${l * l}.`, `${l} · ${l} = ${l * l}.`, `Latura are ${l} m.`] } };
+        return { ...number(`<p>Un teren pătrat are aria ${l * l} m². Cât are latura?</p>`, l, `<p>Latura este ${mm(`√${l * l} = ${l}`)} m.</p>`, [[(l * l) / 4, 'Împărțirea la 4 ar ajuta dacă ai avea perimetrul, nu aria.']], 'm'), hints: ['Aria pătratului = latura · latura.', 'Latura este radicalul ariei.', `Caută numărul cu pătratul ${l * l}.`], help: { words: `Aria pătratului = latura · latura. Latura e radicalul ariei.`, life: `Pui un gard în jurul unui teren pătrat de ${l * l} m². Afli cât are fiecare latură.`, steps: [`Aria = l · l = ${l * l}.`, `Cauți numărul cu pătratul ${l * l}.`, `${l} · ${l} = ${l * l}.`, `Latura are ${l} m.`] } };
       },
     },
   ],

@@ -35,7 +35,7 @@ async function post<T>(path: string, body: unknown, fetchFn: typeof fetch = fetc
 /** O singură cerere de problemă, fără verificare (verificarea o face apelantul). */
 export function requestProblem(tip: string, example: string, fetchFn?: typeof fetch): Promise<unknown> {
   const s = SOLVERS[tip];
-  if (!s) throw new AiError('Acest tip de problemă nu are AI.');
+  if (!s) throw new AiError('Pentru acest tip de problemă nu există ajutor AI.');
   return post<unknown>('/api/problema', { tip, enunt: example.slice(0, 600), nrParam: s.n, intervale: s.ranges }, fetchFn);
 }
 

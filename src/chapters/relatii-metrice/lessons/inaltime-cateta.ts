@@ -47,7 +47,7 @@ const roof: LifeScene = {
       label: 'un acoperiș cu stâlp central',
       hint: 'mută stâlpul',
       grid: false,
-      controls: [slider('stâlpul, de la capătul stâng (m)', 1, 9, p, (v) => ((p = v), draw()))],
+      controls: [slider('distanța stâlpului de capătul stâng (m)', 1, 9, p, (v) => ((p = v), draw()))],
       render(bd, info) {
         const k = 32;
         const ht = Math.sqrt(p * (10 - p));
@@ -58,7 +58,7 @@ const roof: LifeScene = {
         bd.layer('main').append(polygon([A, B, C], 'trap'), line(A, D, 'em-line'));
         bd.layer('marks').appendChild(s('path', { d: rightAnglePath(A, B, C, 10), class: 'mark' }));
         bd.layer('labels').append(text(pt((B.x + D.x) / 2, 218), `${p} m`, 'lbl val'), text(pt((D.x + C.x) / 2, 218), `${10 - p} m`, 'lbl val'), text(pt(D.x + 30, (A.y + D.y) / 2 + 8), approx(ht), 'lbl val em'));
-        info.innerHTML = `Înălțimea stâlpului la pătrat: ${p} · ${10 - p} = ${p * (10 - p)}, deci are <b>${approx(ht)} m</b>. Cel mai înalt iese la mijloc.`;
+        info.innerHTML = `Înălțimea stâlpului la pătrat: ${p} · ${10 - p} = ${p * (10 - p)}, deci are <b>${approx(ht)} m</b>. Stâlpul iese cel mai înalt când e la mijloc.`;
       },
     });
   },
@@ -75,7 +75,7 @@ export const inaltimeLesson: LessonDef = {
   formula: 'AD² = BD · DC',
   margin: { statement: 'Înălțimea trebuie să plece din unghiul drept.', pitfalls: 'Produs, nu sumă.' },
   explore: {
-    title: 'Plimbă vârful drept',
+    title: 'Mută vârful unghiului drept',
     intro: 'Trage de <i>A</i>. Unghiul din <i>A</i> rămâne drept. Ipotenuza are 10 cm.',
     mount(host) {
       host.appendChild(
@@ -115,7 +115,7 @@ export const inaltimeLesson: LessonDef = {
     {
       wrong: 'Scriu AD² = BD · DC într-un triunghi oarecare.',
       why: 'Teorema cere unghi drept în A și înălțimea dusă din A.',
-      right: 'Folosești relația numai când ∢A = 90° și AD ⊥ BC.',
+      right: 'Folosești relația doar când ∢A = 90° și AD ⊥ BC.',
     },
   ],
   exercises: [
@@ -309,7 +309,7 @@ export const pitagoraReciprocaLesson: LessonDef = {
   example: {
     problem: '<p>Un triunghi are laturile 9 cm, 40 cm și 41 cm. Este dreptunghic?</p>',
     steps: [`Cea mai lungă latură: ${calc('41² = 1681')}`, `${calc('9² + 40² = 81 + 1600 = 1681')}`, 'Cele două sunt egale, deci triunghiul este dreptunghic.'],
-    why: ['Numai latura cea mai lungă poate fi ipotenuză.', 'Adunăm pătratele celorlalte.', 'Reciproca teoremei lui Pitagora.'],
+    why: ['Doar latura cea mai lungă poate fi ipotenuză.', 'Adunăm pătratele celorlalte.', 'Reciproca teoremei lui Pitagora.'],
     answer: 'Răspuns: da, cu unghiul drept opus laturii de 41 cm.',
   },
   pitfalls: [

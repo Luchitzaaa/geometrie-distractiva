@@ -22,7 +22,7 @@ const page = (title: string, lead: string, ...sections: Node[]) =>
 const aiWhere = () =>
   ENABLE_AI_HELP
     ? 'la fiecare lecție'
-    : `numai la ${AI_HELP_LESSONS.map((key) => {
+    : `doar la ${AI_HELP_LESSONS.map((key) => {
         const [c, l] = key.split('/');
         return `lecția „${lessonTitle(c, l)}”`;
       }).join(' și la ')}`;
@@ -35,7 +35,7 @@ const aiPrivacy = () => [
     ' Se deschide ChatGPT, un serviciu din afara aplicației. Întrebarea pleacă în adresa paginii deschise și e copiată, ca să poată fi lipită. Ea conține clasa, numele capitolului și al lecției, textul regulii, nivelul ales și ce a scris copilul în căsuța „Ce anume?”. Progresul și greșelile nu intră în ea.',
   ),
   p(
-    'De acolo încolo se aplică regulile acelui serviciu, care poate cere cont. ChatGPT se folosește de la 13 ani, cu acordul unui părinte până la 18 ani. Vezi ',
+    'De atunci înainte se aplică regulile acelui serviciu, care poate cere cont. ChatGPT se folosește de la 13 ani, cu acordul unui părinte până la 18 ani. Vezi ',
     out('https://openai.com/policies/privacy-policy', 'confidențialitatea la OpenAI'),
     '.',
   ),
@@ -81,7 +81,7 @@ export function privacyPage(): HTMLElement {
       p(b('Când deschizi site-ul.'), ' Fișierele vin de pe serverul care găzduiește aplicația, acum Cloudflare Pages. Ca orice server, el vede adresa IP și date tehnice despre browser. Vezi ', out('https://www.cloudflare.com/privacypolicy/', 'declarația de confidențialitate Cloudflare'), ' (în engleză).'),
       ...(ENABLE_AI_HELP || AI_HELP_LESSONS.length ? aiPrivacy() : []),
       ...(ENABLE_AI_HELP && AI_ENDPOINT ? [aiWorkerPrivacy()] : []),
-      p(b('Când salvezi progresul ca fișier.'), ' Fișierul se face numai la apăsare și rămâne pe dispozitiv. Conține data, progresul, greșelile și numele, doar dacă a fost scris. Ajunge la profesor numai dacă îl trimite cineva. Din acel moment, de păstrarea lui răspunde cel care l-a primit.'),
+      p(b('Când salvezi progresul ca fișier.'), ' Fișierul se face doar la apăsare și rămâne pe dispozitiv. Conține data, progresul, greșelile și numele, doar dacă a fost scris. Ajunge la profesor doar dacă îl trimite cineva. Din acel moment, de păstrarea lui răspunde cel care l-a primit.'),
       p(b('Pe pagina profesorului'), ' fișierele elevilor sunt citite în browser. Nu se salvează și nu se trimit; dispar când pagina e închisă sau reîncărcată. Un rezumat printat rămâne în grija profesorului.'),
     ),
     section(
@@ -122,7 +122,7 @@ export function aboutPage(): HTMLElement {
       list(
         ['elevii și familiile lor pot folosi gratuit aplicația, pentru învățat;'],
         ['un profesor poate printa fișele și baremele pentru elevii lui de la școală;'],
-        ['firmele și centrele de meditații o pot folosi în activitatea lor numai cu acordul scris al autorului;'],
+        ['firmele și centrele de meditații o pot folosi în activitatea lor doar cu acordul scris al autorului;'],
         ['copierea, modificarea, publicarea în altă parte și vânzarea aplicației, a codului sau a textelor cer același acord.'],
       ),
       p('„Folosire în activitate” înseamnă și folosirea la ore sau proiectarea în fața elevilor.'),

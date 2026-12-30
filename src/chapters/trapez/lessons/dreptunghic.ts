@@ -251,7 +251,7 @@ export const dreptunghic: LessonDef = {
   formula: '∢A = ∢D = 90°<br>AD = h',
   margin: {
     statement: 'Ajunge să știi un singur unghi drept. Pe al doilea îl dă ∢A + ∢D = 180°.',
-    explore: 'Bucata roșie, FB, are mereu B − b, toată într-un colț.',
+    explore: 'Bucata roșie, FB, are mereu lungimea B − b și stă toată într-un colț.',
     pitfalls: 'La isoscel diferența se împarte în două. Aici rămâne întreagă.',
   },
   explore: {

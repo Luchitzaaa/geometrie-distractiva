@@ -82,7 +82,7 @@ export const egalitatiLesson: LessonDef = {
   margin: { statement: 'Săgeata ⇔ se citește „este echivalent cu”.', explore: 'Încearcă și operația făcută pe un singur taler.', pitfalls: 'Niciodată împărțire la zero.' },
   explore: {
     title: 'Balanța',
-    intro: 'Fiecare buton face o operație pe talere. Ajungi la o singură cutie pe un taler și numai bile pe celălalt.',
+    intro: 'Fiecare buton face o operație pe talere. Ajungi la o singură cutie pe un taler și doar bile pe celălalt.',
     mount: (host) => balanceExplore(host, { a: 3, b: 2, c: 1, d: 8 }, 3),
   },
   proof: proofBalance,
@@ -118,7 +118,7 @@ export const egalitatiLesson: LessonDef = {
       make(rng) {
         const a = rng.int(2, 9);
         const b = rng.int(2, 9);
-        return { ...expr(`<p>Pentru ce număr <i>m</i> este identitate egalitatea ${mm(`${a}(x + ${b}) = ${a}x + m`)}?</p>`, `${a}·${b}`, `${a * b}`, `<p>${mm(`${a}(x + ${b}) = ${a}x + ${a * b}`)}</p>`, [[`${b}`, `${a} înmulțește ambii termeni din paranteză.`], [`${a + b}`, 'În paranteză se distribuie înmulțirea, nu adunarea.']], 'any'), hints: ['Desfă paranteza.', `Înmulțește ${a} cu x și cu ${b}.`, 'Compară termenii fără x.'], help: { words: `Desfaci paranteza: înmulțești numărul din fața ei cu fiecare termen.`, life: `${a} pachete, în fiecare x bomboane și încă ${b}. Câte bomboane sunt în plus față de cele ${a}x?`, steps: [`${a}(x + ${b}) = ${a} · x + ${a} · ${b}.`, `Compari cu ${a}x + m.`, `Termenii fără x trebuie să fie egali.`, `m = ${a} · ${b} = ${a * b}.`] } };
+        return { ...expr(`<p>Pentru ce număr <i>m</i> este identitate egalitatea ${mm(`${a}(x + ${b}) = ${a}x + m`)}?</p>`, `${a}·${b}`, `${a * b}`, `<p>${mm(`${a}(x + ${b}) = ${a}x + ${a * b}`)}</p>`, [[`${b}`, `${a} înmulțește ambii termeni din paranteză.`], [`${a + b}`, 'În paranteză se distribuie înmulțirea, nu adunarea.']], 'any'), hints: ['Desfă paranteza.', `Înmulțește ${a} cu x și cu ${b}.`, 'Compară termenii fără x.'], help: { words: `Desfaci paranteza: înmulțești numărul din fața ei cu fiecare termen.`, life: `Ai ${a} pachete. În fiecare pachet sunt x + ${b} bomboane. Câte bomboane sunt în plus față de cele ${a}x?`, steps: [`${a}(x + ${b}) = ${a} · x + ${a} · ${b}.`, `Compari cu ${a}x + m.`, `Termenii fără x trebuie să fie egali.`, `m = ${a} · ${b} = ${a * b}.`] } };
       },
     },
   ],
@@ -258,7 +258,7 @@ export const gradulIntaiLesson: LessonDef = {
         const m = rng.int(1, 8);
         const c = rng.int(1, k - 1);
         const d = k * (x - m) - c * x;
-        return { ...expr(`<p>Rezolvă: ${mm(`${k}(x − ${m}) = ${lin(c, d)}`)}.</p>`, `(${d} + ${k * m})/(${k} - ${c})`, `${x}`, `<p>${mm(`${lin(k, -k * m)} = ${lin(c, d)}`)}, deci ${mm(`x = ${x}`)}.</p>`, [[fraction(d + m, k - c), `La desfacerea parantezei, ${k} înmulțește și pe ${m}.`]]), hints: ['Desfă paranteza.', `${k} · ${m} = ${k * m}.`, 'Adu x într-un membru și numerele în celălalt.'], help: { words: `Desfaci paranteza: ${k} înmulțește și pe x, și pe ${m}. Apoi aduni termenii asemenea.`, life: `${k} pachete, în fiecare câte x bomboane minus ${m}. Înmulțești cu ${k} fiecare termen.`, steps: [`${k}(x − ${m}) = ${lin(k, -k * m)}.`, `${lin(k, -k * m)} = ${lin(c, d)}.`, `Scazi ${c === 1 ? '' : c}x și aduni ${k * m} în ambii membri: ${k - c === 1 ? '' : k - c}x = ${sgn(d)} + ${k * m}.`, `x = ${sgn(x)}.`] } };
+        return { ...expr(`<p>Rezolvă: ${mm(`${k}(x − ${m}) = ${lin(c, d)}`)}.</p>`, `(${d} + ${k * m})/(${k} - ${c})`, `${x}`, `<p>${mm(`${lin(k, -k * m)} = ${lin(c, d)}`)}, deci ${mm(`x = ${x}`)}.</p>`, [[fraction(d + m, k - c), `La desfacerea parantezei, ${k} înmulțește și pe ${m}.`]]), hints: ['Desfă paranteza.', `${k} · ${m} = ${k * m}.`, 'Adu x într-un membru și numerele în celălalt.'], help: { words: `Desfaci paranteza: ${k} înmulțește și pe x, și pe ${m}. Apoi aduni termenii asemenea.`, life: `Ai ${k} pachete cu câte x bomboane și din fiecare ai mâncat ${m}. Înmulțești cu ${k} fiecare termen.`, steps: [`${k}(x − ${m}) = ${lin(k, -k * m)}.`, `${lin(k, -k * m)} = ${lin(c, d)}.`, `Scazi ${c === 1 ? '' : c}x și aduni ${k * m} în ambii membri: ${k - c === 1 ? '' : k - c}x = ${sgn(d)} + ${k * m}.`, `x = ${sgn(x)}.`] } };
       },
     },
   ],

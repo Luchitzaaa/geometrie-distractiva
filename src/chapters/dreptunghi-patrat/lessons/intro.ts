@@ -247,11 +247,11 @@ export const introDP: LessonDef = {
   pitfalls: [
     {
       wrong: 'Un patrulater cu un unghi drept este dreptunghi.',
-      why: 'Un singur unghi drept ajunge numai dacă patrulaterul este deja paralelogram.',
+      why: 'Un singur unghi drept ajunge doar dacă patrulaterul este deja paralelogram.',
       right: 'Un patrulater cu ∢A = ∢D = 90°, AB = 8 cm și CD = 5 cm nu e dreptunghi. Laturile opuse AB și CD nu sunt egale.',
     },
     {
-      wrong: 'Pătratul cu latura de 5 cm nu este dreptunghi, că are laturile egale.',
+      wrong: 'Pătratul cu latura de 5 cm nu este dreptunghi, pentru că are laturile egale.',
       why: 'Definiția dreptunghiului cere un paralelogram cu un unghi drept. Nu cere laturi diferite.',
       right: 'Pătratul are unghiurile drepte, deci este un dreptunghi special.',
     },

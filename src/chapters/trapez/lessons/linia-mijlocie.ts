@@ -174,7 +174,7 @@ function exploreMount(host: HTMLElement): void {
       },
     };
   }
-  const play = h('button', { type: 'button', class: 'btn btn-quiet' }, 'Plimbă-l singur');
+  const play = h('button', { type: 'button', class: 'btn btn-quiet' }, 'Pornește animația');
   play.addEventListener('click', () => slide());
 
   describe();

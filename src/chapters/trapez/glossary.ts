@@ -218,7 +218,7 @@ export const TRAPEZ_GLOSSARY: GlossEntry[] = [
     aliases: ['proiectie', 'umbra'],
     short: 'Umbra laturii pe o dreaptă: cobori perpendiculare din capetele ei și iei bucata dintre picioarele lor.',
     long: 'Din D cobori perpendiculara pe AB, în E. Proiecția laturii AD pe AB este segmentul AE. Dacă AE = 3 cm, proiecția are 3 cm.',
-    alt: 'Soarele chiar deasupra unui băț rezemat: umbra lui pe jos e proiecția.',
+    alt: 'Când soarele e chiar deasupra unui băț rezemat, umbra lui de pe jos e proiecția.',
     see: [at('isoscel-proiectia')],
   },
   {

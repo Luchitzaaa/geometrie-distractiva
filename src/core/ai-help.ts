@@ -66,7 +66,7 @@ export function aiHelp(chapter: Chapter, lesson: LessonDef): Node[] {
     const status = h('p', { class: 'ai-status', role: 'status', 'aria-live': 'polite' });
     const preview = h('textarea', { class: 'ai-text', readonly: true, rows: '8', 'aria-label': 'textul întrebării' });
     const copy = (done: string) => {
-      const fail = 'Nu s-a putut copia singur. Deschide „Vezi textul” și copiază-l de acolo.';
+      const fail = 'Întrebarea nu s-a putut copia. Deschide „Vezi textul” și copiază-l de acolo.';
       if (!navigator.clipboard) return void (status.textContent = fail);
       navigator.clipboard.writeText(preview.value).then(
         () => (status.textContent = done),

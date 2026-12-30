@@ -131,7 +131,7 @@ const noteScene: LifeScene = {
         bd.layer('main').appendChild(line(pt(X2(m), 56), pt(X2(m), 86), 'em-line'));
         // „=” doar când împărțirea iese exact
         const sign = (small + 2 * big) % 3 === 0 ? '=' : '≈';
-        info.innerHTML = `Media: ${mm(`(${small}·1 + ${big}·2) : 3`)} ${sign} <b>${num(m)}</b>. Verificare: media e între cele două note și mai aproape de testul mare.`;
+        info.innerHTML = `Media: ${mm(`(${small}·1 + ${big}·2) : 3`)} ${sign} <b>${num(m)}</b>. Verificare: media e între cele două note și mai aproape de nota de la testul mare.`;
       },
     });
   },

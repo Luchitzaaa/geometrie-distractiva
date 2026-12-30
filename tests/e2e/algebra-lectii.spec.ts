@@ -76,5 +76,5 @@ test('ecuația x² = a: o singură soluție e respinsă cu explicație, ± e acc
   await expect(ex.locator('.q-feedback.bad')).toContainText('negativ');
   await ex.locator('input').fill(`x = ±${k}`);
   await ex.getByRole('button', { name: 'Verifică' }).tap();
-  await expect(ex.locator('.q-feedback.ok')).toContainText('Corect');
+  await expect(ex.locator('.q-feedback.ok')).toContainText('Acum e corect');
 });

@@ -239,7 +239,7 @@ const tickets: LifeScene = {
           bd.layer('main').appendChild(r);
         }
         const sum = 15 * e + 25 * (20 - e);
-        info.innerHTML = `${e} de elev și ${20 - e} de adult: ${mm(`15·${e} + 25·${20 - e} = ${sum}`)} lei. ${sum === 360 ? '<b>Exact 360: aceasta e soluția sistemului.</b>' : 'Ai nevoie de exact 360.'}`;
+        info.innerHTML = `${e} de elev și ${20 - e} de adult: ${mm(`15·${e} + 25·${20 - e} = ${sum}`)} ${cuNumar(sum, 'lei').includes(' de ') ? 'de lei' : 'lei'}. ${sum === 360 ? '<b>Exact 360: aceasta e soluția sistemului.</b>' : 'Ai nevoie de exact 360.'}`;
       },
     });
   },
@@ -325,7 +325,7 @@ export const problemeLesson: LessonDef = {
     },
   ],
   quiz: [
-    { id: 'pr-q-traducere', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>„Un număr, mărit cu ${k}, este de două ori mai mare decât el.” Ecuația este:</p>`, mm(`x + ${k} = 2x`), [[mm(`${k}x = 2x`), '„Mărit cu” înseamnă adunare.'], [mm(`x + ${k} = x/2`), '„De două ori mai mare” este 2x.']], 'Traducem fiecare expresie.'); } },
+    { id: 'pr-q-traducere', make: (rng) => { const k = rng.int(2, 9); return choice(`<p>„Un număr, mărit cu ${k}, este de două ori mai mare decât numărul inițial.” Ecuația este:</p>`, mm(`x + ${k} = 2x`), [[mm(`${k}x = 2x`), '„Mărit cu” înseamnă adunare.'], [mm(`x + ${k} = x/2`), '„De două ori mai mare” este 2x.']], 'Traducem fiecare expresie.'); } },
     { id: 'pr-q-numar', make: (rng) => { const x = rng.int(3, 30); const k = rng.int(2, 15); return expr(`<p>Un număr adunat cu ${k} dă ${x + k}. Numărul este:</p>`, `${x + k} - ${k}`, `${x}`, `<p>Scazi numărul cunoscut: ${x + k} − ${k} = ${x}.</p>`, [[`${x + 2 * k}`, 'Operația inversă adunării este scăderea.']], 'any'); } },
     { id: 'pr-q-sens', make: () => choice('<p>O problemă despre numărul de elevi dă x = 12,5. Ce concluzie tragi?</p>', 'am greșit calculul sau problema nu are soluție', [['răspunsul este 12,5 elevi, fiindcă așa iese din calcul', 'Numărul de elevi trebuie să fie natural.'], ['rotunjim la 13', 'Rotunjirea ar strica relațiile din enunț.']], 'Soluția trebuie să aibă sens.') },
   ],

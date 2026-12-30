@@ -37,7 +37,7 @@ test('radicali: răspuns tastat pe tastatura proprie, cu cele trei verdicte', as
   await expect(input).toHaveValue(`√${n}`);
   await expect(ex.locator('.math-preview msqrt')).toHaveCount(1);
   await verify();
-  await expect(ex.locator('.q-feedback')).toContainText('nu e gata');
+  await expect(ex.locator('.q-feedback')).toContainText('nu e adus la forma cerută');
   await expect(ex.locator('.q-feedback.bad')).toHaveCount(0);
   // 2. greșit
   await input.fill(`${k}`);
@@ -48,7 +48,7 @@ test('radicali: răspuns tastat pe tastatura proprie, cu cele trei verdicte', as
   await input.tap();
   await type(`${k}√${rest}`);
   await verify();
-  await expect(ex.locator('.q-feedback.ok')).toContainText('Corect');
+  await expect(ex.locator('.q-feedback.ok')).toContainText('Acum e corect');
   await expect(pad).toBeHidden();
   expect(errors).toEqual([]);
 });

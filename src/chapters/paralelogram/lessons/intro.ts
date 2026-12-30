@@ -301,7 +301,7 @@ export const introPar: LessonDef = {
       right: 'Diagonalele sunt AC și BD: unesc vârfurile care nu sunt vecine.',
     },
     {
-      wrong: 'Dreptunghiul cu laturile de 6 cm și 4 cm nu e paralelogram, că are unghiuri drepte.',
+      wrong: 'Dreptunghiul cu laturile de 6 cm și 4 cm nu e paralelogram, pentru că are unghiuri drepte.',
       why: 'Definiția cere doar laturi opuse paralele. Nu interzice unghiurile drepte.',
       right: 'Dreptunghiul are AB ∥ CD și AD ∥ BC, deci este un paralelogram special.',
     },

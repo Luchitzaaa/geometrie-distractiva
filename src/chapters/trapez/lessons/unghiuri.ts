@@ -282,7 +282,7 @@ export const unghiuriLesson: LessonDef = {
     },
     {
       wrong: '∢A = 70°, deci și ∢D = 70°.',
-      why: 'Pe o latură neparalelă unghiurile se completează până la 180°. Sunt egale numai când amândouă au 90°.',
+      why: 'Pe o latură neparalelă unghiurile se completează până la 180°. Sunt egale doar când amândouă au 90°.',
       right: '∢D = 180° − 70° = 110°.',
     },
     {

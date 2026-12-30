@@ -267,7 +267,7 @@ export const isoProiectie: LessonDef = {
     statement: 'Proiecția e ca o umbră: lumina vine de sus, perpendicular pe bază.',
     explore: 'Bucățile roșii rămân egale între ele cât timp trapezul e isoscel.',
     example: 'Proiecția și Pitagora apar împreună în multe probleme cu trapez isoscel.',
-    pitfalls: 'AE are aceeași lungime ca Ls, dar e alt segment.',
+    pitfalls: 'AE are aceeași lungime ca segmentul PQ dintre mijloacele diagonalelor, dar e alt segment.',
   },
   explore: {
     title: 'Încearcă pe orice trapez isoscel',
@@ -313,7 +313,7 @@ export const isoProiectie: LessonDef = {
     {
       wrong: 'ABCD e trapez oarecare, deci AE = (B − b) : 2.',
       why: 'La un trapez oarecare, AE și FB pot fi diferite, deci nu poți împărți diferența în două.',
-      right: 'Formula se folosește numai dacă AD = BC.',
+      right: 'Formula se folosește doar dacă AD = BC.',
     },
     {
       wrong: 'AD = 5 cm, AE = 3 cm, deci h = AD = 5 cm.',

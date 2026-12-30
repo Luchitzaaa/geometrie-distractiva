@@ -27,7 +27,7 @@ test('confidențialitatea descrie doar ce e activ și nu pomenește de Claude', 
   await page.goto('/#/confidentialitate');
   const main = page.locator('main');
   if (ENABLE_AI_HELP) await expect(main).toContainText('Butonul este la fiecare lecție.');
-  else if (AI_HELP_LESSONS.length) await expect(main).toContainText('Butonul este numai la lecția');
+  else if (AI_HELP_LESSONS.length) await expect(main).toContainText('Butonul este doar la lecția');
   else await expect(main).not.toContainText('ChatGPT'); // nicio lecție nu are butonul: pagina nu pomenește de el
   await expect(main).not.toContainText('Claude');
 });

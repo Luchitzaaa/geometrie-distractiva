@@ -10,10 +10,10 @@ export const DEMO_NOTE = 'Date de exemplu, inventate. Nu sunt ale unor elevi rea
 
 /** Greșeli inventate, câte două pentru lecțiile din exemplu. */
 const SAMPLE: Record<string, string[]> = {
-  'triunghi/suma-unghiurilor': ['A scăzut din 360° în loc de 180°.', 'A uitat unul dintre unghiurile cunoscute.'],
-  'triunghi/teorema-lui-pitagora': ['A adunat catetele, nu pătratele lor.', 'N-a mai extras radicalul.'],
+  'triunghi/suma-unghiurilor': ['A scăzut din 360° în loc să scadă din 180°.', 'A uitat unul dintre unghiurile cunoscute.'],
+  'triunghi/teorema-lui-pitagora': ['A adunat catetele, nu pătratele lor.', 'A uitat să extragă radicalul.'],
   'triunghi/aria-triunghiului': ['A uitat împărțirea la 2.', 'A folosit o latură în loc de înălțime.'],
-  'paralelogram/laturile-si-unghiurile': ['A luat unghiurile alăturate ca egale.', 'A calculat semiperimetrul în loc de perimetru.'],
+  'paralelogram/laturile-si-unghiurile': ['A crezut că unghiurile alăturate sunt egale.', 'A calculat semiperimetrul în loc de perimetru.'],
   'paralelogram/aria-paralelogramului': ['A împărțit la 2, ca la triunghi.', 'A înmulțit cele două laturi.'],
   'trapez/linia-mijlocie': ['A uitat împărțirea la 2.', 'A scăzut bazele în loc să le adune.'],
 };

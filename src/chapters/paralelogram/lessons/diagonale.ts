@@ -172,7 +172,7 @@ const exercises: ExerciseGen[] = [
           { value: ac / 2 + bd / 2, msg: 'Ai uitat latura AB.' },
         ],
         hints: ['Laturile triunghiului AOB sunt AB, AO și BO.', `AO = ${ac} : 2 și BO = ${bd} : 2.`, `P = ${ab} + ${ac / 2} + ${bd / 2}.`],
-        help: { words: `Perimetrul triunghiului AOB e AB + AO + BO. O e mijlocul diagonalelor.`, life: `Ocolești triunghiul AOB pe jos. Aduni cele trei drumuri.`, steps: [`AO = ${ac} : 2 = ${ac / 2} cm.`, `BO = ${bd} : 2 = ${bd / 2} cm.`, `P = ${ab} + ${ac / 2} + ${bd / 2}.`, `P = ${ab + ac / 2 + bd / 2} cm.`] },
+        help: { words: `Perimetrul triunghiului AOB e AB + AO + BO. O e mijlocul diagonalelor.`, life: `Mergi de jur împrejurul triunghiului AOB și aduni cele trei drumuri.`, steps: [`AO = ${ac} : 2 = ${ac / 2} cm.`, `BO = ${bd} : 2 = ${bd / 2} cm.`, `P = ${ab} + ${ac / 2} + ${bd / 2}.`, `P = ${ab + ac / 2 + bd / 2} cm.`] },
         explain: `<p>${calc(`AO = ${ac / 2} cm, BO = ${bd / 2} cm`)}${calc(`P = ${ab} + ${ac / 2} + ${bd / 2} = ${ab + ac / 2 + bd / 2} cm`)}</p>`,
       };
     },

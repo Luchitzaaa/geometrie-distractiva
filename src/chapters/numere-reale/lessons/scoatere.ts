@@ -4,6 +4,7 @@ import { Scene } from '../../../core/scene';
 import { line, polygon, text } from '../../../core/svg';
 import { pt } from '../../../core/geometry';
 import { g, sym } from '../../../core/glossary';
+import { cuNumar } from '../../../core/format';
 import { mm } from '../../../math/mathml';
 import { pickRoot, root, mistake, extractSteps, SQUAREFREE } from '../generators';
 import { squareAndAxis, gridSquare, gardenScene } from '../figures';
@@ -68,7 +69,7 @@ const proof: ProofDef = {
           apply: (s, a) => s.show(['side', 'sideL'], a),
         },
         {
-          text: `Scriem ${mm(`${n} = ${k}²·${b}`)} și tăiem pătratul în ${k} × ${k} = ${k * k} pătrate egale.`,
+          text: `Scriem ${mm(`${n} = ${k}²·${b}`)} și tăiem pătratul în ${k} × ${k} = ${cuNumar(k * k, 'pătrate')} egale.`,
           why: 'Alegem să tăiem după pătratul perfect: dacă latura se împarte în k părți, pătratul se împarte în k² bucăți.',
           apply: (s, a) => s.show(cuts, a),
         },

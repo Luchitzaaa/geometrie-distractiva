@@ -52,7 +52,7 @@ const feDist: QuestionGen = {
       prompt: `<p>Horia află distanța dintre (−${a}; 0) și (${b}; 0).</p>`,
       steps: ['Observă că ordonatele sunt egale.', `Calculează ${b} − ${a}.`, `Răspunde: ${Math.abs(b - a)}.`],
       wrongIndex: 1,
-      reasons: reasons(`Abscisa primului punct este −${a}: trebuie ${b} − (−${a}).`, ['Ordonatele nu sunt egale.', 'Ambele sunt 0.'], ['Trebuia folosit Pitagora, cu radical din suma pătratelor.', 'Pe aceeași orizontală ajunge diferența, dar calculată corect.']),
+      reasons: reasons(`Abscisa primului punct este −${a}: trebuie ${b} − (−${a}).`, ['Ordonatele nu sunt egale.', 'Ambele sunt 0.'], ['Trebuia folosit Pitagora, cu radical din suma pătratelor.', 'Pe aceeași orizontală e de ajuns o scădere, dar făcută corect.']),
       explain: `${b} − (−${a}) = ${a + b}.`,
     };
   },
@@ -68,7 +68,7 @@ const feTabel: QuestionGen = {
       steps: [`1 kg costă ${k} lei.`, `Pentru 6 kg adună 6: ${k} + 6.`, `Răspunde: ${k + 6} lei.`],
       wrongIndex: 1,
       reasons: reasons('Fiecare kilogram costă la fel, deci prețul a 6 kg este de 6 ori prețul unui kilogram.', ['1 kg nu costă atât.', 'Tabelul arată exact acest preț.'], ['Nu se poate afla din tabel, pentru că lipsește prețul pentru exact cantitatea cerută în problemă.', 'Se poate, prețul pe kilogram e constant.']),
-      explain: `6 · ${k} = ${6 * k}. Atâția lei costă 6 kg.`,
+      explain: `6 · ${k} = ${6 * k}. Atât costă 6 kg.`,
     };
   },
 };

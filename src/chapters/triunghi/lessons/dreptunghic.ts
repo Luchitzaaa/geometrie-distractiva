@@ -206,7 +206,7 @@ const exercises: ExerciseGen[] = [
                 { value: AB, msg: 'AB e jumătate din BC, nu egală cu ea.' },
               ],
         hints: ['Cât are ∢C? Unghiurile ascuțite au împreună 90°.', '∢C = 30°. Cateta opusă lui ∢C este AB.', 'Cateta opusă unghiului de 30° e jumătate din ipotenuză.'],
-        help: { words: `Într-un triunghi dreptunghic, cateta opusă unghiului de 30° e jumătate din ipotenuză. Mai întâi afli ∢C.`, life: `O scară face 30° cu pământul. Vârful ei ajunge la o înălțime egală cu jumătate din lungimea scării.`, steps: [`∢C = 90° − 60° = 30°. AB e opusă lui ∢C.`, `AB = BC : 2.`, `${ask === 'AB' ? `AB = ${BC} : 2.` : `BC = 2 · ${AB}.`}`, `${ask === 'AB' ? `AB = ${AB} cm.` : `BC = ${BC} cm.`}`] },
+        help: { words: `Într-un triunghi dreptunghic, cateta opusă unghiului de 30° e jumătate din ipotenuză. Mai întâi afli ∢C.`, life: `O scară sprijinită de un perete face 30° cu pământul. Vârful ei ajunge la o înălțime egală cu jumătate din lungimea scării.`, steps: [`∢C = 90° − 60° = 30°. AB e opusă lui ∢C.`, `AB = BC : 2.`, `${ask === 'AB' ? `AB = ${BC} : 2.` : `BC = 2 · ${AB}.`}`, `${ask === 'AB' ? `AB = ${AB} cm.` : `BC = ${BC} cm.`}`] },
         explain: `<p>∢<i>C</i> = 90° − 60° = 30°, iar <i>AB</i> e opusă lui ∢<i>C</i>, deci ${calc(`AB = BC : 2`)} ${ask === 'AB' ? calc(`AB = ${BC} : 2 = ${AB} cm`) : calc(`BC = 2 · ${AB} = ${BC} cm`)}</p>`,
       };
     },
@@ -259,7 +259,7 @@ const quiz: QuestionGen[] = [
         { text: 'niciuna', why: 'Cateta opusă unghiului de 30° e mereu jumătate din ipotenuză.' },
       ],
       idea: ['Cateta din fața unghiului de 30° e jumătate din ipotenuză.', 'Lipește două astfel de triunghiuri pe cateta mare, în oglindă. Iese un triunghi echilateral, cu latura cât ipotenuza.'],
-      explain: 'Unghiului de 30° (∢B) i se opune latura AC. Ea e jumătate din ipotenuza BC.',
+      explain: 'În fața unghiului de 30° (∢B) stă latura AC. Ea e jumătate din ipotenuza BC.',
     }),
   },
   {

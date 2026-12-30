@@ -177,7 +177,7 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
     const aiBtn = h('button', { type: 'button', class: 'btn' }, 'Fișă cu AI') as HTMLButtonElement;
     aiBtn.addEventListener('click', async () => {
       aiBtn.disabled = true;
-      aiBox.replaceChildren(h('p', { class: 'muted no-print' }, 'Se generează fișa. Fiecare problemă e verificată, poate dura puțin…'));
+      aiBox.replaceChildren(h('p', { class: 'muted no-print' }, 'Se generează fișa. Fiecare problemă e verificată, așa că poate dura puțin…'));
       try {
         const { buildAiSheet } = await import('../ai/sheet');
         const ai = await buildAiSheet(c, n, seed, (tip, example) => requestProblem(tip, example), level);

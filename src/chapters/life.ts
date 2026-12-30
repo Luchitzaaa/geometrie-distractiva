@@ -10,7 +10,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'aria-si-perimetrul': `<p>O pantă de acoperiș are formă de trapez. Streașina (jos) are 8 m, coama (sus) 5 m, iar distanța dintre ele, măsurată pe pantă, 4 m. Aria este (8 + 5) · 4 : 2 = 26 m². Atâta tablă trebuie pentru pantă, fără pierderile de la tăiat.</p>`,
     'unghiurile-alaturate': `<p>O scândură e sprijinită oblic între două polițe paralele. Dacă face 70° cu polița de jos, de aceeași parte face 180° − 70° = 110° cu polița de sus.</p>`,
     'isoscel-unghiurile': `<p>Fața unui acoperiș simetric cu vârful retezat: cele două margini înclinate au aceeași lungime, deci fac același unghi cu streașina. Dacă una ar fi mai abruptă, lungimile n-ar mai fi egale.</p>`,
-    'isoscel-diagonalele': `<p>Ai tăiat un blat în formă de trapez și vrei să vezi dacă e simetric. Măsori cele două diagonale: la un trapez, ele ies egale numai dacă laturile neparalele sunt egale.</p>`,
+    'isoscel-diagonalele': `<p>Ai tăiat un blat în formă de trapez și vrei să vezi dacă e simetric. Măsori cele două diagonale: la un trapez, ele ies egale doar dacă laturile neparalele sunt egale.</p>`,
     'isoscel-proiectia': `<p>Un cort văzut din față are acoperișul plat. Jos are 3 m lățime, sus 1,6 m, iar pereții înclinați sunt la fel de lungi. Fiecare perete „iese” în lateral cu (3 − 1,6) : 2 = 0,7 m față de acoperiș.</p>`,
     'trapezul-dreptunghic': `<p>O rampă de skate lipită de un perete, cu o platformă dreaptă sus. Din profil vezi podeaua și platforma paralelă cu ea. Peretele face unghi drept cu amândouă, iar pe partea înclinată cobori.</p>`,
   },
@@ -42,10 +42,10 @@ const LIFE: Record<string, Record<string, string>> = {
   },
   date: {
     'produsul-cartezian': '<p>La o cantină cu 3 feluri întâi și 4 feluri doi poți alcătui 3 · 4 = 12 meniuri diferite.</p>',
-    'sistemul-de-axe': '<p>Latitudinea și longitudinea de pe hartă lucrează ca două coordonate: împreună spun exact un loc. E un model simplificat, pentru că Pământul nu e plat.</p>',
+    'sistemul-de-axe': '<p>Latitudinea și longitudinea de pe hartă funcționează ca două coordonate: împreună spun exact un loc. E un model simplificat, pentru că Pământul nu e plat.</p>',
     'distanta-dintre-puncte': '<p>Într-un joc pe calculator, distanța dintre personaj și o monedă se află din coordonatele lor, cu aceeași formulă.</p>',
     'tabele-si-grafice': '<p>Aplicația de vreme arată temperatura pe ore ca grafic: vezi dintr-o privire când e cel mai cald.</p>',
-    'poligonul-frecventelor': '<p>După o lucrare, profesorul numără câți elevi au luat fiecare notă și vede unde s-au adunat cele mai multe.</p>',
+    'poligonul-frecventelor': '<p>După o lucrare, profesorul numără câți elevi au luat fiecare notă și vede la ce note sunt cei mai mulți elevi.</p>',
   },
   asemanare: {
     'segmente-proportionale': `<p>Pe o hartă la scara 1 : 100 000, un centimetru înseamnă un kilometru. Un drum de 3,5 cm pe hartă are 3,5 km: toate distanțele sunt micșorate în același raport.</p>`,
@@ -62,7 +62,7 @@ const LIFE: Record<string, Record<string, string>> = {
     'pitagora-si-reciproca': '<p>Zidarii verifică un colț drept cu o sfoară împărțită în 3, 4 și 5 unități, pentru că 3² + 4² = 5².</p>',
     'functii-trigonometrice': '<p>Panta unei rampe pentru cărucioare se descrie prin raportul dintre cât urcă și cât înaintează, adică prin tangenta unghiului rampei. O rampă care urcă 0,5 m în timp ce înaintează 5 m are panta 0,5 : 5 = 0,1.</p>',
     'rezolvarea-triunghiului': '<p>Un topograf măsoară o distanță pe sol și un unghi, apoi calculează înălțimea unei clădiri fără să urce pe ea. E un model simplificat: terenul e drept, iar unghiul se măsoară de la nivelul solului. De pildă, dacă topograful vede vârful clădirii sub un unghi de 45° de la 20 m depărtare, clădirea are 20 · tg 45° = 20 · 1 = 20 m.</p>',
-    'figuri-regulate': '<p>Plăcile hexagonale și piulițele au dimensiuni care se calculează cu apotema hexagonului regulat, adică distanța de la centru la mijlocul unei laturi. O placă cu latura de 10 cm are între două laturi opuse 2 · 5√3 = 10√3 cm, cam 17,3 cm.</p>',
+    'figuri-regulate': '<p>Plăcile hexagonale și piulițele au dimensiuni care se calculează cu apotema hexagonului regulat, adică distanța de la centru la mijlocul unei laturi. La o placă cu latura de 10 cm, distanța dintre două laturi opuse este 2 · 5√3 = 10√3 cm, cam 17,3 cm.</p>',
   },
   ecuatii: {
     'egalitati-echivalente': '<p>O balanță de bucătărie cu două talere rămâne în echilibru dacă pui sau iei aceeași greutate de pe amândouă.</p>',

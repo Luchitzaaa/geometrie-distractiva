@@ -42,7 +42,7 @@ export function summaryView(s: Summary): HTMLElement {
           { class: 'report-mistakes' },
           ...s.recurring.map((r) => h('li', {}, h('span', { class: 'box-what' }, r.what), h('span', { class: 'box-when' }, ` · ${r.title} · la ${students(r.students.length)} (${r.students.join(', ')}), ${times(r.wrong)} în total`))),
         )
-      : h('p', {}, 'Aceeași greșeală nu apare la doi elevi.'),
+      : h('p', {}, 'Nicio greșeală nu apare la mai mulți elevi.'),
   );
 
   box.append(h('h3', {}, 'Elevii'));
@@ -61,7 +61,7 @@ export function summaryView(s: Summary): HTMLElement {
     box.append(h('h3', {}, c.title));
     box.appendChild(
       table(
-        ['Lecția', 'Au deschis', 'Gata', 'Quiz (medie)', 'De refăcut'],
+        ['Lecția', 'Au deschis', 'Gata', 'Verifică-te (medie)', 'De refăcut'],
         c.rows.map((r) => [r.title, String(r.seen), r.done === s.students.length ? doneMark() : String(r.done), r.quiz === undefined ? '–' : percent(r.quiz), r.redo ? h('span', { class: 'hand-note red' }, String(r.redo)) : '']),
         [1, 2, 3, 4],
       ),
@@ -208,7 +208,7 @@ export function profesorPage(): HTMLElement {
       'section',
       { class: 'sec no-print' },
       h('h2', {}, 'Fișe de lucru'),
-      h('p', {}, 'Alegi capitolul, numărul de probleme și dificultatea. Iese o fișă A4 cu baremul pe pagină separată și un link care dă elevilor exact aceleași probleme.'),
+      h('p', {}, 'Alegi capitolul, numărul de probleme și dificultatea. Primești o fișă A4, cu baremul pe o pagină separată, și un link care le dă elevilor exact aceleași probleme.'),
       h('p', {}, h('a', { class: 'btn btn-main', href: '#/fisa' }, 'Fă o fișă')),
     ),
     dashboard(),

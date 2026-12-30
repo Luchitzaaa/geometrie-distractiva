@@ -252,7 +252,7 @@ export const isoDiagonale: LessonDef = {
   kind: 'full',
   scope: 'doar la trapezul isoscel',
   statement: `${ISO_DEF}<p>Într-un trapez isoscel, <b>diagonalele sunt egale</b>. Se scrie și <i>AC</i> ≡ <i>BD</i> („congruente”).</p>`,
-  formula: 'AC = BD<small>numai dacă AD = BC</small>',
+  formula: 'AC = BD<small>doar dacă AD = BC</small>',
   margin: {
     statement: '≡ se citește „congruent”: segmentele au aceeași lungime.',
     explore: 'Dacă trapezul nu e isoscel, diagonalele au mereu lungimi diferite.',

@@ -251,7 +251,7 @@ export const isoUnghiuri: LessonDef = {
   scope: 'doar la trapezul isoscel',
   statement: `${ISO_DEF}
     <p>Într-un trapez isoscel, <b>unghiurile de lângă aceeași bază sunt egale</b>: cele două de lângă baza mare între ele, cele două de lângă baza mică între ele.</p>`,
-  formula: '∢A = ∢B<br>∢C = ∢D<small>numai dacă AD = BC</small>',
+  formula: '∢A = ∢B<br>∢C = ∢D<small>doar dacă AD = BC</small>',
   margin: {
     statement: 'La trapezul oarecare nu e neapărat adevărat. Verifică în desen.',
     explore: 'Apasă „oarecare” și trage de C: unghiurile de jos nu mai sunt egale.',

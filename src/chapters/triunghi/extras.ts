@@ -38,7 +38,7 @@ export const TRIUNGHI_EXTRAS: Record<string, Extra> = {
       'Ne sprijinim pe un fapt de bază: dintre toate drumurile care leagă două puncte, segmentul este cel mai scurt.',
     ],
     exampleWhy: [
-      'După laturi, ne uităm câte laturi sunt egale.',
+      'Când clasificăm după laturi, ne uităm câte laturi sunt egale.',
       'După unghiuri, contează cel mai mare unghi.',
       'Verificăm că latura cea mai mare e mai mică decât suma celorlalte două. Pentru celelalte laturi nu mai e nevoie, pentru că ele sunt mai scurte decât cea mare.',
       'Perimetrul adună toate cele trei laturi.',

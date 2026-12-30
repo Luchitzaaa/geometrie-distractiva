@@ -362,7 +362,7 @@ export const pitagoraLesson: LessonDef = {
     },
     {
       wrong: '∢A = 90°, BC = 13 cm și AB = 5 cm, deci AC² = 13² + 5² = 194.',
-      why: 'Se caută o catetă, iar ea e mai scurtă decât ipotenuza: aici se scade.',
+      why: 'Se caută o catetă, care e mai scurtă decât ipotenuza, deci aici se scade.',
       right: 'AC² = 13² − 5² = 144, deci AC = 12 cm.',
     },
   ],

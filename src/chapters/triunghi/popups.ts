@@ -81,7 +81,7 @@ export const popInaltime = (p: Points): Explanation => {
     live: `Acum: AH ${eqCm(h)}`,
     short: 'Perpendiculara dusă din A pe dreapta BC. Poate cădea și în afara triunghiului.',
     long: `AH ${eqCm(h)}, iar BC ${eqCm(base)}. ${areaText}`,
-    alt: 'Cât de sus stă vârful A față de dreapta pe care e baza, măsurat drept în jos.',
+    alt: 'Cât de sus stă vârful A față de dreapta pe care e baza, măsurat perpendicular pe ea.',
   };
 };
 

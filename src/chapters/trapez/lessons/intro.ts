@@ -304,7 +304,7 @@ export const intro: LessonDef = {
       right: 'ABCD e paralelogram. Trapez ar fi dacă doar AB ∥ CD.',
     },
     {
-      wrong: 'În MNPQ cu NP ∥ MQ, bazele sunt MN și PQ, că așa se notează de obicei.',
+      wrong: 'În MNPQ cu NP ∥ MQ, bazele sunt MN și PQ, pentru că așa se notează de obicei.',
       why: 'Literele și poziția din desen nu contează. Bazele sunt cele două laturi paralele, oricum ar fi notate și oricum ar sta în desen.',
       right: 'Bazele sunt NP și MQ.',
     },

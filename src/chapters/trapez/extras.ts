@@ -167,7 +167,7 @@ export const EXTRAS: Record<string, Extra> = {
       'Ce avem de comparat sunt AC și BD, deci le punem în câte un triunghi.',
       'Alegem un triunghi care conține diagonala BD și o latură pe care o știm.',
       'Al doilea triunghi, cu diagonala AC, e ales ca să aibă aceeași bază, AB.',
-      'Cazul latură-unghi-latură: AB comună, AD = BC și unghiurile dintre ele egale.',
+      'Cazul latură-unghi-latură: AB comună, AD = BC și unghiurile dintre ele sunt egale.',
       'Răsturnarea arată vizual că triunghiurile coincid, cu diagonalele cu tot.',
       'Laturile corespunzătoare ale triunghiurilor congruente sunt egale, iar diagonalele sunt astfel de laturi.',
     ],

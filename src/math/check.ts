@@ -30,7 +30,7 @@ export function simplestIssue(node: Node): string | null {
     let den = 1;
     if (term.t === 'bin' && term.op === '/') {
       const d = strip(term.b);
-      if (!isInt(d)) return 'Mai ai radical sau calcul la numitor. La numitor trebuie să rămână un număr natural.';
+      if (!isInt(d)) return 'La numitor mai ai un radical sau un calcul. Acolo trebuie să rămână un număr natural.';
       num = strip(term.a);
       den = d.value.n;
     }
@@ -88,7 +88,7 @@ function checkSet(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>, raw: st
   const want = readSet(q.answer);
   if (same(got, want)) {
     const issue = got.map((x) => formIssue(x.node, q.form ?? 'any')).find(Boolean);
-    return issue ? { status: 'form', msg: `Soluțiile sunt corecte, dar nu sunt gata. ${issue}` } : { status: 'correct' };
+    return issue ? { status: 'form', msg: `Soluțiile sunt corecte, dar nu sunt aduse la forma cerută. ${issue}` } : { status: 'correct' };
   }
   const known = q.mistakes.find((m) => same(got, readSet(m.expr)));
   if (known) return { status: 'wrong', msg: known.msg };
@@ -110,7 +110,7 @@ export function checkExpr(q: Pick<ExprQuestion, 'answer' | 'form' | 'mistakes'>,
   const target = valueOf(q.answer);
   if (equals(read.value, target)) {
     const issue = formIssue(read.node, q.form ?? 'any');
-    return issue ? { status: 'form', msg: `Numărul e corect, dar nu e gata. ${issue}` } : { status: 'correct' };
+    return issue ? { status: 'form', msg: `Numărul e corect, dar nu e adus la forma cerută. ${issue}` } : { status: 'correct' };
   }
   const known = q.mistakes.find((m) => equals(read.value, valueOf(m.expr)));
   return {

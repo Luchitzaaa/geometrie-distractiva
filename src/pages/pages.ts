@@ -73,13 +73,13 @@ export function homePage(): HTMLElement {
         h('a', { href: href.greseli() }, 'Caietul de greșeli'),
         due ? `: ai ${due === 1 ? 'o problemă' : cuNumar(due, 'probleme')} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
       ),
-      h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul'), ': toți termenii din lecții, explicați pe înțeles.'),
+      h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul'), ': toți termenii din lecții, explicați pe înțelesul tău.'),
     ),
     h(
       'aside',
       { class: 'side-note' },
       h('p', {}, 'Poți începe cu orice capitol.'),
-      h('p', {}, 'Cuvintele subliniate cu punctișoare se pot apăsa: îți explică ce înseamnă.'),
+      h('p', {}, 'Apasă pe cuvintele subliniate cu punctișoare ca să afli ce înseamnă.'),
       h('p', {}, 'Progresul se salvează doar pe dispozitivul tău. Nu ai nevoie de cont.'),
       h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
     ),
@@ -152,7 +152,7 @@ export function chapterPage(c: Chapter): HTMLElement {
       'aside',
       { class: 'side-note' },
       ...(c.notes ?? []).map((n) => h('p', { class: n.red ? 'red' : '' }, n.text)),
-      h('p', {}, 'Lecțiile încercuite cu roșu au probleme greșite de repetat.'),
+      h('p', {}, 'În lecțiile încercuite cu roșu ai probleme greșite, de repetat.'),
     ),
   );
 }
@@ -213,7 +213,7 @@ export function mistakesPage(): HTMLElement {
         'header',
         { class: 'chapter-head' },
         h('h1', {}, 'Caietul de greșeli'),
-        h('p', {}, 'Aici ajunge fiecare problemă greșită din prima. Revine cu alte numere: dacă o rezolvi, urcă o cutie; dacă o greșești, se întoarce în cutia 1. Din cutia 3, rezolvată încă o dată, iese din caiet.'),
+        h('p', {}, 'Aici ajunge fiecare problemă greșită din prima. Revine cu alte numere: dacă o rezolvi, urcă o cutie; dacă o greșești, se întoarce în cutia 1. Dacă o rezolvi și când e în cutia 3, iese din caiet.'),
       ),
     );
     if (!all.length) {
@@ -240,7 +240,7 @@ export function mistakesPage(): HTMLElement {
                 'ul',
                 {},
                 ...items.map((e) =>
-                  h('li', {}, h('span', { class: 'box-lesson' }, lessonTitle(e)), h('span', { class: 'box-what' }, e.what), h('span', { class: 'box-when' }, `${whenText(e)} · greșită de ${e.wrong} ${e.wrong === 1 ? 'dată' : 'ori'}`)),
+                  h('li', {}, h('span', { class: 'box-lesson' }, lessonTitle(e)), h('span', { class: 'box-what' }, e.what), h('span', { class: 'box-when' }, `${whenText(e)} · greșită ${e.wrong === 1 ? 'o dată' : `de ${cuNumar(e.wrong, 'ori')}`}`)),
                 ),
               )
             : h('p', { class: 'muted' }, 'gol'),

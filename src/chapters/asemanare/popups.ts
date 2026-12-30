@@ -51,8 +51,8 @@ export const popSegmentMN = (p: Points): Explanation => {
       ? 'Teorema lui Thales și reciproca ei leagă paralelismul de egalitatea rapoartelor.'
       : 'Dacă MN ar fi paralelă cu BC, teorema lui Thales ar da rapoarte egale. Aici sunt diferite, deci nu e paralelă.',
     alt: parallel
-      ? 'Închipuie-ți o poliță: stă paralelă cu podeaua doar dacă o prinzi „la aceeași fracțiune” pe ambele margini.'
-      : 'Închipuie-ți o poliță: dacă o prinzi la fracțiuni diferite pe cele două margini, ea se înclină.',
+      ? 'Închipuie-ți o poliță: stă paralelă cu podeaua doar dacă o prinzi pe ambele margini la aceeași parte din lungimea lor, de exemplu la jumătate.'
+      : 'Închipuie-ți o poliță: dacă pe o margine o prinzi proporțional mai sus decât pe cealaltă, ea stă înclinată.',
   };
 };
 

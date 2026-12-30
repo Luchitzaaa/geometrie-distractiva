@@ -164,7 +164,7 @@ const exercises: ExerciseGen[] = [
           { value: (180 - b) / 2, msg: 'Aici știi unghiul de la bază, nu pe cel din vârf. Scazi din 180° de două ori unghiul de la bază.' },
         ],
         hints: ['Triunghiul isoscel are două unghiuri egale: cele de la bază.', `Unghiurile de la bază au împreună 2 · ${b}° = ${2 * b}°.`, `180° − ${2 * b}°.`],
-        help: { words: `Unghiurile de la bază sunt egale. Împreună cu cel din vârf fac 180°.`, life: `Un acoperiș de casă: două pante egale și un vârf. Toate trei unghiurile fac 180°.`, steps: [`Cele două unghiuri de la bază fac 2 · ${b}° = ${2 * b}°.`, `Unghiul din vârf = 180° − ${2 * b}°.`, `180° − ${2 * b}° = ${unghiVarf(b)}°.`, `Unghiul din vârf are ${unghiVarf(b)}°.`] },
+        help: { words: `Unghiurile de la bază sunt egale. Împreună cu cel din vârf fac 180°.`, life: `Un acoperiș de casă: două pante egale și un vârf. Toate cele trei unghiuri fac împreună 180°.`, steps: [`Cele două unghiuri de la bază fac 2 · ${b}° = ${2 * b}°.`, `Unghiul din vârf = 180° − ${2 * b}°.`, `180° − ${2 * b}° = ${unghiVarf(b)}°.`, `Unghiul din vârf are ${unghiVarf(b)}°.`] },
         explain: `<p>${calc(`180° − 2 · ${b}° = ${unghiVarf(b)}°`)}</p>`,
       };
     },
@@ -332,7 +332,7 @@ export const isoscelLesson: LessonDef = {
     },
     {
       wrong: 'AB = AC, iar BN e mediană, deci BN ⊥ AC.',
-      why: 'Numai mediana din vârf, cea care cade pe bază, e sigur și înălțime.',
+      why: 'Doar mediana din vârf, cea care cade pe bază, e sigur și înălțime.',
       right: 'Mediana AM, cu M mijlocul bazei BC, e perpendiculară pe BC.',
     },
   ],

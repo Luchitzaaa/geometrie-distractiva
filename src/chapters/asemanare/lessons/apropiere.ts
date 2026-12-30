@@ -145,7 +145,7 @@ const exercises: ExerciseGen[] = [
       const k = rng.pick(ratio);
       return ex(
         numQ(
-          `<p>Un băț de ${h} m are umbra de ${u} m. În același moment, un stâlp de ${h * k} m are umbra de câți metri?</p>`,
+          `<p>Un băț de ${h} m are umbra de ${u} m. În același moment, câți metri are umbra unui stâlp de ${h * k} m?</p>`,
           u * k,
           `<p>${calc(`${h * k} : ${h} = ${k}`)}<br>${calc(`${u} · ${k} = ${u * k} m`)}</p>`,
           [
@@ -169,7 +169,7 @@ const exercises: ExerciseGen[] = [
       const k = rng.pick(ratio);
       return ex(
         numQ(
-          `<p>Un copac de ${h * k} m are umbra de ${u * k} m. În același moment, un băț de ${h} m are umbra de câți metri?</p>`,
+          `<p>Un copac de ${h * k} m are umbra de ${u * k} m. În același moment, câți metri are umbra unui băț de ${h} m?</p>`,
           u,
           `<p>${calc(`${h * k} : ${h} = ${k}`)}<br>${calc(`${u * k} : ${k} = ${u} m`)}</p>`,
           [
@@ -206,7 +206,7 @@ const quiz: QuestionGen[] = [
     make(rng) {
       const k = rng.int(4, 12);
       return numQ(
-        `<p>În același moment, umbra unui copac e de ${k} ori mai lungă decât umbra unui băț. Copacul e de câte ori mai înalt decât bățul?</p>`,
+        `<p>În același moment, umbra unui copac e de ${k} ori mai lungă decât umbra unui băț. De câte ori e mai înalt copacul decât bățul?</p>`,
         k,
         `<p>Umbrele și înălțimile sunt în același raport, deci copacul e de ${k} ori mai înalt.</p>`,
         [[k * k, 'Aici e vorba de înălțimi, nu de arii: raportul nu se ridică la pătrat.']],

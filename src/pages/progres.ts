@@ -4,6 +4,7 @@ import { STUDENT_KEYS } from '../core/local-data';
 import { h, clear } from '../core/dom';
 import { lessonScore } from '../core/progress';
 import { doneMark } from '../core/marks';
+import { cuNumar } from '../core/format';
 import { chapters } from '../chapters/loader';
 import { parseProgressFile, type ProgressFile } from './progres-file';
 
@@ -65,7 +66,7 @@ export function reportView(f: ProgressFile): HTMLElement {
         h(
           'table',
           { class: 'report-table' },
-          h('thead', {}, h('tr', {}, h('th', {}, 'Lecția'), h('th', {}, 'Quiz'), h('th', {}, 'Exerciții'), h('th', {}, 'Greșeli'), h('th', {}, ''))),
+          h('thead', {}, h('tr', {}, h('th', {}, 'Lecția'), h('th', {}, 'Verifică-te'), h('th', {}, 'Exerciții'), h('th', {}, 'Greșeli'), h('th', {}, ''))),
           h('tbody', {}, ...rows),
         ),
       ),
@@ -74,7 +75,7 @@ export function reportView(f: ProgressFile): HTMLElement {
   if (items.length) {
     box.append(
       h('h2', {}, 'Ce greșește'),
-      h('ul', { class: 'report-mistakes' }, ...items.sort((a, b) => b.wrong - a.wrong).map((e) => h('li', {}, h('span', { class: 'box-what' }, e.what), h('span', { class: 'box-when' }, ` · cutia ${e.box}, greșită de ${e.wrong} ${e.wrong === 1 ? 'dată' : 'ori'}`)))),
+      h('ul', { class: 'report-mistakes' }, ...items.sort((a, b) => b.wrong - a.wrong).map((e) => h('li', {}, h('span', { class: 'box-what' }, e.what), h('span', { class: 'box-when' }, ` · cutia ${e.box}, greșită ${e.wrong === 1 ? 'o dată' : `de ${cuNumar(e.wrong, 'ori')}`}`)))),
     );
   }
   return box;
@@ -127,6 +128,6 @@ export function progresPage(): HTMLElement {
     { class: 'progres' },
     h('header', { class: 'chapter-head' }, h('h1', {}, 'Progresul, ca fișier'), h('p', {}, 'Fără cont: progresul stă pe telefon. Dacă vrei să i-l arăți profesorului sau să-l muți pe alt telefon, salvează-l ca fișier.')),
     h('section', { class: 'sec' }, h('h2', {}, 'Pentru elev'), h('label', { class: 'field' }, 'Numele tău (opțional, apare doar în fișier)', name), save),
-    h('section', { class: 'sec' }, h('h2', {}, 'Pentru profesor'), h('p', {}, 'Deschide fișierul primit de la elev. Vezi lecțiile terminate, quiz-urile și greșelile lui, fără să-ți schimbi datele.'), h('p', {}, 'Muți progresul pe alt telefon? Deschide aici fișierul, apoi apasă butonul de sub raport.'), h('p', {}, 'Pentru mai mulți elevi odată, folosește ', h('a', { href: '#/profesor' }, 'tabloul grupei'), '.'), file, out),
+    h('section', { class: 'sec' }, h('h2', {}, 'Pentru profesor'), h('p', {}, 'Deschide fișierul primit de la elev. Vezi lecțiile terminate, rezultatele de la „Verifică-te” și greșelile lui, fără să-ți schimbi datele.'), h('p', {}, 'Muți progresul pe alt telefon? Deschide aici fișierul, apoi apasă butonul de sub raport.'), h('p', {}, 'Pentru mai mulți elevi odată, folosește ', h('a', { href: '#/profesor' }, 'tabloul grupei'), '.'), file, out),
   );
 }

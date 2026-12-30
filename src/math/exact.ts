@@ -33,7 +33,7 @@ const fMul = (a: Frac, b: Frac): Frac => frac(safe(a.n * b.n), safe(a.d * b.d));
 
 /** n = k² · r, cu r fără factori pătrați. */
 export function splitSquare(n: number): { k: number; r: number } {
-  if (!Number.isSafeInteger(n) || n < 0) throw new MathError('Radicalul se ia dintr-un număr natural.');
+  if (!Number.isSafeInteger(n) || n < 0) throw new MathError('Aici radicalul se calculează doar dintr-un număr natural.');
   if (n > 1e12) throw new MathError('Numărul e prea mare.');
   if (n === 0) return { k: 0, r: 1 };
   let k = 1;

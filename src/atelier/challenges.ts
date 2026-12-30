@@ -71,7 +71,7 @@ export const CHALLENGES: Challenge[] = [
   {
     id: 'trapez-isoscel',
     title: 'Un trapez isoscel',
-    task: 'Construiește un trapez isoscel. Verificarea se uită la laturi, nu la cum arată.',
+    task: 'Construiește un trapez isoscel. Verificarea măsoară laturile, nu se uită doar la formă.',
     check(dr, r) {
       const qs = findQuads(dr, r);
       const good = qs.find((q) => q.kind === 'trapez isoscel');

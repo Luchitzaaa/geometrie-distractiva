@@ -227,7 +227,7 @@ export const operatiiLesson: LessonDef = {
         const a = rng.int(2, 5);
         const e = rng.int(1, a > 3 ? 2 : 3);
         const d = a ** e;
-        return { ...expr(`<p>Scrie ca fracție ${mm(`${a}^−${e}`)}.</p>`, `${a}^-${e}`, `1/${d}`, `<p>${mm(`${a}^−${e} = 1/${d}`)}</p>`, [[`-${d}`, 'Exponentul negativ nu schimbă semnul numărului.'], [`${d}`, 'La exponent negativ iei inversul.']]), hints: [`Calculează întâi ${a} la puterea ${e}.`, 'Exponentul negativ înseamnă inversul.', `Răspunsul este 1 supra ${a}^${e}.`], help: { words: `Exponentul negativ înseamnă inversul numărului. Nu schimbă semnul.`, life: `O pizza tăiată în felii egale, ${d} la număr. O felie e 1/${d} din ea.`, steps: [`${a}^${e} = ${a ** e}.`, `Exponent negativ: iei inversul.`, `${a}^−${e} = 1/${a}^${e}.`, `Răspuns: 1/${d}.`] } };
+        return { ...expr(`<p>Scrie ca fracție ${mm(`${a}^−${e}`)}.</p>`, `${a}^-${e}`, `1/${d}`, `<p>${mm(`${a}^−${e} = 1/${d}`)}</p>`, [[`-${d}`, 'Exponentul negativ nu schimbă semnul numărului.'], [`${d}`, 'La exponent negativ iei inversul.']]), hints: [`Calculează întâi ${a} la puterea ${e}.`, 'Exponentul negativ înseamnă inversul.', `Răspunsul este 1 supra ${a}${e === 1 ? '' : ` la puterea ${e}`}.`], help: { words: `Exponentul negativ înseamnă inversul numărului. Nu schimbă semnul.`, life: `O pizza tăiată în felii egale, ${d} la număr. O felie e 1/${d} din ea.`, steps: [`${a}^${e} = ${a ** e}.`, `Exponent negativ: iei inversul.`, `${a}^−${e} = 1/${a}^${e}.`, `Răspuns: 1/${d}.`] } };
       },
     },
   ],

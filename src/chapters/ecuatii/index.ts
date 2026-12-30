@@ -96,7 +96,7 @@ const fePr: QuestionGen = {
     const d = rng.int(2, 9);
     return {
       type: 'find-error',
-      prompt: `<p>Problema: „Suma a două numere este ${2 * x + d}, iar unul e cu ${d} mai mare.” Eric o rezolvă.</p>`,
+      prompt: `<p>Problema: „Suma a două numere este ${2 * x + d}, iar unul e cu ${d} mai mare decât celălalt.” Eric o rezolvă.</p>`,
       steps: ['Notează numărul mic cu x.', `Scrie numărul mare ca ${mm(`${d}x`)}.`, `Pune ecuația: suma este ${2 * x + d}.`],
       wrongIndex: 1,
       reasons: reasons(

@@ -212,7 +212,7 @@ const quiz: QuestionGen[] = [
     make(rng) {
       const n = rng.int(3, 8);
       return numQ(
-        `<p>Un triunghi are aria de ${cuNumar(n * n, 'ori')} mai mare decât un triunghi asemenea cu el. De câte ori sunt mai lungi laturile lui?</p>`,
+        `<p>Un triunghi are aria de ${cuNumar(n * n, 'ori')} mai mare decât aria unui triunghi asemenea cu el. De câte ori sunt mai lungi laturile lui?</p>`,
         n,
         `<p>${calc(`k² = ${n * n}, deci k = ${n}`)}</p>`,
         [[n * n, 'De atâtea ori e mai mare aria. Pentru laturi ia radicalul.']],

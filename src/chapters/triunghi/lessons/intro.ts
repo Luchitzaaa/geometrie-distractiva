@@ -295,7 +295,7 @@ export const introTri: LessonDef = {
       right: 'Nu există un asemenea triunghi. Cu 4 cm, 5 cm și 6 cm există, pentru că 4 + 5 e mai mare decât 6.',
     },
     {
-      wrong: 'Un triunghi cu un unghi de 100° și două de 40° e ascuțitunghic, că are mai multe unghiuri ascuțite.',
+      wrong: 'Un triunghi cu un unghi de 100° și două de 40° e ascuțitunghic, pentru că are mai multe unghiuri ascuțite.',
       why: 'Contează cel mai mare unghi. Ascuțitunghic înseamnă că toate trei sunt sub 90°.',
       right: 'E obtuzunghic, pentru că are un unghi de 100°.',
     },
