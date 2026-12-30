@@ -100,13 +100,27 @@ export function sketchFig(o: SketchSpec): SVGSVGElement {
   }
   for (const [a, b, n] of o.ticks ?? []) L('marks').appendChild(s('path', { d: ticksPath(v[a], v[b], n), class: 'mark' }));
   for (const [vx, a, b] of o.rights ?? []) L('marks').appendChild(s('path', { d: rightAnglePath(v[vx], v[a], v[b], 8), class: 'mark' }));
+  const angleLabels: Pt[] = [];
   for (const an of o.angles ?? []) {
     let d = '';
     for (let i = 0; i < (an.count ?? 1); i++) d += arcPath(v[an.v], v[an.a], v[an.b], 15 + i * 4) + ' ';
     const ap = s('path', { d: d.trim(), class: an.em ? 'arc em' : 'arc' });
     tagShape(ap, shapeKey('ang', an.a + an.v + an.b));
     L('marks').appendChild(ap);
-    if (an.t) L('labels').appendChild(text(bisectorPoint(v[an.v], v[an.a], v[an.b], 30), an.t, `lbl val small${an.em ? ' em' : ''}`));
+    if (an.t) {
+      const p = bisectorPoint(v[an.v], v[an.a], v[an.b], 30);
+      for (const q of angleLabels) {
+        const gap = 28 - Math.abs(p.x - q.x);
+        if (gap <= 0 || Math.abs(p.y - q.y) >= 13) continue;
+        const dir = p.x < q.x ? -1 : 1;
+        p.x += (dir * gap) / 2;
+        q.x -= (dir * gap) / 2;
+      }
+      angleLabels.push(p);
+    }
+  }
+  for (const [i, an] of (o.angles ?? []).filter((x) => x.t).entries()) {
+    L('labels').appendChild(text(angleLabels[i], an.t!, `lbl val small${an.em ? ' em' : ''}`));
   }
   for (const n of o.dots ?? []) {
     const dc = s('circle', { cx: v[n].x, cy: v[n].y, r: 3, class: 'pt' });
