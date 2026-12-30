@@ -27,7 +27,7 @@ describe('detectorul de patrulatere', () => {
 
   it('spune de ce nu e isoscel, cu măsurătorile elevului', () => {
     const r = classify([cm(1, 5), cm(8, 5), cm(5, 2), cm(2, 2)], N);
-    expect(r.why.join(' ')).toMatch(/Nu e isoscel: BC = 4,24 cm, dar DA = 3,16 cm/);
+    expect(r.why.join(' ')).toMatch(/Nu e isoscel: BC ≈ 4,24 cm, dar DA ≈ 3,16 cm/);
   });
 
   it('respinge patrulaterele concave și cele cu laturi care se taie', () => {

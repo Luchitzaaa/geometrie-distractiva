@@ -623,7 +623,16 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
       closePanels();
       guide.hidden = false;
     });
-    guide.innerHTML = `<p class="hand-title">Un trapez, pas cu pas</p>
+    guide.innerHTML = `<p class="hand-title">Uneltele</p>
+      <ul>
+        <li><b>Linie</b>: trage de la un capăt la altul.</li>
+        <li><b>Cerc</b>: pune degetul în centru și trage raza.</li>
+        <li><b>Unghi</b>: atinge între două laturi sau pe vârf.</li>
+        <li><b>Construiește</b>: mijloc, paralelă, perpendiculară.</li>
+        <li><b>Mută</b>: trage de un punct.</li>
+        <li><b>Radieră</b>: trage peste ce vrei să ștergi.</li>
+      </ul>
+      <p class="hand-title">Un trapez, pas cu pas</p>
       <ol>
         <li>Cu <b>Linie</b>, trage baza mare <i>AB</i>.</li>
         <li>Trage <i>AD</i> în sus, apoi <i>DC</i> paralelă cu <i>AB</i>, pe un rând de pătrățele, și <i>CB</i>.</li>

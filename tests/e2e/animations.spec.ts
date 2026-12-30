@@ -58,19 +58,23 @@ test('tras de un punct în timpul animației: animația se oprește și desenul 
 test('mișcare redusă: desenele apar gata făcute, cu tot cu linia mijlocie și piesele mutate', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 360, height: 740 } });
   const page = await ctx.newPage();
-  for (const id of LESSONS) {
+  // o schimbare doar de # păstrează pagina veche o clipă, iar testul îi putea apuca desenul exact când dispărea
+  const fresh = async (id: string) => {
+    await page.goto('about:blank');
     await page.goto(`/#/trapez/${id}`);
+  };
+  for (const id of LESSONS) {
+    await fresh(id);
     await page.locator('#explore figure').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(200);
-    expect(await allSettled(page), id).toEqual([]);
+    // pe un calculator încărcat desenul poate apărea după mai mult de o clipă: așteptăm, dar puțin
+    await expect.poll(() => allSettled(page), { message: id, timeout: 2000 }).toEqual([]);
     const running = await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running').length);
     expect(running, id).toBe(0);
   }
   // la arie, varianta statică arată dreptunghiul deja format
-  await page.goto('/#/trapez/aria-si-perimetrul');
+  await fresh('aria-si-perimetrul');
   await page.locator('#explore figure').scrollIntoViewIfNeeded();
-  await page.waitForTimeout(200);
-  expect(await page.locator('#explore .rect-outline').count()).toBe(1);
+  await expect(page.locator('#explore .rect-outline')).toHaveCount(1, { timeout: 2000 });
   await ctx.close();
 });
 

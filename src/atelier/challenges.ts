@@ -1,6 +1,7 @@
 // Provocările din atelier: elevul construiește ceva, iar verificarea îi spune exact ce lipsește.
 import { dist, mid } from '../core/geometry';
 import { num, UNIT_PER_CM } from '../core/format';
+import { approx } from './layout';
 import { type Drawing, type Resolved, type AngleObj, angleValue } from './model';
 import { findQuads, TOL, type QuadReport } from './detect';
 
@@ -19,7 +20,9 @@ export interface Challenge {
 }
 
 const cm = (u: number) => u / UNIT_PER_CM;
-const f = (u: number) => `${num(cm(u))} cm`;
+const f = (u: number) => `${approx(cm(u), 2, 0.00005)} cm`;
+/** „= 3 cm” sau „≈ 3,35 cm”. */
+const is = (u: number) => (f(u).startsWith('≈') ? f(u) : `= ${f(u)}`);
 const NO_QUAD = 'Încă nu văd un patrulater închis. Unește patru puncte cu patru segmente, ca să se închidă conturul.';
 
 /** Lungimile din trapezul găsit: baze, laturi neparalele, diagonale, înălțime. */
@@ -78,8 +81,8 @@ export const CHALLENGES: Challenge[] = [
       return {
         ok: false,
         msg:
-          `${t.names.join('')} e trapez, dar laturile neparalele nu sunt egale: ${m.leg1Name} = ${f(m.leg1)}, ${m.leg2Name} = ${f(m.leg2)}. ` +
-          `Se vede și la diagonale: ${m.diag[0]} = ${f(m.AC)}, ${m.diag[1]} = ${f(m.BD)}.`,
+          `${t.names.join('')} e trapez, dar laturile neparalele nu sunt egale: ${m.leg1Name} ${is(m.leg1)}, ${m.leg2Name} ${is(m.leg2)}. ` +
+          `Se vede și la diagonale: ${m.diag[0]} ${is(m.AC)}, ${m.diag[1]} ${is(m.BD)}.`,
       };
     },
   },

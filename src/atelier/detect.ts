@@ -2,6 +2,7 @@
 // Fără DOM. Toleranțele sunt gândite pentru desene făcute cu degetul pe pătrățele.
 import { type Pt, sub, cross, len, dist, angleDeg } from '../core/geometry';
 import { num, UNIT_PER_CM } from '../core/format';
+import { approx } from './layout';
 import { type Drawing, type Id, type Resolved, type PointObj } from './model';
 
 /** Toleranțe: unghiuri în grade, lungimi în cm. */
@@ -29,6 +30,8 @@ export interface QuadReport {
 
 const cmOf = (u: number) => u / UNIT_PER_CM;
 const fmt = (u: number) => `${num(cmOf(u))} cm`;
+/** „= 3 cm” sau, dacă e rotunjit, „≈ 3,35 cm”. */
+const is = (u: number) => (approx(cmOf(u), 2, 0.00005).startsWith('≈') ? `≈ ${fmt(u)}` : `= ${fmt(u)}`);
 
 /** Unghiul dintre două drepte, între 0° și 90°. */
 function lineAngle(a: Pt, b: Pt, c: Pt, d: Pt): number {
@@ -84,7 +87,7 @@ export function classify(p: Pt[], n: string[]): { kind: QuadKind; why: string[] 
       return { kind: 'dreptunghi', why };
     }
     if (rhomb) {
-      why.push(`Are două laturi alăturate egale: ${sideName[0]} = ${sideName[1]} = ${fmt(sides[0])}.`);
+      why.push(`Are două laturi alăturate egale: ${sideName[0]} = ${sideName[1]} ${is(sides[0])}.`);
       return { kind: 'romb', why };
     }
     return { kind: 'paralelogram', why };
@@ -103,10 +106,10 @@ export function classify(p: Pt[], n: string[]): { kind: QuadKind; why: string[] 
       }
     }
     if (sameLen(sides[l1], sides[l2])) {
-      why.push(`Laturile neparalele sunt egale: ${sideName[l1]} = ${fmt(sides[l1])}, ${sideName[l2]} = ${fmt(sides[l2])}.`);
+      why.push(`Laturile neparalele sunt egale: ${sideName[l1]} ${is(sides[l1])}, ${sideName[l2]} ${is(sides[l2])}.`);
       return { kind: 'trapez isoscel', why };
     }
-    why.push(`Nu e isoscel: ${sideName[l1]} = ${fmt(sides[l1])}, dar ${sideName[l2]} = ${fmt(sides[l2])}.`);
+    why.push(`Nu e isoscel: ${sideName[l1]} ${is(sides[l1])}, dar ${sideName[l2]} ${is(sides[l2])}.`);
     return { kind: 'trapez', why };
   }
 

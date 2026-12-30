@@ -73,6 +73,14 @@ for (const width of [360, 1280]) {
             if (r.right + grow > b.right + 0.5 && !scrolls) sides.push('dreapta');
             if (r.top - grow < b.top - 0.5) sides.push('sus');
             if (r.bottom + grow > b.bottom + 0.5 && !scrolls) sides.push('jos');
+            // un contur tras spre interior nu are cum fi tăiat: îi citim distanța reală, cu focus pe element
+            if (sides.length && focusable) {
+              el.focus({ preventScroll: true, focusVisible: true });
+              const f = getComputedStyle(el);
+              const inward = f.outlineStyle !== 'none' && parseFloat(f.outlineOffset) + parseFloat(f.outlineWidth) <= 0;
+              el.blur();
+              if (inward) continue;
+            }
             if (sides.length) out.push({ el: name(el), clip: name(p), sides: sides.join(', '), kind: focusable ? 'contur de focus' : 'bordură' });
           }
         }
