@@ -188,3 +188,52 @@ test('cerc: atingi centrul, tragi raza, iar lungimea apare cât tragi', async ({
   await page.getByRole('button', { name: 'Anulează' }).click();
   await expect(count(page, '.at-circle')).toHaveCount(1);
 });
+
+const pick = async (page: Page, name: string) => {
+  await tool(page, 'Construiește');
+  await page.locator('.at-build', { hasText: name }).click();
+};
+
+test('perpendiculara dintr-un punct pe o dreaptă, în trei atingeri', async ({ page }) => {
+  const f = await open(page);
+  await f.drag([80, 440], [280, 440]); // baza
+  await tool(page, 'Cerc');
+  await f.drag([140, 300], [180, 300]); // centrul e punctul din afara dreptei
+  await pick(page, 'Perpendiculară'); // atingerile 1 și 2
+  await f.tap([140, 300]); // atingerea 3
+  await expect(count(page, '.at-line')).toHaveCount(1);
+  const line = count(page, '.at-line');
+  expect(await line.getAttribute('x1')).toBe(await line.getAttribute('x2')); // verticală pe o bază orizontală
+});
+
+test('paralela și mijlocul: întâi segmentul, apoi punctul', async ({ page }) => {
+  const f = await open(page);
+  await triangle(f);
+  await pick(page, 'Mijloc');
+  await f.tap([180, 440]);
+  await expect(count(page, '.at-pt')).toHaveCount(4);
+  await pick(page, 'Paralelă');
+  await f.tap([130, 340]); // latura AC
+  await f.tap([180, 440]); // mijlocul bazei
+  await expect(count(page, '.at-line')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Anulează' }).click();
+  await expect(count(page, '.at-line')).toHaveCount(0);
+});
+
+test('toate butoanele au cel puțin 44 px, și în meniuri', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+  await open(page);
+  const small = () =>
+    page.locator('.atelier button:visible').evaluateAll((els) => els.map((e) => [e.getAttribute('aria-label') ?? e.textContent, e.getBoundingClientRect()] as const).filter(([, r]) => r.width < 44 || r.height < 44).map(([n]) => n));
+  expect(await small()).toEqual([]);
+  await page.getByRole('button', { name: 'Meniu' }).click();
+  expect(await small()).toEqual([]);
+  await page.getByRole('button', { name: 'Ghid' }).click();
+  expect(await small()).toEqual([]);
+  await tool(page, 'Construiește');
+  await expect(page.locator('.at-build')).toHaveCount(3);
+  expect(await small()).toEqual([]);
+  expect(errors).toEqual([]);
+});

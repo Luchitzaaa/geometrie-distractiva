@@ -12,7 +12,7 @@ export const ICONS = {
   line: () => icon(['M5 19 19 5'], [[5, 19], [19, 5]]),
   circle: () => icon(['M12 4a8 8 0 1 0 .1 0', 'M12 12h8'], [[12, 12]]),
   angle: () => icon(['M20 19H4L16 5', 'M12 19a8 8 0 0 0-3-6']),
-  build: () => icon(['M3 8h18', 'M3 17h18', 'M12 4v17']),
+  build: () => icon(['M3 19h18', 'M12 19V4', 'M12 14h5v5']),
   move: () => icon(['M12 3v18M3 12h18', 'M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3']),
   erase: () => icon(['M4 16 14 6l6 6-8 8H8z', 'M9 11l6 6', 'M12 20h8']),
 } as const;

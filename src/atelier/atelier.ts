@@ -8,8 +8,7 @@ import { SQUARE, cuNumar } from '../core/format';
 import { haptic } from '../core/haptics';
 import {
   type Drawing, type Id, type Resolved, emptyDrawing, resolve, addPoint, addSegment, addAngle, addCircle, addLine, addMidpoint,
-  eraseSet, erase, movePoint, isMovable, nearestPoint, nearestSegment, angleValue, History,
-} from './model';
+  eraseSet, erase, movePoint, isMovable, nearestPoint, nearestSegment, angleValue, History, isOnSegment, type SegmentObj } from './model';
 import { placeSpot, isExisting, isTouch } from './gesture';
 import { type Caught, type AnglePick, catchSpot, radiusFor, eraserHits, pickAngle, HALF_CM } from './snap';
 import { labelLayout, isRightAngle, cmText, degText, radiusText } from './layout';
@@ -32,13 +31,13 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
 
 const BUILDS: { id: Build; label: string; first: string; second?: string }[] = [
   { id: 'mid', label: 'Mijloc', first: 'Atinge segmentul.' },
-  { id: 'parallel', label: 'Paralelă', first: 'Atinge dreapta dată.', second: 'Acum atinge punctul.' },
-  { id: 'perp', label: 'Perpendiculară', first: 'Atinge dreapta dată.', second: 'Acum atinge punctul.' },
+  { id: 'parallel', label: 'Paralelă', first: 'Atinge segmentul sau punctul.', second: 'Acum atinge punctul.' },
+  { id: 'perp', label: 'Perpendiculară', first: 'Atinge segmentul sau punctul.', second: 'Acum atinge punctul.' },
 ];
 
 const STORE = STUDENT_KEYS.drawing;
 /** Uneltele puse deja în bară. */
-const READY: Tool[] = ['line', 'circle', 'angle', 'move', 'erase'];
+const READY: Tool[] = ['line', 'circle', 'angle', 'build', 'move', 'erase'];
 /** Raze în pixeli de ecran. */
 const SNAP = { touch: { point: 22, cross: 18, node: 8 }, mouse: { point: 14, cross: 10, node: 7 } };
 const TAP_PX = 10;
@@ -90,6 +89,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
   let tool: Tool = 'line';
   let build: Build | null = null;
   let buildRef: Id | null = null;
+  let buildAt: Id | null = null;
   let pending: Caught | null = null; // primul capăt, la „atingere, apoi atingere”
   let snapGrid = true;
   let challenge: Challenge | null = null;
@@ -183,7 +183,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     svg.style.setProperty('--u', String(u()));
     drawGrid();
     for (const g of Object.values(L)) clear(g);
-    const cls = (base: string, id: Id) => [base, gone.has(id) ? 'gone' : '', known.has(id) ? '' : 'sel', known.has(id) || gesture?.kind !== 'angle' ? '' : 'at-preview', buildRef === id ? 'sel' : '', kbSel === id ? 'kb' : ''].filter(Boolean).join(' ');
+    const cls = (base: string, id: Id) => [base, gone.has(id) ? 'gone' : '', known.has(id) ? '' : 'sel', known.has(id) || gesture?.kind !== 'angle' ? '' : 'at-preview', buildRef === id || buildAt === id ? 'sel' : '', kbSel === id ? 'kb' : ''].filter(Boolean).join(' ');
 
     for (const o of dr.objs) {
       if (o.kind === 'line') {
@@ -473,27 +473,49 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     if (!spec) return openBuild();
     const dr = hist.current;
     const r = resolve(dr);
-    if (!buildRef) {
-      const seg = nearestSegment(dr, r, p, (isTouch(type) ? 34 : 16) * u());
+    const reach = (isTouch(type) ? 34 : 16) * u();
+    if (spec.id === 'mid') {
+      const seg = nearestSegment(dr, r, p, reach);
       if (!seg) return say('Aici nu e niciun segment.');
-      if (spec.id === 'mid') {
-        const next = addMidpoint(dr, seg.id);
-        if (next === dr) return say('Mijlocul e deja pus.');
-        haptic('select');
-        commit(next);
-        return say('Am pus mijlocul. Atinge alt segment, dacă vrei.');
-      }
-      buildRef = seg.id;
+      const next = addMidpoint(dr, seg.id);
+      if (next === dr) return say('Mijlocul e deja pus.');
       haptic('select');
-      return say(spec.second!);
+      commit(next);
+      return say('Am pus mijlocul.');
     }
-    const spot = catchSpot(dr, r, p, radii(type), snapGrid);
-    const placed = isExisting(spot) ? { dr, id: spot.id } : addPoint(dr, spot.def);
-    const ref = buildRef;
-    buildRef = null;
+    const mode = spec.id;
+    const draw = (base: Drawing, ref: Id, through: Id) => {
+      buildRef = null;
+      buildAt = null;
+      haptic('select');
+      commit(addLine(base, mode, ref, through));
+      say(mode === 'perp' ? 'Am dus perpendiculara.' : 'Am dus paralela.');
+    };
+    if (buildRef) {
+      const spot = catchSpot(dr, r, p, radii(type), snapGrid);
+      const placed = isExisting(spot) ? { dr, id: spot.id } : addPoint(dr, spot.def);
+      return draw(placed.dr, buildRef, placed.id);
+    }
+    if (buildAt) {
+      const seg = nearestSegment(dr, r, p, reach);
+      if (!seg) return say('Aici nu e niciun segment.');
+      return draw(dr, seg.id, buildAt);
+    }
+    // și invers: întâi punctul. Când e un singur segment la care se poate referi, ajunge atât.
+    const point = nearestPoint(dr, r, p, radii(type).point);
+    if (point) {
+      const segs = dr.objs.filter((o): o is SegmentObj => o.kind === 'segment' && (mode === 'perp' || !isOnSegment(r, o, point.id)));
+      if (segs.length === 1) return draw(dr, segs[0].id, point.id);
+      buildAt = point.id;
+      haptic('select');
+      say('Acum atinge segmentul.');
+      return render();
+    }
+    const seg = nearestSegment(dr, r, p, reach);
+    if (!seg) return say('Atinge un segment sau un punct.');
+    buildRef = seg.id;
     haptic('select');
-    commit(addLine(placed.dr, spec.id as 'parallel' | 'perp', ref, placed.id));
-    say(spec.first);
+    say(spec.second!);
   }
 
   // ——— barele și panourile ———
@@ -514,6 +536,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
   const step = (fn: () => boolean) => () => {
     pending = null;
     buildRef = null;
+    buildAt = null;
     if (fn()) saveDrawing(hist.current);
     render();
   };
@@ -618,6 +641,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     el.addEventListener('click', () => {
       build = b.id;
       buildRef = null;
+      buildAt = null;
       closePanels();
       say(b.first);
       render();
@@ -634,6 +658,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     tool = t;
     pending = null;
     buildRef = null;
+    buildAt = null;
     build = null;
     gesture = null;
     closePanels();
