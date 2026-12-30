@@ -220,6 +220,68 @@ test('paralela și mijlocul: întâi segmentul, apoi punctul', async ({ page }) 
   await expect(count(page, '.at-line')).toHaveCount(0);
 });
 
+test('perpendiculara din vârful unui triunghi, în trei gesturi', async ({ page }) => {
+  const f = await open(page);
+  await triangle(f);
+  await pick(page, 'Perpendiculară'); // 1 și 2
+  await f.drag([180, 240], [180, 340], [180, 440]); // 3: din vârf pe bază
+  await expect(count(page, '.at-line')).toHaveCount(1);
+});
+
+test('pașii din ghid duc la două unghiuri suplementare, și după Mută', async ({ page }) => {
+  const f = await open(page);
+  await f.drag([60, 440], [300, 440]); // AB
+  await f.drag([60, 440], [120, 320]); // AC
+  await f.drag([120, 320], [240, 320]); // CD
+  await f.drag([240, 320], [300, 440]); // DB
+  await tool(page, 'Unghi');
+  await f.tap([80, 425]); // în colțul A
+  await f.tap([135, 335]); // în colțul C
+  const sum = async () =>
+    (await labels(page))
+      .filter((t) => t.endsWith('°'))
+      .reduce((s, t) => s + Number(t.replace(/[≈ °]/g, '').replace(',', '.')), 0);
+  const first = await labels(page);
+  expect(await sum()).toBeCloseTo(180, 0);
+  await tool(page, 'Mută');
+  await f.drag([120, 320], [140, 320], [160, 320]);
+  expect(await labels(page)).not.toEqual(first);
+  expect(await sum()).toBeCloseTo(180, 0);
+});
+
+test('două degete măresc și mută foaia fără să schimbe desenul, iar prinderea merge la fel', async ({ page }) => {
+  const f = await open(page);
+  await f.drag([140, 320], [220, 320]);
+  const before = await labels(page);
+  const view = () => page.locator('.atelier-board > g').first().getAttribute('transform');
+  const at = async (i: number) => (await count(page, '.at-pt').nth(i).boundingBox())!;
+  const board = (await page.locator('.atelier-board').boundingBox())!;
+  const start = await view();
+  await f.touch('touchStart', [130, 480]);
+  await f.touch('touchStart', [130, 480], [230, 480]);
+  await f.touch('touchMove', [80, 480], [280, 480]); // depărtate de două ori
+  await f.touch('touchMove', [80, 440], [280, 440]); // și urcate amândouă
+  await f.touch('touchEnd');
+  expect(await view()).not.toBe(start);
+  expect(await labels(page)).toEqual(before);
+  await expect(count(page, '.at-seg')).toHaveCount(1);
+  const [a, b] = [await at(0), await at(1)];
+  expect(b.x - a.x, 'segmentul se vede de două ori mai lung').toBeCloseTo(160, -1);
+  // o linie nouă pornită lângă capătul din dreapta se prinde de el
+  const end: P = [b.x + b.width / 2 - board.x, b.y + b.height / 2 - board.y];
+  await f.drag([end[0] + 9, end[1] + 6], [end[0], end[1] + 80], [end[0], end[1] + 160]);
+  await expect(count(page, '.at-seg')).toHaveCount(2);
+  await expect(count(page, '.at-pt')).toHaveCount(3);
+});
+
+test('linie din două atingeri cu degetul', async ({ page }) => {
+  const f = await open(page);
+  await f.tap([80, 400]);
+  await f.tap([240, 400]);
+  await expect(count(page, '.at-seg')).toHaveCount(1);
+  expect(await labels(page)).toContain('4 cm');
+});
+
 test('toate butoanele au cel puțin 44 px, și în meniuri', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

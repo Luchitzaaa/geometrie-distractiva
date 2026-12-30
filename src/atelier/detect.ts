@@ -2,7 +2,7 @@
 // Fără DOM. Toleranțele sunt gândite pentru desene făcute cu degetul pe pătrățele.
 import { type Pt, sub, cross, len, dist, angleDeg } from '../core/geometry';
 import { num, UNIT_PER_CM } from '../core/format';
-import { approx } from './layout';
+import { approx, degText } from './layout';
 import { type Drawing, type Id, type Resolved, type PointObj } from './model';
 
 /** Toleranțe: unghiuri în grade, lungimi în cm. */
@@ -31,6 +31,7 @@ export interface QuadReport {
 const cmOf = (u: number) => u / UNIT_PER_CM;
 const fmt = (u: number) => `${num(cmOf(u))} cm`;
 /** „= 3 cm” sau, dacă e rotunjit, „≈ 3,35 cm”. */
+const eq = (deg: number) => (degText(deg).startsWith('≈') ? degText(deg) : `= ${degText(deg)}`);
 const is = (u: number) => (approx(cmOf(u), 2, 0.00005).startsWith('≈') ? `≈ ${fmt(u)}` : `= ${fmt(u)}`);
 
 /** Unghiul dintre două drepte, între 0° și 90°. */
@@ -79,11 +80,11 @@ export function classify(p: Pt[], n: string[]): { kind: QuadKind; why: string[] 
     const right = isRight(ang[0]);
     const rhomb = sameLen(sides[0], sides[1]);
     if (right && rhomb) {
-      why.push(`Are un unghi drept (∢${nA} ≈ ${num(ang[0], 1)}°) și două laturi alăturate egale (${fmt(sides[0])}).`);
+      why.push(`Are un unghi drept (∢${nA} ${eq(ang[0])}) și două laturi alăturate egale (${fmt(sides[0])}).`);
       return { kind: 'pătrat', why };
     }
     if (right) {
-      why.push(`Are un unghi drept: ∢${nA} ≈ ${num(ang[0], 1)}°.`);
+      why.push(`Are un unghi drept: ∢${nA} ${eq(ang[0])}.`);
       return { kind: 'dreptunghi', why };
     }
     if (rhomb) {
@@ -101,7 +102,7 @@ export function classify(p: Pt[], n: string[]): { kind: QuadKind; why: string[] 
     const legAngles = par1 ? [[0, 3], [1, 2]] : [[0, 1], [2, 3]];
     for (const [i, j] of legAngles) {
       if (isRight(ang[i]) && isRight(ang[j])) {
-        why.push(`Unghiurile ∢${n[i]} și ∢${n[j]} sunt drepte (≈ ${num(ang[i], 1)}° și ${num(ang[j], 1)}°).`);
+        why.push(`Unghiurile ∢${n[i]} și ∢${n[j]} sunt drepte (${degText(ang[i])} și ${degText(ang[j])}).`);
         return { kind: 'trapez dreptunghic', why };
       }
     }
@@ -115,7 +116,7 @@ export function classify(p: Pt[], n: string[]): { kind: QuadKind; why: string[] 
 
   const a1 = lineAngle(A, B, D, C);
   const a2 = lineAngle(B, C, A, D);
-  why.push(`Nicio pereche de laturi opuse nu e paralelă (unghiurile dintre ele: ${num(a1, 1)}° și ${num(a2, 1)}°).`);
+  why.push(`Nicio pereche de laturi opuse nu e paralelă (unghiurile dintre ele: ${degText(a1)} și ${degText(a2)}).`);
   return { kind: 'patrulater', why };
 }
 

@@ -31,8 +31,8 @@ const TOOLS: { id: Tool; label: string; hint: string }[] = [
 
 const BUILDS: { id: Build; label: string; first: string; second?: string }[] = [
   { id: 'mid', label: 'Mijloc', first: 'Atinge segmentul.' },
-  { id: 'parallel', label: 'Paralelă', first: 'Atinge segmentul sau punctul.', second: 'Acum atinge punctul.' },
-  { id: 'perp', label: 'Perpendiculară', first: 'Atinge segmentul sau punctul.', second: 'Acum atinge punctul.' },
+  { id: 'parallel', label: 'Paralelă', first: 'Trage din punct pe segment.', second: 'Acum atinge punctul.' },
+  { id: 'perp', label: 'Perpendiculară', first: 'Trage din punct pe segment.', second: 'Acum atinge punctul.' },
 ];
 
 const STORE = STUDENT_KEYS.drawing;
@@ -446,7 +446,10 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
       commit(erase(hist.current, g.ids));
       return say(`Am șters ${count(gone.size, 'obiect', 'obiecte')}.`);
     }
-    if (g.kind === 'build' && !g.moved) buildTap(toWorld(g.screen), g.type);
+    if (g.kind === 'build') {
+      if (g.moved) buildDrag(toWorld(g.down), toWorld(g.screen), g.type);
+      else buildTap(toWorld(g.screen), g.type);
+    }
     render();
   };
   svg.addEventListener('pointerup', (e) => finish(e, false));
@@ -468,6 +471,27 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     say(`Segment de ${cmText(dist(g.start.pos, g.end.pos))}.`);
   }
 
+  function drawBuild(mode: 'parallel' | 'perp', base: Drawing, ref: Id, through: Id): void {
+    buildRef = null;
+    buildAt = null;
+    haptic('select');
+    commit(addLine(base, mode, ref, through));
+    say(mode === 'perp' ? 'Am dus perpendiculara.' : 'Am dus paralela.');
+  }
+
+  /** Tragi din punct până pe segment (sau invers): o singură mișcare. */
+  function buildDrag(from: Pt, to: Pt, type: string): void {
+    if (build !== 'perp' && build !== 'parallel') return;
+    const dr = hist.current;
+    const r = resolve(dr);
+    for (const [a, b] of [[from, to], [to, from]]) {
+      const point = nearestPoint(dr, r, a, radii(type).point);
+      const seg = nearestSegment(dr, r, b, (isTouch(type) ? 34 : 16) * u());
+      if (point && seg && (build === 'perp' || !isOnSegment(r, seg, point.id))) return drawBuild(build, dr, seg.id, point.id);
+    }
+    say('Trage de la un punct până pe segment.');
+  }
+
   function buildTap(p: Pt, type: string): void {
     const spec = BUILDS.find((b) => b.id === build);
     if (!spec) return openBuild();
@@ -484,13 +508,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
       return say('Am pus mijlocul.');
     }
     const mode = spec.id;
-    const draw = (base: Drawing, ref: Id, through: Id) => {
-      buildRef = null;
-      buildAt = null;
-      haptic('select');
-      commit(addLine(base, mode, ref, through));
-      say(mode === 'perp' ? 'Am dus perpendiculara.' : 'Am dus paralela.');
-    };
+    const draw = (base: Drawing, ref: Id, through: Id) => drawBuild(mode, base, ref, through);
     if (buildRef) {
       const spot = catchSpot(dr, r, p, radii(type), snapGrid);
       const placed = isExisting(spot) ? { dr, id: spot.id } : addPoint(dr, spot.def);
@@ -612,6 +630,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     verdict.className = `q-feedback at-verdict ${v.ok ? 'ok' : 'bad'}`;
     verdict.textContent = v.msg;
     verdict.hidden = false;
+    fitView(true, verdict.offsetHeight + 8);
     haptic(v.ok ? 'success' : 'error');
   });
   if (!opts.task) {
@@ -635,9 +654,9 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
       <p class="hand-title">Un trapez, pas cu pas</p>
       <ol>
         <li>Cu <b>Linie</b>, trage baza mare <i>AB</i>.</li>
-        <li>Trage <i>AD</i> în sus, apoi <i>DC</i> paralelă cu <i>AB</i>, pe un rând de pătrățele, și <i>CB</i>.</li>
-        <li>Cu <b>Unghi</b>, atinge în colțul <i>A</i>, apoi în colțul <i>D</i>. Adună-le.</li>
-        <li>Cu <b>Mută</b>, trage de <i>D</i> pe același rând: unghiurile se schimbă, suma rămâne 180°.</li>
+        <li>Trage <i>AC</i> în sus, apoi <i>CD</i> paralelă cu <i>AB</i>, pe un rând de pătrățele, și <i>DB</i>.</li>
+        <li>Cu <b>Unghi</b>, atinge în colțul <i>A</i>, apoi în colțul <i>C</i>. Adună-le.</li>
+        <li>Cu <b>Mută</b>, trage de <i>C</i> pe același rând: unghiurile se schimbă, suma rămâne 180°.</li>
       </ol>
       <p>Două degete măresc și mută foaia. Un pătrățel are 0,5 cm.</p>`;
     const closeGuide = h('button', { type: 'button', class: 'btn' }, 'Am înțeles');
@@ -734,7 +753,8 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
   );
 
   /** Aduce desenul întreg pe ecran. Fără `always`, un desen care încape rămâne unde e. */
-  function fitView(always = false): void {
+  /** `below`: cât ocupă jos un mesaj peste foaie. */
+  function fitView(always = false, below = 0): void {
     const r = resolve(hist.current);
     const xs: number[] = [];
     const ys: number[] = [];
@@ -746,12 +766,13 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     }
     if (xs.length) {
       const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      const high = size.h - below;
       const fits = x0 >= 0 && y0 >= 0 && x1 <= size.w && y1 <= size.h;
       if (always || !fits) {
         const pad = 36;
-        view.k = Math.min(1, (size.w - 2 * pad) / Math.max(x1 - x0, 1), (size.h - 2 * pad) / Math.max(y1 - y0, 1));
+        view.k = Math.min(1, (size.w - 2 * pad) / Math.max(x1 - x0, 1), (high - 2 * pad) / Math.max(y1 - y0, 1));
         view.x = (x0 + x1) / 2 - size.w / 2 / view.k;
-        view.y = (y0 + y1) / 2 - size.h / 2 / view.k;
+        view.y = (y0 + y1) / 2 - high / 2 / view.k;
       }
     } else Object.assign(view, { x: 0, y: 0, k: 1 });
     render();

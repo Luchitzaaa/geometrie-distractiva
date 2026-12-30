@@ -1,7 +1,7 @@
 // Provocările din atelier: elevul construiește ceva, iar verificarea îi spune exact ce lipsește.
 import { dist, mid } from '../core/geometry';
-import { num, UNIT_PER_CM } from '../core/format';
-import { approx } from './layout';
+import { UNIT_PER_CM } from '../core/format';
+import { approx, degText } from './layout';
 import { type Drawing, type Resolved, type AngleObj, angleValue } from './model';
 import { findQuads, TOL, type QuadReport } from './detect';
 
@@ -22,6 +22,7 @@ export interface Challenge {
 const cm = (u: number) => u / UNIT_PER_CM;
 const f = (u: number) => `${approx(cm(u), 2, 0.00005)} cm`;
 /** „= 3 cm” sau „≈ 3,35 cm”. */
+const val = (v: number) => `${approx(v, 2, 0.00005)} cm`;
 const is = (u: number) => (f(u).startsWith('≈') ? f(u) : `= ${f(u)}`);
 const NO_QUAD = 'Încă nu văd un patrulater închis. Unește patru puncte cu patru segmente, ca să se închidă conturul.';
 
@@ -113,10 +114,10 @@ export const CHALLENGES: Challenge[] = [
       if (!t) return { ok: false, msg: notTrapReason(qs) };
       const m = trapMeasures(t, r);
       const lm = (cm(m.B) + cm(m.b)) / 2;
-      if (Math.abs(lm - 5) <= TOL.length) return { ok: true, msg: `Bazele au ${f(m.B)} și ${f(m.b)}, deci linia mijlocie are (${num(cm(m.B))} + ${num(cm(m.b))}) : 2 = ${num(lm)} cm.` };
+      if (Math.abs(lm - 5) <= TOL.length) return { ok: true, msg: `Bazele au ${f(m.B)} și ${f(m.b)}, deci linia mijlocie are (${f(m.B)} + ${f(m.b)}) : 2, adică ${val(lm)}.` };
       return {
         ok: false,
-        msg: `Bazele au ${f(m.B)} și ${f(m.b)}, deci linia mijlocie are ${num(lm)} cm. Pentru 5 cm, bazele trebuie să aibă împreună 10 cm.`,
+        msg: `Bazele au ${f(m.B)} și ${f(m.b)}, deci linia mijlocie are ${val(lm)}. Pentru 5 cm, bazele trebuie să aibă împreună 10 cm.`,
       };
     },
   },
@@ -127,14 +128,14 @@ export const CHALLENGES: Challenge[] = [
     check(dr, r) {
       const angles = dr.objs.filter((o): o is AngleObj => o.kind === 'angle');
       const vals = angles.map((a) => angleValue(r, a) ?? 0);
-      if (angles.length < 2) return { ok: false, msg: `Ai măsurat ${angles.length === 0 ? 'niciun unghi' : 'un singur unghi'}. Măsoară două unghiuri cu unealta Unghi: atingi două segmente care se întâlnesc într-un punct.` };
+      if (angles.length < 2) return { ok: false, msg: `Ai măsurat ${angles.length === 0 ? 'niciun unghi' : 'un singur unghi'}. Măsoară două unghiuri cu unealta Unghi: atingi între două laturi sau pe vârf.` };
       for (let i = 0; i < vals.length; i++)
         for (let j = i + 1; j < vals.length; j++)
           if (Math.abs(vals[i] + vals[j] - 180) <= TOL.angle)
-            return { ok: true, msg: `${num(vals[i], 1)}° + ${num(vals[j], 1)}° = 180°. Sunt suplementare.` };
+            return { ok: true, msg: `Unghiurile de ${degText(vals[i])} și ${degText(vals[j])} au împreună ${degText(vals[i] + vals[j])}. Sunt suplementare.` };
       const sums = [];
-      for (let i = 0; i < vals.length; i++) for (let j = i + 1; j < vals.length; j++) sums.push(num(vals[i] + vals[j], 1));
-      return { ok: false, msg: `Niciuna dintre perechi nu dă 180° (sume: ${sums.slice(0, 4).join('°, ')}°). La trapez, caută unghiurile de la capetele unei laturi neparalele.` };
+      for (let i = 0; i < vals.length; i++) for (let j = i + 1; j < vals.length; j++) sums.push(degText(vals[i] + vals[j]));
+      return { ok: false, msg: `Niciuna dintre perechi nu dă 180° (sume: ${sums.slice(0, 4).join(', ')}). La trapez, caută unghiurile de la capetele unei laturi neparalele.` };
     },
   },
 ];

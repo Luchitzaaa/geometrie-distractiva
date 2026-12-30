@@ -1412,8 +1412,8 @@ body:has(#app > .atelier) .footer {
   border: 1.5px solid var(--ink);
   background: var(--paper);
   font-family: var(--hand);
-  font-size: 1.3rem;
-  line-height: 1.25;
+  font-size: 1.15rem;
+  line-height: 1.2;
   color: var(--ink-2);
 }
 .at-guide b {
