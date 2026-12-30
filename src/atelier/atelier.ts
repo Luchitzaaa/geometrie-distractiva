@@ -12,7 +12,7 @@ import {
 } from './model';
 import { placeSpot, isExisting, isTouch } from './gesture';
 import { type Caught, type AnglePick, catchSpot, radiusFor, eraserHits, pickAngle, HALF_CM } from './snap';
-import { labelLayout, isRightAngle, cmText, degText } from './layout';
+import { labelLayout, isRightAngle, cmText, degText, radiusText } from './layout';
 import { ICONS, BUILD_ICONS } from './icons';
 import { exportPng } from './export';
 import { findQuads } from './detect';
@@ -266,8 +266,12 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
     const k = view.k * LENS.zoom;
     const inner = s('g', { 'clip-path': `url(#${clipId})` }, s('circle', { cx, cy, r: LENS.r, class: 'at-lens-bg' }), s('use', { href: `#${worldId}`, transform: `translate(${cx} ${cy}) scale(${k}) translate(${-focus.x} ${-focus.y})` }));
     lensG.append(inner, s('circle', { cx, cy, r: LENS.r, class: 'at-lens-rim' }), line(pt(cx - 8, cy), pt(cx + 8, cy), 'at-cross'), line(pt(cx, cy - 8), pt(cx, cy + 8), 'at-cross'));
-    const value = g.kind === 'circle' && g.moved ? `r = ${cmText(g.radius)}` : g.kind === 'line' && (g.moved || g.second) ? cmText(dist(g.start.pos, g.end.pos)) : '';
-    if (value) lensG.appendChild(text(pt(cx, cy + LENS.r - 12), value, 'at-lbl at-len at-bubble'));
+    const value = g.kind === 'circle' && g.moved ? radiusText(g.radius) : g.kind === 'line' && (g.moved || g.second) ? cmText(dist(g.start.pos, g.end.pos)) : '';
+    if (!value) return;
+    // plăcuța cu valoarea stă pe marginea de sus a lupei, ca să nu acopere linia din mijloc
+    const top = cy - LENS.r >= 16 ? cy - LENS.r : cy + LENS.r;
+    const w = value.length * 8.4 + 14;
+    lensG.append(s('rect', { x: cx - w / 2, y: top - 12, width: w, height: 24, rx: 4, class: 'at-plate' }), text(pt(cx, top), value, 'at-lbl at-bubble'));
   }
 
   function renderDetect(dr: Drawing): void {

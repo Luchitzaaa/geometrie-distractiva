@@ -191,7 +191,10 @@ onRoute(async (r) => {
   await app.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 90, easing: 'ease-in' }).finished.catch(() => undefined);
   if (my !== routeToken) return;
   swap();
-  app.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out' });
+  // atelierul e fixed pe tot ecranul: un transform pe #app l-ar muta din loc cât ține animația
+  // (ajunge să fie pomenit în animație, chiar și cu „none”)
+  const fixed = p.el.classList.contains('atelier');
+  app.animate([{ opacity: 0, ...(fixed ? {} : { transform: 'translateY(6px)' }) }, { opacity: 1, ...(fixed ? {} : { transform: 'none' }) }], { duration: 150, easing: 'ease-out' });
 });
 
 // Aplicație instalabilă, care merge și offline (doar în build-ul publicat, nu în dezvoltare

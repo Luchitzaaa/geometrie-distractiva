@@ -14,15 +14,19 @@ export interface Label {
   of: Id;
 }
 
-export const isRightAngle = (deg: number): boolean => Math.abs(deg - 90) < 0.6;
+/** Pătrățelul de unghi drept apare doar unde și numărul ar fi exact 90°. */
+export const isRightAngle = (deg: number): boolean => Math.abs(deg - 90) <= DEG_EXACT;
+// coordonatele au trei zecimale: abaterile mai mici de atât vin din socoteli, nu din desen
+const CM_EXACT = 0.00005;
+const DEG_EXACT = 0.01;
 /** Scrie valoarea cu `decimals` zecimale; dacă prin asta s-a rotunjit, pune ≈ în față. */
-export function approx(v: number, decimals: number): string {
+export function approx(v: number, decimals: number, exact: number): string {
   const f = 10 ** decimals;
-  // coordonatele au trei zecimale: abaterile sub 0,00005 cm sunt din socoteli, nu din desen
-  return `${Math.abs(v - Math.round(v * f) / f) > 0.00005 ? '≈ ' : ''}${num(v, decimals)}`;
+  return `${Math.abs(v - Math.round(v * f) / f) > exact ? '≈ ' : ''}${num(v, decimals)}`;
 }
-export const cmText = (units: number): string => `${approx(units / UNIT_PER_CM, 2)} cm`;
-export const degText = (deg: number): string => `${approx(deg, 1)}°`;
+export const cmText = (units: number): string => `${approx(units / UNIT_PER_CM, 2, CM_EXACT)} cm`;
+export const radiusText = (units: number): string => `r ${cmText(units).startsWith('≈') ? '' : '= '}${cmText(units)}`;
+export const degText = (deg: number): string => `${approx(deg, 1, DEG_EXACT)}°`;
 
 /** `u` = câte unități de desen are un pixel de ecran. */
 export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
@@ -75,7 +79,7 @@ export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
     } else if (o.kind === 'circle') {
       const c = r.points.get(o.c);
       if (!c) continue;
-      const t = `r ${cmText(o.r).startsWith('≈') ? '' : '= '}${cmText(o.r)}`;
+      const t = radiusText(o.r);
       put(o.id, 'at-len', t, 14, [-45, -135, 45, 135, -90, 90, 0, 180].map((d) => pt(c.x + (o.r + 14 * u) * Math.cos((d * Math.PI) / 180), c.y + (o.r + 14 * u) * Math.sin((d * Math.PI) / 180))));
     }
   }

@@ -80,6 +80,12 @@ export function crossings(dr: Drawing, r: Resolved): Pt[] {
   return out;
 }
 
+const nearStraight = (from: Pt, to: Pt): boolean => {
+  const a = Math.atan2(to.y - from.y, to.x - from.x);
+  const off = Math.abs(a - Math.round(a / (Math.PI / 2)) * (Math.PI / 2));
+  return dist(from, to) >= HALF_CM && off < (STRAIGHT_DEG * Math.PI) / 180;
+};
+
 /** Capătul unei linii care pornește din `from`: orizontal sau vertical aproape drept, lungime din 0,5 în 0,5 cm. */
 export function polar(from: Pt, to: Pt): Pt {
   const len = Math.max(HALF_CM, snap(dist(from, to), HALF_CM));
@@ -104,6 +110,8 @@ export function catchSpot(dr: Drawing, r: Resolved, p: Pt, rad: SnapRadii, grid:
   for (const q of crossings(others, r)) if (dist(p, q) <= rad.cross && (!best || dist(p, q) < dist(p, best))) best = q;
   if (best) return free(best, 'cross');
   if (!grid) return free(p, 'none');
+  // aproape orizontal sau vertical: linia se îndreaptă, chiar dacă un colț de pătrățel e mai aproape
+  if (from && nearStraight(from, p)) return free(polar(from, p), 'grid');
   const node = pt(snap(p.x, HALF_CM), snap(p.y, HALF_CM));
   if (!from || dist(p, node) <= rad.node) {
     // lângă un colț de pătrățel, dar aproape drept față de celălalt capăt: rămâne drept

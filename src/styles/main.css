@@ -1252,7 +1252,7 @@ body:has(#app > .atelier) .footer {
 }
 .at-bubble {
   font-size: 14px;
-  stroke-width: 4px;
+  stroke: none;
 }
 .at-name {
   font-family: var(--serif);
@@ -1270,6 +1270,11 @@ body:has(#app > .atelier) .footer {
   fill: none;
   stroke: var(--ink);
   stroke-width: 2px;
+}
+.at-plate {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 1.5px;
 }
 .at-cross {
   stroke: var(--red);
