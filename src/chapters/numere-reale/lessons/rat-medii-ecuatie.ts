@@ -266,7 +266,7 @@ export const mediiLesson: LessonDef = {
   quiz: [
     { id: 'med-q-geom', make: (rng) => { const k = rng.int(2, 6); const a = rng.int(1, 4); return number(`<p>Media geometrică a numerelor ${a} și ${a * k * k} este:</p>`, a * k, `<p>√(${a} · ${a * k * k}) = ${a * k}.</p>`, [[(a + a * k * k) / 2, 'Aceasta este media aritmetică.']]); } },
     { id: 'med-q-pond', make: (rng) => { const a = rng.int(5, 9); const b = a + 1; return number(`<p>Media ponderată a numerelor ${a} (pondere 1) și ${b} (pondere 3) este:</p>`, weightedMean([a, b], [1, 3]), `<p>(${a} + ${b} · 3) : 4 = ${a + 3 * b} : 4 = ${num(weightedMean([a, b], [1, 3]))}.</p>`, [[(a + b) / 2, 'Ai ignorat ponderile.']]); } },
-    { id: 'med-q-ordine', make: () => choice('<p>Pentru două numere pozitive diferite, care medie este mai mare?</p>', 'media aritmetică', [['media geometrică', 'Pe semicerc: înălțimea h nu depășește raza.'], ['sunt egale', 'Sunt egale doar când numerele sunt egale.']], 'Media geometrică ≤ media aritmetică, iar egalitatea are loc doar când numerele sunt egale.') },
+    { id: 'med-q-ordine', make: () => choice('<p>Pentru două numere pozitive diferite, care medie este mai mare?</p>', 'media aritmetică', [['media geometrică', 'Media geometrică nu depășește media aritmetică: pentru 2 și 8, prima e 4, iar a doua e 5.'], ['sunt egale', 'Sunt egale doar când numerele sunt egale.']], 'Media geometrică ≤ media aritmetică, iar egalitatea are loc doar când numerele sunt egale.') },
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'scoaterea-factorilor', why: ': radicalul produsului.' }, { chapter: 'cerc', lesson: 'unghiul-inscris', why: ': unghiul înscris în semicerc este drept.' }],
