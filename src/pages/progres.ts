@@ -127,6 +127,6 @@ export function progresPage(): HTMLElement {
     { class: 'progres' },
     h('header', { class: 'chapter-head' }, h('h1', {}, 'Progresul, ca fișier'), h('p', {}, 'Fără cont: progresul stă pe telefon. Dacă vrei să i-l arăți profesorului sau să-l muți pe alt telefon, salvează-l ca fișier.')),
     h('section', { class: 'sec' }, h('h2', {}, 'Pentru elev'), h('label', { class: 'field' }, 'Numele tău (opțional, apare doar în fișier)', name), save),
-    h('section', { class: 'sec' }, h('h2', {}, 'Pentru profesor'), h('p', {}, 'Deschide fișierul primit de la elev. Vezi lecțiile terminate, quiz-urile și greșelile lui, fără să-ți schimbi datele.'), h('p', {}, 'Pentru mai mulți elevi odată, folosește ', h('a', { href: '#/profesor' }, 'tabloul grupei'), '.'), file, out),
+    h('section', { class: 'sec' }, h('h2', {}, 'Pentru profesor'), h('p', {}, 'Deschide fișierul primit de la elev. Vezi lecțiile terminate, quiz-urile și greșelile lui, fără să-ți schimbi datele.'), h('p', {}, 'Muți progresul pe alt telefon? Deschide aici fișierul, apoi apasă butonul de sub raport.'), h('p', {}, 'Pentru mai mulți elevi odată, folosește ', h('a', { href: '#/profesor' }, 'tabloul grupei'), '.'), file, out),
   );
 }

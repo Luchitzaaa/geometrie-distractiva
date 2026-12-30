@@ -48,3 +48,12 @@ test('o greșeală intră în caiet și urcă o cutie după repetare', async ({ 
   await expect(page.locator('.toc li.redo')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test('progresul salvat ca fișier se pune la loc pe alt dispozitiv', async ({ page }) => {
+  const file = { app: 'caiet-geometrie', v: 1, exported: '2026-12-30T10:00:00.000Z', progress: { v: 1, lessons: { 'romb/diagonalele': { seen: true, quiz: 1 } }, tests: {} }, mistakes: { v: 1, items: {}, learned: 2 } };
+  await page.goto('/#/progres');
+  await page.locator('input[type=file]').setInputFiles({ name: 'progres.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(file)) });
+  page.once('dialog', (d) => d.accept());
+  await page.getByRole('button', { name: 'Folosește acest progres pe acest dispozitiv' }).click();
+  await expect.poll(() => page.evaluate(() => Object.values(localStorage).join(''))).toContain('"learned":2');
+});
