@@ -41,38 +41,13 @@ test('(d) se desenează un segment cu degetul și apare lungimea lui', async ({ 
   await expect(page.locator('.at-status')).toContainText('2 puncte, 1 segment');
 });
 
-test('Unghi: segmentul se alege și când degetul nimerește pe lângă el, până la 40 px', async ({ page }) => {
-  await open(page);
-  await touchSegment(page, [2 * SQ, 14 * SQ], [10 * SQ, 14 * SQ]); // AB, orizontal la y = 280
-  await page.getByRole('button', { name: 'Unghi', exact: true }).click();
-  const box = (await page.locator('.atelier-board').boundingBox())!;
-  const touchTap = (x: number, y: number) =>
-    page.evaluate(
-      ({ bx, by, x, y }) => {
-        const svg = document.querySelector('.atelier-board')!;
-        const fire = (type: string) => svg.dispatchEvent(new PointerEvent(type, { pointerId: 11, pointerType: 'touch', isPrimary: true, clientX: bx + x, clientY: by + y, bubbles: true, cancelable: true, button: 0 }));
-        fire('pointerdown');
-        fire('pointerup');
-      },
-      { bx: box.x, by: box.y, x, y },
-    );
-  // 38 px deasupra segmentului: cu degetul se alege
-  await touchTap(6 * SQ, 14 * SQ - 38);
-  await expect(page.locator('.at-hint')).toContainText('al doilea segment');
-  await expect(page.locator('.atelier-board .at-seg.sel')).toHaveCount(1);
-  // 60 px: prea departe, nu se alege nimic
-  await touchTap(6 * SQ, 14 * SQ - 60);
-  await expect(page.locator('.atelier-board .at-seg.sel')).toHaveCount(0);
-});
-
 test('(a) scrisul de pe foaie se vede de cel puțin 12 px, și după ce figura e mare', async ({ page }) => {
   await open(page);
   await touchSegment(page, [2 * SQ, 14 * SQ], [10 * SQ, 14 * SQ]);
   await touchSegment(page, [10 * SQ, 14 * SQ], [8 * SQ, 7 * SQ]);
   await page.getByRole('button', { name: 'Unghi', exact: true }).click();
   const box = (await page.locator('.atelier-board').boundingBox())!;
-  await page.mouse.click(box.x + 6 * SQ, box.y + 14 * SQ);
-  await page.mouse.click(box.x + 9 * SQ + 2, box.y + 10.5 * SQ);
+  await page.mouse.click(box.x + 8.5 * SQ, box.y + 13 * SQ); // în colțul B
   const sizes = await page.locator('.atelier-board text').evaluateAll((list) =>
     list.map((el) => ({ t: el.textContent, h: el.getBoundingClientRect().height, font: parseFloat(getComputedStyle(el).fontSize) * (el.getBoundingClientRect().width / ((el as SVGTextElement).getComputedTextLength() || 1)) })),
   );
@@ -103,6 +78,7 @@ test('(a) un desen mai mare decât ecranul se micșorează, dar scrisul rămâne
 test('(b) toate elementele interactive au cel puțin 44 × 44 px', async ({ page }) => {
   await open(page);
   await touchSegment(page, [2 * SQ, 14 * SQ], [10 * SQ, 14 * SQ]);
+  await page.getByRole('button', { name: 'Meniu' }).click();
   await page.getByRole('button', { name: 'Provocări' }).click();
   await page.getByRole('button', { name: 'Verifică desenul' }).click();
   const small = await page.evaluate(() => {
@@ -123,46 +99,37 @@ test('(b) toate elementele interactive au cel puțin 44 × 44 px', async ({ page
   expect(small, `ținte tactile prea mici: ${small.join(', ')}`).toEqual([]);
 });
 
-test('(c) bara de unelte e pe ecran, lipită de foaie, cât timp foaia se vede', async ({ page }) => {
-  await open(page);
-  const rect = async (sel: string) => (await page.locator(sel).boundingBox())!;
-  const vh = 812;
-  let sheet = await rect('.atelier-board');
-  let bar = await rect('.at-bar');
-  // fără nicio derulare: foaia și bara încap amândouă pe ecran, una sub alta
-  expect(sheet.y).toBeGreaterThanOrEqual(0);
-  expect(sheet.y + sheet.height).toBeLessThanOrEqual(bar.y + 1);
-  expect(bar.y - (sheet.y + sheet.height), 'bara stă chiar sub foaie').toBeLessThanOrEqual(6);
-  expect(bar.y + bar.height).toBeLessThanOrEqual(vh);
-  // toate cele patru unelte și cele două săgeți sunt în bară, pe ecran
-  const buttons = page.locator('.at-bar .tool');
-  await expect(buttons).toHaveCount(6);
-  for (const b of await buttons.all()) {
-    const r = (await b.boundingBox())!;
-    expect(r.x).toBeGreaterThanOrEqual(0);
-    expect(r.x + r.width).toBeLessThanOrEqual(375);
-    expect(r.y + r.height).toBeLessThanOrEqual(vh);
+test('(c) atelierul ocupă tot ecranul: fără antet, foaie mare, unelte jos, fără derulare', async ({ page }) => {
+  for (const height of [812, 740, 600]) {
+    await page.setViewportSize({ width: 375, height });
+    await open(page);
+    const rect = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    await expect(page.locator('.page > .top')).toBeHidden();
+    await expect(page.locator('.footer')).toBeHidden();
+    const sheet = await rect('.atelier-board');
+    const bar = await rect('.at-bar');
+    expect(sheet.y, 'foaia începe sub bara subțire').toBeLessThanOrEqual(56);
+    expect(sheet.height / height, 'foaia ia cea mai mare parte din ecran').toBeGreaterThan(0.78);
+    expect(Math.abs(bar.y - (sheet.y + sheet.height))).toBeLessThanOrEqual(1);
+    expect(Math.abs(bar.y + bar.height - height)).toBeLessThanOrEqual(1);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeLessThanOrEqual(0);
+    for (const b of await page.locator('.at-bar .tool').all()) {
+      const r = (await b.boundingBox())!;
+      expect(r.width).toBeGreaterThanOrEqual(48);
+      expect(r.height).toBeGreaterThanOrEqual(48);
+      expect(r.x + r.width).toBeLessThanOrEqual(375.5);
+      const fit = await b.locator('span').evaluate((el) => ({ size: parseFloat(getComputedStyle(el).fontSize), cut: el.scrollWidth > el.parentElement!.clientWidth }));
+      expect(fit.size).toBeGreaterThanOrEqual(12);
+      expect(fit.cut, 'textul încape în buton').toBe(false);
+    }
   }
-  // derulat puțin, foaia încă se vede, iar bara a rămas lipită de ea, tot pe ecran
-  await page.evaluate(() => window.scrollBy(0, 160));
-  await page.waitForTimeout(150);
-  sheet = await rect('.atelier-board');
-  bar = await rect('.at-bar');
-  expect(sheet.y + sheet.height).toBeGreaterThan(100);
-  expect(bar.y).toBeGreaterThanOrEqual(0);
-  expect(bar.y + bar.height).toBeLessThanOrEqual(vh);
-  expect(bar.y - (sheet.y + sheet.height)).toBeLessThanOrEqual(6);
 });
 
-test('(c) pe un ecran scurt, bara rămâne lipită de marginea de jos și foaia se vede în continuare', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 600 });
-  await open(page);
-  const rect = async (sel: string) => (await page.locator(sel).boundingBox())!;
-  const sheet = await rect('.atelier-board');
-  const bar = await rect('.at-bar');
-  expect(sheet.y).toBeLessThan(600);
-  expect(sheet.y + sheet.height).toBeGreaterThan(300);
-  expect(bar.y).toBeGreaterThanOrEqual(0);
-  expect(bar.y + bar.height, 'bara trebuie să stea în ecran').toBeLessThanOrEqual(600);
-  expect(bar.y + bar.height).toBeGreaterThan(600 - 8);
+test('antetul site-ului revine când pleci din atelier', async ({ page }) => {
+  await page.goto('/#/');
+  await page.goto('/#/atelier');
+  await page.locator('.atelier-board').waitFor();
+  await page.getByRole('button', { name: 'Înapoi' }).click();
+  await expect(page.locator('.page > .top')).toBeVisible();
+  await expect(page.locator('.atelier')).toHaveCount(0);
 });

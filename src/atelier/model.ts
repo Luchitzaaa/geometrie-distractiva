@@ -36,7 +36,15 @@ export interface AngleObj {
   v: Id;
   b: Id;
 }
-export type Obj = PointObj | SegmentObj | LineObj | AngleObj;
+export interface CircleObj {
+  id: Id;
+  kind: 'circle';
+  /** Centrul. */
+  c: Id;
+  /** Raza, în unități de desen. */
+  r: number;
+}
+export type Obj = PointObj | SegmentObj | LineObj | AngleObj | CircleObj;
 
 export interface Drawing {
   objs: Obj[];
@@ -154,12 +162,21 @@ function directDeps(o: Obj, id: Id): boolean {
       return o.ref === id || o.through === id;
     case 'angle':
       return o.a === id || o.v === id || o.b === id;
+    case 'circle':
+      return o.c === id;
   }
 }
 
-/** Șterge un obiect și tot ce depinde de el. */
-export function remove(dr0: Drawing, id: Id): Drawing {
-  const gone = new Set<Id>([id]);
+export function addCircle(dr0: Drawing, c: Id, r: number): Drawing {
+  if (!(r > 0) || dr0.objs.some((o) => o.kind === 'circle' && o.c === c && Math.abs(o.r - r) < 0.5)) return dr0;
+  const dr = clone(dr0);
+  dr.objs.push({ id: newId(dr, 'c'), kind: 'circle', c, r });
+  return dr;
+}
+
+/** Tot ce dispare odată cu obiectele date: ele și ce depinde de ele. */
+function cascade(dr0: Drawing, ids: Iterable<Id>): Set<Id> {
+  const gone = new Set<Id>(ids);
   let changed = true;
   while (changed) {
     changed = false;
@@ -174,9 +191,48 @@ export function remove(dr0: Drawing, id: Id): Drawing {
       }
     }
   }
+  // unghiul ține de cele două laturi ale lui: dacă dispare una, dispare și el
+  const cut = dr0.objs.filter((o): o is SegmentObj => o.kind === 'segment' && gone.has(o.id));
+  for (const o of dr0.objs) {
+    if (o.kind !== 'angle') continue;
+    if (cut.some((s) => [o.a, o.b].some((end) => (s.a === o.v && s.b === end) || (s.b === o.v && s.a === end)))) gone.add(o.id);
+  }
+  return gone;
+}
+
+const without = (dr0: Drawing, gone: Set<Id>): Drawing => {
   const dr = clone(dr0);
   dr.objs = dr.objs.filter((o) => !gone.has(o.id));
   return dr;
+};
+
+/** Șterge un obiect și tot ce depinde de el. */
+export function remove(dr0: Drawing, id: Id): Drawing {
+  return without(dr0, cascade(dr0, [id]));
+}
+
+/**
+ * Ce ia Radiera când atinge obiectele date: ele, ce depinde de ele și punctele care rămân singure.
+ * Un punct pus singur dinainte rămâne, dacă nu e atins.
+ */
+export function eraseSet(dr: Drawing, ids: Iterable<Id>): Set<Id> {
+  const gone = cascade(dr, ids);
+  for (;;) {
+    const before = gone.size;
+    for (const p of dr.objs) {
+      if (p.kind !== 'point' || gone.has(p.id)) continue;
+      const users = dr.objs.filter((o) => directDeps(o, p.id));
+      // unghiul nu ține un punct în viață: fără laturi, n-are ce să măsoare
+      if (users.length && users.every((o) => gone.has(o.id))) gone.add(p.id);
+    }
+    for (const id of cascade(dr, gone)) gone.add(id);
+    if (gone.size === before) return gone;
+  }
+}
+
+export function erase(dr: Drawing, ids: Iterable<Id>): Drawing {
+  const gone = eraseSet(dr, ids);
+  return gone.size ? without(dr, gone) : dr;
 }
 
 /** Mută un punct. Punctele libere merg oriunde, cele lipite de o dreaptă alunecă pe ea, mijloacele nu se mută. */

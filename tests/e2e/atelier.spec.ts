@@ -30,7 +30,7 @@ async function drag(page: Page, box: Box, from: [number, number], to: [number, n
 const tap = (page: Page, box: Box, at: [number, number]) => page.mouse.click(box.x + sq(at[0]), box.y + sq(at[1]));
 const tool = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
 const texts = (page: Page) => page.locator('.atelier-board text').allTextContents();
-const angles = async (page: Page) => (await texts(page)).filter((t) => t.endsWith('°')).map((t) => Number(t.replace('°', '').replace(',', '.')));
+const angles = async (page: Page) => (await texts(page)).filter((t) => t.endsWith('°')).map((t) => Number(t.replace('≈ ', '').replace('°', '').replace(',', '.')));
 
 /** AB jos, DC sus, pe același rând de pătrățele: trapez isoscel. `low` îl desenează mai jos, pentru foi scurte. */
 async function trapez(page: Page, box: Box, low = false) {
@@ -51,22 +51,18 @@ test('trapez desenat prin tragere: unghiuri, mută, anulează, șterge, export, 
   await expect(page.locator('.atelier-board .at-seg')).toHaveCount(4);
   await expect(page.locator('.at-detect')).toContainText('trapez isoscel');
 
-  // unghiurile A și D: se aleg două segmente care se întâlnesc într-un punct
+  // unghiurile A și D: o atingere între cele două laturi ale fiecăruia
   await tool(page, 'Unghi');
-  await tap(page, box, [6, 14]); // AB
-  await expect(page.locator('.at-hint')).toContainText('al doilea segment');
-  await tap(page, box, [3, 10.5]); // AD
-  await tap(page, box, [3, 10.5]); // AD
-  await tap(page, box, [6, 7]); // DC
+  await tap(page, box, [3.5, 13]); // în colțul A
+  await tap(page, box, [4.5, 8]); // în colțul D
   const before = await angles(page);
   expect(before).toHaveLength(2);
   expect(before[0] + before[1]).toBeCloseTo(180, 0);
   await page.screenshot({ path: 'tests/e2e/shots/atelier-trapez.png' });
 
-  // două segmente fără capăt comun nu fac unghi
-  await tap(page, box, [6, 14]); // AB
-  await tap(page, box, [6, 7]); // DC
-  await expect(page.locator('.at-hint')).toContainText('capăt comun');
+  // același unghi nu se pune de două ori
+  await tap(page, box, [3.5, 13]);
+  await expect(page.locator('.at-hint')).toContainText('deja măsurat');
   expect(await angles(page)).toHaveLength(2);
 
   // mută D pe același rând: unghiurile se schimbă, suma rămâne 180°
@@ -85,13 +81,14 @@ test('trapez desenat prin tragere: unghiuri, mută, anulează, șterge, export, 
   expect(await angles(page)).toEqual(after);
   await page.getByRole('button', { name: 'Anulează' }).click();
 
-  // șterge: ce atingi dispare, cu tot ce depinde de el
-  await tool(page, 'Șterge');
+  // radiera: ce atingi dispare, cu tot ce depinde de el
+  await tool(page, 'Radieră');
   await tap(page, box, [8, 7]); // punctul C
   await expect(page.locator('.atelier-board .at-seg')).toHaveCount(2);
   await page.getByRole('button', { name: 'Anulează' }).click();
   await expect(page.locator('.atelier-board .at-seg')).toHaveCount(4);
 
+  await page.getByRole('button', { name: 'Meniu' }).click();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Salvează ca imagine' }).click()]);
   expect(download.suggestedFilename()).toBe('desen-geometrie.png');
   await download.saveAs('tests/e2e/shots/atelier-export.png');
@@ -105,15 +102,14 @@ test('trapez desenat prin tragere: unghiuri, mută, anulează, șterge, export, 
   expect(errors).toEqual([]);
 });
 
-test('o atingere sau o mișcare foarte scurtă nu desenează nimic', async ({ page }) => {
+test('o atingere sau o mișcare foarte scurtă nu desenează nicio linie', async ({ page }) => {
   const box = await open(page);
-  await page.mouse.click(box.x + sq(5), box.y + sq(8));
   await page.mouse.move(box.x + sq(5), box.y + sq(8));
   await page.mouse.down();
   await page.mouse.move(box.x + sq(5) + 4, box.y + sq(8) + 3, { steps: 3 });
   await page.mouse.up();
-  await expect(page.locator('.atelier-board .at-pt')).toHaveCount(0);
   await expect(page.locator('.atelier-board .at-seg')).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem('caiet-geometrie.atelier.v1'))).toBeNull();
 });
 
 test('capetele se prind de punctele existente, iar Mută nu atinge foaia goală', async ({ page }) => {
@@ -126,7 +122,7 @@ test('capetele se prind de punctele existente, iar Mută nu atinge foaia goală'
   await page.mouse.up();
   await expect(page.locator('.atelier-board .at-pt')).toHaveCount(3);
   await tool(page, 'Mută');
-  await drag(page, box, [15, 3], [15, 6]);
+  await drag(page, box, [15, 3], [15, 6]); // pe foaia goală se mută foaia, nu apare nimic
   await expect(page.locator('.atelier-board .at-pt')).toHaveCount(3);
 });
 
@@ -152,18 +148,16 @@ test('desenele făcute cu versiunea veche se văd în continuare', async ({ page
 });
 
 test('Provocări: verificarea spune ce lipsește și apoi confirmă', async ({ page }) => {
-  const box = await open(page);
+  await open(page);
   await expect(page.getByRole('button', { name: 'Verifică desenul' })).toBeHidden();
-  await expect(page.locator('.at-bar .tool')).toHaveCount(6);
+  await page.getByRole('button', { name: 'Meniu' }).click();
   await page.getByRole('button', { name: 'Provocări' }).click();
   await expect(page.getByRole('combobox', { name: 'alege provocarea' })).toBeVisible();
   await expect(page.locator('.at-task')).toContainText('trapez isoscel');
   await page.getByRole('button', { name: 'Verifică desenul' }).click();
   await expect(page.locator('.at-verdict')).toContainText('Încă nu văd un patrulater');
-  await page.locator('.atelier-board').scrollIntoViewIfNeeded();
-  const b2 = (await page.locator('.atelier-board').boundingBox())!;
-  void box;
-  await trapez(page, b2, true);
+  const box = (await page.locator('.atelier-board').boundingBox())!;
+  await trapez(page, box, true);
   await page.getByRole('button', { name: 'Verifică desenul' }).click();
   await expect(page.locator('.at-verdict.ok')).toContainText('trapez isoscel');
 });

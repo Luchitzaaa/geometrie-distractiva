@@ -1066,40 +1066,68 @@ figcaption {
   }
 }
 
+/* Atelierul: tot ecranul. Sus bara mică, la mijloc foaia, jos uneltele. */
 .atelier {
-  max-width: 52rem;
-}
-.at-head {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.7rem;
-  margin-bottom: 0.4rem;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--paper);
+  color: var(--text);
 }
-.at-head h1 {
-  margin: 0;
-  font-size: 1.8rem;
+/* antetul și subsolul site-ului rămân sub atelier: ascunse, ca să nu le prindă tastatura */
+/* #app rămâne țintă de focus: nu o lăsăm fără înălțime */
+body:has(#app > .atelier) #app {
+  min-height: 48px;
 }
-.at-head p {
-  margin: 0;
-  font-size: 0.95rem;
+body:has(#app > .atelier) .top,
+body:has(#app > .atelier) .footer {
+  display: none;
 }
-.at-hint {
-  min-height: 2.4em;
-  margin: 0.4rem 0 0.35rem;
-  font-size: 1.15rem;
-  line-height: 1.15;
+.at-top {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: calc(49px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 4px 0;
+  border-bottom: 1.5px solid var(--ink);
 }
-/* foaia are mărimea ecranului; împreună cu bara de sub ea încape pe un telefon fără derulare */
+.at-space {
+  flex: 1;
+}
+.at-top-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  min-width: 48px;
+  height: 47px;
+  padding: 0 0.3rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.at-top-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 .at-stage {
   position: relative;
-  height: clamp(280px, calc(100dvh - 400px), 620px); /* până pornește scriptul, care măsoară exact */
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
   background: var(--paper-sheet);
-  border: 1px solid rgba(28, 61, 140, 0.35);
 }
 .atelier-board {
   --u: 1;
   display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   touch-action: none;
@@ -1109,62 +1137,95 @@ figcaption {
 }
 .atelier-board:focus-visible {
   outline: 2.5px solid var(--red);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
-/* --u = unități de desen pe un pixel de ecran: liniile și scrisul au aceeași grosime pe orice foaie */
+.at-hint {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  right: 8px;
+  margin: 0;
+  padding: 2px 8px 4px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--red);
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  font-size: 1.25rem;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+/* --u = unități de desen pe un pixel de ecran: liniile au aceeași grosime la orice mărire */
 .at-grid {
   fill: none;
   stroke: rgba(88, 128, 176, 0.3);
-  stroke-width: calc(var(--u) * 1px);
 }
-.at-seg {
+.at-seg,
+.at-circle {
   fill: none;
   stroke: var(--ink);
   stroke-width: calc(var(--u) * 3px);
   stroke-linecap: round;
 }
-.at-seg.sel {
-  stroke: var(--red);
-  stroke-width: calc(var(--u) * 3.5px);
-}
 .at-line {
   stroke: var(--pencil);
-  stroke-width: calc(var(--u) * 1.4px);
+  stroke-width: calc(var(--u) * 1.6px);
   stroke-dasharray: calc(var(--u) * 6px) calc(var(--u) * 4px);
+}
+.at-radius {
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 1.8px);
+  stroke-dasharray: calc(var(--u) * 5px) calc(var(--u) * 4px);
 }
 .at-pt {
   fill: var(--paper-sheet);
   stroke: var(--ink);
   stroke-width: calc(var(--u) * 2.4px);
 }
-/* cursorul de desen: roșu, cu contur negru, ca să se vadă pe pătrățele și pe segmente */
+.at-seg.sel,
+.at-circle.sel,
+.at-line.sel {
+  stroke: var(--red);
+}
 .at-pt.sel {
-  fill: var(--red);
-  stroke: #000;
-  stroke-width: calc(var(--u) * 2px);
+  stroke: var(--red);
 }
 .at-pt.kb {
   stroke: var(--red);
-  stroke-width: calc(var(--u) * 3.4px);
+  stroke-width: calc(var(--u) * 3.6px);
+}
+/* ce ia radiera */
+.at-seg.gone,
+.at-circle.gone,
+.at-line.gone,
+.at-arc.gone {
+  stroke: var(--red);
+  stroke-width: calc(var(--u) * 6px);
+  opacity: 0.6;
+}
+.at-pt.gone {
+  stroke: var(--red);
+  fill: var(--red-wash);
+}
+.at-lbl.gone {
+  fill: var(--red);
 }
 .at-ring {
-  fill: rgba(194, 58, 43, 0.12);
+  fill: var(--red-wash);
   stroke: var(--red);
   stroke-width: calc(var(--u) * 1.5px);
   stroke-dasharray: calc(var(--u) * 4px) calc(var(--u) * 3px);
   pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: at-ring 0.18s ease-out;
 }
-.at-cross {
-  stroke: var(--red);
-  stroke-width: calc(var(--u) * 1.6px);
-  stroke-linecap: round;
-  pointer-events: none;
-}
-.at-cross-outline {
-  stroke: #000;
-  stroke-width: calc(var(--u) * 4.4px);
-  stroke-linecap: round;
-  pointer-events: none;
+@keyframes at-ring {
+  from {
+    transform: scale(1.8);
+    opacity: 0;
+  }
 }
 .at-arc {
   fill: none;
@@ -1189,122 +1250,158 @@ figcaption {
   fill: var(--red);
   font-weight: 700;
 }
+.at-bubble {
+  font-size: 14px;
+  stroke-width: 4px;
+}
 .at-name {
   font-family: var(--serif);
   font-style: italic;
   font-weight: 600;
   fill: var(--text);
 }
-/* bara de unelte stă lipită sub foaie și rămâne pe ecran cât timp foaia se vede */
-.at-bar {
-  position: sticky;
-  bottom: 0;
-  z-index: 4;
-  display: grid;
-  gap: 0.35rem;
-  margin-inline: calc(var(--gutter) * -1);
-  padding: 0.4rem var(--gutter) calc(0.45rem + env(safe-area-inset-bottom, 0px));
-  background-color: var(--paper);
-  border-top: 2px solid var(--ink);
-}
-.at-bar-row {
-  display: flex;
-  gap: 0.2rem;
-}
-.at-verdict[hidden] {
-  display: none;
-}
-.at-bar .tool {
-  flex: 1 1 0;
-  min-width: 44px;
-  padding: 0 0.15rem;
-}
-.at-bar .tool.icon {
-  flex: 0 0 44px;
-  min-width: 44px;
-  padding: 0;
-}
-.at-verdict {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  margin: 0;
-  padding: 0.5rem 0.7rem;
-  background: var(--paper-sheet);
-  border-bottom: 1.5px solid rgba(28, 61, 140, 0.35);
+.at-lens {
   pointer-events: none;
 }
-.at-challenge-row {
+.at-lens-bg {
+  fill: var(--paper-sheet);
+}
+.at-lens-rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+.at-cross {
+  stroke: var(--red);
+  stroke-width: 1.5px;
+}
+.at-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-.at-pick {
-  flex: 1 1 100%;
-  min-width: 0;
-  min-height: 44px;
-  padding: 0 0.4rem;
-  border: 1.5px solid rgba(28, 61, 140, 0.4);
-  border-radius: 2px;
-  background: var(--paper-sheet);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.95rem;
-}
-.at-check {
-  flex: 1 1 100%;
+  flex: 0 0 auto;
+  border-top: 2px solid var(--ink);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--paper);
 }
 .tool {
-  display: inline-flex;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  min-width: 44px;
-  border: 1.5px solid rgba(28, 61, 140, 0.4);
-  border-radius: 2px;
-  background: var(--paper-sheet);
+  gap: 3px;
+  min-width: 48px;
+  height: 64px;
+  padding: 0 1px;
+  border: 0;
+  border-top: 4px solid transparent;
+  background: none;
   color: var(--ink);
   font: inherit;
-  font-size: clamp(0.68rem, 3.1vw, 0.82rem);
-  cursor: pointer;
+  font-size: 12px;
   white-space: nowrap;
+  cursor: pointer;
 }
 .tool[aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper-sheet);
+  border-top-color: var(--red);
+  background: var(--red-wash);
+  color: var(--red);
 }
-.tool:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.at-ico {
-  display: block;
-}
-.at-ico .ico {
+.at-ico,
+.at-mini {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.at-status {
-  margin: 0.3rem 0 0.6rem;
-  font-size: 0.85rem;
+.at-ico {
+  width: 24px;
+  height: 24px;
 }
-.at-actions {
-  margin: 0.3rem 0 0.6rem;
+.at-ico .ico-dot,
+.at-mini .ico-dot {
+  fill: currentColor;
 }
-.at-row {
+.at-mini {
+  width: 56px;
+  height: 40px;
+}
+/* panourile de peste foaie: meniul, cartonașele „Construiește”, ghidul */
+.at-panel {
+  position: absolute;
+  z-index: 5;
+  animation: at-in 0.15s ease-out;
+}
+.at-panel[hidden] {
+  display: none;
+}
+@keyframes at-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.at-menu {
+  top: 0;
+  right: 4px;
+  display: grid;
+  min-width: 15rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 rgba(28, 61, 140, 0.18);
+}
+.at-item {
+  min-height: 48px;
+  padding: 0 1rem;
+  border: 0;
+  border-bottom: 1px solid rgba(28, 61, 140, 0.2);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.at-item[aria-pressed]::before {
+  content: '☐  ';
+}
+.at-item[aria-pressed='true']::before {
+  content: '☑  ';
+}
+.at-builds {
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.at-build {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 104px;
+  padding: 8px 3px;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 3px 3px 0 rgba(28, 61, 140, 0.15);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.at-build small {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
 }
 .at-guide {
-  margin-top: 2rem;
-  max-width: 30rem;
+  inset: 52px 8px auto;
+  max-height: calc(100% - 60px);
+  overflow: auto;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
   font-family: var(--hand);
   font-size: 1.3rem;
   line-height: 1.25;
@@ -1314,7 +1411,7 @@ figcaption {
   font-weight: 700;
 }
 .at-guide ol {
-  margin: 0;
+  margin: 0 0 0.6rem;
   padding-left: 1.4rem;
 }
 .hand-title {
@@ -1410,26 +1507,86 @@ figcaption {
 }
 /* Atelier: provocări și detectorul de patrulatere */
 .at-challenge {
-  margin: 0.4rem 0 0.5rem;
-  padding: 0.3rem 0 0.1rem 0.7rem;
-  border-left: 2px solid var(--red);
+  flex: 0 0 auto;
+  max-height: 34%;
+  overflow: auto;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1.5px solid var(--red);
 }
 .at-challenge[hidden] {
   display: none;
 }
-.at-picks {
+.at-challenge-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.4rem;
+}
+.at-pick {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  border: 1.5px solid rgba(28, 61, 140, 0.4);
+  border-radius: 2px;
+  background: var(--paper-sheet);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+.at-challenge .btn {
+  width: 100%;
+  min-height: 44px;
+}
+.at-quit {
+  flex: 0 0 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 1.6rem;
+  cursor: pointer;
 }
 .at-task {
-  margin: 0.4rem 0;
-  font-size: 0.97rem;
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
   line-height: 1.35;
 }
+.at-verdict {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+.at-verdict[hidden] {
+  display: none;
+}
 .at-detect {
-  margin: 0 0 0.8rem;
-  font-size: 0.95rem;
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  max-width: calc(100% - 16px);
+  max-height: 55%;
+  overflow: auto;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+  font-size: 0.9rem;
+}
+.at-detect[hidden] {
+  display: none;
+}
+.at-detect summary {
+  min-height: 44px;
+  padding: 0 0.8rem;
+  line-height: 44px;
+  cursor: pointer;
+}
+.at-detect > div {
+  padding: 0 0.8rem;
 }
 .at-q-title {
   margin: 0;
@@ -1441,30 +1598,26 @@ figcaption {
 }
 
 .at-dialog {
-  width: min(100vw, 54rem);
+  width: 100vw;
   max-width: 100vw;
   height: 100dvh;
   max-height: 100dvh;
-  margin: 0 auto;
-  padding: 0.6rem var(--gutter) 2rem;
+  margin: 0;
+  padding: 0;
   border: 0;
-  background-color: var(--paper);
-  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: var(--sq) var(--sq);
+  background: var(--paper);
   color: var(--text);
 }
-.at-dialog::backdrop {
-  background: rgba(38, 34, 28, 0.35);
-}
-.at-dialog-bar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 0.4rem;
-}
 .at-task-pin {
-  margin-bottom: 0.6rem;
-  padding: 0.3rem 0 0.3rem 0.8rem;
-  border-left: 2px solid var(--ink);
+  flex: 0 0 auto;
+  max-height: 30%;
+  overflow: auto;
+  padding: 0.35rem 0.8rem;
+  border-bottom: 1.5px solid var(--ink);
+  font-size: 0.95rem;
+}
+.at-task-pin p {
+  margin: 0;
 }
 .draw-first {
   margin: 0.4rem 0 0.8rem;
