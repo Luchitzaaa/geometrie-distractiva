@@ -7,7 +7,7 @@ import { lessonTitle } from '../chapters/catalog';
 import licenses from '../../LICENSES?raw';
 
 export const AUTHOR = 'Luchitzaaa';
-export const UPDATED = '24 decembrie 2026';
+export const UPDATED = '30 decembrie 2026';
 
 const section = (title: string, ...children: (Node | string)[]) => h('section', { class: 'sec' }, h('h2', {}, title), ...children);
 const p = (...children: (Node | string)[]) => h('p', {}, ...children);

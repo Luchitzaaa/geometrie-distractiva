@@ -229,6 +229,11 @@ code {
 .lesson .sec:nth-of-type(n + 3) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;
+  /* content-visibility taie tot ce iese din secțiune, deci și conturul de focus. Lăsăm 8px de jur împrejur,
+     compensați din margine, ca textul să rămână în același loc. */
+  padding: 8px;
+  margin: -8px -8px calc(2.75rem - 8px);
+  max-width: calc(var(--col) + 16px);
 }
 .sec > h2 {
   display: flex;
