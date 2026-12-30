@@ -103,7 +103,7 @@ export const modulLesson: LessonDef = {
         const b = rng.int(5, 20);
         const c = rng.int(1, 9);
         const v = a + b - c;
-        return { ...number(`<p>Calculează ${mm(`|−${a}| + |${b}| − |−${c}|`)}.</p>`, v, `<p>${a} + ${b} − ${c} = ${v}.</p>`, [[-a + b + c, 'Fiecare modul este pozitiv: |−x| = x.'], [a + b + c, 'Ultimul modul se scade.']]), hints: ['Scoate fiecare modul separat.', `|−${a}| = ${a}.`, 'Apoi fă operațiile în ordine.'], help: { words: `Modulul unui număr e distanța lui până la zero. Nu e niciodată negativ.`, life: `Distanțele nu pot fi negative. Le aduni sau le scazi după semnul dintre ele.`, steps: [`|−${a}| = ${a}, |${b}| = ${b}, |−${c}| = ${c}.`, `Expresia devine ${a} + ${b} − ${c}.`, `${a + b} − ${c}.`, `Rezultatul este ${v}.`] } };
+        return { ...number(`<p>Calculează ${mm(`|−${a}| + |${b}| − |−${c}|`)}.</p>`, v, `<p>${a} + ${b} − ${c} = ${v}.</p>`, [[-a + b + c, `Modulul nu e niciodată negativ: |−${a}| = ${a}.`], [a + b + c, 'Ultimul modul se scade.']]), hints: ['Scoate fiecare modul separat.', `|−${a}| = ${a}.`, 'Apoi fă operațiile în ordine.'], help: { words: `Modulul unui număr e distanța lui până la zero. Nu e niciodată negativ.`, life: `Distanțele nu pot fi negative. Le aduni sau le scazi după semnul dintre ele.`, steps: [`|−${a}| = ${a}, |${b}| = ${b}, |−${c}| = ${c}.`, `Expresia devine ${a} + ${b} − ${c}.`, `${a + b} − ${c}.`, `Rezultatul este ${v}.`] } };
       },
     },
   ],
