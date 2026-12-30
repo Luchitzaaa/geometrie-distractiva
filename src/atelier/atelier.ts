@@ -38,7 +38,7 @@ const BUILDS: { id: Build; label: string; first: string; second?: string }[] = [
 
 const STORE = STUDENT_KEYS.drawing;
 /** Uneltele puse deja în bară. */
-const READY: Tool[] = ['line', 'angle', 'move', 'erase'];
+const READY: Tool[] = ['line', 'circle', 'angle', 'move', 'erase'];
 /** Raze în pixeli de ecran. */
 const SNAP = { touch: { point: 22, cross: 18, node: 8 }, mouse: { point: 14, cross: 10, node: 7 } };
 const TAP_PX = 10;
@@ -216,7 +216,7 @@ export function atelierPage(opts: { task?: string; close?: () => void } = {}): H
       if (!p) continue;
       L.pts.appendChild(s('circle', { cx: p.x, cy: p.y, r: (o.def.type === 'mid' ? 4 : 5) * u(), class: cls('at-pt', o.id) }));
     }
-    for (const l of labelLayout(dr, r, u())) {
+    for (const l of labelLayout(dr, r, u(), { x: view.x, y: view.y, w: size.w * u(), h: size.h * u() })) {
       const el = text(l.p, l.text, cls(`at-lbl ${l.cls}`, l.of));
       el.style.fontSize = `${l.size}px`;
       el.style.strokeWidth = `${4 * u()}px`;

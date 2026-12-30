@@ -3,7 +3,7 @@ import { type Pt, pt, dist, distToSegment } from '../core/geometry';
 import { bisectorPoint } from '../core/svg';
 import { num, UNIT_PER_CM } from '../core/format';
 import { type Drawing, type Id, type Resolved, angleValue } from './model';
-import { Placer, around, beside } from './labels';
+import { type Box, Placer, around, beside } from './labels';
 
 export interface Label {
   p: Pt;
@@ -29,8 +29,8 @@ export const radiusText = (units: number): string => `r ${cmText(units).startsWi
 export const degText = (deg: number): string => `${approx(deg, 1, DEG_EXACT)}°`;
 
 /** `u` = câte unități de desen are un pixel de ecran. */
-export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
-  const placer = new Placer();
+export function labelLayout(dr: Drawing, r: Resolved, u: number, view: Box | null = null): Label[] {
+  const placer = new Placer(view);
   const out: Label[] = [];
   const put = (of: Id, cls: Label['cls'], text: string, size: number, candidates: Pt[]) => {
     out.push({ of, cls, text, size: size * u, p: placer.place(candidates, text, size * u) });
@@ -45,6 +45,11 @@ export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
     const a = r.points.get(o.a);
     const b = r.points.get(o.b);
     if (a && b) placer.blockLine(a, b, u);
+  }
+  for (const o of dr.objs) {
+    if (o.kind !== 'circle') continue;
+    const c = r.points.get(o.c);
+    if (c) placer.blockCircle(c, o.r, u);
   }
   // numele punctelor primele: ele trebuie să stea lângă punctul lor
   for (const o of dr.objs) {
@@ -90,7 +95,13 @@ export function labelLayout(dr: Drawing, r: Resolved, u: number): Label[] {
       const c = r.points.get(o.c);
       if (!c) continue;
       const t = radiusText(o.r);
-      put(o.id, 'at-len', t, 14, [-45, -135, 45, 135, -90, 90, 0, 180].map((d) => pt(c.x + (o.r + 14 * u) * Math.cos((d * Math.PI) / 180), c.y + (o.r + 14 * u) * Math.sin((d * Math.PI) / 180))));
+      // în afara cercului, depărtat cu jumătate din cât ocupă scrisul în direcția aceea
+      const around = [-45, -135, 45, 135, -90, 90, 0, 180].map((d) => {
+        const [x, y] = [Math.cos((d * Math.PI) / 180), Math.sin((d * Math.PI) / 180)];
+        const out = o.r + (6 + t.length * 14 * 0.31 * Math.abs(x) + 8 * Math.abs(y)) * u;
+        return pt(c.x + out * x, c.y + out * y);
+      });
+      put(o.id, 'at-len', t, 14, around);
     }
   }
   return out;

@@ -20,6 +20,8 @@ export const overlap = (a: Box, b: Box): number =>
 
 export class Placer {
   private taken: Box[] = [];
+  /** `view`: partea de foaie care se vede. O etichetă nu are ce căuta în afara ei. */
+  constructor(private view: Box | null = null) {}
   /** Ocupă un loc fără etichetă (de exemplu bulina unui punct). */
   block(p: Pt, r: number): void {
     this.taken.push({ x: p.x - r, y: p.y - r, w: 2 * r, h: 2 * r });
@@ -29,13 +31,20 @@ export class Placer {
     const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / (4 * u));
     for (let i = 0; i <= steps; i++) this.block(pt(a.x + ((b.x - a.x) * i) / (steps || 1), a.y + ((b.y - a.y) * i) / (steps || 1)), 1.5 * u);
   }
+  /** Conturul unui cerc: la fel, de ocolit. */
+  blockCircle(c: Pt, r: number, u: number): void {
+    const steps = Math.ceil((2 * Math.PI * r) / (4 * u));
+    for (let i = 0; i < steps; i++) this.block(pt(c.x + r * Math.cos((2 * Math.PI * i) / steps), c.y + r * Math.sin((2 * Math.PI * i) / steps)), 1.5 * u);
+  }
   /** Primul candidat liber; dacă niciunul nu e, cel care calcă cel mai puțin. */
   place(candidates: Pt[], text: string, size: number): Pt {
     let best = candidates[0];
     let cost = Infinity;
     for (const c of candidates) {
       const box = boxFor(c, text, size);
-      const n = this.taken.reduce((sum, t) => sum + overlap(box, t), 0);
+      // ce iese din ecran costă cât o suprapunere
+      const outside = this.view ? box.w * box.h - overlap(box, this.view) : 0;
+      const n = this.taken.reduce((sum, t) => sum + overlap(box, t), outside);
       if (n < cost) {
         best = c;
         cost = n;

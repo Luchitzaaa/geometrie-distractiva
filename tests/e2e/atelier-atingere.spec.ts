@@ -167,3 +167,24 @@ test('unghiul se vede cât ții degetul și se pune abia când îl ridici; merge
   await f.tap([280, 440]); // chiar pe vârful B
   await expect(count(page, '.at-arc:not(.at-preview)')).toHaveCount(2);
 });
+
+test('cerc: atingi centrul, tragi raza, iar lungimea apare cât tragi', async ({ page }) => {
+  const f = await open(page);
+  await tool(page, 'Cerc');
+  await f.touch('touchStart', [180, 320]);
+  await f.touch('touchMove', [242, 322]);
+  await expect(page.locator('.atelier-board text.at-bubble')).toHaveText('r = 1,5 cm');
+  await expect(page.locator('.atelier-board .at-radius')).toHaveCount(1);
+  await f.touch('touchEnd');
+  await expect(count(page, '.at-circle')).toHaveCount(1);
+  expect(await labels(page)).toContain('r = 1,5 cm');
+  // o singură atingere nu face un cerc de rază zero
+  await f.tap([300, 500]);
+  await expect(count(page, '.at-circle')).toHaveCount(1);
+  await tool(page, 'Radieră');
+  await f.drag([180, 370], [180, 390], [180, 400]);
+  await expect(count(page, '.at-circle')).toHaveCount(0);
+  await expect(count(page, '.at-pt'), 'centrul pleacă odată cu cercul').toHaveCount(0);
+  await page.getByRole('button', { name: 'Anulează' }).click();
+  await expect(count(page, '.at-circle')).toHaveCount(1);
+});
