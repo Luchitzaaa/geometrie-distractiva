@@ -55,7 +55,7 @@ const feArie: QuestionGen = {
     return {
       type: 'find-error',
       prompt: `<p>Un disc are diametrul de ${2 * r} cm. Ana îi caută aria.</p>`,
-      figure: () => circFig({ on: { A: 180, B: 0 }, dashed: [['A', 'B']], sides: [{ a: 'A', b: 'B', t: `${2 * r} cm` }] }),
+      figure: () => circFig({ on: { A: 180, B: 0 }, dashed: [['A', 'B']], sides: [{ a: 'A', b: 'B', t: `${2 * r} cm`, d: -13 }] }),
       steps: ['Aria discului e π · r².', `Pun numerele: ${calc(`A = π · ${2 * r}² = ${4 * r * r}π cm²`)}`, `Răspuns: ${4 * r * r}π cm².`],
       wrongIndex: 1,
       reasons: reasons(
@@ -112,7 +112,7 @@ const multiCoarda: QuestionGen = {
           extra: { M: pt(0, -d / r) },
           segs: [['A', 'B'], ['O', 'A'], ['O', 'B']],
           dashed: [['O', 'M']],
-          sides: [{ a: 'O', b: 'A', t: `${r} cm` }, { a: 'A', b: 'B', t: `${2 * h} cm` }],
+          sides: [{ a: 'O', b: 'A', t: `${r} cm`, at: 0.6 }, { a: 'A', b: 'B', t: `${2 * h} cm`, d: 30 }],
         });
       },
       prompt: `<p>Cercul cu centrul <i>O</i> are raza de ${r} cm. Coarda <i>AB</i> are ${2 * h} cm, iar <i>M</i> e mijlocul ei.</p>`,

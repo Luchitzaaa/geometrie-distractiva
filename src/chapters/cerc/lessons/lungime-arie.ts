@@ -105,7 +105,7 @@ const proof: ProofDef = {
 const radiusFig = (t: string, diameter = false, em = false) =>
   circFig(
     diameter
-      ? { on: { A: 180, B: 0 }, dashed: [['A', 'B']], sides: [{ a: 'A', b: 'B', t, em }] }
+      ? { on: { A: 180, B: 0 }, dashed: [['A', 'B']], sides: [{ a: 'A', b: 'B', t, em, d: -13 }] }
       : { on: { A: 0 }, dashed: [['O', 'A']], sides: [{ a: 'O', b: 'A', t, em }] },
   );
 

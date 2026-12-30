@@ -119,8 +119,8 @@ function parallelSketch(up: number, down: number, notes: { AB?: string; CD?: str
     ],
     dots: ['O'],
     notes: [
-      ...(notes.AB ? [{ at: pt(0, 1.17 * R), t: notes.AB }] : []),
-      ...(notes.CD ? [{ at: pt(0, -1.17 * R), t: notes.CD }] : []),
+      ...(notes.AB ? [{ at: pt(0, 1.3 * R), t: notes.AB }] : []),
+      ...(notes.CD ? [{ at: pt(0, -1.3 * R), t: notes.CD }] : []),
       ...(notes.AC ? [{ at: side(A, C, 0.7), t: notes.AC, cls: notes.AC === '?' ? 'lbl val em' : 'lbl val' }] : []),
       ...(notes.BD ? [{ at: side(B, D, 0.7), t: notes.BD, cls: notes.BD === '?' ? 'lbl val em' : 'lbl val' }] : []),
     ],

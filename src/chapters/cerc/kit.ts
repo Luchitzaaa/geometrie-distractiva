@@ -33,7 +33,7 @@ export interface CircSpec {
   /** Segmente punctate. */
   dashed?: [string, string][];
   /** Etichete pe segmente (lungimea sau „?”). */
-  sides?: { a: string; b: string; t: string; em?: boolean; at?: number }[];
+  sides?: { a: string; b: string; t: string; em?: boolean; at?: number; d?: number }[];
   /** Unghiuri: vârf, două puncte, text. */
   angles?: { v: string; a: string; b: string; t?: string; em?: boolean }[];
   /** Note pe arce: la mijlocul arcului dintre două unghiuri. */
@@ -53,7 +53,7 @@ export function circFig(o: CircSpec): SVGSVGElement {
     pts,
     circle: { c: 'O', r },
     segs: [...(o.segs ?? []).map(([a, b]) => ({ a, b, cls: 'ink-line' })), ...(o.dashed ?? []).map(([a, b]) => ({ a, b, cls: 'aux dashed' }))],
-    sides: (o.sides ?? []).map((s) => ({ ...s, d: 11 })),
+    sides: (o.sides ?? []).map((s) => ({ ...s, d: s.d ?? 11 })),
     angles: o.angles,
     rights: o.rights,
     notes: (o.arcs ?? []).map((a) => ({ at: polar((a.from + a.to) / 2, r + 0.7), t: a.t, cls: a.em ? 'lbl val small em' : 'lbl val small' })),

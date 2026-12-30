@@ -124,8 +124,8 @@ const chordSketch = (r: number, half: number, d: number, labels: { d?: string; A
     // etichetele stau în interiorul cercului, ca să nu se suprapună cu literele punctelor
     notes: [
       ...(labels.d ? [{ at: pt(0.18 * r, -d / 2), t: labels.d, cls: labels.d === '?' ? 'lbl val em' : 'lbl val' }] : []),
-      ...(labels.AB ? [{ at: pt(half * 0.55, -d + 0.12 * r), t: labels.AB }] : []),
-      ...(labels.r ? [{ at: pt(-half / 2 - 0.12 * r, -d / 2 + 0.1 * r), t: labels.r }] : []),
+      ...(labels.AB ? [{ at: pt(0, -d - 0.42 * r), t: labels.AB }] : []),
+      ...(labels.r ? [{ at: pt(-0.68 * half - 0.16 * r, -0.64 * d), t: labels.r }] : []),
     ],
     w: 260,
   });
