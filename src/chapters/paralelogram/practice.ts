@@ -146,7 +146,7 @@ const en30: ExamGen = {
           angles: [{ v: 'A', a: 'B', b: 'D', t: '30°' }],
           sides: [
             { a: 'A', b: 'D', t: `${ad} cm` },
-            { a: 'A', b: 'B', t: `${ab} cm`, at: 0.3 },
+            { a: 'A', b: 'B', t: `${ab} cm`, d: 30 },
           ],
         }),
       parts: [

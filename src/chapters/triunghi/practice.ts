@@ -181,7 +181,7 @@ const enIso: ExamGen = {
           ],
           sides: [
             { a: 'A', b: 'B', t: `${l} cm` },
-            { a: 'B', b: 'C', t: `${2 * p} cm`, at: 0.25 },
+            { a: 'B', b: 'C', t: `${2 * p} cm`, at: 0.25, d: 26 },
           ],
         }),
       parts: [
