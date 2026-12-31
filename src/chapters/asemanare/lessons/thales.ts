@@ -5,7 +5,7 @@ import { PolyScene } from '../../../core/polyscene';
 import { Scene } from '../../../core/scene';
 import { s, line, text } from '../../../core/svg';
 import { type Pt, pt, lerp, mid, clamp } from '../../../core/geometry';
-import { num } from '../../../core/format';
+import { approx, num } from '../../../core/format';
 import { g } from '../../../core/glossary';
 import { lenCm, cmText } from '../../common';
 import { slider, visual } from '../../numere-reale/kit';
@@ -232,7 +232,7 @@ const notebook: LifeScene = {
           const q = lerp(a, b, i / 5);
           bd.layer('marks').appendChild(s('circle', { cx: q.x, cy: q.y, r: 4, class: 'pt' }));
         }
-        info.innerHTML = `Cinci bucăți egale de câte ${num(Math.hypot(dx, 160) / 5 / 40)} cm.`;
+        info.innerHTML = `Cinci bucăți egale de câte ${approx(Math.hypot(dx, 160) / 5 / 40)} cm.`;
       },
     });
   },

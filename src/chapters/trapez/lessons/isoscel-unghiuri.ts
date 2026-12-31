@@ -2,7 +2,7 @@ import type { LessonDef, QuestionGen, ExerciseGen } from '../../../core/types';
 import { trapFigure, angleOverlay, pathOverlay, mirrorAnim } from '../figure';
 import { ticksPath, arcPath } from '../../../core/svg';
 import { pt } from '../../../core/geometry';
-import { deg, cmv } from '../../../core/format';
+import { isExact, deg, cmv } from '../../../core/format';
 import { TrapScene, shapeVerts, calc, pivot } from '../kit';
 import { sketch } from '../sketch';
 import type { Measures } from '../model';
@@ -274,7 +274,7 @@ export const isoUnghiuri: LessonDef = {
           angleOverlay((m) => [m.v.D, m.v.C, m.v.A], (m) => deg(r0(m.angD)), 'arc', 18, 2),
         ],
         readout: (m) => [
-          { label: 'AD / BC', value: `${cmv(m.AD)} / ${cmv(m.BC)}` },
+          { label: 'AD / BC', value: `${isExact(m.AD) ? '' : '≈ '}${cmv(m.AD)} / ${isExact(m.BC) ? '' : '≈ '}${cmv(m.BC)}` },
           { label: '∢A / ∢B', value: `${r0(m.angA)}° / ${r0(m.angB)}°`, em: true },
           { label: '∢D / ∢C', value: `${r0(m.angD)}° / ${r0(m.angC)}°` },
         ],

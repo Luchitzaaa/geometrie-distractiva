@@ -8,6 +8,7 @@ import { calc, arcWithout, arcWithoutD } from '../../common';
 import { CO, CR, at, dragOnCircle, circFig } from '../kit';
 import { unghiInscris } from '../formulas';
 import { cpt } from './elemente';
+import { num } from '../../../core/format';
 
 const VARIANTS: [number, number][] = [
   [210, 330],
@@ -65,7 +66,7 @@ const proof: ProofDef = {
     S.tag({ PA: 'seg:AP', PC: 'seg:CP', PD: 'seg:DP', OA: 'seg:OA', OC: 'seg:OC', arcAC: 'arc:AC', aP: 'ang:APC', x1: 'ang:APD', x2: 'ang:OAP', ext: 'ang:AOD', ext2: 'ang:COD' });
     for (const [n, k] of [['P', 'P'], ['A', 'A'], ['C', 'C'], ['O', 'O'], ['D', 'D']]) S.tag({ [`${n}-dot`]: `pt:${k}`, [`${n}-lbl`]: `pt:${k}` });
     const arc = arcWithout(O, A, C, Pp);
-    S.label('form', pt(200, 272), `∢APC = ${Math.round(arc)}° : 2 = ${Math.round(arc) / 2}°`, 'lbl hand-lbl em');
+    S.label('form', pt(200, 272), `∢APC = ${Math.round(arc)}° : 2 = ${num(Math.round(arc) / 2)}°`, 'lbl hand-lbl em');
     return {
       scene: S.sc,
       steps: [
@@ -179,7 +180,7 @@ const exercises: ExerciseGen[] = [
           { value: u / 2, msg: 'Arcul e dublul unghiului înscris, nu jumătatea.' },
           { value: u, msg: 'Arcul e egal cu unghiul la centru, nu cu cel înscris.' },
         ],
-        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Știm unghiul, căutăm arcul.`, life: `Gândește-te că unghiul de ${u}° e o jumătate de felie de tort. Felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
+        help: { words: `Unghiul înscris APB are vârful P pe cerc. Arcul AB, cuprins între laturile lui, e bucata de cerc privită. Știm unghiul, căutăm arcul.`, life: `Gândește-te la arc ca la o felie întreagă de tort, iar la unghiul înscris ca la jumătate din ea. Jumătatea are ${u}°, deci felia întreagă are de două ori mai mult.`, steps: [`Unghiul înscris APB are ${u}°.`, `Arcul AB e de două ori mai mare decât unghiul înscris.`, `Arcul AB = 2 · ${u}° = ${2 * u}°.`] },
         hints: ['Unghiul înscris = arcul : 2.', 'Deci arcul = 2 · unghiul înscris.', `2 · ${u}°.`],
         explain: `<p>${calc(`arcul AB = 2 · ${u}° = ${2 * u}°`)}</p>`,
       };

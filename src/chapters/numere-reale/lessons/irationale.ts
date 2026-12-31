@@ -82,7 +82,7 @@ export const irationaleLesson: LessonDef = {
   kind: 'full',
   scope: 'numere pozitive sub radical',
   statement: `<p>Când numărul de sub radical nu e pătrat perfect, îi aflăm radicalul <b>cu aproximație</b>: îl prindem între două numere.</p>
-    <p>Un număr care se scrie ca fracție este <b>rațional</b>. ${g('numar-irational', 'Numerele iraționale')}, ca ${mm('√2')}, nu se pot scrie așa.</p>
+    <p>Un număr care se scrie ca fracție de două numere întregi este <b>rațional</b>. ${g('numar-irational', 'Numerele iraționale')}, ca ${mm('√2')}, nu se pot scrie așa.</p>
     <p>Mulțimile se cuprind una în alta: naturale (ℕ), întregi (ℤ), raționale (ℚ), ${g('numere-reale', 'reale')} (ℝ).</p>`,
   formula: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ',
   margin: { statement: 'Zecimalele unui număr irațional nu se termină și nu se repetă.', explore: 'Fiecare zecimală în plus micșorează de 10 ori intervalul.' },
@@ -154,7 +154,7 @@ export const irationaleLesson: LessonDef = {
   quiz: [
     { id: 'ir-q-care', make: (rng) => { const p = rng.pick(SQUAREFREE); const k = rng.pick([2, 3, 4, 5, 6, 8, 9]); return choice('<p>Care număr este irațional?</p>', mm(`√${p}`), [[mm(`√${k * k}`), `√${k * k} = ${k}, număr natural.`], [mm(`${k}/7`), 'O fracție de numere întregi este rațională.'], [mm(`0,${k}`), 'Un număr cu zecimale finite se scrie ca fracție.']], `${p} nu este pătrat perfect, deci √${p} este irațional.`); } },
     { id: 'ir-q-multime', make: (rng) => { const k = rng.int(2, 20); return choice(`<p>Care este cea mai mică mulțime, dintre ℕ, ℤ, ℚ, ℝ, care conține numărul ${mm(`−√${k * k}`)}?</p>`, 'ℤ', [['ℕ', 'Numărul este negativ, deci nu e natural.'], ['ℚ', 'Este și rațional, dar există o mulțime mai mică ce îl conține.'], ['ℝ', 'Este și real, dar există o mulțime mai mică ce îl conține.']], `−√${k * k} = −${k}, un număr întreg.`); } },
-    { id: 'ir-q-intre', make: (rng) => { const n = rng.pick(nums); return number(`<p>Partea întreagă a lui ${mm(`√${n}`)}, adică cel mai mare număr natural mai mic decât el, este:</p>`, Math.floor(Math.sqrt(n)), `<p>${Math.floor(Math.sqrt(n))}² = ${Math.floor(Math.sqrt(n)) ** 2} &lt; ${n} &lt; ${Math.ceil(Math.sqrt(n)) ** 2} = ${Math.ceil(Math.sqrt(n))}², deci partea întreagă este ${Math.floor(Math.sqrt(n))}.</p>`, [[Math.ceil(Math.sqrt(n)), 'Acela este deja mai mare decât radicalul.']]); } },
+    { id: 'ir-q-intre', make: (rng) => { const n = rng.pick(nums); return number(`<p>Partea întreagă a lui ${mm(`√${n}`)}, adică cel mai mare număr întreg mai mic sau egal cu el, este:</p>`, Math.floor(Math.sqrt(n)), `<p>${Math.floor(Math.sqrt(n))}² = ${Math.floor(Math.sqrt(n)) ** 2} &lt; ${n} &lt; ${Math.ceil(Math.sqrt(n)) ** 2} = ${Math.ceil(Math.sqrt(n))}², deci partea întreagă este ${Math.floor(Math.sqrt(n))}.</p>`, [[Math.ceil(Math.sqrt(n)), 'Acela este deja mai mare decât radicalul.']]); } },
   ],
   links: {
     needs: [{ chapter: 'numere-reale', lesson: 'radical-din-patrat-perfect', why: ': pătratele perfecte sunt reperele.' }],

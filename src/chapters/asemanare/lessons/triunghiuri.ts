@@ -5,7 +5,7 @@ import { PolyScene } from '../../../core/polyscene';
 import { s, line, text, polygon } from '../../../core/svg';
 import { type Pt, pt, lerp, dist } from '../../../core/geometry';
 import { sketchFig } from '../../../core/sketchfig';
-import { num } from '../../../core/format';
+import { approx, num } from '../../../core/format';
 import { g } from '../../../core/glossary';
 import { slider, visual } from '../../numere-reale/kit';
 import { calc, paramOf, dragCut, cutStart, cutSketch, side, numQ, ex, choiceQ, link } from '../kit';
@@ -77,8 +77,8 @@ const shadow: LifeScene = {
         tri(30, shade, 1, 'fill-piece blue');
         tri(150, tree, ht, 'fill-piece');
         bd.layer('main').append(line(pt(12, base), pt(388, base), 'ink-line'), line(pt(30, base), pt(30, base - k), 'em-line'), line(pt(150, base), pt(150, base - ht * k), 'em-line'));
-        bd.layer('labels').append(text(pt(36, base - k - 8), '1 m', 'lbl val'), text(pt(150, base - ht * k - 8), `${num(ht)} m`, 'lbl val em'), text(pt(252, base + 16), 'umbra 12 m', 'lbl val small'), text(pt(46, base + 16), `${num(shade)} m`, 'lbl val small'));
-        info.innerHTML = `Copacul : 1 m = 12 : ${num(shade)}, deci copacul are <b>${num(ht)} m</b>.`;
+        bd.layer('labels').append(text(pt(36, base - k - 8), '1 m', 'lbl val'), text(pt(150, base - ht * k - 8), `${approx(ht)} m`, 'lbl val em'), text(pt(252, base + 16), 'umbra 12 m', 'lbl val small'), text(pt(46, base + 16), `${num(shade)} m`, 'lbl val small'));
+        info.innerHTML = `Copacul : 1 m = 12 : ${num(shade)}, deci copacul are <b>${approx(ht)} m</b>.`;
       },
     });
   },

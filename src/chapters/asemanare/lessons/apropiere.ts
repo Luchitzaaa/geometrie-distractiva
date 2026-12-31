@@ -133,7 +133,7 @@ const exercises: ExerciseGen[] = [
         'Triunghiurile băț-umbră și copac-umbră sunt asemenea.',
         `Raportul umbrelor: ${num(u * k)} : ${num(u)}.`,
         `Înmulțește cu ${num(h)} m.`,
-        { words: `Bățul și copacul au umbre în același raport. Triunghiurile lor sunt asemenea.`, life: `Soarele luminează la fel tot ce e în jur. Copacul e de ${k} ori mai înalt, deci și umbra lui e de ${k} ori mai lungă.`, steps: [`Raportul umbrelor: ${num(u * k)} : ${num(u)} = ${k}.`, `Copacul e de ${k} ori mai înalt decât bățul.`, `${num(h)} · ${k} = ${num(h * k)}.`, `Înălțimea copacului este ${num(h * k)} m.`] },
+        { words: `Bățul și copacul au umbre în același raport. Triunghiurile lor sunt asemenea.`, life: `Soarele luminează la fel tot ce e în jur. Umbra copacului e de ${k} ori mai lungă decât a bățului, deci și copacul e de ${k} ori mai înalt.`, steps: [`Raportul umbrelor: ${num(u * k)} : ${num(u)} = ${k}.`, `Copacul e de ${k} ori mai înalt decât bățul.`, `${num(h)} · ${k} = ${num(h * k)}.`, `Înălțimea copacului este ${num(h * k)} m.`] },
       );
     },
   },

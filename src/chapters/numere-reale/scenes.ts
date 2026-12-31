@@ -89,7 +89,7 @@ const termometru: LifeScene = {
         if (a !== b) bd.layer('main').appendChild(line(pt(X(a), 70), pt(X(b), 70), 'em-line'));
         axisPoint(bd, X(a), 70, `${a}°`, 'lbl val', 34);
         axisPoint(bd, X(b), 70, `${b}°`, 'lbl val em', 14);
-        info.innerHTML = `Diferența: ${mm(`|${a} − ${b < 0 ? `(${b})` : b}|`)} = <b>${cuNumar(Math.abs(a - b), 'grade')}</b>.`;
+        info.innerHTML = `Diferența: ${mm(`|${a} − ${b < 0 ? `(${b})` : b}|`)} = <b>${Math.abs(a - b) === 1 ? '1 grad' : cuNumar(Math.abs(a - b), 'grade')}</b>.`;
       },
     });
   },

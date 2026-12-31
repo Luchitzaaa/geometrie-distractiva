@@ -83,9 +83,9 @@ export const inaltimeLesson: LessonDef = {
           readout: (a) => {
             const bd = cm(B0, foot(a));
             return [
-              { label: 'BD și DC', value: `${num(bd)} și ${num(10 - bd)} cm` },
-              { label: 'AD²', value: num(cm(a, foot(a)) ** 2), em: true },
-              { label: 'BD · DC', value: num(bd * (10 - bd)), em: true },
+              { label: 'BD și DC', value: `${approx(bd)} și ${approx(10 - bd)} cm` },
+              { label: 'AD²', value: approx(cm(a, foot(a)) ** 2), em: true },
+              { label: 'BD · DC', value: approx(bd * (10 - bd)), em: true },
             ];
           },
           check: () => 'Cele două valori colorate sunt mereu egale.',

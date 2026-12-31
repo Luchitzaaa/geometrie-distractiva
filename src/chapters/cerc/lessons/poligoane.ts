@@ -183,7 +183,7 @@ const exercises: ExerciseGen[] = [
           { value: unghiCentralPoligon(n), msg: 'Acesta e unghiul la centru. Unghiul poligonului e 180° minus el.' },
           { value: (180 * n) / n, msg: 'Suma unghiurilor unui poligon cu n laturi e 180° · (n − 2), nu 180° · n.' },
         ],
-        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Căutăm un singur unghi.`, life: `Un colț de cameră are 90°. Un poligon regulat cu mai multe laturi decât pătratul are colțurile mai deschise.`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
+        help: { words: `Unghiul poligonului e cel din vârf, între două laturi alăturate. Poligonul regulat are toate unghiurile egale. Căutăm un singur unghi.`, life: `Un colț de cameră are 90°. ${n < 4 ? 'Un triunghi echilateral are colțurile mai ascuțite.' : n === 4 ? 'Un pătrat are toate colțurile la fel ca el.' : 'Un poligon regulat cu mai multe laturi decât pătratul are colțurile mai deschise.'}`, steps: [`Suma unghiurilor: 180° · (${n} − 2) = ${180 * (n - 2)}°.`, `Cele ${n} unghiuri sunt egale.`, `${180 * (n - 2)}° : ${n} = ${unghiInteriorPoligon(n)}°.`] },
         hints: [
           'Suma unghiurilor unui poligon convex cu n laturi e 180° · (n − 2).',
           `Pentru n = ${n}: 180° · ${n - 2} = ${180 * (n - 2)}°.`,

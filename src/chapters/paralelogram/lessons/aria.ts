@@ -4,7 +4,7 @@ import { PolyScene, tr } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { pt, snap, clamp } from '../../../core/geometry';
 import { rightAnglePath } from '../../../core/svg';
-import { SQUARE, num } from '../../../core/format';
+import { isExact, SQUARE, num } from '../../../core/format';
 import { calc, lenCm, cmText, convexOk } from '../../common';
 import { parPoints } from '../kit';
 import { ariaPar, aDouaInaltime } from '../formulas';
@@ -279,7 +279,7 @@ export const ariaParLesson: LessonDef = {
           return [
             { label: 'baza AB', value: cmText(b) },
             { label: 'înălțimea DH', value: cmText(h) },
-            { label: 'aria', value: `${num(b)} · ${num(h)} = ${num(ariaPar(b, h))} cm²`, em: true },
+            { label: 'aria', value: `${num(b)} · ${num(h)} ${[b, h, ariaPar(b, h)].every((v) => isExact(v)) ? "=" : "≈"} ${num(ariaPar(b, h))} cm²`, em: true },
             { label: 'latura AD', value: cmText(lenCm(p.A, p.D)) },
           ];
         },

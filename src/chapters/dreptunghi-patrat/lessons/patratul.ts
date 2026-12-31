@@ -5,7 +5,7 @@ import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig, type SideLabel } from '../../../core/sketchfig';
 import { mid, pt, snap } from '../../../core/geometry';
 import { arcPath, rightAnglePath } from '../../../core/svg';
-import { SQUARE, num, cuNumar } from '../../../core/format';
+import { approx, SQUARE, num, cuNumar } from '../../../core/format';
 import { calc, lenCm, cmText } from '../../common';
 import { squareFrom, SQ_A } from '../kit';
 import { ariaPatrat, perimetruPatrat, ariaPatratDinDiagonala } from '../formulas';
@@ -298,10 +298,10 @@ export const patratLesson: LessonDef = {
           const l = lenCm(p.A, p.B);
           const d = lenCm(p.A, p.C);
           return [
-            { label: 'latura', value: `${num(l)} cm` },
-            { label: 'aria', value: `${num(l * l)} cm²` },
+            { label: 'latura', value: `${approx(l)} cm` },
+            { label: 'aria', value: `${num(l * l, 4)} cm²` },
             { label: 'diagonala', value: cmText(d), em: true },
-            { label: 'd² = 2 · a²', value: `${num(d * d)} = 2 · ${num(l * l)}` },
+            { label: 'd² = 2 · a²', value: `${num(d * d, 4)} = 2 · ${num(l * l, 4)}` },
           ];
         },
         check: () => 'Unghiul roșu are mereu 45°, iar diagonalele se taie în unghi drept.',

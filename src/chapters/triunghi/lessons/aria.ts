@@ -4,7 +4,7 @@ import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { pt, mid, snap, clamp } from '../../../core/geometry';
 import { rightAnglePath } from '../../../core/svg';
-import { SQUARE, num } from '../../../core/format';
+import { isExact, SQUARE, num } from '../../../core/format';
 import { calc, lenCm, cmText, scaledTriple } from '../../common';
 import { ariaTriunghi, inaltimeDinArie } from '../formulas';
 import { figBazaInaltime, figInaltimeBC, figParalela, figSegmenteDinA, rightFig } from '../figs';
@@ -310,7 +310,7 @@ export const ariaTriLesson: LessonDef = {
           return [
             { label: 'baza BC', value: cmText(b) },
             { label: 'înălțimea AH', value: cmText(h) },
-            { label: 'aria', value: `${num(b)} · ${num(h)} : 2 = ${num(ariaTriunghi(b, h))} cm²`, em: true },
+            { label: 'aria', value: `${num(b)} · ${num(h)} : 2 ${[b, h, ariaTriunghi(b, h)].every((v) => isExact(v)) ? "=" : "≈"} ${num(ariaTriunghi(b, h))} cm²`, em: true },
           ];
         },
         check: (p) =>

@@ -359,7 +359,8 @@ export const regulateLesson: LessonDef = {
             text(pt(c.x + 10, c.y + (u * Math.sqrt(3)) / 4 + 4), 'ap', 'lbl val em'),
           );
           const h2 = l / 2;
-          info.innerHTML = `Triunghi: h = ${h2}√3. Pătrat: d = ${l}√2. Hexagon: apotema = ${h2}√3, aria = ${num((3 * l * l) / 2)}√3.`;
+          const inalt = h2 === 1 ? '√3' : `${h2}√3`;
+          info.innerHTML = `Triunghi: h = ${inalt}. Pătrat: d = ${l}√2. Hexagon: apotema = ${inalt}, aria = ${num((3 * l * l) / 2)}√3.`;
         },
       });
     },
@@ -389,8 +390,8 @@ export const regulateLesson: LessonDef = {
     },
   ],
   exercises: [
-    { id: 'rm-f-h', make: (rng) => { const k = rng.int(1, 12); return { ...expr(`<p>Un triunghi echilateral are latura ${2 * k} cm. Cât are înălțimea?</p>`, `${2 * k}·√3/2`, surd(k, 3), `<p>${calc(`h = ${2 * k}√3/2 = ${surd(k, 3)} cm`)}</p>`, [[`${k}`, 'Ai uitat √3. Înmulțește și cu √3.']]), hints: ['h = a√3/2.', `a = ${2 * k}.`, 'Simplifică.'], help: { words: `Înălțimea triunghiului echilateral: h = a√3/2. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Înălțimea cade în mijlocul bazei.`, steps: [`h = l · √3/2.`, `h = ${2 * k} · √3/2.`, `Simplifici cu 2.`, `h = ${k}√3 cm.`] } }; } },
-    { id: 'rm-f-aria', make: (rng) => { const k = rng.int(1, 9); return { ...expr(`<p>Aria triunghiului echilateral cu latura ${2 * k} cm:</p>`, `${4 * k * k}·√3/4`, surd(k * k, 3), `<p>${calc(`A = ${4 * k * k}√3/4 = ${surd(k * k, 3)} cm²`)}</p>`, [[surd(4 * k * k, 3), 'Împarte la 4.']]), hints: ['A = a²√3/4.', 'Ridică latura la pătrat.', 'Împarte la 4.'], help: { words: `Aria triunghiului echilateral: A = a²√3/4. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Aria depinde doar de latură.`, steps: [`a² = ${2 * k}² = ${4 * k * k}.`, `A = ${4 * k * k} · √3/4.`, `Simplifici cu 4.`, `Aria = ${k * k}√3 cm².`] } }; } },
+    { id: 'rm-f-h', make: (rng) => { const k = rng.int(1, 12); return { ...expr(`<p>Un triunghi echilateral are latura ${2 * k} cm. Cât are înălțimea?</p>`, `${2 * k}·√3/2`, surd(k, 3), `<p>${calc(`h = ${2 * k}√3/2 = ${surd(k, 3)} cm`)}</p>`, [[`${k}`, 'Ai uitat √3. Înmulțește și cu √3.']]), hints: ['h = a√3/2.', `a = ${2 * k}.`, 'Simplifică.'], help: { words: `Înălțimea triunghiului echilateral: h = a√3/2. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Înălțimea cade în mijlocul bazei.`, steps: [`h = l · √3/2.`, `h = ${2 * k} · √3/2.`, `Simplifici cu 2.`, `h = ${surd(k, 3)} cm.`] } }; } },
+    { id: 'rm-f-aria', make: (rng) => { const k = rng.int(1, 9); return { ...expr(`<p>Aria triunghiului echilateral cu latura ${2 * k} cm:</p>`, `${4 * k * k}·√3/4`, surd(k * k, 3), `<p>${calc(`A = ${4 * k * k}√3/4 = ${surd(k * k, 3)} cm²`)}</p>`, [[surd(4 * k * k, 3), 'Împarte la 4.']]), hints: ['A = a²√3/4.', 'Ridică latura la pătrat.', 'Împarte la 4.'], help: { words: `Aria triunghiului echilateral: A = a²√3/4. Latura e ${2 * k} cm.`, life: `Un steag triunghiular cu laturi egale. Aria depinde doar de latură.`, steps: [`a² = ${2 * k}² = ${4 * k * k}.`, `A = ${4 * k * k} · √3/4.`, `Simplifici cu 4.`, `Aria = ${surd(k * k, 3)} cm².`] } }; } },
     { id: 'rm-f-patrat', make: (rng) => { const k = rng.int(2, 20); return ex(numQ(`<p>Diagonala unui pătrat este ${k}√2 cm. Cât este perimetrul pătratului?</p>`, 4 * k, `<p><i>a</i> = ${k}, perimetrul ${4 * k} cm.</p>`, [[2 * k, 'Pătratul are patru laturi.']]), 'd = a√2.', 'Află latura.', 'Înmulțește cu 4.', { words: `Diagonala pătratului: d = a√2. Din ea afli latura, apoi perimetrul.`, life: `Traversezi un teren pătrat pe diagonală și o măsori. Din ea afli latura, apoi gardul din jur.`, steps: [`d = a√2, deci a√2 = ${k}√2.`, `a = ${k} cm.`, `P = 4 · ${k}.`, `Perimetrul este ${4 * k} cm.`] }); } },
   ],
   quiz: [

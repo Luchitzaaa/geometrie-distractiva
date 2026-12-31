@@ -317,8 +317,8 @@ export const pitagoraLesson: LessonDef = {
           const ac = lenCm(p.A, p.C);
           const bc = lenCm(p.B, p.C);
           return [
-            { label: 'AB² + AC²', value: `${num(ab * ab)} + ${num(ac * ac)} = ${num(ab * ab + ac * ac)}` },
-            { label: 'BC²', value: num(bc * bc), em: true },
+            { label: 'AB² + AC²', value: `${num(ab * ab, 4)} + ${num(ac * ac, 4)} = ${num(ab * ab + ac * ac, 4)}` },
+            { label: 'BC²', value: num(bc * bc, 4), em: true },
             { label: 'BC', value: cmText(bc) },
           ];
         },

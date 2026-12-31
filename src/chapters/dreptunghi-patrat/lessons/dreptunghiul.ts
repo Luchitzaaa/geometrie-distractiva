@@ -5,7 +5,7 @@ import { PolyScene, pivotAt } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { mid, pt } from '../../../core/geometry';
 import { ticksPath } from '../../../core/svg';
-import { num, cuNumar } from '../../../core/format';
+import { approx, num, cuNumar } from '../../../core/format';
 import { calc, lenCm, cmText } from '../../common';
 import { rectPoints, dragRect, RECT_START } from '../kit';
 import { ariaDreptunghi, perimetruDreptunghi } from '../formulas';
@@ -277,8 +277,8 @@ export const dreptunghiLesson: LessonDef = {
           const L = lenCm(p.A, p.B);
           const l = lenCm(p.B, p.C);
           return [
-            { label: 'L și l', value: `${num(L)} cm și ${num(l)} cm` },
-            { label: 'aria', value: `${num(L * l)} cm²` },
+            { label: 'L și l', value: `${approx(L)} cm și ${approx(l)} cm` },
+            { label: 'aria', value: `${approx(L * l)} cm²` },
             { label: 'perimetrul', value: `${num(2 * (L + l))} cm` },
             { label: 'AC = BD', value: cmText(lenCm(p.A, p.C)), em: true },
           ];

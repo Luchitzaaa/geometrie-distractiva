@@ -3,7 +3,7 @@ import { dragFig, segOv, polyOv } from '../../../core/dragfig';
 import { PolyScene, pivotAt, rot } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { pt, mid } from '../../../core/geometry';
-import { num, isRound } from '../../../core/format';
+import { approx, isExact, num, isRound } from '../../../core/format';
 import { calc, lenCm, scaledTriple } from '../../common';
 import { rhomb, dragRhomb, RHOMB_START, RHOMBS } from '../kit';
 import { ariaRomb } from '../formulas';
@@ -279,8 +279,8 @@ export const ariaRombLesson: LessonDef = {
           const d2 = lenCm(p.B, p.D);
           return [
             { label: 'd₁ și d₂', value: `${num(d1)} cm și ${num(d2)} cm` },
-            { label: 'dreptunghiul', value: `${num(d1 * d2)} cm²` },
-            { label: 'rombul', value: `${num(d1)} · ${num(d2)} : 2 = ${num(ariaRomb(d1, d2))} cm²`, em: true },
+            { label: 'dreptunghiul', value: `${approx(d1 * d2)} cm²` },
+            { label: 'rombul', value: `${num(d1)} · ${num(d2)} : 2 ${[d1, d2, ariaRomb(d1, d2)].every((v) => isExact(v)) ? "=" : "≈"} ${num(ariaRomb(d1, d2))} cm²`, em: true },
           ];
         },
         check: () => 'Rombul are mereu jumătate din aria dreptunghiului.',

@@ -3,7 +3,7 @@ import { dragFig, rightOv } from '../../../core/dragfig';
 import { PolyScene } from '../../../core/polyscene';
 import { sketchFig } from '../../../core/sketchfig';
 import { pt } from '../../../core/geometry';
-import { num } from '../../../core/format';
+import { approx } from '../../../core/format';
 import { calc, lenCm } from '../../common';
 import { dragRect, RECT_START, rectPoints } from '../kit';
 import { distinct } from '../../mistakes';
@@ -222,8 +222,8 @@ export const introDP: LessonDef = {
         shape: ['A', 'B', 'C', 'D'],
         overlays: [rightOv('A', 'B', 'D'), rightOv('B', 'C', 'A'), rightOv('C', 'D', 'B'), rightOv('D', 'A', 'C')],
         readout: (p) => [
-          { label: 'L = AB', value: `${num(lenCm(p.A, p.B))} cm` },
-          { label: 'l = BC', value: `${num(lenCm(p.B, p.C))} cm` },
+          { label: 'L = AB', value: `${approx(lenCm(p.A, p.B))} cm` },
+          { label: 'l = BC', value: `${approx(lenCm(p.B, p.C))} cm` },
         ],
         check: (p) => (Math.abs(lenCm(p.A, p.B) - lenCm(p.B, p.C)) < 1e-9 ? 'Laturile sunt egale: acum e <b>pătrat</b>.' : 'E un <b>dreptunghi</b>. Încearcă să-l faci pătrat.'),
       });

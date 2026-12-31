@@ -238,10 +238,10 @@ const multiOperatii: QuestionGen = {
     const y = rng.int(2, 5);
     return {
       type: 'multi',
-      prompt: `<p>Un dreptunghi are lungimea ${mm(`${root(x, b)}`)} cm și lățimea ${mm(`${root(y, b)}`)} cm.</p>`,
+      prompt: `<p>Un dreptunghi are laturile de ${mm(`${root(x, b)}`)} cm și ${mm(`${root(y, b)}`)} cm.</p>`,
       parts: [
         part('a)', 'Cât este aria dreptunghiului?', x * y * b, `${x} · ${y} · ${b} = ${x * y * b} cm².`, [[x * y, `√${b} · √${b} = ${b}, nu 1.`]], 'cm²'),
-        part('b)', `Perimetrul se scrie k√${b}. Cât este k?`, 2 * (x + y), `2 · (${x} + ${y}) = ${2 * (x + y)}.`, [[x + y, 'Perimetrul are două lungimi și două lățimi.']]),
+        part('b)', `Perimetrul se scrie k√${b}. Cât este k?`, 2 * (x + y), `2 · (${x} + ${y}) = ${2 * (x + y)}.`, [[x + y, 'În perimetru, fiecare latură apare de două ori.']]),
         part('c)', 'Cât este pătratul diagonalei?', (x * x + y * y) * b, `Pitagora: ${x * x * b} + ${y * y * b} = ${(x * x + y * y) * b}.`, [[(x + y) ** 2 * b, 'Se adună pătratele laturilor, nu pătratul sumei.']]),
       ],
     };
