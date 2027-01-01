@@ -61,7 +61,6 @@ export function homePage(): HTMLElement {
       {},
       centerBadge(),
       h('h1', {}, 'Matematică distractivă'),
-      h('p', {}, 'Fiecare regulă are un desen pe care îl poți trage cu degetul. Problemele primesc alte numere la fiecare încercare.'),
       h('h2', { class: 'toc-head' }, 'Geometrie'),
       subjectToc(geo),
       h('h2', { class: 'toc-head' }, 'Algebră'),
@@ -74,14 +73,6 @@ export function homePage(): HTMLElement {
         due ? `: ai ${due === 1 ? 'o problemă' : cuNumar(due, 'probleme')} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
       ),
       h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul'), ': toți termenii din lecții, explicați pe înțelesul tău.'),
-    ),
-    h(
-      'aside',
-      { class: 'side-note' },
-      h('p', {}, 'Poți începe cu orice capitol.'),
-      h('p', {}, 'Apasă pe cuvintele subliniate cu punctișoare ca să afli ce înseamnă.'),
-      h('p', {}, 'Progresul se salvează doar pe dispozitivul tău. Nu ai nevoie de cont.'),
-      h('p', { class: 'red' }, 'Fă întâi desenul, apoi calculul.'),
     ),
   );
 }
