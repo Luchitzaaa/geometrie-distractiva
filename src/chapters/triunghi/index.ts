@@ -22,9 +22,5 @@ export const triunghi: Chapter = {
   blurb: 'Suma unghiurilor, triunghiul isoscel și cel dreptunghic, teorema lui Pitagora, aria.',
   lessons,
   glossary: TRIUNGHI_GLOSSARY,
-  notes: [
-    { text: 'Lecțiile 0-3 sunt din clasa a VI-a (recapitulare). Pitagora cu reciproca și aria vin în clasa a VII-a; în clasa a VI-a Pitagora se învață fără demonstrație.' },
-    { text: 'Lecțiile 3 și 4 merg doar la triunghiul dreptunghic.', red: true },
-  ],
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

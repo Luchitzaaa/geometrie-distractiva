@@ -233,13 +233,13 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
           renderExercise(g, i + 1, () => progress.markExercise(chapter.id, lesson.id, g.id), (what) => mistakes.record(chapter.id, lesson.id, g.id, what)),
         ),
       );
-      return [h('p', { class: 'muted' }, 'Indiciile apar câte unul. Încearcă întâi fără ele.'), box];
+      return [box];
     });
   }
 
   // Antrenament în plus
   const pr = lesson.practice;
-  const practiceList = (gens: QuestionGen[] | undefined, title: string, note: string) => {
+  const practiceList = (gens: QuestionGen[] | undefined, title: string) => {
     if (!gens?.length) return;
     section(null, title, () => {
       const box = h('div', { class: 'practice' });
@@ -251,12 +251,12 @@ export function renderLesson(chapter: Chapter, lesson: LessonDef): HTMLElement {
           }),
         ),
       );
-      return [h('p', { class: 'muted' }, note), box];
+      return [box];
     });
   };
-  practiceList(pr?.findError, 'Găsește greșeala', 'Fiecare rezolvare are un singur pas greșit. Atinge-l, apoi spune de ce e greșit.');
-  practiceList(pr?.multi, 'Probleme în mai mulți pași', 'Rezolvă punctele pe rând: fiecare folosește ce ai aflat înainte.');
-  practiceList(pr?.draw, 'Fără desen dat', 'Desenul îl faci tu, în atelier. Abia apoi calculezi.');
+  practiceList(pr?.findError, 'Găsește greșeala');
+  practiceList(pr?.multi, 'Probleme în mai mulți pași');
+  practiceList(pr?.draw, 'Fără desen dat');
   if (pr?.exam?.length) {
     const exams = pr.exam;
     section(null, 'Problemă cu barem', () => {

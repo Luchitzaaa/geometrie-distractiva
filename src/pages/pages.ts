@@ -65,14 +65,14 @@ export function homePage(): HTMLElement {
       subjectToc(geo),
       h('h2', { class: 'toc-head' }, 'Algebră'),
       alg.length ? subjectToc(alg) : h('p', { class: 'hand-note' }, 'Clasa a VII-a: numerele reale, ecuațiile și sistemele, organizarea datelor. În lucru.'),
-      h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen'), ': construiește singur o figură și vezi mărimile.'),
+      h('p', { style: 'margin-top:1.5rem' }, h('a', { href: href.atelier() }, 'Atelierul de desen')),
       h(
         'p',
         {},
         h('a', { href: href.greseli() }, 'Caietul de greșeli'),
-        due ? `: ai ${due === 1 ? 'o problemă' : cuNumar(due, 'probleme')} de repetat azi.` : ': problemele greșite revin aici, cu alte numere.',
+        due ? `: ai ${due === 1 ? 'o problemă' : cuNumar(due, 'probleme')} de repetat azi.` : null,
       ),
-      h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul'), ': toți termenii din lecții, explicați pe înțelesul tău.'),
+      h('p', {}, h('a', { href: href.dictionar() }, 'Dicționarul')),
     ),
   );
 }
@@ -97,7 +97,6 @@ function fillToc(list: HTMLElement, items: ChapterMeta[]): void {
           'span',
           { class: 't' },
           c.ready ? h('a', { href: href.chapter(c.id) }, c.title) : h('span', { class: 'soon' }, c.title),
-          c.ready ? h('span', { class: 'd' }, c.blurb) : null,
         ),
         note,
       ),
@@ -130,7 +129,7 @@ export function chapterPage(c: Chapter): HTMLElement {
     h(
       'section',
       {},
-      h('header', { class: 'chapter-head' }, h('p', { class: 'crumbs' }, c.grade), h('h1', {}, c.title), h('p', {}, c.blurb), summary ? h('p', { class: 'hand-note chapter-sum' }, summary) : null),
+      h('header', { class: 'chapter-head' }, h('p', { class: 'crumbs' }, c.grade), h('h1', {}, c.title), summary ? h('p', { class: 'hand-note chapter-sum' }, summary) : null),
       list,
       h(
         'div',
@@ -138,12 +137,6 @@ export function chapterPage(c: Chapter): HTMLElement {
         h('a', { class: 'btn btn-main', href: href.lesson(c.id, c.lessons[0].id) }, k.done || k.redo ? 'Continuă' : 'Începe cu prima lecție'),
         h('a', { class: 'btn', href: href.test(c.id) }, test !== undefined ? `Testul capitolului (cel mai bun: ${Math.round(test * 100)}%)` : 'Testul capitolului'),
       ),
-    ),
-    h(
-      'aside',
-      { class: 'side-note' },
-      ...(c.notes ?? []).map((n) => h('p', { class: n.red ? 'red' : '' }, n.text)),
-      h('p', {}, 'În lecțiile încercuite cu roșu ai probleme greșite, de repetat.'),
     ),
   );
 }
@@ -161,7 +154,6 @@ export function testPage(c: Chapter, seed?: number): HTMLElement {
       { class: 'chapter-head' },
       h('p', { class: 'crumbs' }, h('a', { href: href.chapter(c.id) }, c.title), ' · test'),
       h('h1', {}, 'Testul capitolului'),
-      h('p', {}, '10 întrebări din toate lecțiile, cu alte numere la fiecare încercare. Contează răspunsul dat din prima.'),
       seed ? h('p', { class: 'hand-note' }, `Test primit prin link (nr. ${seed}): toată grupa are aceleași întrebări.`) : null,
       h('p', {}, copy),
     ),
@@ -204,7 +196,6 @@ export function mistakesPage(): HTMLElement {
         'header',
         { class: 'chapter-head' },
         h('h1', {}, 'Caietul de greșeli'),
-        h('p', {}, 'Aici ajunge fiecare problemă greșită din prima. Revine cu alte numere: dacă o rezolvi, urcă o cutie; dacă o greșești, se întoarce în cutia 1. Dacă o rezolvi și când e în cutia 3, iese din caiet.'),
       ),
     );
     if (!all.length) {

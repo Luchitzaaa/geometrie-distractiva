@@ -121,6 +121,5 @@ export const romb: Chapter = {
   ready: true,
   blurb: 'Diagonalele rombului, latura și aria.',
   lessons,
-  notes: [{ text: 'Rombul e paralelogram: tot ce știi de acolo merge și aici.' }, { text: 'Formula d₁ · d₂ : 2 cere diagonale perpendiculare.', red: true }],
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

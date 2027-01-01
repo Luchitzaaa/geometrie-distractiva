@@ -21,7 +21,7 @@ export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, t
     // „a)” și „b)”, ca pe foaia de examen
     next.appendChild(h('ul', { class: 'exam-tasks' }, ...pb.parts.map((p) => h('li', {}, h('b', { class: 'part-label' }, p.label), ' ', rich('span', p.task)))));
     const sum = h('p', { class: 'exam-sum', 'aria-live': 'polite' });
-    const barem = h('div', { class: 'exam-barem', hidden: true }, h('p', { class: 'muted' }, 'Barem orientativ, făcut pentru aplicație, nu oficial.'));
+    const barem = h('div', { class: 'exam-barem', hidden: true });
     const boxes: { el: HTMLInputElement; points: number }[] = [];
     for (const part of pb.parts) {
       const ul = h('ul', { class: 'barem' });
@@ -45,7 +45,6 @@ export function renderExam(gen: ExamGen, n: number, onScore?: (points: number, t
       update();
     });
     next.append(
-      h('p', { class: 'muted' }, 'Rezolvă pe caiet, cu toate justificările. Apoi deschide baremul și bifează doar pașii pe care i-ai scris și tu. Orice rezolvare corectă e bună, chiar dacă e alta decât cea din barem.'),
       open,
       barem,
       sum,

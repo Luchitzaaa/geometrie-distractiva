@@ -160,6 +160,5 @@ export const relatiiMetrice: Chapter = {
   blurb: 'Teorema înălțimii și a catetei, Pitagora cu reciproca, trigonometrie și calcule în figurile regulate.',
   lessons,
   glossary: METRICE_GLOSSARY,
-  notes: [{ text: 'Toate relațiile de aici cer un unghi drept. Verifică întâi că îl ai.', red: true }, { text: 'La lungimi iese adesea un radical. Lasă-l așa, simplificat.' }],
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

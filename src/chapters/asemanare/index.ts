@@ -212,6 +212,5 @@ export const asemanare: Chapter = {
   blurb: 'Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare, raportul ariilor și aproximarea distanțelor.',
   lessons,
   glossary: ASEMANARE_GLOSSARY,
-  notes: [{ text: 'Asemenea înseamnă aceeași formă, nu neapărat aceeași mărime.' }, { text: 'Rapoartele se scriu în aceeași ordine pe ambele părți.', red: true }],
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

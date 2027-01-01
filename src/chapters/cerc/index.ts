@@ -187,8 +187,5 @@ export const cerc: Chapter = {
   blurb: 'Elementele cercului, unghiul la centru și cel înscris, coardele, tangentele, poligoanele regulate, lungimea cercului și aria discului.',
   lessons,
   glossary: CERC_GLOSSARY,
-  notes: [
-    { text: 'Rezultatele cu π le scrii ca „număr · π”: 10π, nu 31,4.', red: true },
-  ],
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

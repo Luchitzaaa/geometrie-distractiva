@@ -23,9 +23,5 @@ export const paralelogram: Chapter = {
   blurb: 'Laturile, unghiurile și diagonalele paralelogramului, linia mijlocie în triunghi, centrul de greutate, aria.',
   lessons,
   glossary: PARALELOGRAM_GLOSSARY,
-  notes: [
-    { text: 'Tot ce e aici merge și la dreptunghi, romb și pătrat: și ele sunt paralelograme.' },
-    { text: 'Linia mijlocie și centrul de greutate sunt despre triunghi, dar se demonstrează cu un paralelogram.', red: true },
-  ],
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

@@ -108,7 +108,6 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
   const controls = h(
     'div',
     { class: 'sheet-controls no-print' },
-    h('p', {}, 'Alege capitolul și numărul de probleme. Fiecare fișă are alte numere; linkul de mai jos dă exact fișa asta.'),
     h('div', { class: 'at-row' }, chSel, nSel, dSel, h('label', { class: 'chk' }, enBox, ' plus o problemă cu barem')),
     h(
       'div',
@@ -116,7 +115,6 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
       h('button', { type: 'button', class: 'btn', onclick: () => go({ seed: freshSeed() }) }, 'Altă fișă'),
       h('button', { type: 'button', class: 'btn btn-main', onclick: () => window.print() }, 'Printează'),
     ),
-    h('p', { class: 'muted' }, 'Ușoară: aplicare directă. Medie: exerciții și probleme în mai mulți pași. Grea: probleme în mai mulți pași și fără desen dat.'),
     opts.chapter && !findChapter(opts.chapter) ? h('p', { class: 'hand-note red' }, `Capitolul „${opts.chapter}” nu există. Fișa de mai jos e pentru ${c.title}.`) : null,
     usedLevel(c, level) !== level ? h('p', { class: 'hand-note red' }, 'Capitolul acesta nu are încă probleme grele: fișa le folosește pe cele medii.') : null,
     h('p', {}, shareLinkButton(href.fisa(c.id, n, seed, en, level), 'Copiază linkul fișei')),
@@ -131,7 +129,6 @@ export function fisaPage(opts: { chapter?: string; n?: number; seed?: number; en
       centerBadge(),
       h('p', { class: 'sheet-meta' }, h('span', {}, 'Nume: ______________________'), h('span', {}, `Fișa nr. ${seed}`)),
       h('h1', {}, `Fișă de lucru: ${c.title}`),
-      h('p', { class: 'muted' }, 'Scrie rezolvarea completă, cu desen și justificări. Un pătrățel are 0,5 cm.'),
     ),
   );
   for (const it of sheet.items) page.appendChild(problemBlock(it.n, it.q));
@@ -208,7 +205,6 @@ function renderAiSheet(c: Chapter, seed: number, ai: AiSheet): HTMLElement[] {
       centerBadge(),
       h('p', { class: 'sheet-meta' }, h('span', {}, 'Nume: ______________________'), h('span', {}, `Fișa nr. ${seed}`)),
       h('h1', {}, `Fișă de lucru: ${c.title}`),
-      h('p', { class: 'muted' }, 'Scrie rezolvarea completă, cu desen și justificări. Un pătrățel are 0,5 cm.'),
     ),
   );
   for (const it of ai.items) {

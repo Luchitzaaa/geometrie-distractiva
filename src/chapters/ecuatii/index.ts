@@ -211,6 +211,5 @@ export const ecuatii: Chapter = {
   blurb: 'Balanța ecuațiilor, ax + b = 0, sisteme prin substituție și reducere, probleme.',
   lessons,
   glossary: ECUATII_GLOSSARY,
-  notes: [{ text: 'Tot ce faci într-un membru faci și în celălalt.' }, { text: 'La sfârșit verifică soluția în ecuația de la început.', red: true }],
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

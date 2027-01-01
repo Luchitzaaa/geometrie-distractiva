@@ -180,6 +180,5 @@ export const date: Chapter = {
   blurb: 'Produsul cartezian, sistemul de axe ortogonale, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.',
   lessons,
   glossary: DATE_GLOSSARY,
-  notes: [{ text: 'Într-o pereche, ordinea contează.' }, { text: 'La grafice, citește întâi ce scrie pe axe.', red: true }],
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

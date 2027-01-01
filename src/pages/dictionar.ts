@@ -56,7 +56,6 @@ export function dictionarPage(): HTMLElement {
   return h(
     'div',
     { class: 'home' },
-    h('section', {}, h('h1', {}, 'Dicționar'), h('p', {}, 'Toți termenii din lecții. Apasă pe un termen ca să vezi explicația întreagă.'), search, count, list),
-    h('aside', { class: 'side-note' }, h('p', {}, 'Poți căuta și fără diacritice: „baza mica” găsește „baza mică”.')),
+    h('section', {}, h('h1', {}, 'Dicționar'), search, count, list),
   );
 }
