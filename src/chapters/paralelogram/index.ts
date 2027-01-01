@@ -20,7 +20,7 @@ export const paralelogram: Chapter = {
   title: 'Paralelogramul',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Laturile, unghiurile și diagonalele paralelogramului, linia mijlocie în triunghi, centrul de greutate, aria.',
+  blurb: 'Laturi opuse paralele. De aici pornesc multe reguli.',
   lessons,
   glossary: PARALELOGRAM_GLOSSARY,
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

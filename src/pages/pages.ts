@@ -97,6 +97,7 @@ function fillToc(list: HTMLElement, items: ChapterMeta[]): void {
           'span',
           { class: 't' },
           c.ready ? h('a', { href: href.chapter(c.id) }, c.title) : h('span', { class: 'soon' }, c.title),
+          c.ready ? h('span', { class: 'd' }, c.blurb) : null,
         ),
         note,
       ),

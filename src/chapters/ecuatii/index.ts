@@ -208,7 +208,7 @@ export const ecuatii: Chapter = {
   title: 'Ecuații și sisteme de ecuații liniare',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Balanța ecuațiilor, ax + b = 0, sisteme prin substituție și reducere, probleme.',
+  blurb: 'Cum găsești numărul necunoscut fără să ghicești.',
   lessons,
   glossary: ECUATII_GLOSSARY,
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

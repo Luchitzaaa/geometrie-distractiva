@@ -17,7 +17,7 @@ export const dreptunghiPatrat: Chapter = {
   title: 'Dreptunghiul și pătratul',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Diagonalele dreptunghiului și ale pătratului, aria și perimetrul.',
+  blurb: 'Patru unghiuri drepte și ce urmează din ele.',
   lessons,
   glossary: DREPTUNGHI_GLOSSARY,
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

@@ -157,7 +157,7 @@ export const relatiiMetrice: Chapter = {
   title: 'Relații metrice în triunghiul dreptunghic',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Teorema înălțimii și a catetei, Pitagora cu reciproca, trigonometrie și calcule în figurile regulate.',
+  blurb: 'Cum afli lungimi pornind de la un unghi drept.',
   lessons,
   glossary: METRICE_GLOSSARY,
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

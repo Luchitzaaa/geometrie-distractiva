@@ -5,7 +5,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "triunghi",
   "title": "Triunghiul",
-  "blurb": "Suma unghiurilor, triunghiul isoscel și cel dreptunghic, teorema lui Pitagora, aria.",
+  "blurb": "Unghiuri, laturi, Pitagora și arie. Baza pentru restul.",
   "ready": true,
   "lessons": [
    {
@@ -65,7 +65,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "paralelogram",
   "title": "Paralelogramul",
-  "blurb": "Laturile, unghiurile și diagonalele paralelogramului, linia mijlocie în triunghi, centrul de greutate, aria.",
+  "blurb": "Laturi opuse paralele. De aici pornesc multe reguli.",
   "ready": true,
   "lessons": [
    {
@@ -121,7 +121,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "dreptunghi-patrat",
   "title": "Dreptunghiul și pătratul",
-  "blurb": "Diagonalele dreptunghiului și ale pătratului, aria și perimetrul.",
+  "blurb": "Patru unghiuri drepte și ce urmează din ele.",
   "ready": true,
   "lessons": [
    {
@@ -153,7 +153,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "romb",
   "title": "Rombul",
-  "blurb": "Diagonalele rombului, latura și aria.",
+  "blurb": "Patru laturi egale și diagonale care se taie perpendicular.",
   "ready": true,
   "lessons": [
    {
@@ -185,7 +185,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "trapez",
   "title": "Trapezul",
-  "blurb": "Linia mijlocie, aria, trapezul isoscel și cel dreptunghic.",
+  "blurb": "Un patrulater cu doar două laturi paralele.",
   "ready": true,
   "lessons": [
    {
@@ -265,7 +265,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "cerc",
   "title": "Cercul",
-  "blurb": "Elementele cercului, unghiul la centru și cel înscris, coardele, tangentele, poligoanele regulate, lungimea cercului și aria discului.",
+  "blurb": "Coarde, unghiuri, tangente și, bineînțeles, numărul π.",
   "ready": true,
   "lessons": [
    {
@@ -329,7 +329,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "asemanare",
   "title": "Asemănarea triunghiurilor",
-  "blurb": "Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare, raportul ariilor și aproximarea distanțelor.",
+  "blurb": "Figuri cu aceeași formă, mai mari sau mai mici.",
   "ready": true,
   "lessons": [
    {
@@ -393,7 +393,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "relatii-metrice",
   "title": "Relații metrice în triunghiul dreptunghic",
-  "blurb": "Teorema înălțimii și a catetei, Pitagora cu reciproca, trigonometrie și calcule în figurile regulate.",
+  "blurb": "Cum afli lungimi pornind de la un unghi drept.",
   "ready": true,
   "lessons": [
    {
@@ -449,7 +449,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "numere-reale",
   "title": "Mulțimea numerelor reale",
-  "blurb": "Radicali, numere iraționale, modul, operații, raționalizare, medii și ecuația x² = a.",
+  "blurb": "Radicali și numere care nu se pot scrie ca fracții.",
   "ready": true,
   "subject": "algebra",
   "lessons": [
@@ -530,7 +530,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "ecuatii",
   "title": "Ecuații și sisteme de ecuații liniare",
-  "blurb": "Balanța ecuațiilor, ax + b = 0, sisteme prin substituție și reducere, probleme.",
+  "blurb": "Cum găsești numărul necunoscut fără să ghicești.",
   "ready": true,
   "subject": "algebra",
   "lessons": [
@@ -579,7 +579,7 @@ export const CATALOG_DATA: ChapterMeta[] = [
  {
   "id": "date",
   "title": "Elemente de organizare a datelor",
-  "blurb": "Produsul cartezian, sistemul de axe ortogonale, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.",
+  "blurb": "Puncte pe axe, tabele și grafice.",
   "ready": true,
   "subject": "algebra",
   "lessons": [

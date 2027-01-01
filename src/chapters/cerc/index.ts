@@ -184,7 +184,7 @@ export const cerc: Chapter = {
   title: 'Cercul',
   grade: 'clasele a VI-a și a VII-a',
   ready: true,
-  blurb: 'Elementele cercului, unghiul la centru și cel înscris, coardele, tangentele, poligoanele regulate, lungimea cercului și aria discului.',
+  blurb: 'Coarde, unghiuri, tangente și, bineînțeles, numărul π.',
   lessons,
   glossary: CERC_GLOSSARY,
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

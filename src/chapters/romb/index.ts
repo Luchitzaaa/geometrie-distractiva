@@ -119,7 +119,7 @@ export const romb: Chapter = {
   title: 'Rombul',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Diagonalele rombului, latura și aria.',
+  blurb: 'Patru laturi egale și diagonale care se taie perpendicular.',
   lessons,
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],
 };

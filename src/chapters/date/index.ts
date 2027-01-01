@@ -177,7 +177,7 @@ export const date: Chapter = {
   title: 'Elemente de organizare a datelor',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Produsul cartezian, sistemul de axe ortogonale, distanța dintre puncte, tabele, grafice și poligonul frecvențelor.',
+  blurb: 'Puncte pe axe, tabele și grafice.',
   lessons,
   glossary: DATE_GLOSSARY,
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

@@ -21,7 +21,7 @@ export const trapez: Chapter = {
   title: 'Trapezul',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Linia mijlocie, aria, trapezul isoscel și cel dreptunghic.',
+  blurb: 'Un patrulater cu doar două laturi paralele.',
   lessons,
   glossary: TRAPEZ_GLOSSARY,
   // Testul capitolului ia întrebări din toate lecțiile.

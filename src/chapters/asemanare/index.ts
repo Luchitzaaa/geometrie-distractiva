@@ -209,7 +209,7 @@ export const asemanare: Chapter = {
   title: 'Asemănarea triunghiurilor',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Segmente proporționale, teorema lui Thales și reciproca ei, triunghiuri asemenea, criteriile de asemănare, raportul ariilor și aproximarea distanțelor.',
+  blurb: 'Figuri cu aceeași formă, mai mari sau mai mici.',
   lessons,
   glossary: ASEMANARE_GLOSSARY,
   test: [...lessons.flatMap((l) => (l.quiz ?? []).slice(0, 2)), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

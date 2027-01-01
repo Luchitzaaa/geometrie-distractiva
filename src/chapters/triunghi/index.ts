@@ -19,7 +19,7 @@ export const triunghi: Chapter = {
   title: 'Triunghiul',
   grade: 'clasele a VI-a și a VII-a',
   ready: true,
-  blurb: 'Suma unghiurilor, triunghiul isoscel și cel dreptunghic, teorema lui Pitagora, aria.',
+  blurb: 'Unghiuri, laturi, Pitagora și arie. Baza pentru restul.',
   lessons,
   glossary: TRIUNGHI_GLOSSARY,
   test: [...lessons.flatMap((l) => l.quiz ?? []), ...lessons.flatMap((l) => l.practice?.findError ?? [])],

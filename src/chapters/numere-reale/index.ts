@@ -84,7 +84,7 @@ export const numereReale: Chapter = {
   title: 'Mulțimea numerelor reale',
   grade: 'clasa a VII-a',
   ready: true,
-  blurb: 'Radicali, numere iraționale, modul, operații, raționalizare, medii și ecuația x² = a.',
+  blurb: 'Radicali și numere care nu se pot scrie ca fracții.',
   lessons,
   glossary: REALE_GLOSSARY,
   // două întrebări din fiecare lecție, plus problemele „găsește greșeala”
